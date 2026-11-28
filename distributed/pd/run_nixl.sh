@@ -10,6 +10,13 @@ export VLLM_NIXL_SIDE_CHANNEL_HOST=127.0.0.1
 model=/data/models/gemma-4-31B-it
 served=gemma-4-31B-it
 started=()
+buffer=${INFERLAB_NIXL_BUFFER:-cpu}
+case "$buffer" in cuda|cpu) ;; *) echo "Expected cuda or cpu buffer" >&2; exit 2 ;; esac
+cache_args=()
+if [[ $buffer == cpu ]]; then
+  # Limit the host mirror on each rank while leaving enough space for 4096 tokens.
+  cache_args+=(--kv-cache-memory-bytes 2684354560)
+fi
 cleanup() {
   for role in "${started[@]}"; do
     bash "$scripts/stop_vllm.sh" "$run/$role" || true
@@ -21,7 +28,8 @@ launch() {
   local kv_role=kv_producer
   if [[ $role == decode ]]; then kv_role=kv_consumer; fi
   VLLM_NIXL_SIDE_CHANNEL_PORT=$side bash "$scripts/start_vllm.sh" "$run/$role" "$devices" "$port" "$model" "$served" 2 \
-    --attention-backend TRITON_ATTN --enforce-eager --kv-transfer-config "{\"kv_connector\":\"NixlConnector\",\"kv_role\":\"$kv_role\"}"
+    --attention-backend TRITON_ATTN --enforce-eager "${cache_args[@]}" \
+    --kv-transfer-config "{\"kv_connector\":\"NixlConnector\",\"kv_role\":\"$kv_role\",\"kv_buffer_device\":\"$buffer\"}"
   started+=("$role")
 }
 launch prefill 0,1 18410 18510

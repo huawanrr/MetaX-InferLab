@@ -1,0 +1,6 @@
+Source SHA256 718ddb55655146476af3dbec8ff1d8da1c00429268cb1882856c2a55c3295e69
+ 0  /opt/conda/lib/python3.12/site-packages/nixl/../.nixl.mesonpy.libs/plugins/../../nixl.libs/libucs-1e546160.so.0.0.0(ucs_handle_error+0xc3) [0x7fe616a34fdd]
+ 0  /opt/conda/lib/python3.12/site-packages/nixl/../.nixl.mesonpy.libs/plugins/../../nixl.libs/libucs-1e546160.so.0.0.0(ucs_handle_error+0xc3) [0x7f4494c34fdd]
+(EngineCore pid=58656)     raise self._exception
+(EngineCore pid=58656)     raise RuntimeError("cancelled")
+(EngineCore pid=58656) RuntimeError: cancelled

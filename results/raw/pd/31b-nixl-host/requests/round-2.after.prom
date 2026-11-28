@@ -1,0 +1,15 @@
+vllm:nixl_xfer_time_seconds_count{engine="0",model_name="gemma-4-31B-it"} 4.0
+vllm:nixl_xfer_time_seconds_sum{engine="0",model_name="gemma-4-31B-it"} 7.793817
+vllm:nixl_post_time_seconds_count{engine="0",model_name="gemma-4-31B-it"} 4.0
+vllm:nixl_post_time_seconds_sum{engine="0",model_name="gemma-4-31B-it"} 1.812131
+vllm:nixl_bytes_transferred_count{engine="0",model_name="gemma-4-31B-it"} 4.0
+vllm:nixl_bytes_transferred_sum{engine="0",model_name="gemma-4-31B-it"} 6.57457152e+09
+vllm:nixl_num_descriptors_count{engine="0",model_name="gemma-4-31B-it"} 4.0
+vllm:nixl_num_descriptors_sum{engine="0",model_name="gemma-4-31B-it"} 2880.0
+vllm:nixl_num_failed_transfers_total{engine="0",model_name="gemma-4-31B-it"} 0.0
+vllm:nixl_num_failed_notifications_total{engine="0",model_name="gemma-4-31B-it"} 0.0
+vllm:nixl_num_kv_expired_reqs_total{engine="0",model_name="gemma-4-31B-it"} 0.0
+vllm:external_prefix_cache_hits_total{engine="0",model_name="gemma-4-31B-it"} 1202.0
+vllm:prompt_tokens_by_source_total{engine="0",model_name="gemma-4-31B-it",source="local_compute"} 601.0
+vllm:prompt_tokens_by_source_total{engine="0",model_name="gemma-4-31B-it",source="local_cache_hit"} 0.0
+vllm:prompt_tokens_by_source_total{engine="0",model_name="gemma-4-31B-it",source="external_kv_transfer"} 1202.0

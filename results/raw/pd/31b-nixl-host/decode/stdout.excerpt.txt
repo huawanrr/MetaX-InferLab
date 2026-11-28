@@ -1,0 +1,12 @@
+Source SHA256 a0a4bed0876dd1fa8625f75998ad24bcccdf4a1121388286695319e337dc6210
+(Worker pid=63222) INFO 11-28 23:59:34 [parallel_state.py:1982] rank 0 in world size 2 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, EP rank N/A, EPLB rank N/A
+(Worker_TP0 pid=63222) INFO 11-29 00:00:03 [gpu_model_runner.py:5515] Model loading took 29.08 GiB memory and 27.041920 seconds
+(Worker_TP0 pid=63222) INFO 11-29 00:00:03 [connector.py:158] NixlConnector setting KV cache layout to HND for better xfer performance.
+(EngineCore pid=62499) INFO 11-29 00:00:08 [kv_cache_utils.py:1869] GPU KV cache size: 7,674 tokens, Maximum concurrency for 4,096 tokens per request: 1.87x
+(Worker_TP0 pid=63222) 2026-11-29 00:00:08 NIXL INFO    _api.py:361 Backend UCX was instantiated
+(Worker_TP0 pid=63222) 2026-11-29 00:00:08 NIXL INFO    _api.py:251 Initialized NIXL agent: ab44aa06-6ec8-4966-aa3a-7837ed795b7c
+(Worker_TP1 pid=63223) 2026-11-29 00:00:08 NIXL INFO    _api.py:361 Backend UCX was instantiated
+(Worker_TP1 pid=63223) 2026-11-29 00:00:08 NIXL INFO    _api.py:251 Initialized NIXL agent: bd2f0b3f-1473-40d3-b065-81ad5df2ac19
+(APIServer pid=61753) INFO 11-29 00:00:36 [metrics.py:103] KV Transfer metrics: Num successful transfers=2, Avg xfer time (ms)=1530.809, P90 xfer time (ms)=1764.258, Avg post time (ms)=491.095, P90 post time (ms)=690.359, Avg MB per transfer=1567.5, Throughput (MB/s)=1023.968, Avg number of descriptors=720.0
+(APIServer pid=61753) INFO 11-29 00:00:46 [metrics.py:103] KV Transfer metrics: Num successful transfers=3, Avg xfer time (ms)=2002.423, P90 xfer time (ms)=2939.865, Avg post time (ms)=701.671, P90 post time (ms)=1147.002, Avg MB per transfer=1567.5, Throughput (MB/s)=782.802, Avg number of descriptors=720.0
+(APIServer pid=61753) INFO 11-29 00:00:56 [metrics.py:103] KV Transfer metrics: Num successful transfers=1, Avg xfer time (ms)=3187.535, P90 xfer time (ms)=3187.535, Avg post time (ms)=47.123, P90 post time (ms)=47.123, Avg MB per transfer=1567.5, Throughput (MB/s)=491.759, Avg number of descriptors=720.0

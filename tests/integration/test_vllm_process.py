@@ -12,7 +12,7 @@ import unittest
 SCRIPTS = Path(__file__).resolve().parents[2] / "scripts"
 
 
-@unittest.skipUnless(sys.platform == "linux" and hasattr(os, "pidfd_open"), "requires Linux pidfds")
+@unittest.skipUnless(sys.platform == "linux", "requires a Linux process filesystem and pidfds")
 class LocalServerLifecycle(unittest.TestCase):
     def test_custom_model_and_legacy_ownership(self):
         with tempfile.TemporaryDirectory() as directory:

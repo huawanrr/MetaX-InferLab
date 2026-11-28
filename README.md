@@ -2,11 +2,15 @@
 
 在 4 张 64 GiB 沐曦 C500 上，用同一组固定版本的 Gemma 4 IT 权重追踪推理请求。31B Dense 用来比较单卡、张量并行和流水线并行，26B-A4B 用来观察专家路由与跨卡通信。服务成功的判断同时检查生成内容、token 数和引擎日志。
 
+[按计划核对 12 项验收结果](results/reports/acceptance.md) · [从拓扑、KV 到跨卡传输的十幅图](results/reports/figures.md) · [按工作负载查看性能对照](docs/10_performance_analysis.md)
+
 ## 从一条实测结果读起
 
 31B 把 512 个输入 token 续写为 128 个输出 token，并发为 4 时，TP2 和 TP4 的聚合输出吞吐分别为 **65.14 和 102.75 token/s**。每个配置跑三轮，每轮 12 个正式请求。两组都使用经过数值校验的 Triton Attention tile 调整；这个比较衡量同一调整下的扩卡效果。[两卡原始数据](results/raw/baselines/31b-tp2/) · [四卡原始数据](results/raw/baselines/31b-tp4/)
 
 ![同一请求长度下的两卡及四卡吞吐与首 token 延迟](results/figures/31b-tp-scaling.png)
+
+同一份 26B 权重还回答了两个更具体的问题。重复一个 1536-token 提示时，开启前缀缓存让首 token 等待中位数从 **520.25 降到 88.46 ms**。替换 RMSNorm 时，8192 行的独立算子从 **167.44 降到 92.92 µs**，但在 512 输入、8 输出的真实生成请求中，两个版本的中位耗时分别为 540.64 和 542.66 ms，生成 token ID 完全一致。[前缀实验](results/reports/kv-serving.md) · [算子与模型内 A/B](docs/05_kernel_optimization.md)
 
 | 想核对的内容 | 证据入口 |
 | --- | --- |
@@ -26,8 +30,9 @@
 先准备相同 revision 的 IT 权重，核对机器上的模型目录和空闲卡。下例按顺序启动 26B TP4、TP4+EP4，各做两道语义测试、预热和三轮正式压测，原始文件写到新目录。仅需 Python、vLLM-MetaX 及其对应 MACA 镜像；生成图表另外用到 Matplotlib。
 
 ```bash
-cd /data/MetaX-InferLab
+cd /data/MetaX-InferLab/repo
 python tools/topology/collect.py
+python tools/topology/verify_models.py /data/models
 python -P scripts/c500_triton_attention/prepare.py
 mkdir -p results/reruns
 run=$(mktemp -d "$PWD/results/reruns/moe-XXXXXXXX")

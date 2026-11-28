@@ -7,6 +7,7 @@ from pathlib import Path
 import select
 import signal
 import subprocess
+import sys
 
 
 def proc_identity(pid):
@@ -50,6 +51,13 @@ def legacy_owner(run, pid):
 
 
 def stop(run):
+    if not all((hasattr(os, "pidfd_open"), hasattr(signal, "pidfd_send_signal"))):
+        # The vendor Conda Python can omit Linux pidfd bindings at build time.
+        # Use the distro interpreter for this stdlib-only operation.
+        system_python = Path("/usr/bin/python3")
+        if not os.access(system_python, os.X_OK) or system_python.samefile(sys.executable):
+            raise RuntimeError("Stopping the server requires Python with Linux pidfd bindings")
+        os.execv(system_python, [str(system_python), str(Path(__file__).resolve()), "stop", str(run)])
     pid = int((run / "server.pid").read_text())
     if pid < 2:
         raise RuntimeError(f"Invalid server PID in {run}")

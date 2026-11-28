@@ -32,3 +32,24 @@
 表中为三轮指标的中位数。26B 的首 token 中位数减少约 10 ms，尾部变长，TTFT P99 从 293.07 ms 增至 507.70 ms。两端分别分到两张卡，每个实例的计算宽度、缓存条件和通信方式随部署一起改变。[31B 原始基线](../results/raw/baselines/31b-pd/) · [26B 原始基线](../results/raw/baselines/26b-pd/)
 
 复核器要求每轮服务计数之和在两端一致、Decode 的本地重算增量为零、外部 KV 增量为正，同时检查发送端成功事件和客户端完成数。原始目录下需要两个端点的 Prometheus 快照、三轮压测 JSON，以及 Prefill 的 stdout 日志。[计数复核脚本](../distributed/pd/audit_transfer.py)
+
+## NIXL 2P2D 的两次部署
+
+同一份 31B IT BF16 权重，Prefill 用 GPU 0、1，Decode 用 GPU 2、3，均为 TP2 + eager。验证程序先让 Decode 独立回答算术题，得到 42，再将同一提示交给 Prefill 生成 KV。每次握手使用新的 cache salt。客户端把生产者返回的远端块号、引擎和请求标识交给 Decode。随后核对回答、外部 token、本地计算量、连接器成功字节和失败事件。[验证程序](../distributed/pd/verify_nixl.py)
+
+| 缓冲位置 | 本轮结果 | Decode 侧观测 |
+| --- | --- | --- |
+| GPU 直接注册，默认 KV 预算 | 失败；返回内容与独立计算的 42 不符 | 外部 token 计数增加 601，但成功传输 0 字节，两次传输失败；Prefill 两个 worker 均报告在 UCX 传输时收到 SIGSEGV。[回包与计数](../results/raw/pd/31b-nixl-device/requests/round-1.json) · [两条 UCX 错误](../results/raw/pd/31b-nixl-device/prefill/ucx-failure.txt) |
+| 主机缓冲，KV 池上限每 rank 2.5 GiB | 三轮均回答 42，与独立计算相同 | 每轮外部 601、本地重算 0、成功传输 2 次、失败 0 次，传输计数每轮新增 3,287,285,760 字节。[逐轮请求及收发指标](../results/raw/pd/31b-nixl-host/requests/) |
+
+三轮的 rank 传输事件时长之和分别为 3.062、4.732、4.463 秒，六个事件合计的连接器字节数除以时长之和为 **0.749 GiB/s**。这些字节取自 `vllm:nixl_bytes_transferred_sum`，其中包含该连接器的传输布局。客户端还分别计时两次完整 HTTP 调用，包含模型计算、握手和返回。两次部署同时调整了缓冲位置与池上限，数据支持主机缓冲配置可运行；GPU 直传失败的驱动级根因仍待确认。[成功运行的生产者参数](../results/raw/pd/31b-nixl-host/prefill/command.sh) · [原始数据](../results/raw/pd/31b-nixl-host/requests/round-1.json)
+
+最后提交一次仅生成交接信息的 Prefill 请求，随后跳过 Decode。约 31 秒后，生产者端过期计数增加 2（TP2 侧的计数增量）。这次覆盖了未消费交接的过期路径。实验结束后已回收两侧服务。[租约记录](../results/raw/pd/31b-nixl-host/requests/lease.json) · [运行退出状态](../results/raw/pd/31b-nixl-host/task.status)
+
+在与清单匹配的四卡 Linux 环境及仓库根目录可复现主机缓冲配置。
+
+```bash
+python -P scripts/c500_triton_attention/prepare.py
+run=$(mktemp -d)
+INFERLAB_NIXL_BUFFER=cpu bash distributed/pd/run_nixl.sh "$run"
+```
