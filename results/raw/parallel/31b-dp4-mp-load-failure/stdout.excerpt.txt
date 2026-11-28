@@ -1,0 +1,5 @@
+(Worker pid=67720) INFO 11-29 00:03:56 [weight_utils.py:858] Filesystem type for checkpoints: EXT4. Checkpoint size: 58.25 GiB. Available RAM: 67.55 GiB.
+(EngineCore_DP3 pid=66323) ERROR 11-29 00:04:47 [core.py:1346] EngineCore failed to start.
+(EngineCore_DP3 pid=66323) ERROR 11-29 00:04:47 [core.py:1346] Exception: WorkerProc initialization failed due to an exception in a background process. See stack trace for root cause.
+(Worker pid=67720) INFO 11-29 00:05:23 [gpu_model_runner.py:5515] Model loading took 57.82 GiB memory and 80.883621 seconds
+(Worker pid=67720) INFO 11-29 00:05:23 [multiproc_executor.py:833] Parent process exited, terminating worker queues

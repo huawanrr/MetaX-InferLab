@@ -4,9 +4,9 @@ From the repository root:
   torchrun --standalone --nproc-per-node=4 benchmarks/communication/deepep_probe.py \
     --output results/reruns/deepep/run1.json
 
-The two patterns each send one copy to two ranks per
-token. Balanced rotates the destination pair, while hot_rank0 always includes
-rank 0. Inputs and routes are synthetic. There is no router or expert GEMM.
+Balanced rotates a destination pair, while hot_rank0 always includes rank 0.
+The optional single_rank0 fixture chooses all eight experts on rank 0.
+Inputs and routes are synthetic. There is no router or expert GEMM.
 """
 
 import argparse
@@ -26,6 +26,8 @@ from collective_probe import percentile, write_report
 
 def routes(ids, pattern, world, experts, topk):
     slots = torch.arange(topk, device=ids.device)
+    if pattern == "single_rank0":
+        return (ids[:, None] + slots) % (experts // world)
     if pattern == "balanced":
         first = ids % world
         second = (first + 1) % world
@@ -142,7 +144,8 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--model-config", type=Path, default=Path("/data/models/gemma-4-26B-A4B-it/config.json"))
     parser.add_argument("--tokens", nargs="+", type=int, default=[8, 128])
-    parser.add_argument("--patterns", nargs="+", choices=["balanced", "hot_rank0"], default=["balanced", "hot_rank0"])
+    parser.add_argument("--patterns", nargs="+", choices=["balanced", "hot_rank0", "single_rank0"],
+                        default=["balanced", "hot_rank0"])
     parser.add_argument("--rounds", type=int, default=3)
     parser.add_argument("--samples", type=int, default=10)
     parser.add_argument("--warmups", type=int, default=3)
@@ -152,9 +155,9 @@ def main():
     device = torch.device("cuda", int(os.environ["LOCAL_RANK"]))
     config = json.loads(args.model_config.read_text(encoding="utf-8"))["text_config"]
     hidden, experts, topk = (config[key] for key in ("hidden_size", "num_experts", "top_k_experts"))
-    if (world != 4 or experts % world or not 2 <= topk <= 2 * (experts // world)
+    if (world not in (2, 4) or experts % world or not 2 <= topk <= experts // world
             or min(args.tokens) < 1 or max(args.tokens) * world > 65536 or hidden < 3):
-        parser.error("Expected four ranks and shapes compatible with the two-destination BF16 fixture")
+        parser.error("Expected two or four ranks and a valid BF16 routing fixture")
     if min(args.warmups, args.rounds, args.samples, args.buffer_mib) < 1:
         parser.error("buffer size and benchmark counts must be positive")
     if args.output.exists():

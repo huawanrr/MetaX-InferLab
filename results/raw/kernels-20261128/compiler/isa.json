@@ -1,0 +1,26 @@
+{
+  "128": {
+    "standalone_object_text_sha256": "c02f8dea2cbfc97878633b68ea94c031c81b1e7e74f70cbde46f6f0680fead06",
+    "recompiled_ir_text_sha256": "c02f8dea2cbfc97878633b68ea94c031c81b1e7e74f70cbde46f6f0680fead06",
+    "jit_artifact_text_sha256": "f37edc9889e664b6f85417a30922ce80baa234f11376f0ccedab6ec75213cf57",
+    "static_instructions": {
+      "ldg_b32": 33,
+      "ldg_u16": 0,
+      "stg_b32": 11,
+      "stg_b16": 0
+    },
+    "standalone_regeneration_equal": true
+  },
+  "256": {
+    "standalone_object_text_sha256": "251078bf91ed5f78b2466055bbf4a0b6b4a532eeecff95a6206c08e4cb5e85ee",
+    "recompiled_ir_text_sha256": "251078bf91ed5f78b2466055bbf4a0b6b4a532eeecff95a6206c08e4cb5e85ee",
+    "jit_artifact_text_sha256": "c8403037defd36844f681c25182ccdfe051c2c8c6e7f45fe3cbdfff789c1b4bd",
+    "static_instructions": {
+      "ldg_b32": 0,
+      "ldg_u16": 33,
+      "stg_b32": 0,
+      "stg_b16": 11
+    },
+    "standalone_regeneration_equal": true
+  }
+}

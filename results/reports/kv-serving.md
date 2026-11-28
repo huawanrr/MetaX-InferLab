@@ -23,6 +23,21 @@
 
 **混合负载的首波影响很大。** 基准首波最慢请求总耗时 6.59 秒，后两波分别为 1.69 和 1.72 秒。512 预算组首波最慢为 6.94 秒。三波汇总保留了这些请求，因此不能把表中 28.77 与 56.13 token/s 的差归因于缓存开关；两组混合请求均零命中。仅取后两波，基准 TTFT / TPOT 中位数为 1065.82 / 26.99 ms，关闭 Prefix 为 1062.19 / 27.35 ms，512 预算为 733.27 / 50.16 ms。并发启动次序受操作系统调度影响，小样本只支持对本次请求集作说明。[基准三波记录](../raw/kv-ablation-20261128/baseline/workload/requests.jsonl) · [关闭 Prefix 的三波记录](../raw/kv-ablation-20261128/no_prefix/workload/requests.jsonl)
 
+## 单卡上怎样单独测 Graph replay
+
+将一块 64 × 1024 的 BF16 张量依次做按通道缩放、加偏置、ReLU 和残差相加。eager 每次从 Python 执行这四步，Graph 先捕获这段运算，再向同一流提交 replay。两种模式均使用相同的输入、权重与算术操作。两套输入依次写入同一地址，每次都将完整输出与 eager 逐元素对照，以检验捕获后的程序能读取新输入。[微基准代码](../../benchmarks/graph/replay.py)
+
+脚本按轮交替选择先测 eager 或先测 replay。每批调用前先同步，主机计时只包住提交循环。设备事件从同一流中首个事件算到末尾事件，其间也可能有设备等待主机供给工作的空隙。另计从主机开始提交到最后一次同步完成的墙钟时间。三者都按批内调用次数折算为每次用时。捕获和第一次 replay 单独同步计时，显存记录覆盖捕获前、捕获后和第一次 replay 后三个时点。
+
+在空闲的 C500 GPU 1 上，每种模式 20 轮，每轮 32 次。两套输入的输出均逐位相等，换输入后输出指纹随之改变。以下为各轮每次执行均值的中位数。[逐轮原件及输入校验](../raw/graph/torch-maca-replay.json)
+
+| 四步算子链 | CPU 下发（µs） | 同流设备事件区间（µs） | 下发到同步完成（µs） |
+| --- | ---: | ---: | ---: |
+| eager | 39.40 | 39.93 | 48.38 |
+| Graph replay | 5.53 | 29.49 | 31.47 |
+
+一次 Graph 捕获耗时 **16.26 ms**，首次 replay 加同步为 **0.302 ms**。从捕获前到捕获后，PyTorch 分配器中仍在使用的字节增加 **129 KiB**，预留空间从 2 增至 6 MiB，随后首次 replay 时这两项读数持平。这个固定小张量上的主机下发时间缩短约 86%，数值适用于这条四步算子链。上文 26B 服务还有编译、调度、Attention 及跨卡通信，服务 TPOT 的差值无法由这组微秒数换算。
+
 ## 复现
 
 ```bash
@@ -35,6 +50,9 @@ python3 benchmarks/kv_cache/compare.py "$run"
 # 仅从本仓已记录的数据重新核对、画图。画图需要 matplotlib。
 python3 benchmarks/kv_cache/compare.py results/raw/kv-ablation-20261128
 python3 benchmarks/kv_cache/plot_prefix.py results/raw/kv-ablation-20261128 /tmp/prefix-ttft.png
+
+# 纯 Graph 对照需一张空闲 C500。输出使用新路径。
+CUDA_VISIBLE_DEVICES=1 python3 benchmarks/graph/replay.py --output /tmp/torch-maca-graph.json
 ```
 
 原始 run 为 `kv-ablation-VWQjPA`。仓库归档保留四组实际启动命令、各组启动与就绪时刻、启动日志摘录、输入 ID、语义回复、请求计时、各负载前后计数器以及总作业退出状态。按清单核对了 57 个文件。[原始记录及 SHA-256](../raw/kv-ablation-20261128/sha256.json) · [作业退出状态](../raw/kv-ablation-20261128/exit.status)

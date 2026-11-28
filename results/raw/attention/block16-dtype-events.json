@@ -1,0 +1,669 @@
+{
+  "device": "MetaX C500",
+  "torch": "2.10.0+metax3.8.2.2",
+  "module_sha256": "940912ee3e65cdd6efd72b327e8be7ffc397eb6bf0db3e8bb78d82d8703d0fb6",
+  "seed": 481,
+  "sequence_tokens": 257,
+  "query_heads": 8,
+  "rtol": 0.03,
+  "atol": 0.025,
+  "records": [
+    {
+      "dtype": "torch.bfloat16",
+      "block_size": 16,
+      "head_dim": 256,
+      "kv_heads": 2,
+      "query_tokens": 17,
+      "window": 48,
+      "max_abs_error_vs_stored_kv": 0.003572702407836914,
+      "max_abs_error_vs_unquantized_kv": 0.003572702407836914,
+      "physical_pages": 34,
+      "logical_pages": 17,
+      "final_page_unused_slots": 15,
+      "key_scale": 1.0,
+      "value_scale": 1.0,
+      "timing": {
+        "calls_per_batch": 24,
+        "profiled_calls": 24,
+        "stream_us_per_call": [
+          165.21599888801575,
+          166.14400347073874,
+          165.40799538294473,
+          166.86934232711792,
+          165.3333306312561,
+          166.69867436091104,
+          166.42133394877115,
+          165.6000018119812,
+          166.35732849438986,
+          165.31200210253397
+        ],
+        "stream_p50_us_per_call": 165.87200264135998,
+        "kernel_events": [
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026329614263.04,
+            "duration_us": 171.264
+          },
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026329614436.608,
+            "duration_us": 161.536
+          },
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026329614600.704,
+            "duration_us": 160.0
+          },
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026329614763.008,
+            "duration_us": 163.584
+          },
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026329614928.896,
+            "duration_us": 160.256
+          },
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026329615091.456,
+            "duration_us": 166.912
+          },
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026329615260.672,
+            "duration_us": 166.912
+          },
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026329615429.888,
+            "duration_us": 158.208
+          },
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026329615590.4,
+            "duration_us": 161.28
+          },
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026329615753.984,
+            "duration_us": 158.464
+          },
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026329615914.752,
+            "duration_us": 165.12
+          },
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026329616082.176,
+            "duration_us": 164.352
+          },
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026329616248.832,
+            "duration_us": 157.184
+          },
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026329616408.32,
+            "duration_us": 164.352
+          },
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026329616574.976,
+            "duration_us": 161.28
+          },
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026329616738.56,
+            "duration_us": 157.184
+          },
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026329616898.048,
+            "duration_us": 162.048
+          },
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026329617062.4,
+            "duration_us": 155.136
+          },
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026329617219.84,
+            "duration_us": 157.696
+          },
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026329617379.84,
+            "duration_us": 161.28
+          },
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026329617543.424,
+            "duration_us": 164.096
+          },
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026329617709.824,
+            "duration_us": 160.0
+          },
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026329617872.128,
+            "duration_us": 162.56
+          },
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026329618036.992,
+            "duration_us": 162.816
+          }
+        ],
+        "summed_kernel_us_per_call": 161.81333333333333,
+        "kv_storage_bytes": {
+          "k": 557056,
+          "v": 557056
+        },
+        "descale_storage_bytes": {
+          "k_descale": 8,
+          "v_descale": 8
+        }
+      },
+      "status": "pass"
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "block_size": 16,
+      "head_dim": 512,
+      "kv_heads": 1,
+      "query_tokens": 1,
+      "window": 0,
+      "max_abs_error_vs_stored_kv": 0.0012963712215423584,
+      "max_abs_error_vs_unquantized_kv": 0.0012963712215423584,
+      "physical_pages": 34,
+      "logical_pages": 17,
+      "final_page_unused_slots": 15,
+      "key_scale": 1.0,
+      "value_scale": 1.0,
+      "timing": {
+        "calls_per_batch": 24,
+        "profiled_calls": 24,
+        "stream_us_per_call": [
+          660.7040166854858,
+          658.2933266957601,
+          651.2639919916788,
+          656.0213168462118,
+          657.20534324646,
+          660.4586839675903,
+          649.9520142873129,
+          656.4586559931437,
+          655.1786661148071,
+          662.1760129928589
+        ],
+        "stream_p50_us_per_call": 656.8319996198018,
+        "kernel_events": [
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026329830795.264,
+            "duration_us": 662.784
+          },
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026329831460.352,
+            "duration_us": 649.728
+          },
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026329832112.384,
+            "duration_us": 685.568
+          },
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026329832800.256,
+            "duration_us": 628.736
+          },
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026329833431.296,
+            "duration_us": 623.872
+          },
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026329834057.472,
+            "duration_us": 655.104
+          },
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026329834714.88,
+            "duration_us": 629.504
+          },
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026329835346.688,
+            "duration_us": 673.024
+          },
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026329836022.016,
+            "duration_us": 660.736
+          },
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026329836685.056,
+            "duration_us": 657.408
+          },
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026329837344.768,
+            "duration_us": 621.824
+          },
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026329837968.896,
+            "duration_us": 634.112
+          },
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026329838605.312,
+            "duration_us": 627.456
+          },
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026329839235.072,
+            "duration_us": 657.408
+          },
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026329839894.784,
+            "duration_us": 633.088
+          },
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026329840530.176,
+            "duration_us": 683.264
+          },
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026329841215.744,
+            "duration_us": 663.04
+          },
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026329841881.088,
+            "duration_us": 649.472
+          },
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026329842533.12,
+            "duration_us": 624.64
+          },
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026329843160.064,
+            "duration_us": 636.16
+          },
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026329843798.528,
+            "duration_us": 632.32
+          },
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026329844433.408,
+            "duration_us": 661.504
+          },
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026329845097.216,
+            "duration_us": 635.392
+          },
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026329845734.912,
+            "duration_us": 624.128
+          }
+        ],
+        "summed_kernel_us_per_call": 646.2613333333334,
+        "kv_storage_bytes": {
+          "k": 557056,
+          "v": 557056
+        },
+        "descale_storage_bytes": {
+          "k_descale": 4,
+          "v_descale": 4
+        }
+      },
+      "status": "pass"
+    },
+    {
+      "dtype": "torch.float8_e4m3fn",
+      "block_size": 16,
+      "head_dim": 256,
+      "kv_heads": 2,
+      "query_tokens": 17,
+      "window": 48,
+      "max_abs_error_vs_stored_kv": 0.0031528472900390625,
+      "max_abs_error_vs_unquantized_kv": 0.05615943670272827,
+      "physical_pages": 34,
+      "logical_pages": 17,
+      "final_page_unused_slots": 15,
+      "key_scale": 0.125,
+      "value_scale": 0.25,
+      "timing": {
+        "calls_per_batch": 24,
+        "profiled_calls": 24,
+        "stream_us_per_call": [
+          144.22399799029031,
+          144.30933197339377,
+          144.79999740918478,
+          145.20532886187235,
+          144.71466342608133,
+          144.21332875887552,
+          144.32000120480856,
+          145.20532886187235,
+          144.17066176732382,
+          144.67199643452963
+        ],
+        "stream_p50_us_per_call": 144.4959988196691,
+        "kernel_events": [
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026329934097.664,
+            "duration_us": 143.616
+          },
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026329934243.584,
+            "duration_us": 143.36
+          },
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026329934389.504,
+            "duration_us": 142.336
+          },
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026329934534.144,
+            "duration_us": 137.216
+          },
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026329934673.92,
+            "duration_us": 140.544
+          },
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026329934816.768,
+            "duration_us": 136.448
+          },
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026329934955.776,
+            "duration_us": 141.056
+          },
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026329935099.136,
+            "duration_us": 137.472
+          },
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026329935238.912,
+            "duration_us": 133.888
+          },
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026329935375.104,
+            "duration_us": 140.288
+          },
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026329935517.696,
+            "duration_us": 140.544
+          },
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026329935660.544,
+            "duration_us": 141.568
+          },
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026329935804.672,
+            "duration_us": 137.216
+          },
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026329935944.448,
+            "duration_us": 142.592
+          },
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026329936089.6,
+            "duration_us": 139.776
+          },
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026329936231.68,
+            "duration_us": 135.68
+          },
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026329936369.92,
+            "duration_us": 141.568
+          },
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026329936513.792,
+            "duration_us": 136.96
+          },
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026329936653.056,
+            "duration_us": 142.848
+          },
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026329936798.208,
+            "duration_us": 140.032
+          },
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026329936940.8,
+            "duration_us": 135.168
+          },
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026329937078.272,
+            "duration_us": 140.544
+          },
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026329937221.12,
+            "duration_us": 141.824
+          },
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026329937365.248,
+            "duration_us": 142.336
+          }
+        ],
+        "summed_kernel_us_per_call": 139.78666666666666,
+        "kv_storage_bytes": {
+          "k": 278528,
+          "v": 278528
+        },
+        "descale_storage_bytes": {
+          "k_descale": 8,
+          "v_descale": 8
+        }
+      },
+      "status": "pass"
+    },
+    {
+      "dtype": "torch.float8_e4m3fn",
+      "block_size": 16,
+      "head_dim": 512,
+      "kv_heads": 1,
+      "query_tokens": 1,
+      "window": 0,
+      "max_abs_error_vs_stored_kv": 0.0012721419334411621,
+      "max_abs_error_vs_unquantized_kv": 0.01948907971382141,
+      "physical_pages": 34,
+      "logical_pages": 17,
+      "final_page_unused_slots": 15,
+      "key_scale": 0.125,
+      "value_scale": 0.25,
+      "timing": {
+        "calls_per_batch": 24,
+        "profiled_calls": 24,
+        "stream_us_per_call": [
+          702.2186915079752,
+          708.3946863810221,
+          699.8826662699381,
+          703.1893730163574,
+          700.5333105723063,
+          705.6319713592529,
+          700.1173496246338,
+          701.8880049387614,
+          703.8506666819254,
+          702.2720177968343
+        ],
+        "stream_p50_us_per_call": 702.2453546524048,
+        "kernel_events": [
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026330160868.096,
+            "duration_us": 710.144
+          },
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026330161580.8,
+            "duration_us": 692.48
+          },
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026330162275.84,
+            "duration_us": 690.176
+          },
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026330162968.32,
+            "duration_us": 715.52
+          },
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026330163686.144,
+            "duration_us": 678.144
+          },
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026330164366.592,
+            "duration_us": 721.92
+          },
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026330165090.816,
+            "duration_us": 690.688
+          },
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026330165784.064,
+            "duration_us": 731.392
+          },
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026330166518.016,
+            "duration_us": 710.4
+          },
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026330167230.976,
+            "duration_us": 696.576
+          },
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026330167929.856,
+            "duration_us": 687.872
+          },
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026330168620.032,
+            "duration_us": 716.8
+          },
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026330169339.136,
+            "duration_us": 682.24
+          },
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026330170023.68,
+            "duration_us": 725.248
+          },
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026330170751.232,
+            "duration_us": 703.744
+          },
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026330171457.28,
+            "duration_us": 671.744
+          },
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026330172131.328,
+            "duration_us": 717.568
+          },
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026330172851.2,
+            "duration_us": 700.416
+          },
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026330173553.92,
+            "duration_us": 691.712
+          },
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026330174247.936,
+            "duration_us": 723.712
+          },
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026330174973.952,
+            "duration_us": 684.288
+          },
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026330175660.544,
+            "duration_us": 672.256
+          },
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026330176335.104,
+            "duration_us": 701.696
+          },
+          {
+            "name": "kernel_unified_attention",
+            "start_us": 5026330177039.36,
+            "duration_us": 671.488
+          }
+        ],
+        "summed_kernel_us_per_call": 699.5093333333334,
+        "kv_storage_bytes": {
+          "k": 278528,
+          "v": 278528
+        },
+        "descale_storage_bytes": {
+          "k_descale": 4,
+          "v_descale": 4
+        }
+      },
+      "status": "pass"
+    }
+  ],
+  "probe_sha256": "5319d7042cf57b8840ba1eb83abc43670b3a4b69cabda4a92dec09df9d917ca3"
+}

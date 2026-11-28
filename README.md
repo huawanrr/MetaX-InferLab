@@ -2,7 +2,7 @@
 
 在 4 张 64 GiB 沐曦 C500 上，用同一组固定版本的 Gemma 4 IT 权重追踪推理请求。31B Dense 用来比较单卡、张量并行和流水线并行，26B-A4B 用来观察专家路由与跨卡通信。服务成功的判断同时检查生成内容、token 数和引擎日志。
 
-[按计划核对 12 项验收结果](results/reports/acceptance.md) · [从拓扑、KV 到跨卡传输的十幅图](results/reports/figures.md) · [按工作负载查看性能对照](docs/10_performance_analysis.md)
+[本轮阶段小结](results/reports/stage-summary.md) · [按计划核对 12 项验收结果](results/reports/acceptance.md) · [从拓扑、KV 到跨卡传输的十幅图](results/reports/figures.md) · [按工作负载查看性能对照](docs/10_performance_analysis.md)
 
 ## 从一条实测结果读起
 
@@ -32,7 +32,7 @@
 ```bash
 cd /data/MetaX-InferLab/repo
 python tools/topology/collect.py
-python tools/topology/verify_models.py /data/models
+python tools/topology/verify_models.py /data/models --full
 python -P scripts/c500_triton_attention/prepare.py
 mkdir -p results/reruns
 run=$(mktemp -d "$PWD/results/reruns/moe-XXXXXXXX")
@@ -40,3 +40,5 @@ bash scripts/run_moe_comparison.sh "$run"
 ```
 
 [项目计划原文](docs/project-plan.md)列出了整个研究范围。历史运行的模型响应、三轮压测、启动命令、失败记录和按源文件散列提取的日志片段位于 [results/raw/baselines](results/raw/baselines/)。由本轮新增的测量单独存档。
+
+首次使用新下载或重新复制的权重，可用示例中的 `--full` 逐分片核对 SHA-256。默认快速模式复核权重分片大小及配置、索引和 tokenizer 的散列值。[冻结清单](configs/models/verified-files.json) · [本轮快速核对记录](results/raw/inventory/files-checked.txt)

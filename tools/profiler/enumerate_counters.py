@@ -17,6 +17,18 @@ def inventory():
     if report["runtime_init"] or report["device_get"]:
         return report
 
+    # mc_runtime_types.h: mcDeviceAttribute_t agrees with the driver attribute IDs.
+    attrs = report["memory_device_attributes"] = {}
+    for index, name in ((36, "peak_memory_clock_kHz"), (37, "bus_width_bits"),
+                        (38, "L2_cache_bytes")):
+        value = ct.c_int()
+        rc = rt.mcDeviceGetAttribute(ct.byref(value), index, device)
+        attrs[name] = {"return": rc, "value": value.value if not rc else None}
+    if attrs["peak_memory_clock_kHz"]["value"] and attrs["bus_width_bits"]["value"]:
+        attrs["HBM_DDR_theoretical_bytes_per_s"] = (
+            attrs["peak_memory_clock_kHz"]["value"] * 1000 * 2 * attrs["bus_width_bits"]["value"] // 8
+        )
+
     def status(code):
         value = ct.c_char_p()
         rc = pti.mcptiGetResultString(code, ct.byref(value))

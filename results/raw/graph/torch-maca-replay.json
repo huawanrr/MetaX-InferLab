@@ -1,0 +1,357 @@
+{
+  "utc": "2026-11-28T16:28:45.023758+00:00",
+  "torch": "2.10.0+metax3.8.2.2",
+  "device": "MetaX C500",
+  "visible_devices": "1",
+  "shape": [
+    64,
+    1024
+  ],
+  "dtype": "bfloat16",
+  "ops": [
+    "mul (channel scale)",
+    "add (channel bias)",
+    "relu",
+    "add (residual)"
+  ],
+  "rounds": 20,
+  "calls_per_sample": 32,
+  "warmup_calls_per_mode": 32,
+  "capture_wall_ms": 16.26051,
+  "first_replay_wall_ms": 0.302051,
+  "memory": {
+    "before_capture": {
+      "allocated_bytes": 135168,
+      "reserved_bytes": 2097152,
+      "free_device_bytes": 66644389888,
+      "total_device_bytes": 68283269120,
+      "peak_allocated_bytes": 135168,
+      "peak_reserved_bytes": 2097152
+    },
+    "after_capture": {
+      "allocated_bytes": 267264,
+      "reserved_bytes": 6291456,
+      "free_device_bytes": 66637877248,
+      "total_device_bytes": 68283269120,
+      "peak_allocated_bytes": 398336,
+      "peak_reserved_bytes": 6291456
+    },
+    "after_first_replay": {
+      "allocated_bytes": 267264,
+      "reserved_bytes": 6291456,
+      "free_device_bytes": 66637877248,
+      "total_device_bytes": 68283269120,
+      "peak_allocated_bytes": 398336,
+      "peak_reserved_bytes": 6291456
+    }
+  },
+  "correctness": [
+    {
+      "equal": true,
+      "finite": true,
+      "max_abs_error": 0.0,
+      "output_sha256": "bc0d92d3de6e9edf4ab99a10c6115adbd7212eaecebf0c78755a42635d15404f"
+    },
+    {
+      "equal": true,
+      "finite": true,
+      "max_abs_error": 0.0,
+      "output_sha256": "4c92233a71c217a12da1ce7edbb66d229ded70b9df0181767b254d51bab1a273"
+    }
+  ],
+  "p50": {
+    "eager": {
+      "cpu_submit_us_per_call": 39.402890625,
+      "device_interval_us_per_call": 39.928000420331955,
+      "wall_to_completion_us_per_call": 48.382234375
+    },
+    "graph": {
+      "cpu_submit_us_per_call": 5.525609375,
+      "device_interval_us_per_call": 29.491999186575413,
+      "wall_to_completion_us_per_call": 31.4723125
+    }
+  },
+  "samples": [
+    {
+      "round": 1,
+      "mode": "eager",
+      "cpu_submit_us_per_call": 44.93175,
+      "device_interval_us_per_call": 43.54399815201759,
+      "wall_to_completion_us_per_call": 55.0353125
+    },
+    {
+      "round": 1,
+      "mode": "graph",
+      "cpu_submit_us_per_call": 7.14225,
+      "device_interval_us_per_call": 29.7279991209507,
+      "wall_to_completion_us_per_call": 31.13425
+    },
+    {
+      "round": 2,
+      "mode": "graph",
+      "cpu_submit_us_per_call": 5.459625,
+      "device_interval_us_per_call": 30.991999432444572,
+      "wall_to_completion_us_per_call": 32.27115625
+    },
+    {
+      "round": 2,
+      "mode": "eager",
+      "cpu_submit_us_per_call": 43.6350625,
+      "device_interval_us_per_call": 44.18399930000305,
+      "wall_to_completion_us_per_call": 54.268625
+    },
+    {
+      "round": 3,
+      "mode": "eager",
+      "cpu_submit_us_per_call": 45.0238125,
+      "device_interval_us_per_call": 45.559998601675034,
+      "wall_to_completion_us_per_call": 55.15584375
+    },
+    {
+      "round": 3,
+      "mode": "graph",
+      "cpu_submit_us_per_call": 6.94784375,
+      "device_interval_us_per_call": 30.295999720692635,
+      "wall_to_completion_us_per_call": 31.53075
+    },
+    {
+      "round": 4,
+      "mode": "graph",
+      "cpu_submit_us_per_call": 5.828125,
+      "device_interval_us_per_call": 29.944000765681267,
+      "wall_to_completion_us_per_call": 31.16965625
+    },
+    {
+      "round": 4,
+      "mode": "eager",
+      "cpu_submit_us_per_call": 43.52778125,
+      "device_interval_us_per_call": 44.0480001270771,
+      "wall_to_completion_us_per_call": 55.45884375
+    },
+    {
+      "round": 5,
+      "mode": "eager",
+      "cpu_submit_us_per_call": 45.9889375,
+      "device_interval_us_per_call": 46.512000262737274,
+      "wall_to_completion_us_per_call": 57.30515625
+    },
+    {
+      "round": 5,
+      "mode": "graph",
+      "cpu_submit_us_per_call": 7.1676875,
+      "device_interval_us_per_call": 30.192000791430473,
+      "wall_to_completion_us_per_call": 31.3918125
+    },
+    {
+      "round": 6,
+      "mode": "graph",
+      "cpu_submit_us_per_call": 5.30834375,
+      "device_interval_us_per_call": 29.93600070476532,
+      "wall_to_completion_us_per_call": 31.17221875
+    },
+    {
+      "round": 6,
+      "mode": "eager",
+      "cpu_submit_us_per_call": 41.995625,
+      "device_interval_us_per_call": 42.67999902367592,
+      "wall_to_completion_us_per_call": 53.4128125
+    },
+    {
+      "round": 7,
+      "mode": "eager",
+      "cpu_submit_us_per_call": 41.20021875,
+      "device_interval_us_per_call": 41.68799892067909,
+      "wall_to_completion_us_per_call": 51.01834375
+    },
+    {
+      "round": 7,
+      "mode": "graph",
+      "cpu_submit_us_per_call": 5.7655625,
+      "device_interval_us_per_call": 28.90400029718876,
+      "wall_to_completion_us_per_call": 31.44821875
+    },
+    {
+      "round": 8,
+      "mode": "graph",
+      "cpu_submit_us_per_call": 5.70303125,
+      "device_interval_us_per_call": 28.999999165534973,
+      "wall_to_completion_us_per_call": 30.7885
+    },
+    {
+      "round": 8,
+      "mode": "eager",
+      "cpu_submit_us_per_call": 40.95715625,
+      "device_interval_us_per_call": 41.34399816393852,
+      "wall_to_completion_us_per_call": 50.943875
+    },
+    {
+      "round": 9,
+      "mode": "eager",
+      "cpu_submit_us_per_call": 41.53525,
+      "device_interval_us_per_call": 41.9359989464283,
+      "wall_to_completion_us_per_call": 50.705625
+    },
+    {
+      "round": 9,
+      "mode": "graph",
+      "cpu_submit_us_per_call": 6.8440625,
+      "device_interval_us_per_call": 30.055999755859375,
+      "wall_to_completion_us_per_call": 31.85565625
+    },
+    {
+      "round": 10,
+      "mode": "graph",
+      "cpu_submit_us_per_call": 5.3743125,
+      "device_interval_us_per_call": 28.920000419020653,
+      "wall_to_completion_us_per_call": 30.63875
+    },
+    {
+      "round": 10,
+      "mode": "eager",
+      "cpu_submit_us_per_call": 39.261625,
+      "device_interval_us_per_call": 39.799999445676804,
+      "wall_to_completion_us_per_call": 48.53925
+    },
+    {
+      "round": 11,
+      "mode": "eager",
+      "cpu_submit_us_per_call": 39.54415625,
+      "device_interval_us_per_call": 40.056001394987106,
+      "wall_to_completion_us_per_call": 48.22521875
+    },
+    {
+      "round": 11,
+      "mode": "graph",
+      "cpu_submit_us_per_call": 5.44534375,
+      "device_interval_us_per_call": 43.68000105023384,
+      "wall_to_completion_us_per_call": 46.4918125
+    },
+    {
+      "round": 12,
+      "mode": "graph",
+      "cpu_submit_us_per_call": 5.05890625,
+      "device_interval_us_per_call": 29.1920006275177,
+      "wall_to_completion_us_per_call": 30.56690625
+    },
+    {
+      "round": 12,
+      "mode": "eager",
+      "cpu_submit_us_per_call": 38.24821875,
+      "device_interval_us_per_call": 38.60799968242645,
+      "wall_to_completion_us_per_call": 47.563875
+    },
+    {
+      "round": 13,
+      "mode": "eager",
+      "cpu_submit_us_per_call": 37.47609375,
+      "device_interval_us_per_call": 37.935998290777206,
+      "wall_to_completion_us_per_call": 46.56928125
+    },
+    {
+      "round": 13,
+      "mode": "graph",
+      "cpu_submit_us_per_call": 5.59159375,
+      "device_interval_us_per_call": 29.255999252200127,
+      "wall_to_completion_us_per_call": 30.54665625
+    },
+    {
+      "round": 14,
+      "mode": "graph",
+      "cpu_submit_us_per_call": 4.77559375,
+      "device_interval_us_per_call": 29.128000140190125,
+      "wall_to_completion_us_per_call": 31.95525
+    },
+    {
+      "round": 14,
+      "mode": "eager",
+      "cpu_submit_us_per_call": 37.54875,
+      "device_interval_us_per_call": 37.99999877810478,
+      "wall_to_completion_us_per_call": 46.8074375
+    },
+    {
+      "round": 15,
+      "mode": "eager",
+      "cpu_submit_us_per_call": 38.80334375,
+      "device_interval_us_per_call": 39.30399939417839,
+      "wall_to_completion_us_per_call": 47.843375
+    },
+    {
+      "round": 15,
+      "mode": "graph",
+      "cpu_submit_us_per_call": 6.470875,
+      "device_interval_us_per_call": 30.247999355196953,
+      "wall_to_completion_us_per_call": 32.85965625
+    },
+    {
+      "round": 16,
+      "mode": "graph",
+      "cpu_submit_us_per_call": 4.76940625,
+      "device_interval_us_per_call": 29.13600020110607,
+      "wall_to_completion_us_per_call": 31.796125
+    },
+    {
+      "round": 16,
+      "mode": "eager",
+      "cpu_submit_us_per_call": 37.59996875,
+      "device_interval_us_per_call": 37.935998290777206,
+      "wall_to_completion_us_per_call": 46.8068125
+    },
+    {
+      "round": 17,
+      "mode": "eager",
+      "cpu_submit_us_per_call": 38.48884375,
+      "device_interval_us_per_call": 38.88000175356865,
+      "wall_to_completion_us_per_call": 47.50621875
+    },
+    {
+      "round": 17,
+      "mode": "graph",
+      "cpu_submit_us_per_call": 6.0730625,
+      "device_interval_us_per_call": 30.239999294281006,
+      "wall_to_completion_us_per_call": 32.79425
+    },
+    {
+      "round": 18,
+      "mode": "graph",
+      "cpu_submit_us_per_call": 4.60240625,
+      "device_interval_us_per_call": 29.095999896526337,
+      "wall_to_completion_us_per_call": 32.03584375
+    },
+    {
+      "round": 18,
+      "mode": "eager",
+      "cpu_submit_us_per_call": 35.85553125,
+      "device_interval_us_per_call": 36.16800159215927,
+      "wall_to_completion_us_per_call": 45.0243125
+    },
+    {
+      "round": 19,
+      "mode": "eager",
+      "cpu_submit_us_per_call": 36.89096875,
+      "device_interval_us_per_call": 37.29600086808205,
+      "wall_to_completion_us_per_call": 46.03590625
+    },
+    {
+      "round": 19,
+      "mode": "graph",
+      "cpu_submit_us_per_call": 5.1788125,
+      "device_interval_us_per_call": 29.095999896526337,
+      "wall_to_completion_us_per_call": 30.27290625
+    },
+    {
+      "round": 20,
+      "mode": "graph",
+      "cpu_submit_us_per_call": 4.7415,
+      "device_interval_us_per_call": 29.08799983561039,
+      "wall_to_completion_us_per_call": 31.49640625
+    },
+    {
+      "round": 20,
+      "mode": "eager",
+      "cpu_submit_us_per_call": 36.01309375,
+      "device_interval_us_per_call": 36.45600005984306,
+      "wall_to_completion_us_per_call": 45.2950625
+    }
+  ],
+  "script_sha256": "ad66bc2fe03b2a8e6852107960e2abf2a50c946799f10ce0136020b9945bfe6c"
+}

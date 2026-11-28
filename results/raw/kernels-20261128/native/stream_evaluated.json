@@ -1,0 +1,76 @@
+{
+  "duration_arg_ns": 0,
+  "device": 0,
+  "per_instance": {
+    "stream_32_MiB": {
+      "dram_read_bytes": {
+        "values": [
+          528780,
+          527888,
+          528324,
+          530112
+        ],
+        "sum": 2115104
+      },
+      "dram_write_bytes": {
+        "values": [
+          1048588,
+          1048592,
+          1048576,
+          1048580
+        ],
+        "sum": 4194336
+      }
+    },
+    "stream_128_MiB": {
+      "dram_read_bytes": {
+        "values": [
+          2101644,
+          2100756,
+          2101184,
+          2102976
+        ],
+        "sum": 8406560
+      },
+      "dram_write_bytes": {
+        "values": [
+          4194312,
+          4194324,
+          4194304,
+          4194308
+        ],
+        "sum": 16777248
+      }
+    },
+    "stream_256_MiB": {
+      "dram_read_bytes": {
+        "values": [
+          4198796,
+          4197904,
+          4198788,
+          4199680
+        ],
+        "sum": 16795168
+      },
+      "dram_write_bytes": {
+        "values": [
+          8388620,
+          8388624,
+          8388608,
+          8388612
+        ],
+        "sum": 33554464
+      }
+    }
+  },
+  "synthetic_input_controls": {
+    "dram_read_bytes": {
+      "0": 0,
+      "100": 800
+    },
+    "dram_write_bytes": {
+      "0": 0,
+      "100": 800
+    }
+  }
+}

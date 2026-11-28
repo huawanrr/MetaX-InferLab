@@ -4,8 +4,8 @@
 
 | 对象 | 实机入口与冻结版本 | 可复核结果 |
 | --- | --- | --- |
-| 31B Dense | Google IT revision `842da379`，vLLM 0.28.0，MetaX 插件构建 `666b8f`。原版未能取得可用的 TP4 服务吞吐。在相同 tile 调整下比较 TP2/TP4 | [原版 Triton 资源失败](../raw/baselines/31b-stock-triton/) · [原版 Flash 生成验收失败](../raw/baselines/31b-stock-flash/check_math.json) · [TP2](../raw/baselines/31b-tp2/) · [TP4](../raw/baselines/31b-tp4/) |
-| 26B-A4B MoE | Google IT revision `4d7ae498`，同一引擎。DP1 的专家分片对照和模型内 DeepEP 分开计量 | [TP4](../raw/baselines/26b-tp4/) · [TP4+EP4](../raw/baselines/26b-tp4-ep4/) · [DP4+EP4 DeepEP](../raw/baselines/26b-dp4-ep4/) · [EP2 设备事件](../raw/moe-profile/ep2/) |
+| 31B Dense | Google IT revision `842da379`，vLLM 0.28.0，MetaX 插件构建 `666b8f`。原版未能取得可用的 TP4 服务吞吐。在相同 tile 调整下比较 TP2/TP4 | [原版 Triton 资源失败](../raw/baselines/31b-stock-triton/) · [原版 Flash 生成验收失败](../raw/baselines/31b-stock-flash/check_math.json) · [TP2](../raw/baselines/31b-tp2/) · [TP4](../raw/baselines/31b-tp4/) · [原生四副本、串行加载权重](../raw/parallel/31b-dp4/) |
+| 26B-A4B MoE | Google IT revision `4d7ae498`，同一引擎。DP1 的专家分片对照和模型内 DeepEP 分开计量 | [TP4](../raw/baselines/26b-tp4/) · [TP4+EP4](../raw/baselines/26b-tp4-ep4/) · [DP4+EP4 DeepEP](../raw/baselines/26b-dp4-ep4/) · [EP2 设备事件](../raw/moe-profile/ep2/) · [TP2+DP2+EP4 服务](../raw/parallel/26b-tp2-dp2-ep4/) · [EP4 设备事件](../raw/moe-profile/ep4/) |
 | Global / Sliding Window Attention | vLLM `triton_unified_attention.py`，安装文件指纹在硬件清单中。BF16 服务实测与 BF16 / FP8 页访问数值结果分别记录 | [原版与 512 维 tile 修正的误差](../raw/baselines/attention-probe/) · [非连续页数值](../raw/attention/paged-kv-cases.json) · [缓存容量重算](../../docs/03_kv_cache.md) |
 | RMSNorm / Grouped GEMM | mcoplib 0.4.13、构建 `cdc10b7`。对照 TileLang、不同权重布局和固定等长专家批处理 | [两例正确性、时间、资源和适用形状](../../docs/05_kernel_optimization.md) · [设备原始记录](../raw/kernels-20261128/) |
 | MCCL / DeepEP | PyTorch-MACA 的 `nccl` 接口。DeepEP 高吞吐入口与安装版本按实机锁定 | [AllReduce、All-to-All](../raw/baselines/collectives/metrics.json) · [均衡和热点专家](../raw/baselines/deepep/metrics.json) |

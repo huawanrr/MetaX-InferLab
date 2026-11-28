@@ -21,6 +21,8 @@ TP4 + EP4 eager 服务返回了算术、编程、地理和翻译四条请求的�
 
 ## 哪种服务路径实际调用 DeepEP
 
+补充矩阵将每卡输入扩到 512、2048、8192 token，并增加所有专家选择集中在一张卡的情形。四卡每卡 8192 token 时，在总分发行数相同的均衡和偏向卡 0 两个配置中，combine 中位数分别为 95.58 与 194.98 ms。另测了四种数据类型、五个消息尺寸的 MCCL 与 12 个有向卡对的设备拷贝。[通信矩阵与逐样本数据](../results/reports/communication.md)
+
 在 4 张卡上保持 TP4、DP1，只加入 EP4，专家参数分片已生效。该布局在本版本的 `use_all2all` 判定为假。切到 TP1、DP4、EP4 后，启动命令显式选择 `deepep_high_throughput`。四个 Attention 副本各占一卡，模型日志选择 `MacaDeepEPHTAll2AllManager`、`DeepEPHTPrepareAndFinalize`，专家计算使用 `TritonExperts`。两条语义请求及三轮固定负载完成。512 输入、128 输出、并发 4 时，三种部署分别为 215.16、210.11、45.14 输出 token/s。[TP4](../results/raw/baselines/26b-tp4/metrics.json) · [TP4 + EP4](../results/raw/baselines/26b-tp4-ep4/metrics.json) · [DP4 + EP4](../results/raw/baselines/26b-dp4-ep4/metrics.json)
 
 更换部署同时改变 Attention 宽度、请求落点和缓存命中率。端到端吞吐差值不能直接归给一个通信调用。另两次独立采集在真实 EP2 和 TP2 × DP2 × EP4 请求中对齐了 router、dispatch、专家 GEMM 和 combine，给出了每张卡在 prefill、decode 及协同步骤中的耗时。采集区间与吞吐压测分别记录。[模型内设备追踪与逐步归因](07_moe_trace.md)

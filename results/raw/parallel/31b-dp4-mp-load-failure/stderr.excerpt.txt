@@ -1,0 +1,2 @@
+(EngineCore_DP3 pid=66323) Exception: WorkerProc initialization failed due to an exception in a background process. See stack trace for root cause.
+(APIServer pid=65556) RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}

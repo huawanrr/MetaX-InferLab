@@ -1,0 +1,4 @@
+(EngineCore_DP0 pid=82758) INFO 11-29 00:20:10 [parallel_state.py:1982] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, EP rank N/A, EPLB rank N/A
+(EngineCore_DP0 pid=82758) INFO 11-29 00:21:38 [gpu_model_runner.py:5515] Model loading took 57.82 GiB memory and 86.883103 seconds
+(EngineCore_DP0 pid=82758) INFO 11-29 00:21:40 [gpu_worker.py:578] Available KV cache memory: 2.79 GiB
+(EngineCore_DP0 pid=82758) INFO 11-29 00:21:40 [kv_cache_utils.py:1869] GPU KV cache size: 4,275 tokens, Maximum concurrency for 4,096 tokens per request: 1.04x

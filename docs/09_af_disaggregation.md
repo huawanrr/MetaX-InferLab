@@ -35,7 +35,7 @@ top-1 路由 → 按专家打包 →  同专家的 token 合并 → FFN →  按
 固定随机种子，交替运行同卡与分离版本。端到端计时在起点前和终点后同步设备，覆盖单层从 Q/K/V 到输出。另起一轮逐段计时，每段之后同步四卡。原始 JSON 中 `submit_ms` 包含 Python 发起操作以及调用内可能发生的等待，`wait_ms` 是该段末尾显式同步耗时。各段中位数来自额外测量，不宜相加还原端到端中位数。每向激活字节数为 `2 × 每序列 tokens × hidden × 元素字节数`，索引不经过卡间传输。
 
 ```bash
-cd /data/MetaX-InferLab
+cd /data/MetaX-InferLab/repo
 export CUDA_VISIBLE_DEVICES=0,1,2,3
 export OMP_NUM_THREADS=1
 run=$(mktemp -d)

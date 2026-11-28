@@ -1,0 +1,2219 @@
+{
+  "shape": [
+    8192,
+    2816
+  ],
+  "dtype": "bfloat16",
+  "calls": [
+    [
+      "mcptiProfilerInitialize",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiSetEventCollectionMode",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiMetricGetIdFromName",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiMetricGetNumEvents",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiMetricEnumEvents",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupCreate",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupAddEvent",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupSetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupEnable",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupGetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupGetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiDeviceGetEventDomainAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupResetAllEvents",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupReadEvent",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupDisable",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupDestroy",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupCreate",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupAddEvent",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupSetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupEnable",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupGetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupGetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiDeviceGetEventDomainAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupResetAllEvents",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupReadEvent",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupDisable",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupDestroy",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiMetricGetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiMetricGetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiMetricGetIdFromName",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiMetricGetNumEvents",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiMetricEnumEvents",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupCreate",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupAddEvent",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupSetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupEnable",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupGetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupGetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiDeviceGetEventDomainAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupResetAllEvents",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupReadEvent",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupDisable",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupDestroy",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupCreate",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupAddEvent",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupSetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupEnable",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupGetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupGetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiDeviceGetEventDomainAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupResetAllEvents",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupReadEvent",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupDisable",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupDestroy",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiMetricGetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiMetricGetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiMetricGetIdFromName",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiMetricGetNumEvents",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiMetricEnumEvents",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupCreate",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupAddEvent",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupSetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupEnable",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupGetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupGetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiDeviceGetEventDomainAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupResetAllEvents",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupReadEvent",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupDisable",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupDestroy",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiMetricGetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiMetricGetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiMetricGetIdFromName",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiMetricGetNumEvents",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiMetricEnumEvents",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupCreate",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupAddEvent",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupSetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupEnable",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupGetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupGetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiDeviceGetEventDomainAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupResetAllEvents",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupReadEvent",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupDisable",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupDestroy",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupCreate",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupAddEvent",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupSetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupEnable",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupGetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupGetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiDeviceGetEventDomainAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupResetAllEvents",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupReadEvent",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupDisable",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupDestroy",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiMetricGetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiMetricGetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiMetricGetIdFromName",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiMetricGetNumEvents",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiMetricEnumEvents",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupCreate",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupAddEvent",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupSetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupEnable",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupGetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupGetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiDeviceGetEventDomainAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupResetAllEvents",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupReadEvent",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupDisable",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupDestroy",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiMetricGetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiMetricGetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiMetricGetIdFromName",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiMetricGetNumEvents",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiMetricEnumEvents",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupCreate",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupAddEvent",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupSetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupEnable",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupGetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupGetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiDeviceGetEventDomainAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupResetAllEvents",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupReadEvent",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupDisable",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupDestroy",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupCreate",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupAddEvent",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupSetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupEnable",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupGetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupGetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiDeviceGetEventDomainAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupResetAllEvents",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupReadEvent",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupDisable",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupDestroy",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiMetricGetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiMetricGetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiMetricGetIdFromName",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiMetricGetNumEvents",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiMetricEnumEvents",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupCreate",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupAddEvent",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupSetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupEnable",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupGetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupGetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiDeviceGetEventDomainAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupResetAllEvents",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupReadEvent",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupDisable",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupDestroy",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupCreate",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupAddEvent",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupSetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupEnable",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupGetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupGetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiDeviceGetEventDomainAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupResetAllEvents",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupReadEvent",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupDisable",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupDestroy",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiMetricGetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiMetricGetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiMetricGetIdFromName",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiMetricGetNumEvents",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiMetricEnumEvents",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupCreate",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupAddEvent",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupSetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupEnable",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupGetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupGetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiDeviceGetEventDomainAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupResetAllEvents",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupReadEvent",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupDisable",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupDestroy",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiMetricGetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiMetricGetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiMetricGetIdFromName",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiMetricGetNumEvents",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiMetricEnumEvents",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupCreate",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupAddEvent",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupSetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupEnable",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupGetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupGetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiDeviceGetEventDomainAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupResetAllEvents",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupReadEvent",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupDisable",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupDestroy",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupCreate",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupAddEvent",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupSetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupEnable",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupGetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupGetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiDeviceGetEventDomainAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupResetAllEvents",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupReadEvent",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupDisable",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupDestroy",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiMetricGetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiMetricGetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiMetricGetIdFromName",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiMetricGetNumEvents",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiMetricEnumEvents",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupCreate",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupAddEvent",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupSetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupEnable",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupGetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupGetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiDeviceGetEventDomainAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupResetAllEvents",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupReadEvent",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupDisable",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupDestroy",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiMetricGetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiMetricGetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiMetricGetIdFromName",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiMetricGetNumEvents",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiMetricEnumEvents",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupCreate",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupAddEvent",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupSetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupEnable",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupGetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupGetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiDeviceGetEventDomainAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupResetAllEvents",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupReadEvent",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupDisable",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupDestroy",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupCreate",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupAddEvent",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupSetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupEnable",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupGetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupGetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiDeviceGetEventDomainAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupResetAllEvents",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupReadEvent",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupDisable",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupDestroy",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiMetricGetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiMetricGetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiMetricGetIdFromName",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiMetricGetNumEvents",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiMetricEnumEvents",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupCreate",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupAddEvent",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupSetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupEnable",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupGetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupGetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiDeviceGetEventDomainAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupResetAllEvents",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupReadEvent",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupDisable",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupDestroy",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupCreate",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupAddEvent",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupSetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupEnable",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupGetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupGetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiDeviceGetEventDomainAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupResetAllEvents",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupReadEvent",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupDisable",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupDestroy",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiMetricGetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiMetricGetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiMetricGetIdFromName",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiMetricGetNumEvents",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiMetricEnumEvents",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupCreate",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupAddEvent",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupSetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupEnable",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupGetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupGetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiDeviceGetEventDomainAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupResetAllEvents",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupReadEvent",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupDisable",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupDestroy",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiMetricGetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiMetricGetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiMetricGetIdFromName",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiMetricGetNumEvents",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiMetricEnumEvents",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupCreate",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupAddEvent",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupSetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupEnable",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupGetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupGetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiDeviceGetEventDomainAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupResetAllEvents",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupReadEvent",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupDisable",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupDestroy",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupCreate",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupAddEvent",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupSetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupEnable",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupGetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupGetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiDeviceGetEventDomainAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupResetAllEvents",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupReadEvent",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupDisable",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupDestroy",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiMetricGetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiMetricGetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiMetricGetIdFromName",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiMetricGetNumEvents",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiMetricEnumEvents",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupCreate",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupAddEvent",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupSetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupEnable",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupGetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupGetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiDeviceGetEventDomainAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupResetAllEvents",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupReadEvent",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupDisable",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiEventGroupDestroy",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiMetricGetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiMetricGetAttribute",
+      0,
+      "MCPTI_SUCCESS"
+    ],
+    [
+      "mcptiProfilerDeInitialize",
+      0,
+      "MCPTI_SUCCESS"
+    ]
+  ],
+  "measurements": {
+    "mcoplib": {
+      "dram_read_bytes": {
+        "events": [
+          {
+            "event": 9,
+            "domain": 6,
+            "profiled_instances": 4,
+            "total_instances": 4,
+            "values": [
+              189312,
+              189091,
+              172817,
+              172928
+            ],
+            "normalized": 724148
+          },
+          {
+            "event": 10,
+            "domain": 6,
+            "profiled_instances": 4,
+            "total_instances": 4,
+            "values": [
+              189369,
+              189089,
+              172762,
+              172928
+            ],
+            "normalized": 724148
+          }
+        ],
+        "call_start": 2,
+        "metric_id": 8,
+        "required_event_ids": [
+          9,
+          10
+        ],
+        "kind": 1,
+        "evaluation": 1
+      },
+      "dram_write_bytes": {
+        "events": [
+          {
+            "event": 11,
+            "domain": 6,
+            "profiled_instances": 4,
+            "total_instances": 4,
+            "values": [
+              180225,
+              180224,
+              180224,
+              180227
+            ],
+            "normalized": 720900
+          },
+          {
+            "event": 12,
+            "domain": 6,
+            "profiled_instances": 4,
+            "total_instances": 4,
+            "values": [
+              180224,
+              180224,
+              180224,
+              180228
+            ],
+            "normalized": 720900
+          }
+        ],
+        "call_start": 29,
+        "metric_id": 12,
+        "required_event_ids": [
+          11,
+          12
+        ],
+        "kind": 1,
+        "evaluation": 1
+      },
+      "stall_memory_dependency": {
+        "events": [
+          {
+            "event": 66,
+            "domain": 6,
+            "profiled_instances": 4,
+            "total_instances": 4,
+            "values": [
+              189312,
+              189089,
+              172817,
+              172930
+            ],
+            "normalized": 724148
+          }
+        ],
+        "call_start": 56,
+        "metric_id": 133,
+        "required_event_ids": [
+          66
+        ],
+        "kind": 2,
+        "evaluation": 1
+      },
+      "stall_exec_dependency": {
+        "events": [
+          {
+            "event": 64,
+            "domain": 6,
+            "profiled_instances": 4,
+            "total_instances": 4,
+            "values": [
+              189370,
+              189090,
+              172760,
+              172928
+            ],
+            "normalized": 724148
+          },
+          {
+            "event": 63,
+            "domain": 6,
+            "profiled_instances": 4,
+            "total_instances": 4,
+            "values": [
+              189314,
+              189090,
+              172816,
+              172928
+            ],
+            "normalized": 724148
+          }
+        ],
+        "call_start": 72,
+        "metric_id": 131,
+        "required_event_ids": [
+          64,
+          63
+        ],
+        "kind": 2,
+        "evaluation": 1
+      },
+      "stall_pipe_busy": {
+        "events": [
+          {
+            "event": 68,
+            "domain": 6,
+            "profiled_instances": 4,
+            "total_instances": 4,
+            "values": [
+              189369,
+              189091,
+              172760,
+              172928
+            ],
+            "normalized": 724148
+          }
+        ],
+        "call_start": 99,
+        "metric_id": 137,
+        "required_event_ids": [
+          68
+        ],
+        "kind": 2,
+        "evaluation": 1
+      }
+    },
+    "tilelang_128": {
+      "dram_read_bytes": {
+        "events": [
+          {
+            "event": 9,
+            "domain": 6,
+            "profiled_instances": 4,
+            "total_instances": 4,
+            "values": [
+              279426,
+              279650,
+              263320,
+              263220
+            ],
+            "normalized": 1085616
+          },
+          {
+            "event": 10,
+            "domain": 6,
+            "profiled_instances": 4,
+            "total_instances": 4,
+            "values": [
+              279480,
+              279648,
+              263267,
+              263225
+            ],
+            "normalized": 1085620
+          }
+        ],
+        "call_start": 115,
+        "metric_id": 8,
+        "required_event_ids": [
+          9,
+          10
+        ],
+        "kind": 1,
+        "evaluation": 1
+      },
+      "dram_write_bytes": {
+        "events": [
+          {
+            "event": 11,
+            "domain": 6,
+            "profiled_instances": 4,
+            "total_instances": 4,
+            "values": [
+              180224,
+              180224,
+              180225,
+              180227
+            ],
+            "normalized": 720900
+          },
+          {
+            "event": 12,
+            "domain": 6,
+            "profiled_instances": 4,
+            "total_instances": 4,
+            "values": [
+              180224,
+              180225,
+              180224,
+              180227
+            ],
+            "normalized": 720900
+          }
+        ],
+        "call_start": 142,
+        "metric_id": 12,
+        "required_event_ids": [
+          11,
+          12
+        ],
+        "kind": 1,
+        "evaluation": 1
+      },
+      "stall_memory_dependency": {
+        "events": [
+          {
+            "event": 66,
+            "domain": 6,
+            "profiled_instances": 4,
+            "total_instances": 4,
+            "values": [
+              279424,
+              279649,
+              263320,
+              263228
+            ],
+            "normalized": 1085621
+          }
+        ],
+        "call_start": 169,
+        "metric_id": 133,
+        "required_event_ids": [
+          66
+        ],
+        "kind": 2,
+        "evaluation": 1
+      },
+      "stall_exec_dependency": {
+        "events": [
+          {
+            "event": 64,
+            "domain": 6,
+            "profiled_instances": 4,
+            "total_instances": 4,
+            "values": [
+              279483,
+              279648,
+              263264,
+              263225
+            ],
+            "normalized": 1085620
+          },
+          {
+            "event": 63,
+            "domain": 6,
+            "profiled_instances": 4,
+            "total_instances": 4,
+            "values": [
+              279426,
+              279648,
+              263320,
+              263224
+            ],
+            "normalized": 1085618
+          }
+        ],
+        "call_start": 185,
+        "metric_id": 131,
+        "required_event_ids": [
+          64,
+          63
+        ],
+        "kind": 2,
+        "evaluation": 1
+      },
+      "stall_pipe_busy": {
+        "events": [
+          {
+            "event": 68,
+            "domain": 6,
+            "profiled_instances": 4,
+            "total_instances": 4,
+            "values": [
+              279480,
+              279650,
+              263265,
+              263221
+            ],
+            "normalized": 1085616
+          }
+        ],
+        "call_start": 212,
+        "metric_id": 137,
+        "required_event_ids": [
+          68
+        ],
+        "kind": 2,
+        "evaluation": 1
+      }
+    },
+    "tilelang_256": {
+      "dram_read_bytes": {
+        "events": [
+          {
+            "event": 9,
+            "domain": 6,
+            "profiled_instances": 4,
+            "total_instances": 4,
+            "values": [
+              279424,
+              279315,
+              263097,
+              263040
+            ],
+            "normalized": 1084876
+          },
+          {
+            "event": 10,
+            "domain": 6,
+            "profiled_instances": 4,
+            "total_instances": 4,
+            "values": [
+              279481,
+              279313,
+              263042,
+              263040
+            ],
+            "normalized": 1084876
+          }
+        ],
+        "call_start": 228,
+        "metric_id": 8,
+        "required_event_ids": [
+          9,
+          10
+        ],
+        "kind": 1,
+        "evaluation": 1
+      },
+      "dram_write_bytes": {
+        "events": [
+          {
+            "event": 11,
+            "domain": 6,
+            "profiled_instances": 4,
+            "total_instances": 4,
+            "values": [
+              180225,
+              180224,
+              180224,
+              180227
+            ],
+            "normalized": 720900
+          },
+          {
+            "event": 12,
+            "domain": 6,
+            "profiled_instances": 4,
+            "total_instances": 4,
+            "values": [
+              180224,
+              180224,
+              180224,
+              180228
+            ],
+            "normalized": 720900
+          }
+        ],
+        "call_start": 255,
+        "metric_id": 12,
+        "required_event_ids": [
+          11,
+          12
+        ],
+        "kind": 1,
+        "evaluation": 1
+      },
+      "stall_memory_dependency": {
+        "events": [
+          {
+            "event": 66,
+            "domain": 6,
+            "profiled_instances": 4,
+            "total_instances": 4,
+            "values": [
+              279424,
+              279313,
+              263097,
+              263042
+            ],
+            "normalized": 1084876
+          }
+        ],
+        "call_start": 282,
+        "metric_id": 133,
+        "required_event_ids": [
+          66
+        ],
+        "kind": 2,
+        "evaluation": 1
+      },
+      "stall_exec_dependency": {
+        "events": [
+          {
+            "event": 64,
+            "domain": 6,
+            "profiled_instances": 4,
+            "total_instances": 4,
+            "values": [
+              279482,
+              279314,
+              263040,
+              263040
+            ],
+            "normalized": 1084876
+          },
+          {
+            "event": 63,
+            "domain": 6,
+            "profiled_instances": 4,
+            "total_instances": 4,
+            "values": [
+              279426,
+              279314,
+              263096,
+              263040
+            ],
+            "normalized": 1084876
+          }
+        ],
+        "call_start": 298,
+        "metric_id": 131,
+        "required_event_ids": [
+          64,
+          63
+        ],
+        "kind": 2,
+        "evaluation": 1
+      },
+      "stall_pipe_busy": {
+        "events": [
+          {
+            "event": 68,
+            "domain": 6,
+            "profiled_instances": 4,
+            "total_instances": 4,
+            "values": [
+              279481,
+              279315,
+              263040,
+              263040
+            ],
+            "normalized": 1084876
+          }
+        ],
+        "call_start": 325,
+        "metric_id": 137,
+        "required_event_ids": [
+          68
+        ],
+        "kind": 2,
+        "evaluation": 1
+      }
+    }
+  },
+  "driver": {
+    "ctx_get": 0,
+    "context": true,
+    "device_get": 0
+  },
+  "kernel_mode": true
+}

@@ -1,6 +1,21 @@
 {
   "runtime_init": 0,
   "device_get": 0,
+  "memory_device_attributes": {
+    "peak_memory_clock_kHz": {
+      "return": 0,
+      "value": 1800000
+    },
+    "bus_width_bits": {
+      "return": 0,
+      "value": 4096
+    },
+    "L2_cache_bytes": {
+      "return": 0,
+      "value": 8388608
+    },
+    "HBM_DDR_theoretical_bytes_per_s": 1843200000000
+  },
   "version": {
     "api": {
       "code": 0,

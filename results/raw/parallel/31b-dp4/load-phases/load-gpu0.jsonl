@@ -1,0 +1,3 @@
+{"unix_ns": 1795882811266333773, "pid": 82758, "device": 0, "stage": "waiting", "cgroup_current_bytes": 53783842816, "cgroup_memory_stat_bytes": {"anon": 42463313920, "file": 10802118656, "unevictable": 0}}
+{"unix_ns": 1795882863114339007, "pid": 82758, "device": 0, "stage": "entered", "cgroup_current_bytes": 102715174912, "cgroup_memory_stat_bytes": {"anon": 42379067392, "file": 59703181312, "unevictable": 0}}
+{"unix_ns": 1795882897777699975, "pid": 82758, "device": 0, "stage": "completed", "cgroup_current_bytes": 103026237440, "cgroup_memory_stat_bytes": {"anon": 42685042688, "file": 59703451648, "unevictable": 0}}

@@ -58,3 +58,18 @@ python3 -P scripts/c500_triton_attention/prepare.py
 CUDA_VISIBLE_DEVICES=0 PYTHONPATH="$PWD/scripts/c500_triton_attention${PYTHONPATH:+:$PYTHONPATH}" \
   python3 -P tests/kernels/paged_kv.py --output /tmp/c500-paged-kv.json
 ```
+
+### 将同一份分页缓存换成 FP8，要多少空间和时间
+
+沿用上面的固定输入，将块长定为 16。在空闲的一张 C500 上分别测两个形状。每个形状都为 K、V 各分配 34 个物理页，其中 17 个在本次块表中可达。下表列出的字节数从实际设备张量的 storage 读取，包含空页和尾页空位。两组都用 BF16 的 Q 与输出。[四组逐事件时长、存储字节与误差](../results/raw/attention/block16-dtype-events.json)
+
+| 层型与输入 | KV 类型 | K + V 张量 | 同流事件（µs/次） | Attention kernel（µs/次） |
+| --- | --- | ---: | ---: | ---: |
+| 滑窗，17 个 query、256 维、2 个 KV 头 | BF16 | 1,088 KiB | 165.87 | 161.81 |
+| 同上 | FP8 E4M3FN | 544 KiB | 144.50 | 139.79 |
+| 全局，1 个 query、512 维、1 个 KV 头 | BF16 | 1,088 KiB | 656.83 | 646.26 |
+| 同上 | FP8 E4M3FN | 544 KiB | 702.25 | 699.51 |
+
+同流时间取 10 批、每批 24 次的每次平均值，再取中位数。设备 kernel 时间来自另一次 Kineto 采样，每组 24 个 `kernel_unified_attention` 的算术平均。每组均通过上文的 FP32 数值对照。FP8 把 K/V 存储减半，但这两个形状的时间变化方向相反。表中不包含块表、输出、分配器保留空间或生成 KV 的代价。探针单列了 K/V 缩放张量，滑窗一对共 16 字节，全局一对共 8 字节。整模型 FP8 KV 的质量与服务吞吐尚待单独运行。
+
+复现时沿用上面的 `PYTHONPATH` 与设备选择，给同一个探针添加 `--measure-block16` 并用新的输出文件名。

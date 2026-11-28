@@ -1,0 +1,143 @@
+[
+  {
+    "workload": "i512_o128_c4_r1",
+    "before_sha256": "36d3c286760b68f3eb5061f388d58a5d24861118da37efc9a355694ea2d650b9",
+    "after_sha256": "73720a74cf8e7412bb52c2fbc053b513e710088110da56f2292419578aba4a38",
+    "engines": {
+      "0": {
+        "prefix_cache_queries": 1024.0,
+        "prefix_cache_hits": 0.0,
+        "prompt_tokens": 1024.0,
+        "prompt_tokens_by_source/local_compute": 1024.0,
+        "prompt_tokens_by_source/local_cache_hit": 0.0,
+        "prompt_tokens_by_source/external_kv_transfer": 0.0,
+        "generation_tokens": 256.0,
+        "request_success": 2.0
+      },
+      "1": {
+        "prefix_cache_queries": 1536.0,
+        "prefix_cache_hits": 0.0,
+        "prompt_tokens": 1536.0,
+        "prompt_tokens_by_source/local_compute": 1536.0,
+        "prompt_tokens_by_source/local_cache_hit": 0.0,
+        "prompt_tokens_by_source/external_kv_transfer": 0.0,
+        "generation_tokens": 384.0,
+        "request_success": 3.0
+      },
+      "2": {
+        "prefix_cache_queries": 2048.0,
+        "prefix_cache_hits": 0.0,
+        "prompt_tokens": 2048.0,
+        "prompt_tokens_by_source/local_compute": 2048.0,
+        "prompt_tokens_by_source/local_cache_hit": 0.0,
+        "prompt_tokens_by_source/external_kv_transfer": 0.0,
+        "generation_tokens": 512.0,
+        "request_success": 4.0
+      },
+      "3": {
+        "prefix_cache_queries": 2560.0,
+        "prefix_cache_hits": 0.0,
+        "prompt_tokens": 2560.0,
+        "prompt_tokens_by_source/local_compute": 2560.0,
+        "prompt_tokens_by_source/local_cache_hit": 0.0,
+        "prompt_tokens_by_source/external_kv_transfer": 0.0,
+        "generation_tokens": 640.0,
+        "request_success": 5.0
+      }
+    }
+  },
+  {
+    "workload": "i512_o128_c4_r2",
+    "before_sha256": "ef640868e9f0d2302015af4d8685121d69e262fb803594016ee615bbfa06d641",
+    "after_sha256": "587ed880301ce8cbec5df52b8b70d978b02166df2aad993f8fac8e9d9add63a7",
+    "engines": {
+      "0": {
+        "prefix_cache_queries": 2048.0,
+        "prefix_cache_hits": 0.0,
+        "prompt_tokens": 2048.0,
+        "prompt_tokens_by_source/local_compute": 2048.0,
+        "prompt_tokens_by_source/local_cache_hit": 0.0,
+        "prompt_tokens_by_source/external_kv_transfer": 0.0,
+        "generation_tokens": 512.0,
+        "request_success": 4.0
+      },
+      "1": {
+        "prefix_cache_queries": 2048.0,
+        "prefix_cache_hits": 0.0,
+        "prompt_tokens": 2048.0,
+        "prompt_tokens_by_source/local_compute": 2048.0,
+        "prompt_tokens_by_source/local_cache_hit": 0.0,
+        "prompt_tokens_by_source/external_kv_transfer": 0.0,
+        "generation_tokens": 512.0,
+        "request_success": 4.0
+      },
+      "2": {
+        "prefix_cache_queries": 1536.0,
+        "prefix_cache_hits": 0.0,
+        "prompt_tokens": 1536.0,
+        "prompt_tokens_by_source/local_compute": 1536.0,
+        "prompt_tokens_by_source/local_cache_hit": 0.0,
+        "prompt_tokens_by_source/external_kv_transfer": 0.0,
+        "generation_tokens": 384.0,
+        "request_success": 3.0
+      },
+      "3": {
+        "prefix_cache_queries": 1536.0,
+        "prefix_cache_hits": 0.0,
+        "prompt_tokens": 1536.0,
+        "prompt_tokens_by_source/local_compute": 1536.0,
+        "prompt_tokens_by_source/local_cache_hit": 0.0,
+        "prompt_tokens_by_source/external_kv_transfer": 0.0,
+        "generation_tokens": 384.0,
+        "request_success": 3.0
+      }
+    }
+  },
+  {
+    "workload": "i512_o128_c4_r3",
+    "before_sha256": "91703de59d73ef04d8cc663711f656dcee69c21f3db2dea4afd7ad26329ce181",
+    "after_sha256": "669dfbbc7b16abf28bbefdd567c9584cea94b52bf8d000296309bd3058b50209",
+    "engines": {
+      "0": {
+        "prefix_cache_queries": 1024.0,
+        "prefix_cache_hits": 0.0,
+        "prompt_tokens": 1024.0,
+        "prompt_tokens_by_source/local_compute": 1024.0,
+        "prompt_tokens_by_source/local_cache_hit": 0.0,
+        "prompt_tokens_by_source/external_kv_transfer": 0.0,
+        "generation_tokens": 256.0,
+        "request_success": 2.0
+      },
+      "1": {
+        "prefix_cache_queries": 1536.0,
+        "prefix_cache_hits": 0.0,
+        "prompt_tokens": 1536.0,
+        "prompt_tokens_by_source/local_compute": 1536.0,
+        "prompt_tokens_by_source/local_cache_hit": 0.0,
+        "prompt_tokens_by_source/external_kv_transfer": 0.0,
+        "generation_tokens": 384.0,
+        "request_success": 3.0
+      },
+      "2": {
+        "prefix_cache_queries": 2048.0,
+        "prefix_cache_hits": 0.0,
+        "prompt_tokens": 2048.0,
+        "prompt_tokens_by_source/local_compute": 2048.0,
+        "prompt_tokens_by_source/local_cache_hit": 0.0,
+        "prompt_tokens_by_source/external_kv_transfer": 0.0,
+        "generation_tokens": 512.0,
+        "request_success": 4.0
+      },
+      "3": {
+        "prefix_cache_queries": 2560.0,
+        "prefix_cache_hits": 0.0,
+        "prompt_tokens": 2560.0,
+        "prompt_tokens_by_source/local_compute": 2560.0,
+        "prompt_tokens_by_source/local_cache_hit": 0.0,
+        "prompt_tokens_by_source/external_kv_transfer": 0.0,
+        "generation_tokens": 640.0,
+        "request_success": 5.0
+      }
+    }
+  }
+]

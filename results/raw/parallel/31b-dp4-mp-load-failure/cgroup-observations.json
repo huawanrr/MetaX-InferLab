@@ -1,0 +1,11 @@
+{
+  "source": "/sys/fs/cgroup/memory.events, sampled by the SSH observer during the first DP4 launch",
+  "host_memory_limit_bytes": 206158430208,
+  "time_zone": "Asia/Shanghai",
+  "samples": [
+    {"time": "2026-11-29T00:03:30+08:00", "max": 52841, "oom": 0, "oom_kill": 0},
+    {"time": "2026-11-29T00:04:34+08:00", "max": 309743, "oom": 0, "oom_kill": 0},
+    {"time": "2026-11-29T00:05:35+08:00", "max": 483777, "oom": 1, "oom_kill": 1}
+  ],
+  "scope": "Container-wide host memory events. These counters do not identify the killed PID."
+}

@@ -366,6 +366,29 @@
     }
   },
   {
+    "command": "results/raw/parallel/31b-dp4/command.sh",
+    "model": "gemma-4-31B-it",
+    "devices": [
+      "0",
+      "1",
+      "2",
+      "3"
+    ],
+    "explicit_options": {
+      "tensor-parallel-size": "1",
+      "data-parallel-size": "4",
+      "data-parallel-size-local": "4",
+      "dtype": "bfloat16",
+      "max-model-len": "4096",
+      "max-num-seqs": "4",
+      "gpu-memory-utilization": "0.97",
+      "attention-backend": "TRITON_ATTN",
+      "enforce-eager": true,
+      "distributed-executor-backend": "uni",
+      "api-server-count": "1"
+    }
+  },
+  {
     "command": "results/raw/parallel/31b-dp4-mp-load-failure/command.sh",
     "model": "gemma-4-31B-it",
     "devices": [

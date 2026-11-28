@@ -1,0 +1,127 @@
+{
+  "run": "31b-dp4-serial-8Im7k3",
+  "startup": {
+    "engine": {
+      "start_to_ready_s": 248.0,
+      "weight_memory_gib": 57.82,
+      "weight_load_s": 86.883103,
+      "available_kv_gib": 2.79,
+      "kv_tokens": 4275.0
+    }
+  },
+  "gpu_peaks": {
+    "0": {
+      "sampled_util_peak_pct": 75,
+      "sampled_memory_peak_mib": 63718
+    },
+    "1": {
+      "sampled_util_peak_pct": 80,
+      "sampled_memory_peak_mib": 63718
+    },
+    "2": {
+      "sampled_util_peak_pct": 77,
+      "sampled_memory_peak_mib": 63720
+    },
+    "3": {
+      "sampled_util_peak_pct": 81,
+      "sampled_memory_peak_mib": 63720
+    }
+  },
+  "workloads": [
+    {
+      "input_len": 512,
+      "output_len": 128,
+      "concurrency": 4,
+      "repeats": 3,
+      "measured_requests": 36,
+      "median_of_repeats": {
+        "output_throughput": 45.94703827920408,
+        "p50_ttft_ms": 671.0468889214098,
+        "p95_ttft_ms": 1285.6519610621035,
+        "p99_ttft_ms": 1291.092752981931,
+        "p50_tpot_ms": 67.03499009407413,
+        "p95_tpot_ms": 90.12547267204899,
+        "p99_tpot_ms": 90.86437439736655,
+        "p50_itl_ms": 67.29101715609431,
+        "p95_itl_ms": 88.3936207741499,
+        "p99_itl_ms": 89.14246027357876,
+        "p50_e2el_ms": 9256.049413466826,
+        "p95_e2el_ms": 12216.906470619142,
+        "p99_e2el_ms": 12216.944753266871,
+        "server_prefill_hist_count_including_warmup": 42,
+        "server_prefill_mean_ms_including_warmup": 656.2560934440365,
+        "server_decode_hist_count_including_warmup": 42,
+        "server_decode_mean_ms_including_warmup": 9055.151832367605,
+        "prefix_cache_hit_pct_including_warmup": 0.0
+      },
+      "samples": [
+        {
+          "output_throughput": 45.6842296339722,
+          "p50_ttft_ms": 678.7797489669174,
+          "p95_ttft_ms": 1316.559288627468,
+          "p99_ttft_ms": 1320.4576488537714,
+          "p50_tpot_ms": 67.03499009407413,
+          "p95_tpot_ms": 90.88535178324399,
+          "p99_tpot_ms": 91.12380615666538,
+          "p50_itl_ms": 67.29101715609431,
+          "p95_itl_ms": 88.3936207741499,
+          "p99_itl_ms": 89.14246027357876,
+          "p50_e2el_ms": 9259.445623960346,
+          "p95_e2el_ms": 12236.780754267238,
+          "p99_e2el_ms": 12237.016086089425,
+          "repeat": 1,
+          "prefill_hist_count": 14,
+          "prefill_hist_total_s": 9.455622188281268,
+          "decode_hist_count": 14,
+          "decode_hist_total_s": 131.31176972948015,
+          "prefix_cache_hits": 0,
+          "prefix_cache_queries": 7168
+        },
+        {
+          "output_throughput": 55.56879159409993,
+          "p50_ttft_ms": 658.7019227445126,
+          "p95_ttft_ms": 684.2162663815543,
+          "p99_ttft_ms": 690.0456182425842,
+          "p50_tpot_ms": 66.9418679766621,
+          "p95_tpot_ms": 67.70470266663065,
+          "p99_tpot_ms": 68.05870639277607,
+          "p50_itl_ms": 66.94938801229,
+          "p95_itl_ms": 68.47500104922801,
+          "p99_itl_ms": 69.41340283490717,
+          "p50_e2el_ms": 9163.732086541131,
+          "p95_e2el_ms": 9248.143885447644,
+          "p99_e2el_ms": 9293.514187666588,
+          "repeat": 2,
+          "prefill_hist_count": 14,
+          "prefill_hist_total_s": 8.993753977119923,
+          "decode_hist_count": 14,
+          "decode_hist_total_s": 119.16764572635293,
+          "prefix_cache_hits": 0,
+          "prefix_cache_queries": 7168
+        },
+        {
+          "output_throughput": 45.94703827920408,
+          "p50_ttft_ms": 671.0468889214098,
+          "p95_ttft_ms": 1285.6519610621035,
+          "p99_ttft_ms": 1291.092752981931,
+          "p50_tpot_ms": 67.56539750059581,
+          "p95_tpot_ms": 90.12547267204899,
+          "p99_tpot_ms": 90.86437439736655,
+          "p50_itl_ms": 67.5244084559381,
+          "p95_itl_ms": 88.48317170049994,
+          "p99_itl_ms": 90.31214729882777,
+          "p50_e2el_ms": 9256.049413466826,
+          "p95_e2el_ms": 12216.906470619142,
+          "p99_e2el_ms": 12216.944753266871,
+          "repeat": 3,
+          "prefill_hist_count": 14,
+          "prefill_hist_total_s": 9.113379759248346,
+          "decode_hist_count": 14,
+          "decode_hist_total_s": 129.8369615036063,
+          "prefix_cache_hits": 0,
+          "prefix_cache_queries": 7168
+        }
+      ]
+    }
+  ]
+}
