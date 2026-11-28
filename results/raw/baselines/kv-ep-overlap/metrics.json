@@ -1,0 +1,1759 @@
+{
+  "settings": {
+    "output": "/data/C500-MoE-PDServe/experiments/phase4_moe_pd/resume_20261128_135812_overlap/metrics.json",
+    "model_config": "/data/models/gemma-4-26B-A4B-it/config.json",
+    "kv_mib": 16,
+    "tokens": 128,
+    "ep_steps": 4,
+    "buffer_mib": 512,
+    "rounds": 3,
+    "samples": 3,
+    "warmups": 1
+  },
+  "hidden": 2816,
+  "experts": 128,
+  "top_k": 8,
+  "ep_groups": [
+    [
+      0,
+      1
+    ],
+    [
+      2,
+      3
+    ]
+  ],
+  "kv_links": [
+    [
+      0,
+      2
+    ],
+    [
+      1,
+      3
+    ]
+  ],
+  "kv_bytes_per_link": 16777216,
+  "kv_protocol": "TCP P2PHANDSHAKE on loopback, one synchronous descriptor per sender",
+  "ep_fixture": "balanced BF16 layout/dispatch/identity expert/combine; each token visits both ranks",
+  "timing": "same-host perf_counter_ns; synchronous KV calls and EP cycles through device synchronization",
+  "scope": "synthetic GPU payloads, separate local KV contexts; no service throughput or physical bus counters",
+  "completed": true,
+  "samples": [
+    {
+      "mode": "kv_only",
+      "round": 1,
+      "iteration": -1,
+      "warmup": true,
+      "validated": true,
+      "rank_windows": [
+        {
+          "rank": 0,
+          "kv_ns": [
+            4061100056132320,
+            4061100060036136
+          ],
+          "ep_ns": null
+        },
+        {
+          "rank": 1,
+          "kv_ns": [
+            4061100056134838,
+            4061100059977311
+          ],
+          "ep_ns": null
+        },
+        {
+          "rank": 2,
+          "kv_ns": null,
+          "ep_ns": null
+        },
+        {
+          "rank": 3,
+          "kv_ns": null,
+          "ep_ns": null
+        }
+      ],
+      "timings": {
+        "span_us": 3903.816,
+        "kv_max_rank_us": 3903.816
+      }
+    },
+    {
+      "mode": "ep_only",
+      "round": 1,
+      "iteration": -1,
+      "warmup": true,
+      "validated": true,
+      "rank_windows": [
+        {
+          "rank": 0,
+          "kv_ns": null,
+          "ep_ns": [
+            4061100100223008,
+            4061100172680704
+          ]
+        },
+        {
+          "rank": 1,
+          "kv_ns": null,
+          "ep_ns": [
+            4061100100201692,
+            4061100172653896
+          ]
+        },
+        {
+          "rank": 2,
+          "kv_ns": null,
+          "ep_ns": [
+            4061100100217422,
+            4061100171803235
+          ]
+        },
+        {
+          "rank": 3,
+          "kv_ns": null,
+          "ep_ns": [
+            4061100100215441,
+            4061100171828677
+          ]
+        }
+      ],
+      "timings": {
+        "span_us": 72479.012,
+        "ep_max_rank_us": 72457.696
+      }
+    },
+    {
+      "mode": "both",
+      "round": 1,
+      "iteration": -1,
+      "warmup": true,
+      "validated": true,
+      "rank_windows": [
+        {
+          "rank": 0,
+          "kv_ns": [
+            4061100217287181,
+            4061100220031340
+          ],
+          "ep_ns": [
+            4061100217278528,
+            4061100222486589
+          ]
+        },
+        {
+          "rank": 1,
+          "kv_ns": [
+            4061100217285655,
+            4061100220928675
+          ],
+          "ep_ns": [
+            4061100217280531,
+            4061100222488239
+          ]
+        },
+        {
+          "rank": 2,
+          "kv_ns": null,
+          "ep_ns": [
+            4061100217253567,
+            4061100219984841
+          ]
+        },
+        {
+          "rank": 3,
+          "kv_ns": null,
+          "ep_ns": [
+            4061100217279791,
+            4061100219996678
+          ]
+        }
+      ],
+      "timings": {
+        "span_us": 5234.672,
+        "kv_max_rank_us": 3643.02,
+        "ep_max_rank_us": 5208.061,
+        "all_six_calls_common_us": 2697.66,
+        "link_and_both_endpoints_ep_common_us": [
+          2697.66,
+          2711.023
+        ]
+      }
+    },
+    {
+      "mode": "ep_only",
+      "round": 1,
+      "iteration": 0,
+      "warmup": false,
+      "validated": true,
+      "rank_windows": [
+        {
+          "rank": 0,
+          "kv_ns": null,
+          "ep_ns": [
+            4061100260388545,
+            4061100262836448
+          ]
+        },
+        {
+          "rank": 1,
+          "kv_ns": null,
+          "ep_ns": [
+            4061100260391018,
+            4061100262842772
+          ]
+        },
+        {
+          "rank": 2,
+          "kv_ns": null,
+          "ep_ns": [
+            4061100260392194,
+            4061100262654537
+          ]
+        },
+        {
+          "rank": 3,
+          "kv_ns": null,
+          "ep_ns": [
+            4061100260390247,
+            4061100262659853
+          ]
+        }
+      ],
+      "timings": {
+        "span_us": 2454.227,
+        "ep_max_rank_us": 2451.754
+      }
+    },
+    {
+      "mode": "both",
+      "round": 1,
+      "iteration": 0,
+      "warmup": false,
+      "validated": true,
+      "rank_windows": [
+        {
+          "rank": 0,
+          "kv_ns": [
+            4061100300378036,
+            4061100303039310
+          ],
+          "ep_ns": [
+            4061100300369052,
+            4061100305392148
+          ]
+        },
+        {
+          "rank": 1,
+          "kv_ns": [
+            4061100300376349,
+            4061100303854916
+          ],
+          "ep_ns": [
+            4061100300368412,
+            4061100305391196
+          ]
+        },
+        {
+          "rank": 2,
+          "kv_ns": null,
+          "ep_ns": [
+            4061100300364277,
+            4061100302706216
+          ]
+        },
+        {
+          "rank": 3,
+          "kv_ns": null,
+          "ep_ns": [
+            4061100300369812,
+            4061100302725901
+          ]
+        }
+      ],
+      "timings": {
+        "span_us": 5027.871,
+        "kv_max_rank_us": 3478.567,
+        "ep_max_rank_us": 5023.096,
+        "all_six_calls_common_us": 2328.18,
+        "link_and_both_endpoints_ep_common_us": [
+          2328.18,
+          2349.552
+        ]
+      }
+    },
+    {
+      "mode": "kv_only",
+      "round": 1,
+      "iteration": 0,
+      "warmup": false,
+      "validated": true,
+      "rank_windows": [
+        {
+          "rank": 0,
+          "kv_ns": [
+            4061100344296101,
+            4061100345281227
+          ],
+          "ep_ns": null
+        },
+        {
+          "rank": 1,
+          "kv_ns": [
+            4061100344302754,
+            4061100345346984
+          ],
+          "ep_ns": null
+        },
+        {
+          "rank": 2,
+          "kv_ns": null,
+          "ep_ns": null
+        },
+        {
+          "rank": 3,
+          "kv_ns": null,
+          "ep_ns": null
+        }
+      ],
+      "timings": {
+        "span_us": 1050.883,
+        "kv_max_rank_us": 1044.23
+      }
+    },
+    {
+      "mode": "both",
+      "round": 1,
+      "iteration": 1,
+      "warmup": false,
+      "validated": true,
+      "rank_windows": [
+        {
+          "rank": 0,
+          "kv_ns": [
+            4061100376570630,
+            4061100379232642
+          ],
+          "ep_ns": [
+            4061100376557369,
+            4061100380815262
+          ]
+        },
+        {
+          "rank": 1,
+          "kv_ns": [
+            4061100376560229,
+            4061100379262674
+          ],
+          "ep_ns": [
+            4061100376558033,
+            4061100380821902
+          ]
+        },
+        {
+          "rank": 2,
+          "kv_ns": null,
+          "ep_ns": [
+            4061100376556754,
+            4061100378777551
+          ]
+        },
+        {
+          "rank": 3,
+          "kv_ns": null,
+          "ep_ns": [
+            4061100376515840,
+            4061100378805983
+          ]
+        }
+      ],
+      "timings": {
+        "span_us": 4306.062,
+        "kv_max_rank_us": 2702.445,
+        "ep_max_rank_us": 4263.869,
+        "all_six_calls_common_us": 2206.921,
+        "link_and_both_endpoints_ep_common_us": [
+          2206.921,
+          2245.754
+        ]
+      }
+    },
+    {
+      "mode": "kv_only",
+      "round": 1,
+      "iteration": 1,
+      "warmup": false,
+      "validated": true,
+      "rank_windows": [
+        {
+          "rank": 0,
+          "kv_ns": [
+            4061100419589640,
+            4061100420629025
+          ],
+          "ep_ns": null
+        },
+        {
+          "rank": 1,
+          "kv_ns": [
+            4061100419579271,
+            4061100420611070
+          ],
+          "ep_ns": null
+        },
+        {
+          "rank": 2,
+          "kv_ns": null,
+          "ep_ns": null
+        },
+        {
+          "rank": 3,
+          "kv_ns": null,
+          "ep_ns": null
+        }
+      ],
+      "timings": {
+        "span_us": 1049.754,
+        "kv_max_rank_us": 1039.385
+      }
+    },
+    {
+      "mode": "ep_only",
+      "round": 1,
+      "iteration": 1,
+      "warmup": false,
+      "validated": true,
+      "rank_windows": [
+        {
+          "rank": 0,
+          "kv_ns": null,
+          "ep_ns": [
+            4061100452526113,
+            4061100455133821
+          ]
+        },
+        {
+          "rank": 1,
+          "kv_ns": null,
+          "ep_ns": [
+            4061100452527273,
+            4061100455138970
+          ]
+        },
+        {
+          "rank": 2,
+          "kv_ns": null,
+          "ep_ns": [
+            4061100452521124,
+            4061100454729618
+          ]
+        },
+        {
+          "rank": 3,
+          "kv_ns": null,
+          "ep_ns": [
+            4061100452526633,
+            4061100454693994
+          ]
+        }
+      ],
+      "timings": {
+        "span_us": 2617.846,
+        "ep_max_rank_us": 2611.697
+      }
+    },
+    {
+      "mode": "kv_only",
+      "round": 1,
+      "iteration": 2,
+      "warmup": false,
+      "validated": true,
+      "rank_windows": [
+        {
+          "rank": 0,
+          "kv_ns": [
+            4061100493911826,
+            4061100494960478
+          ],
+          "ep_ns": null
+        },
+        {
+          "rank": 1,
+          "kv_ns": [
+            4061100493899775,
+            4061100494962078
+          ],
+          "ep_ns": null
+        },
+        {
+          "rank": 2,
+          "kv_ns": null,
+          "ep_ns": null
+        },
+        {
+          "rank": 3,
+          "kv_ns": null,
+          "ep_ns": null
+        }
+      ],
+      "timings": {
+        "span_us": 1062.303,
+        "kv_max_rank_us": 1062.303
+      }
+    },
+    {
+      "mode": "ep_only",
+      "round": 1,
+      "iteration": 2,
+      "warmup": false,
+      "validated": true,
+      "rank_windows": [
+        {
+          "rank": 0,
+          "kv_ns": null,
+          "ep_ns": [
+            4061100527621836,
+            4061100530172991
+          ]
+        },
+        {
+          "rank": 1,
+          "kv_ns": null,
+          "ep_ns": [
+            4061100527623540,
+            4061100530170487
+          ]
+        },
+        {
+          "rank": 2,
+          "kv_ns": null,
+          "ep_ns": [
+            4061100527622456,
+            4061100530142822
+          ]
+        },
+        {
+          "rank": 3,
+          "kv_ns": null,
+          "ep_ns": [
+            4061100527621491,
+            4061100530153686
+          ]
+        }
+      ],
+      "timings": {
+        "span_us": 2551.5,
+        "ep_max_rank_us": 2551.155
+      }
+    },
+    {
+      "mode": "both",
+      "round": 1,
+      "iteration": 2,
+      "warmup": false,
+      "validated": true,
+      "rank_windows": [
+        {
+          "rank": 0,
+          "kv_ns": [
+            4061100569953134,
+            4061100572686210
+          ],
+          "ep_ns": [
+            4061100569945185,
+            4061100574659178
+          ]
+        },
+        {
+          "rank": 1,
+          "kv_ns": [
+            4061100569949441,
+            4061100573191560
+          ],
+          "ep_ns": [
+            4061100569947734,
+            4061100574664476
+          ]
+        },
+        {
+          "rank": 2,
+          "kv_ns": null,
+          "ep_ns": [
+            4061100569904425,
+            4061100572304425
+          ]
+        },
+        {
+          "rank": 3,
+          "kv_ns": null,
+          "ep_ns": [
+            4061100569948065,
+            4061100572307745
+          ]
+        }
+      ],
+      "timings": {
+        "span_us": 4760.051,
+        "kv_max_rank_us": 3242.119,
+        "ep_max_rank_us": 4716.742,
+        "all_six_calls_common_us": 2351.291,
+        "link_and_both_endpoints_ep_common_us": [
+          2351.291,
+          2358.304
+        ]
+      }
+    },
+    {
+      "mode": "ep_only",
+      "round": 2,
+      "iteration": -1,
+      "warmup": true,
+      "validated": true,
+      "rank_windows": [
+        {
+          "rank": 0,
+          "kv_ns": null,
+          "ep_ns": [
+            4061100614526426,
+            4061100617166059
+          ]
+        },
+        {
+          "rank": 1,
+          "kv_ns": null,
+          "ep_ns": [
+            4061100614527294,
+            4061100617169319
+          ]
+        },
+        {
+          "rank": 2,
+          "kv_ns": null,
+          "ep_ns": [
+            4061100614519061,
+            4061100616672478
+          ]
+        },
+        {
+          "rank": 3,
+          "kv_ns": null,
+          "ep_ns": [
+            4061100614526166,
+            4061100616673338
+          ]
+        }
+      ],
+      "timings": {
+        "span_us": 2650.258,
+        "ep_max_rank_us": 2642.025
+      }
+    },
+    {
+      "mode": "both",
+      "round": 2,
+      "iteration": -1,
+      "warmup": true,
+      "validated": true,
+      "rank_windows": [
+        {
+          "rank": 0,
+          "kv_ns": [
+            4061100657162969,
+            4061100659798258
+          ],
+          "ep_ns": [
+            4061100657159105,
+            4061100662480419
+          ]
+        },
+        {
+          "rank": 1,
+          "kv_ns": [
+            4061100657161555,
+            4061100660918132
+          ],
+          "ep_ns": [
+            4061100657157935,
+            4061100662486724
+          ]
+        },
+        {
+          "rank": 2,
+          "kv_ns": null,
+          "ep_ns": [
+            4061100657157277,
+            4061100659425823
+          ]
+        },
+        {
+          "rank": 3,
+          "kv_ns": null,
+          "ep_ns": [
+            4061100657159203,
+            4061100659408603
+          ]
+        }
+      ],
+      "timings": {
+        "span_us": 5329.447,
+        "kv_max_rank_us": 3756.577,
+        "ep_max_rank_us": 5328.789,
+        "all_six_calls_common_us": 2245.634,
+        "link_and_both_endpoints_ep_common_us": [
+          2262.854,
+          2247.048
+        ]
+      }
+    },
+    {
+      "mode": "kv_only",
+      "round": 2,
+      "iteration": -1,
+      "warmup": true,
+      "validated": true,
+      "rank_windows": [
+        {
+          "rank": 0,
+          "kv_ns": [
+            4061100702483229,
+            4061100703528099
+          ],
+          "ep_ns": null
+        },
+        {
+          "rank": 1,
+          "kv_ns": [
+            4061100702480489,
+            4061100703509574
+          ],
+          "ep_ns": null
+        },
+        {
+          "rank": 2,
+          "kv_ns": null,
+          "ep_ns": null
+        },
+        {
+          "rank": 3,
+          "kv_ns": null,
+          "ep_ns": null
+        }
+      ],
+      "timings": {
+        "span_us": 1047.61,
+        "kv_max_rank_us": 1044.87
+      }
+    },
+    {
+      "mode": "both",
+      "round": 2,
+      "iteration": 0,
+      "warmup": false,
+      "validated": true,
+      "rank_windows": [
+        {
+          "rank": 0,
+          "kv_ns": [
+            4061100736154950,
+            4061100738808293
+          ],
+          "ep_ns": [
+            4061100736169413,
+            4061100740497070
+          ]
+        },
+        {
+          "rank": 1,
+          "kv_ns": [
+            4061100736150735,
+            4061100738800945
+          ],
+          "ep_ns": [
+            4061100736140948,
+            4061100740489376
+          ]
+        },
+        {
+          "rank": 2,
+          "kv_ns": null,
+          "ep_ns": [
+            4061100736154528,
+            4061100738571036
+          ]
+        },
+        {
+          "rank": 3,
+          "kv_ns": null,
+          "ep_ns": [
+            4061100736149309,
+            4061100738584758
+          ]
+        }
+      ],
+      "timings": {
+        "span_us": 4356.122,
+        "kv_max_rank_us": 2653.343,
+        "ep_max_rank_us": 4348.428,
+        "all_six_calls_common_us": 2401.623,
+        "link_and_both_endpoints_ep_common_us": [
+          2401.623,
+          2434.023
+        ]
+      }
+    },
+    {
+      "mode": "kv_only",
+      "round": 2,
+      "iteration": 0,
+      "warmup": false,
+      "validated": true,
+      "rank_windows": [
+        {
+          "rank": 0,
+          "kv_ns": [
+            4061100781565199,
+            4061100782602263
+          ],
+          "ep_ns": null
+        },
+        {
+          "rank": 1,
+          "kv_ns": [
+            4061100781566603,
+            4061100782617192
+          ],
+          "ep_ns": null
+        },
+        {
+          "rank": 2,
+          "kv_ns": null,
+          "ep_ns": null
+        },
+        {
+          "rank": 3,
+          "kv_ns": null,
+          "ep_ns": null
+        }
+      ],
+      "timings": {
+        "span_us": 1051.993,
+        "kv_max_rank_us": 1050.589
+      }
+    },
+    {
+      "mode": "ep_only",
+      "round": 2,
+      "iteration": 0,
+      "warmup": false,
+      "validated": true,
+      "rank_windows": [
+        {
+          "rank": 0,
+          "kv_ns": null,
+          "ep_ns": [
+            4061100815757907,
+            4061100818418372
+          ]
+        },
+        {
+          "rank": 1,
+          "kv_ns": null,
+          "ep_ns": [
+            4061100815777095,
+            4061100818490893
+          ]
+        },
+        {
+          "rank": 2,
+          "kv_ns": null,
+          "ep_ns": [
+            4061100815774251,
+            4061100818067474
+          ]
+        },
+        {
+          "rank": 3,
+          "kv_ns": null,
+          "ep_ns": [
+            4061100815775807,
+            4061100818115191
+          ]
+        }
+      ],
+      "timings": {
+        "span_us": 2732.986,
+        "ep_max_rank_us": 2713.798
+      }
+    },
+    {
+      "mode": "kv_only",
+      "round": 2,
+      "iteration": 1,
+      "warmup": false,
+      "validated": true,
+      "rank_windows": [
+        {
+          "rank": 0,
+          "kv_ns": [
+            4061100857491294,
+            4061100858523862
+          ],
+          "ep_ns": null
+        },
+        {
+          "rank": 1,
+          "kv_ns": [
+            4061100857455573,
+            4061100858484550
+          ],
+          "ep_ns": null
+        },
+        {
+          "rank": 2,
+          "kv_ns": null,
+          "ep_ns": null
+        },
+        {
+          "rank": 3,
+          "kv_ns": null,
+          "ep_ns": null
+        }
+      ],
+      "timings": {
+        "span_us": 1068.289,
+        "kv_max_rank_us": 1032.568
+      }
+    },
+    {
+      "mode": "ep_only",
+      "round": 2,
+      "iteration": 1,
+      "warmup": false,
+      "validated": true,
+      "rank_windows": [
+        {
+          "rank": 0,
+          "kv_ns": null,
+          "ep_ns": [
+            4061100891610246,
+            4061100893916161
+          ]
+        },
+        {
+          "rank": 1,
+          "kv_ns": null,
+          "ep_ns": [
+            4061100891611418,
+            4061100893915113
+          ]
+        },
+        {
+          "rank": 2,
+          "kv_ns": null,
+          "ep_ns": [
+            4061100891610492,
+            4061100893919711
+          ]
+        },
+        {
+          "rank": 3,
+          "kv_ns": null,
+          "ep_ns": [
+            4061100891611026,
+            4061100893920725
+          ]
+        }
+      ],
+      "timings": {
+        "span_us": 2310.479,
+        "ep_max_rank_us": 2309.699
+      }
+    },
+    {
+      "mode": "both",
+      "round": 2,
+      "iteration": 1,
+      "warmup": false,
+      "validated": true,
+      "rank_windows": [
+        {
+          "rank": 0,
+          "kv_ns": [
+            4061100933477272,
+            4061100936165488
+          ],
+          "ep_ns": [
+            4061100933496537,
+            4061100939268155
+          ]
+        },
+        {
+          "rank": 1,
+          "kv_ns": [
+            4061100933503703,
+            4061100937697304
+          ],
+          "ep_ns": [
+            4061100933497037,
+            4061100939286001
+          ]
+        },
+        {
+          "rank": 2,
+          "kv_ns": null,
+          "ep_ns": [
+            4061100933500433,
+            4061100936119166
+          ]
+        },
+        {
+          "rank": 3,
+          "kv_ns": null,
+          "ep_ns": [
+            4061100933496921,
+            4061100936153656
+          ]
+        }
+      ],
+      "timings": {
+        "span_us": 5808.729,
+        "kv_max_rank_us": 4193.601,
+        "ep_max_rank_us": 5788.964,
+        "all_six_calls_common_us": 2615.463,
+        "link_and_both_endpoints_ep_common_us": [
+          2618.733,
+          2649.953
+        ]
+      }
+    },
+    {
+      "mode": "ep_only",
+      "round": 2,
+      "iteration": 2,
+      "warmup": false,
+      "validated": true,
+      "rank_windows": [
+        {
+          "rank": 0,
+          "kv_ns": null,
+          "ep_ns": [
+            4061100979688367,
+            4061100982034081
+          ]
+        },
+        {
+          "rank": 1,
+          "kv_ns": null,
+          "ep_ns": [
+            4061100979691272,
+            4061100982049005
+          ]
+        },
+        {
+          "rank": 2,
+          "kv_ns": null,
+          "ep_ns": [
+            4061100979695136,
+            4061100981928494
+          ]
+        },
+        {
+          "rank": 3,
+          "kv_ns": null,
+          "ep_ns": [
+            4061100979694473,
+            4061100981950371
+          ]
+        }
+      ],
+      "timings": {
+        "span_us": 2360.638,
+        "ep_max_rank_us": 2357.733
+      }
+    },
+    {
+      "mode": "both",
+      "round": 2,
+      "iteration": 2,
+      "warmup": false,
+      "validated": true,
+      "rank_windows": [
+        {
+          "rank": 0,
+          "kv_ns": [
+            4061101021977370,
+            4061101024636563
+          ],
+          "ep_ns": [
+            4061101021973214,
+            4061101026922950
+          ]
+        },
+        {
+          "rank": 1,
+          "kv_ns": [
+            4061101021982790,
+            4061101025550627
+          ],
+          "ep_ns": [
+            4061101021973458,
+            4061101026926414
+          ]
+        },
+        {
+          "rank": 2,
+          "kv_ns": null,
+          "ep_ns": [
+            4061101021973312,
+            4061101024572801
+          ]
+        },
+        {
+          "rank": 3,
+          "kv_ns": null,
+          "ep_ns": [
+            4061101021977064,
+            4061101024556508
+          ]
+        }
+      ],
+      "timings": {
+        "span_us": 4953.2,
+        "kv_max_rank_us": 3567.837,
+        "ep_max_rank_us": 4952.956,
+        "all_six_calls_common_us": 2573.718,
+        "link_and_both_endpoints_ep_common_us": [
+          2595.431,
+          2573.718
+        ]
+      }
+    },
+    {
+      "mode": "kv_only",
+      "round": 2,
+      "iteration": 2,
+      "warmup": false,
+      "validated": true,
+      "rank_windows": [
+        {
+          "rank": 0,
+          "kv_ns": [
+            4061101067266066,
+            4061101068284059
+          ],
+          "ep_ns": null
+        },
+        {
+          "rank": 1,
+          "kv_ns": [
+            4061101067301066,
+            4061101068339131
+          ],
+          "ep_ns": null
+        },
+        {
+          "rank": 2,
+          "kv_ns": null,
+          "ep_ns": null
+        },
+        {
+          "rank": 3,
+          "kv_ns": null,
+          "ep_ns": null
+        }
+      ],
+      "timings": {
+        "span_us": 1073.065,
+        "kv_max_rank_us": 1038.065
+      }
+    },
+    {
+      "mode": "both",
+      "round": 3,
+      "iteration": -1,
+      "warmup": true,
+      "validated": true,
+      "rank_windows": [
+        {
+          "rank": 0,
+          "kv_ns": [
+            4061101102377697,
+            4061101105068455
+          ],
+          "ep_ns": [
+            4061101102372006,
+            4061101106723395
+          ]
+        },
+        {
+          "rank": 1,
+          "kv_ns": [
+            4061101102378817,
+            4061101105140001
+          ],
+          "ep_ns": [
+            4061101102374881,
+            4061101106730224
+          ]
+        },
+        {
+          "rank": 2,
+          "kv_ns": null,
+          "ep_ns": [
+            4061101102371870,
+            4061101104571958
+          ]
+        },
+        {
+          "rank": 3,
+          "kv_ns": null,
+          "ep_ns": [
+            4061101102368657,
+            4061101104582825
+          ]
+        }
+      ],
+      "timings": {
+        "span_us": 4361.567,
+        "kv_max_rank_us": 2761.184,
+        "ep_max_rank_us": 4355.343,
+        "all_six_calls_common_us": 2193.141,
+        "link_and_both_endpoints_ep_common_us": [
+          2194.261,
+          2204.008
+        ]
+      }
+    },
+    {
+      "mode": "kv_only",
+      "round": 3,
+      "iteration": -1,
+      "warmup": true,
+      "validated": true,
+      "rank_windows": [
+        {
+          "rank": 0,
+          "kv_ns": [
+            4061101148130118,
+            4061101149147483
+          ],
+          "ep_ns": null
+        },
+        {
+          "rank": 1,
+          "kv_ns": [
+            4061101148131718,
+            4061101149169420
+          ],
+          "ep_ns": null
+        },
+        {
+          "rank": 2,
+          "kv_ns": null,
+          "ep_ns": null
+        },
+        {
+          "rank": 3,
+          "kv_ns": null,
+          "ep_ns": null
+        }
+      ],
+      "timings": {
+        "span_us": 1039.302,
+        "kv_max_rank_us": 1037.702
+      }
+    },
+    {
+      "mode": "ep_only",
+      "round": 3,
+      "iteration": -1,
+      "warmup": true,
+      "validated": true,
+      "rank_windows": [
+        {
+          "rank": 0,
+          "kv_ns": null,
+          "ep_ns": [
+            4061101183372371,
+            4061101185695919
+          ]
+        },
+        {
+          "rank": 1,
+          "kv_ns": null,
+          "ep_ns": [
+            4061101183370475,
+            4061101185695295
+          ]
+        },
+        {
+          "rank": 2,
+          "kv_ns": null,
+          "ep_ns": [
+            4061101183371209,
+            4061101185939540
+          ]
+        },
+        {
+          "rank": 3,
+          "kv_ns": null,
+          "ep_ns": [
+            4061101183370204,
+            4061101185957660
+          ]
+        }
+      ],
+      "timings": {
+        "span_us": 2587.456,
+        "ep_max_rank_us": 2587.456
+      }
+    },
+    {
+      "mode": "kv_only",
+      "round": 3,
+      "iteration": 0,
+      "warmup": false,
+      "validated": true,
+      "rank_windows": [
+        {
+          "rank": 0,
+          "kv_ns": [
+            4061101226930963,
+            4061101228023217
+          ],
+          "ep_ns": null
+        },
+        {
+          "rank": 1,
+          "kv_ns": [
+            4061101226930766,
+            4061101227993148
+          ],
+          "ep_ns": null
+        },
+        {
+          "rank": 2,
+          "kv_ns": null,
+          "ep_ns": null
+        },
+        {
+          "rank": 3,
+          "kv_ns": null,
+          "ep_ns": null
+        }
+      ],
+      "timings": {
+        "span_us": 1092.451,
+        "kv_max_rank_us": 1092.254
+      }
+    },
+    {
+      "mode": "ep_only",
+      "round": 3,
+      "iteration": 0,
+      "warmup": false,
+      "validated": true,
+      "rank_windows": [
+        {
+          "rank": 0,
+          "kv_ns": null,
+          "ep_ns": [
+            4061101263324457,
+            4061101265866727
+          ]
+        },
+        {
+          "rank": 1,
+          "kv_ns": null,
+          "ep_ns": [
+            4061101263323828,
+            4061101265857511
+          ]
+        },
+        {
+          "rank": 2,
+          "kv_ns": null,
+          "ep_ns": [
+            4061101263321433,
+            4061101265753434
+          ]
+        },
+        {
+          "rank": 3,
+          "kv_ns": null,
+          "ep_ns": [
+            4061101263300920,
+            4061101265761540
+          ]
+        }
+      ],
+      "timings": {
+        "span_us": 2565.807,
+        "ep_max_rank_us": 2542.27
+      }
+    },
+    {
+      "mode": "both",
+      "round": 3,
+      "iteration": 0,
+      "warmup": false,
+      "validated": true,
+      "rank_windows": [
+        {
+          "rank": 0,
+          "kv_ns": [
+            4061101306791042,
+            4061101309444730
+          ],
+          "ep_ns": [
+            4061101306780810,
+            4061101310992361
+          ]
+        },
+        {
+          "rank": 1,
+          "kv_ns": [
+            4061101306791104,
+            4061101309511068
+          ],
+          "ep_ns": [
+            4061101306783322,
+            4061101311001205
+          ]
+        },
+        {
+          "rank": 2,
+          "kv_ns": null,
+          "ep_ns": [
+            4061101306780570,
+            4061101309110137
+          ]
+        },
+        {
+          "rank": 3,
+          "kv_ns": null,
+          "ep_ns": [
+            4061101306731573,
+            4061101309109295
+          ]
+        }
+      ],
+      "timings": {
+        "span_us": 4269.632,
+        "kv_max_rank_us": 2719.964,
+        "ep_max_rank_us": 4217.883,
+        "all_six_calls_common_us": 2318.191,
+        "link_and_both_endpoints_ep_common_us": [
+          2319.095,
+          2318.191
+        ]
+      }
+    },
+    {
+      "mode": "ep_only",
+      "round": 3,
+      "iteration": 1,
+      "warmup": false,
+      "validated": true,
+      "rank_windows": [
+        {
+          "rank": 0,
+          "kv_ns": null,
+          "ep_ns": [
+            4061101352599071,
+            4061101355060057
+          ]
+        },
+        {
+          "rank": 1,
+          "kv_ns": null,
+          "ep_ns": [
+            4061101352599303,
+            4061101355071789
+          ]
+        },
+        {
+          "rank": 2,
+          "kv_ns": null,
+          "ep_ns": [
+            4061101352604033,
+            4061101354756659
+          ]
+        },
+        {
+          "rank": 3,
+          "kv_ns": null,
+          "ep_ns": [
+            4061101352551772,
+            4061101354743157
+          ]
+        }
+      ],
+      "timings": {
+        "span_us": 2520.017,
+        "ep_max_rank_us": 2472.486
+      }
+    },
+    {
+      "mode": "both",
+      "round": 3,
+      "iteration": 1,
+      "warmup": false,
+      "validated": true,
+      "rank_windows": [
+        {
+          "rank": 0,
+          "kv_ns": [
+            4061101396133691,
+            4061101398832855
+          ],
+          "ep_ns": [
+            4061101396124085,
+            4061101401120406
+          ]
+        },
+        {
+          "rank": 1,
+          "kv_ns": [
+            4061101396130061,
+            4061101399629545
+          ],
+          "ep_ns": [
+            4061101396128513,
+            4061101401109249
+          ]
+        },
+        {
+          "rank": 2,
+          "kv_ns": null,
+          "ep_ns": [
+            4061101396129053,
+            4061101398104133
+          ]
+        },
+        {
+          "rank": 3,
+          "kv_ns": null,
+          "ep_ns": [
+            4061101396117603,
+            4061101398099302
+          ]
+        }
+      ],
+      "timings": {
+        "span_us": 5002.803,
+        "kv_max_rank_us": 3499.484,
+        "ep_max_rank_us": 4996.321,
+        "all_six_calls_common_us": 1965.611,
+        "link_and_both_endpoints_ep_common_us": [
+          1970.442,
+          1969.241
+        ]
+      }
+    },
+    {
+      "mode": "kv_only",
+      "round": 3,
+      "iteration": 1,
+      "warmup": false,
+      "validated": true,
+      "rank_windows": [
+        {
+          "rank": 0,
+          "kv_ns": [
+            4061101442584021,
+            4061101443634943
+          ],
+          "ep_ns": null
+        },
+        {
+          "rank": 1,
+          "kv_ns": [
+            4061101442592253,
+            4061101443625410
+          ],
+          "ep_ns": null
+        },
+        {
+          "rank": 2,
+          "kv_ns": null,
+          "ep_ns": null
+        },
+        {
+          "rank": 3,
+          "kv_ns": null,
+          "ep_ns": null
+        }
+      ],
+      "timings": {
+        "span_us": 1050.922,
+        "kv_max_rank_us": 1050.922
+      }
+    },
+    {
+      "mode": "both",
+      "round": 3,
+      "iteration": 2,
+      "warmup": false,
+      "validated": true,
+      "rank_windows": [
+        {
+          "rank": 0,
+          "kv_ns": [
+            4061101478707066,
+            4061101481343331
+          ],
+          "ep_ns": [
+            4061101478692420,
+            4061101482875481
+          ]
+        },
+        {
+          "rank": 1,
+          "kv_ns": [
+            4061101478694266,
+            4061101481350590
+          ],
+          "ep_ns": [
+            4061101478692406,
+            4061101482886663
+          ]
+        },
+        {
+          "rank": 2,
+          "kv_ns": null,
+          "ep_ns": [
+            4061101478695165,
+            4061101480926650
+          ]
+        },
+        {
+          "rank": 3,
+          "kv_ns": null,
+          "ep_ns": [
+            4061101478694038,
+            4061101480903199
+          ]
+        }
+      ],
+      "timings": {
+        "span_us": 4194.257,
+        "kv_max_rank_us": 2656.324,
+        "ep_max_rank_us": 4194.257,
+        "all_six_calls_common_us": 2196.133,
+        "link_and_both_endpoints_ep_common_us": [
+          2219.584,
+          2208.933
+        ]
+      }
+    },
+    {
+      "mode": "kv_only",
+      "round": 3,
+      "iteration": 2,
+      "warmup": false,
+      "validated": true,
+      "rank_windows": [
+        {
+          "rank": 0,
+          "kv_ns": [
+            4061101525348691,
+            4061101526381181
+          ],
+          "ep_ns": null
+        },
+        {
+          "rank": 1,
+          "kv_ns": [
+            4061101525347058,
+            4061101526334386
+          ],
+          "ep_ns": null
+        },
+        {
+          "rank": 2,
+          "kv_ns": null,
+          "ep_ns": null
+        },
+        {
+          "rank": 3,
+          "kv_ns": null,
+          "ep_ns": null
+        }
+      ],
+      "timings": {
+        "span_us": 1034.123,
+        "kv_max_rank_us": 1032.49
+      }
+    },
+    {
+      "mode": "ep_only",
+      "round": 3,
+      "iteration": 2,
+      "warmup": false,
+      "validated": true,
+      "rank_windows": [
+        {
+          "rank": 0,
+          "kv_ns": null,
+          "ep_ns": [
+            4061101561824396,
+            4061101564188244
+          ]
+        },
+        {
+          "rank": 1,
+          "kv_ns": null,
+          "ep_ns": [
+            4061101561843296,
+            4061101564190402
+          ]
+        },
+        {
+          "rank": 2,
+          "kv_ns": null,
+          "ep_ns": [
+            4061101561846916,
+            4061101564037709
+          ]
+        },
+        {
+          "rank": 3,
+          "kv_ns": null,
+          "ep_ns": [
+            4061101561844042,
+            4061101564035758
+          ]
+        }
+      ],
+      "timings": {
+        "span_us": 2366.006,
+        "ep_max_rank_us": 2363.848
+      }
+    }
+  ],
+  "summary": {
+    "median_us": {
+      "kv_only": {
+        "span_us": 1051.993,
+        "kv_max_rank_us": 1044.23
+      },
+      "ep_only": {
+        "span_us": 2520.017,
+        "ep_max_rank_us": 2472.486
+      },
+      "both": {
+        "span_us": 4760.051,
+        "kv_max_rank_us": 3242.119,
+        "ep_max_rank_us": 4716.742
+      }
+    },
+    "concurrent_samples": 9,
+    "with_all_six_calls_overlapping": 9,
+    "concurrent_to_isolated_median_duration": {
+      "kv": 3.1047939630158106,
+      "ep": 1.9076920961332038
+    }
+  }
+}

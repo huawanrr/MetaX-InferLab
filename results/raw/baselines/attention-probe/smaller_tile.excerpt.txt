@@ -1,0 +1,5 @@
+Source SHA256 6c874eb8301c02418ae0a08c871c2e99c0552a3cb8d8e9a0f0468e81f6137f38
+PASS (256, 4, 32, 16, 48): max_abs_error=0.003891
+PASS (512, 1, 32, 16, 0): max_abs_error=0.002766
+PASS (512, 1, 1, 16, 0): max_abs_error=0.002064
+PASS (512, 1, 32, 32, 0): max_abs_error=0.002766

@@ -1,0 +1,153 @@
+{
+  "collected_utc": "2026-11-28T15:33:10.920859+00:00",
+  "python": "3.12.11",
+  "os": "Ubuntu 22.04.3 LTS",
+  "cpu": {
+    "Architecture": "x86_64",
+    "CPU(s)": "128",
+    "Model name": "Intel(R) Core(TM) i7-8550U CPU @ 1.80GHz",
+    "Socket(s)": "2",
+    "NUMA node(s)": "2"
+  },
+  "runtime": {
+    "driver": "3.9.35",
+    "maca": "3.8.2.6",
+    "mx-smi": "2.3.4"
+  },
+  "sdk_path": "/opt/maca-3.8.2",
+  "gpu": [
+    {
+      "index": 0,
+      "model": "MetaX C500",
+      "memory_bytes": 68283269120,
+      "peer_access": [
+        null,
+        true,
+        true,
+        true
+      ],
+      "mx_smi_total_mib": 65536
+    },
+    {
+      "index": 1,
+      "model": "MetaX C500",
+      "memory_bytes": 68283269120,
+      "peer_access": [
+        true,
+        null,
+        true,
+        true
+      ],
+      "mx_smi_total_mib": 65536
+    },
+    {
+      "index": 2,
+      "model": "MetaX C500",
+      "memory_bytes": 68283269120,
+      "peer_access": [
+        true,
+        true,
+        null,
+        true
+      ],
+      "mx_smi_total_mib": 65536
+    },
+    {
+      "index": 3,
+      "model": "MetaX C500",
+      "memory_bytes": 68283269120,
+      "peer_access": [
+        true,
+        true,
+        true,
+        null
+      ],
+      "mx_smi_total_mib": 65536
+    }
+  ],
+  "pci": [
+    {
+      "bdf": "0000:45:00.0",
+      "vendor": "0x9999",
+      "device": "0x4001",
+      "numa_node": "0",
+      "local_cpus": "0-31,64-95"
+    },
+    {
+      "bdf": "0000:58:00.0",
+      "vendor": "0x9999",
+      "device": "0x4001",
+      "numa_node": "0",
+      "local_cpus": "0-31,64-95"
+    },
+    {
+      "bdf": "0000:84:00.0",
+      "vendor": "0x9999",
+      "device": "0x4001",
+      "numa_node": "1",
+      "local_cpus": "32-63,96-127"
+    },
+    {
+      "bdf": "0000:ac:00.0",
+      "vendor": "0x9999",
+      "device": "0x4001",
+      "numa_node": "1",
+      "local_cpus": "32-63,96-127"
+    }
+  ],
+  "topology": {
+    "exit": 0,
+    "stdout": "mx-smi  version: 2.3.4\n\n=================== MetaX System Management Interface Log ===================\nTimestamp                                         : Sat Nov 28 23:33:10 2026\n\nAttached GPUs                                     : 4\nDevice link type matrix\n        GPU0    GPU1    GPU2    GPU3    Node Affinity  CPU Affinity\nGPU0    X       NODE    SYS     SYS     0              0-31,64-95\nGPU1    NODE    X       SYS     SYS     0              0-31,64-95\nGPU2    SYS     SYS     X       NODE    1              32-63,96-127\nGPU3    SYS     SYS     NODE    X       1              32-63,96-127\n\nLegend:\n  X    = Self\n  SYS  = Connection traversing PCIe as well as the SMP interconnect between NUMA nodes (e.g., QPI/UPI)\n  NODE = Connection traversing PCIe as well as the interconnect between PCIe Host Bridges within a NUMA node\n  PHB  = Connection traversing PCIe as well as a PCIe Host Bridge (typically the CPU)\n  PXB  = Connection traversing multiple PCIe bridges (without traversing the PCIe Host Bridge)\n  PIX  = Connection traversing at most a single PCIe bridge\n  MX   = Connection traversing MetaXLink\n  ETH  = Connection traversing Eth\n  NA   = Connection type is unknown",
+    "stderr": ""
+  },
+  "numa_cpus": {
+    "node0": "0-31,64-95",
+    "node1": "32-63,96-127"
+  },
+  "numactl_available": false,
+  "lspci_available": false,
+  "infiniband_dev": false,
+  "mccl_libraries": [
+    "libmccl.so"
+  ],
+  "packages": {
+    "torch": {
+      "version": "2.10.0+metax3.8.2.2"
+    },
+    "vllm": {
+      "version": "0.28.0"
+    },
+    "vllm-metax": {
+      "version": "0.28.0+g666b8f.d20260929.maca3.8.2.401.torch2.10.0"
+    },
+    "transformers": {
+      "version": "5.17.0"
+    },
+    "mcoplib": {
+      "version": "0.4.13+gcdc10b7.maca3.8.2.6.torch2.10"
+    },
+    "triton": {
+      "version": "3.6.0+metax3.8.2.2"
+    },
+    "tilelang": {
+      "version": "0.1.12+maca"
+    },
+    "nixl": {
+      "version": "1.0.0+maca3.8.2.401"
+    },
+    "deep-ep": {
+      "version": "1.0.0+metax3.8.2.1torch2.10"
+    },
+    "mooncake-transfer-engine": {
+      "version": "0.3.12+geb7daa.d20260924.maca3.8.2.105"
+    },
+    "oneflow": null
+  },
+  "source_sha256": {
+    "v1/core/kv_cache_manager.py": "2d20c3d98845cfd8d88a2f66b8fc6402ea1fcfbee16879d2364a4a9e45b8fa47",
+    "v1/core/kv_cache_utils.py": "088f2201bee86fade694e78141b6e99a5cd0cdd23c5c7ab3526dd119f76e4aec",
+    "model_executor/models/gemma4.py": "6074e4a2f0c40a5bb28d101060fb4fe64f11ac6ee0cb6f524a9bb3deaceab797",
+    "v1/attention/ops/triton_unified_attention.py": "992a2bc892e2e2b43fbd3c8163816ccf7e97ced56cb542bd827adb0ddb2df9fa"
+  },
+  "image_digest": null
+}

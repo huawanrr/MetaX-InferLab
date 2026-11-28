@@ -1,0 +1,12 @@
+{
+  "window_start": "00:27:04",
+  "windows": 23,
+  "transfer_events": 88,
+  "total_mib": 16060.0,
+  "avg_mib_per_event": 182.5,
+  "avg_ms_per_event": 10.657522727272728,
+  "mib_per_transfer_second": 17124.05449842301,
+  "failed_sends": 0.0,
+  "failed_recvs_reported_by_prefill": 0.0,
+  "expired_requests_reported_by_prefill": 0.0
+}

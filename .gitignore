@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.cache/
+scripts/c500_triton_attention/triton_unified_attention.py
+scripts/mooncake_connector_proxy.py

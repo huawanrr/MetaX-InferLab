@@ -1,0 +1,32 @@
+# MetaX-InferLab
+
+在 4 张 64 GiB 沐曦 C500 上，用同一组固定版本的 Gemma 4 IT 权重追踪推理请求。31B Dense 用来比较单卡、张量并行和流水线并行，26B-A4B 用来观察专家路由与跨卡通信。服务成功的判断同时检查生成内容、token 数和引擎日志。
+
+## 从一条实测结果读起
+
+31B 把 512 个输入 token 续写为 128 个输出 token，并发为 4 时，TP2 和 TP4 的聚合输出吞吐分别为 **65.14 和 102.75 token/s**。每个配置跑三轮，每轮 12 个正式请求。两组都使用经过数值校验的 Triton Attention tile 调整；这个比较衡量同一调整下的扩卡效果。[两卡原始数据](results/raw/baselines/31b-tp2/) · [四卡原始数据](results/raw/baselines/31b-tp4/)
+
+![同一请求长度下的两卡及四卡吞吐与首 token 延迟](results/figures/31b-tp-scaling.png)
+
+| 想核对的内容 | 证据入口 |
+| --- | --- |
+| 四卡拓扑、软件版本和模型 revision | [硬件与软件](docs/01_hardware.md) · [实机清单](configs/hardware/c500-4x.json) |
+| 从 HTTP 请求走到调度、KV 分配和模型 | [请求执行链路](docs/02_vllm_architecture.md) |
+| Global / Sliding Window 两类层的缓存占用 | [KV 估算和实测](docs/03_kv_cache.md) |
+| 为什么原版后端需要单独验收 | [Attention 数值与资源限制](docs/04_attention.md) |
+| Decode 怎样使用 Prefill 传来的 KV | [分离部署与逐轮计数](docs/08_pd_disaggregation.md) |
+
+## 在同版镜像上复现
+
+先准备相同 revision 的 IT 权重，核对机器上的模型目录和空闲卡。下例按顺序启动 26B TP4、TP4+EP4，各做两道语义测试、预热和三轮正式压测，原始文件写到新目录。仅需 Python、vLLM-MetaX 及其对应 MACA 镜像；生成图表另外用到 Matplotlib。
+
+```bash
+cd /data/MetaX-InferLab
+python tools/topology/collect.py
+python -P scripts/c500_triton_attention/prepare.py
+mkdir -p results/reruns
+run=$(mktemp -d "$PWD/results/reruns/moe-XXXXXXXX")
+bash scripts/run_moe_comparison.sh "$run"
+```
+
+[项目计划原文](docs/project-plan.md)列出了整个研究范围。历史运行的模型响应、三轮压测、启动命令、失败记录和按源文件散列提取的日志片段位于 [results/raw/baselines](results/raw/baselines/)。由本轮新增的测量单独存档。

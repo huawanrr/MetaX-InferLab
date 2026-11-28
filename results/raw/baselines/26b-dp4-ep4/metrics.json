@@ -1,0 +1,112 @@
+{
+  "run": "resume_20261128_135812_dp4_deepep_mxshmem",
+  "startup": {
+    "engine": {
+      "start_to_ready_s": 218.0,
+      "weight_memory_gib": 15.55,
+      "weight_load_s": 19.179823,
+      "compile_s": 53.12,
+      "engine_warmup_s": 6.16,
+      "available_kv_gib": 34.12,
+      "kv_tokens": 209465.0
+    }
+  },
+  "gpu_peaks": {},
+  "workloads": [
+    {
+      "input_len": 512,
+      "output_len": 128,
+      "concurrency": 4,
+      "repeats": 3,
+      "measured_requests": 36,
+      "median_of_repeats": {
+        "output_throughput": 45.13811948969851,
+        "p50_ttft_ms": 1527.191147673875,
+        "p95_ttft_ms": 2054.4494156492874,
+        "p99_ttft_ms": 2063.7605575611815,
+        "p50_tpot_ms": 77.04524182729189,
+        "p95_tpot_ms": 80.0143107597709,
+        "p99_tpot_ms": 80.01649842256549,
+        "p50_itl_ms": 70.4183264169842,
+        "p95_itl_ms": 102.58114829193799,
+        "p99_itl_ms": 132.7142521319911,
+        "p50_e2el_ms": 11317.368282703683,
+        "p95_e2el_ms": 11683.305406593718,
+        "p99_e2el_ms": 11683.91683914233,
+        "server_prefill_hist_count_including_warmup": 42,
+        "server_prefill_mean_ms_including_warmup": 1950.6829149932378,
+        "server_decode_hist_count_including_warmup": 42,
+        "server_decode_mean_ms_including_warmup": 13197.023138226497,
+        "prefix_cache_hit_pct_including_warmup": 2.232142857142857
+      },
+      "samples": [
+        {
+          "output_throughput": 22.752788888910093,
+          "p50_ttft_ms": 3552.5169612374157,
+          "p95_ttft_ms": 6477.613533125259,
+          "p99_ttft_ms": 6478.506521922536,
+          "p50_tpot_ms": 148.78073009647665,
+          "p95_tpot_ms": 171.36086203748226,
+          "p99_tpot_ms": 171.3722262794416,
+          "p50_itl_ms": 70.4183264169842,
+          "p95_itl_ms": 115.77915106900035,
+          "p99_itl_ms": 5634.848744068294,
+          "p50_e2el_ms": 22520.090418169275,
+          "p95_e2el_ms": 22618.43189438805,
+          "p99_e2el_ms": 22619.779914673418,
+          "repeat": 1,
+          "prefill_hist_count": 14,
+          "prefill_hist_total_s": 51.48933420795947,
+          "decode_hist_count": 14,
+          "decode_hist_total_s": 265.7901788512245,
+          "prefix_cache_hits": 0,
+          "prefix_cache_queries": 7168
+        },
+        {
+          "output_throughput": 47.863133807134474,
+          "p50_ttft_ms": 932.4876703321934,
+          "p95_ttft_ms": 1470.1913915807381,
+          "p99_ttft_ms": 1483.5678362147885,
+          "p50_tpot_ms": 76.40396197341148,
+          "p95_tpot_ms": 77.38021898824046,
+          "p99_tpot_ms": 77.38523873947854,
+          "p50_itl_ms": 69.8584346100688,
+          "p95_itl_ms": 94.7289933450518,
+          "p99_itl_ms": 129.32688230648637,
+          "p50_e2el_ms": 10714.266277151182,
+          "p95_e2el_ms": 10762.75037266314,
+          "p99_e2el_ms": 10790.098945125937,
+          "repeat": 2,
+          "prefill_hist_count": 14,
+          "prefill_hist_total_s": 10.82283935137093,
+          "decode_hist_count": 14,
+          "decode_hist_total_s": 134.31144503457472,
+          "prefix_cache_hits": 0,
+          "prefix_cache_queries": 7168
+        },
+        {
+          "output_throughput": 45.13811948969851,
+          "p50_ttft_ms": 1527.191147673875,
+          "p95_ttft_ms": 2054.4494156492874,
+          "p99_ttft_ms": 2063.7605575611815,
+          "p50_tpot_ms": 77.04524182729189,
+          "p95_tpot_ms": 80.0143107597709,
+          "p99_tpot_ms": 80.01649842256549,
+          "p50_itl_ms": 70.98734634928405,
+          "p95_itl_ms": 102.58114829193799,
+          "p99_itl_ms": 132.7142521319911,
+          "p50_e2el_ms": 11317.368282703683,
+          "p95_e2el_ms": 11683.305406593718,
+          "p99_e2el_ms": 11683.91683914233,
+          "repeat": 3,
+          "prefill_hist_count": 14,
+          "prefill_hist_total_s": 19.616508870385587,
+          "decode_hist_count": 14,
+          "decode_hist_total_s": 154.1733479197137,
+          "prefix_cache_hits": 480,
+          "prefix_cache_queries": 7168
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "run": "20261127_tp1_triton_tile16",
+  "startup": {
+    "engine": {
+      "weight_memory_gib": 57.82,
+      "weight_load_s": 57.208402,
+      "compile_s": 54.31,
+      "engine_warmup_s": 1.45
+    }
+  },
+  "gpu_peaks": {
+    "0": {
+      "sampled_util_peak_pct": 58,
+      "sampled_memory_peak_mib": 63465
+    },
+    "1": {
+      "sampled_util_peak_pct": 0,
+      "sampled_memory_peak_mib": 860
+    },
+    "2": {
+      "sampled_util_peak_pct": 0,
+      "sampled_memory_peak_mib": 860
+    },
+    "3": {
+      "sampled_util_peak_pct": 0,
+      "sampled_memory_peak_mib": 860
+    }
+  },
+  "workloads": []
+}

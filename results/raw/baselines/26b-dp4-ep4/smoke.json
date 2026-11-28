@@ -1,0 +1,40 @@
+{
+  "id": "chatcmpl-8cb50b5792e8d9a2",
+  "object": "chat.completion",
+  "created": 1795848703,
+  "model": "gemma-4-26B-A4B-it",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "6 times 7 is 42.",
+        "refusal": null,
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "reasoning": null
+      },
+      "logprobs": null,
+      "finish_reason": "stop",
+      "stop_reason": 106,
+      "token_ids": null,
+      "routed_experts": null
+    }
+  ],
+  "service_tier": null,
+  "system_fingerprint": "vllm-0.28.0-dp4-ep-d41c956b",
+  "usage": {
+    "prompt_tokens": 27,
+    "total_tokens": 37,
+    "completion_tokens": 10,
+    "prompt_tokens_details": null,
+    "completion_tokens_details": null
+  },
+  "prompt_logprobs": null,
+  "prompt_token_ids": null,
+  "prompt_text": null,
+  "kv_transfer_params": null,
+  "ec_transfer_params": null,
+  "metrics": null
+}

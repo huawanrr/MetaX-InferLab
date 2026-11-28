@@ -1,0 +1,2 @@
+Source SHA256 938bc73df767d8a5113e8000ec8c4161ce28c55602688b4db6aa117340cd701b
+(EngineCore pid=86887) ValueError: No available memory for the cache blocks. Try increasing `gpu_memory_utilization` when initializing the engine (this flag also controls CPU memory reservation on the CPU backend, despite its name). See https://docs.vllm.ai/en/latest/configuration/conserving_memory/ for more details.

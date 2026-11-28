@@ -1,0 +1,130 @@
+{
+  "run": "20261128_26b_tp4",
+  "startup": {
+    "engine": {
+      "start_to_ready_s": 194.0,
+      "weight_memory_gib": 12.21,
+      "weight_load_s": 13.93337,
+      "compile_s": 53.62,
+      "engine_warmup_s": 2.86,
+      "available_kv_gib": 39.75,
+      "kv_tokens": 873893.0,
+      "graph_capture_s": 9.0
+    }
+  },
+  "gpu_peaks": {
+    "0": {
+      "sampled_util_peak_pct": 43,
+      "sampled_memory_peak_mib": 57675
+    },
+    "1": {
+      "sampled_util_peak_pct": 43,
+      "sampled_memory_peak_mib": 58379
+    },
+    "2": {
+      "sampled_util_peak_pct": 43,
+      "sampled_memory_peak_mib": 58379
+    },
+    "3": {
+      "sampled_util_peak_pct": 43,
+      "sampled_memory_peak_mib": 57163
+    }
+  },
+  "workloads": [
+    {
+      "input_len": 512,
+      "output_len": 128,
+      "concurrency": 4,
+      "repeats": 3,
+      "measured_requests": 36,
+      "median_of_repeats": {
+        "output_throughput": 215.16237097496392,
+        "p50_ttft_ms": 289.56267097964883,
+        "p95_ttft_ms": 292.67761774826795,
+        "p99_ttft_ms": 293.0728862294927,
+        "p50_tpot_ms": 16.486416369177928,
+        "p95_tpot_ms": 17.926616610328512,
+        "p99_tpot_ms": 17.954768551674885,
+        "p50_itl_ms": 16.438553109765053,
+        "p95_itl_ms": 16.913590533658862,
+        "p99_itl_ms": 19.102947502397,
+        "p50_e2el_ms": 2380.37649448961,
+        "p95_e2el_ms": 2390.3413923690096,
+        "p99_e2el_ms": 2391.0013512941077,
+        "server_prefill_hist_count_including_warmup": 42,
+        "server_prefill_mean_ms_including_warmup": 277.84839531938945,
+        "server_decode_hist_count_including_warmup": 42,
+        "server_decode_mean_ms_including_warmup": 2211.592925801164,
+        "prefix_cache_hit_pct_including_warmup": 13.839285714285714
+      },
+      "samples": [
+        {
+          "output_throughput": 214.5196869952227,
+          "p50_ttft_ms": 289.56267097964883,
+          "p95_ttft_ms": 297.73795823566616,
+          "p99_ttft_ms": 297.7465812768787,
+          "p50_tpot_ms": 16.54572720918071,
+          "p95_tpot_ms": 17.970904275980285,
+          "p99_tpot_ms": 18.008795288340078,
+          "p50_itl_ms": 16.48256042972207,
+          "p95_itl_ms": 17.167381918989122,
+          "p99_itl_ms": 19.102947502397,
+          "p50_e2el_ms": 2384.030665270984,
+          "p95_e2el_ms": 2397.887836652808,
+          "p99_e2el_ms": 2398.0210057413206,
+          "repeat": 1,
+          "prefill_hist_count": 14,
+          "prefill_hist_total_s": 7.208641655743122,
+          "decode_hist_count": 14,
+          "decode_hist_total_s": 34.40525920270011,
+          "prefix_cache_hits": 992,
+          "prefix_cache_queries": 7168
+        },
+        {
+          "output_throughput": 215.16237097496392,
+          "p50_ttft_ms": 291.2268054205924,
+          "p95_ttft_ms": 292.67761774826795,
+          "p99_ttft_ms": 293.0728862294927,
+          "p50_tpot_ms": 16.486416369177928,
+          "p95_tpot_ms": 17.926616610328512,
+          "p99_tpot_ms": 17.954768551674885,
+          "p50_itl_ms": 16.438553109765053,
+          "p95_itl_ms": 16.913590533658862,
+          "p99_itl_ms": 19.14660940878093,
+          "p50_e2el_ms": 2380.37649448961,
+          "p95_e2el_ms": 2390.3413923690096,
+          "p99_e2el_ms": 2391.0013512941077,
+          "repeat": 2,
+          "prefill_hist_count": 14,
+          "prefill_hist_total_s": 2.236402808688581,
+          "decode_hist_count": 14,
+          "decode_hist_total_s": 29.272946121171117,
+          "prefix_cache_hits": 992,
+          "prefix_cache_queries": 7168
+        },
+        {
+          "output_throughput": 216.097284738404,
+          "p50_ttft_ms": 287.12530597113073,
+          "p95_ttft_ms": 290.41705750860274,
+          "p99_ttft_ms": 290.79033565707505,
+          "p50_tpot_ms": 16.424094992286463,
+          "p95_tpot_ms": 17.85160303739171,
+          "p99_tpot_ms": 17.946183550149556,
+          "p50_itl_ms": 16.39141608029604,
+          "p95_itl_ms": 16.874249558895826,
+          "p99_itl_ms": 18.039462650194764,
+          "p50_e2el_ms": 2362.648385576904,
+          "p95_e2el_ms": 2384.948177449405,
+          "p99_e2el_ms": 2385.7577573880553,
+          "repeat": 3,
+          "prefill_hist_count": 14,
+          "prefill_hist_total_s": 2.2245881389826536,
+          "decode_hist_count": 14,
+          "decode_hist_total_s": 29.208697559777647,
+          "prefix_cache_hits": 992,
+          "prefix_cache_queries": 7168
+        }
+      ]
+    }
+  ]
+}

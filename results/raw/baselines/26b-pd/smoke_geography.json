@@ -1,0 +1,40 @@
+{
+  "id": "chatcmpl-981a3a76-af77-4e8a-8c53-9fd2d6aed1b7",
+  "object": "chat.completion",
+  "created": 1795846719,
+  "model": "gemma-4-26B-A4B-it",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "Paris",
+        "refusal": null,
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "reasoning": null
+      },
+      "logprobs": null,
+      "finish_reason": "stop",
+      "stop_reason": 106,
+      "token_ids": null,
+      "routed_experts": null
+    }
+  ],
+  "service_tier": null,
+  "system_fingerprint": "vllm-0.28.0-tp2-ep-2655ec73",
+  "usage": {
+    "prompt_tokens": 27,
+    "total_tokens": 29,
+    "completion_tokens": 2,
+    "prompt_tokens_details": null,
+    "completion_tokens_details": null
+  },
+  "prompt_logprobs": null,
+  "prompt_token_ids": null,
+  "prompt_text": null,
+  "kv_transfer_params": null,
+  "ec_transfer_params": null,
+  "metrics": null
+}

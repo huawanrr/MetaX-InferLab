@@ -1,0 +1,5 @@
+Source SHA256 097c88d996295e7ce5c9eaf1e686fb751cb85c32bb5e03382cc4e96d83ce556c
+PASS (256, 4, 32, 16, 48): max_abs_error=0.003891
+FAIL (512, 1, 32, 16, 0): out of resource: shared memory, Required: 148480, Hardware limit: 65536. Reducing block sizes or `num_stages` may help.
+FAIL (512, 1, 1, 16, 0): out of resource: shared memory, Required: 148480, Hardware limit: 65536. Reducing block sizes or `num_stages` may help.
+FAIL (512, 1, 32, 32, 0): out of resource: shared memory, Required: 148480, Hardware limit: 65536. Reducing block sizes or `num_stages` may help.

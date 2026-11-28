@@ -1,0 +1,46 @@
+{
+  "url": "http://127.0.0.1:8060/v1/completions",
+  "layers": 30,
+  "requests": {
+    "arithmetic": {
+      "model": "gemma-4-26B-A4B-it",
+      "prompt": "A box contains 24 pencils. How many pencils are in seven boxes? Show the multiplication.",
+      "stream": false,
+      "max_tokens": 32,
+      "temperature": 0,
+      "ignore_eos": true,
+      "seed": 1234,
+      "cache_salt": "eaf2feb34f324c5aa8527781e2a20641"
+    },
+    "code": {
+      "model": "gemma-4-26B-A4B-it",
+      "prompt": "Write a Python function that takes a list of integers and returns the even ones.",
+      "stream": false,
+      "max_tokens": 32,
+      "temperature": 0,
+      "ignore_eos": true,
+      "seed": 1234,
+      "cache_salt": "65c4be971ffb441bbeacd35500c92b00"
+    },
+    "geography": {
+      "model": "gemma-4-26B-A4B-it",
+      "prompt": "Explain why coastal cities usually have milder winter temperatures than inland cities.",
+      "stream": false,
+      "max_tokens": 32,
+      "temperature": 0,
+      "ignore_eos": true,
+      "seed": 1234,
+      "cache_salt": "264bbf1b85c14e72b18facb72462434a"
+    },
+    "language": {
+      "model": "gemma-4-26B-A4B-it",
+      "prompt": "Translate this sentence into French and explain your word choice: The garden is quiet today.",
+      "stream": false,
+      "max_tokens": 32,
+      "temperature": 0,
+      "ignore_eos": true,
+      "seed": 1234,
+      "cache_salt": "0834a383252b4ec8bf5be1de4ed623ab"
+    }
+  }
+}
