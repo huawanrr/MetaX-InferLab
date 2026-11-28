@@ -1,0 +1,42 @@
+{
+  "vllm/v1/kv_cache_interface.py": {
+    "installed_sha256": "932e9175796706506c34c3014cc3c69b146e199426dbbacf19f24056f7332ec3",
+    "matches_upstream_v0.28.0": true
+  },
+  "vllm/v1/core/kv_cache_manager.py": {
+    "installed_sha256": "2d20c3d98845cfd8d88a2f66b8fc6402ea1fcfbee16879d2364a4a9e45b8fa47",
+    "matches_upstream_v0.28.0": true
+  },
+  "vllm/v1/core/kv_cache_utils.py": {
+    "installed_sha256": "088f2201bee86fade694e78141b6e99a5cd0cdd23c5c7ab3526dd119f76e4aec",
+    "matches_upstream_v0.28.0": true
+  },
+  "vllm/v1/core/single_type_kv_cache_manager.py": {
+    "installed_sha256": "dc6d2e64cc4cd8cbb3f4bd77d2d035038658d75b6e52f9ace0cf637a4897f71f",
+    "matches_upstream_v0.28.0": true
+  },
+  "vllm/v1/engine/async_llm.py": {
+    "installed_sha256": "bceed0b3f5f0c834fef79525f2462a092f082390f0070526280abc95945837dd",
+    "matches_upstream_v0.28.0": true
+  },
+  "vllm/v1/engine/core.py": {
+    "installed_sha256": "f4b1e07b6d91fac1549bc74a5c804e5a88793d663b5dc045c9e455db6550f5ad",
+    "matches_upstream_v0.28.0": true
+  },
+  "vllm/v1/worker/gpu_model_runner.py": {
+    "installed_sha256": "7f2890eefca1efe25565bf1c7e5906a87948ae922610a7aaac620b28b46f26aa",
+    "matches_upstream_v0.28.0": true
+  },
+  "vllm/v1/worker/gpu_worker.py": {
+    "installed_sha256": "5e8faf3e00649289c81c2917dd4557a80b0b351c33295d8e0c4b204a304e6552",
+    "matches_upstream_v0.28.0": true
+  },
+  "vllm/v1/core/sched/scheduler.py": {
+    "installed_sha256": "4b79ab760c3864af6838d555c01335deea3aac97c9be2be415fa0e5dab32f07e",
+    "matches_upstream_v0.28.0": true
+  },
+  "vllm/model_executor/models/gemma4.py": {
+    "installed_sha256": "6074e4a2f0c40a5bb28d101060fb4fe64f11ac6ee0cb6f524a9bb3deaceab797",
+    "matches_upstream_v0.28.0": true
+  }
+}

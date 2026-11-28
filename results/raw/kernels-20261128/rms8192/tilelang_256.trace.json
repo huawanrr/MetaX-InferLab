@@ -1,0 +1,118 @@
+[
+  {
+    "name": "rms_rows_kernel",
+    "cat": "kernel",
+    "ph": "X",
+    "ts": 5022579038515.456,
+    "dur": 102.656,
+    "args": {
+      "queued": 1795879605038485408,
+      "device": 0,
+      "context": 0,
+      "stream": 0,
+      "correlation": 40,
+      "registers per thread": 36,
+      "shared memory": 1024,
+      "blocks per SM": 78.769234,
+      "warps per SM": 630.15387,
+      "grid": [
+        8192,
+        1,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "est. achieved occupancy %": 100
+    }
+  },
+  {
+    "name": "rms_rows_kernel",
+    "cat": "kernel",
+    "ph": "X",
+    "ts": 5022579038620.672,
+    "dur": 103.68,
+    "args": {
+      "queued": 1795879605038523544,
+      "device": 0,
+      "context": 0,
+      "stream": 0,
+      "correlation": 43,
+      "registers per thread": 36,
+      "shared memory": 1024,
+      "blocks per SM": 78.769234,
+      "warps per SM": 630.15387,
+      "grid": [
+        8192,
+        1,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "est. achieved occupancy %": 100
+    }
+  },
+  {
+    "name": "rms_rows_kernel",
+    "cat": "kernel",
+    "ph": "X",
+    "ts": 5022579038726.912,
+    "dur": 103.424,
+    "args": {
+      "queued": 1795879605038547278,
+      "device": 0,
+      "context": 0,
+      "stream": 0,
+      "correlation": 46,
+      "registers per thread": 36,
+      "shared memory": 1024,
+      "blocks per SM": 78.769234,
+      "warps per SM": 630.15387,
+      "grid": [
+        8192,
+        1,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "est. achieved occupancy %": 100
+    }
+  },
+  {
+    "name": "rms_rows_kernel",
+    "cat": "kernel",
+    "ph": "X",
+    "ts": 5022579038832.896,
+    "dur": 103.68,
+    "args": {
+      "queued": 1795879605038569088,
+      "device": 0,
+      "context": 0,
+      "stream": 0,
+      "correlation": 49,
+      "registers per thread": 36,
+      "shared memory": 1024,
+      "blocks per SM": 78.769234,
+      "warps per SM": 630.15387,
+      "grid": [
+        8192,
+        1,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "est. achieved occupancy %": 100
+    }
+  }
+]

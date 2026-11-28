@@ -31,3 +31,5 @@
 | 26B TP4+EP4 | 12.21 | 39.74 | 873,759 |
 
 这些值取自启动日志中报告的 worker 和引擎。各卡的采样峰值另见 `gpu_peaks`。峰值包含权重、缓存池、通信、激活以及运行时预留，不能将与前两列的差额一概计作 workspace。31B TP1 的 0.85 预算启动在缓存初始化时失败；本轮 0.97 + eager 的结果另列在并行报告。[31B TP2](../results/raw/baselines/31b-tp2/metrics.json) · [31B TP4](../results/raw/baselines/31b-tp4/metrics.json) · [26B TP4](../results/raw/baselines/26b-tp4/metrics.json) · [26B EP4](../results/raw/baselines/26b-tp4-ep4/metrics.json)
+
+各 rank 在 profiling 后得到的缓存预算稍有差别。31B TP4 完成捕获后，从 rank 0 到 rank 3，各自记录 **37.29、37.86、37.86、37.79 GiB** 可用预算。引擎按各 rank 可供分块的数量取最小值；同形 rank 最终各分配约 37.294 GiB 缓存池。rank 0 另记 0.12 GiB 激活峰值和 0.07 GiB graph。逐卡记录保留了启动可用显存、权重与非 Torch 内存合计、激活、graph、KV 预算六个字段和原始行号。[31B 两卡](../results/raw/baselines/31b-tp2/worker-memory.json) · [31B 四卡](../results/raw/baselines/31b-tp4/worker-memory.json) · [26B 四卡](../results/raw/baselines/26b-tp4/worker-memory.json) · [26B 四卡专家分片](../results/raw/baselines/26b-tp4-ep4/worker-memory.json)

@@ -1,0 +1,25 @@
+{
+  "endpoint": "http://127.0.0.1:18321",
+  "model": "gemma-4-31B-it",
+  "cases": [
+    [
+      512,
+      32
+    ]
+  ],
+  "concurrency": 1,
+  "seed": 1234,
+  "run_id": "c2343e6907ce471eb7fc5dcc20a673c4",
+  "required_max_model_len": 544,
+  "repetitions": 3,
+  "warmups_per_case": 1,
+  "cache_salt": "unique per request, including warmups",
+  "output_tokens_per_s": "all generated tokens divided by client end-to-end seconds",
+  "decode_tokens_per_s": "1000 / TPOT in milliseconds, using first and last token-bearing chunk",
+  "advertised_models": [
+    {
+      "id": "gemma-4-31B-it",
+      "max_model_len": 4096
+    }
+  ]
+}

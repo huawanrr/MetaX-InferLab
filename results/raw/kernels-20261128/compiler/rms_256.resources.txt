@@ -1,0 +1,4 @@
+ maca info  : Function properties for  rms_rows_kernel 
+  0 bytes stack frame 
+ maca info  : Used  36 MTregisters, 16 STregisters, 0 bytes shared mem  
+ maca info  : staticMaxWarps/PEU : 8

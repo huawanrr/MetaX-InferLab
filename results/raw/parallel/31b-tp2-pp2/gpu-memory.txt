@@ -1,0 +1,55 @@
+mx-smi  version: 2.3.4
+
+=================== MetaX System Management Interface Log ===================
+Timestamp                                         : Sat Nov 28 23:52:25 2026
+
+Attached GPUs                                     : 4
+GPU#0  MXC500  0000:45:00.0
+    Memory
+        vis_vram total                            : 67108864 KB
+        vis_vram used                             : 58120152 KB
+        vis_vram usage                            : 86.6 %
+        vram total                                : 67108864 KB
+        vram used                                 : 58120152 KB
+        vram usage                                : 86.6 %
+        xtt total                                 : 395961921 KB
+        xtt used                                  : 1834256 KB
+        xtt usage                                 : 0.4 %
+
+GPU#1  MXC500  0000:58:00.0
+    Memory
+        vis_vram total                            : 67108864 KB
+        vis_vram used                             : 58120148 KB
+        vis_vram usage                            : 86.6 %
+        vram total                                : 67108864 KB
+        vram used                                 : 58120148 KB
+        vram usage                                : 86.6 %
+        xtt total                                 : 395961921 KB
+        xtt used                                  : 1834256 KB
+        xtt usage                                 : 0.4 %
+
+GPU#2  MXC500  0000:84:00.0
+    Memory
+        vis_vram total                            : 67108864 KB
+        vis_vram used                             : 59189204 KB
+        vis_vram usage                            : 88.1 %
+        vram total                                : 67108864 KB
+        vram used                                 : 59189204 KB
+        vram usage                                : 88.1 %
+        xtt total                                 : 395961921 KB
+        xtt used                                  : 1834256 KB
+        xtt usage                                 : 0.4 %
+
+GPU#3  MXC500  0000:ac:00.0
+    Memory
+        vis_vram total                            : 67108864 KB
+        vis_vram used                             : 59189204 KB
+        vis_vram usage                            : 88.1 %
+        vram total                                : 67108864 KB
+        vram used                                 : 59189204 KB
+        vram usage                                : 88.1 %
+        xtt total                                 : 395961921 KB
+        xtt used                                  : 1834256 KB
+        xtt usage                                 : 0.4 %
+
+End of Log

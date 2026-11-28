@@ -1,0 +1,66 @@
+{
+  "model": "gemma-4-26B-A4B-it",
+  "seed": 1416,
+  "prompt_file_sha256": "cb43a5a5eb395243abc7c3e2db426e79a114a24c54f205e52c7855c07a9015f6",
+  "output_tokens": 24,
+  "cases": {
+    "repeated_prefix": {
+      "successful_requests": 3,
+      "elapsed_s": 1.472881379071623,
+      "output_tokens_per_second": 48.88377368541557,
+      "ttft_p50_ms": 88.4610079228878,
+      "tpot_p50_ms": 17.487375247899603,
+      "by_input_length": {
+        "1536": {
+          "ttft_ms": 88.4610079228878,
+          "tpot_ms": 17.487375247899603
+        }
+      },
+      "prefix_counter_delta": {
+        "hits": 4512.0,
+        "queries": 4608.0
+      },
+      "prefix_hit_ratio": 0.9791666666666666
+    },
+    "unique_prefix": {
+      "successful_requests": 3,
+      "elapsed_s": 2.7796636410057545,
+      "output_tokens_per_second": 25.90241457198344,
+      "ttft_p50_ms": 523.1937528587878,
+      "tpot_p50_ms": 17.42405450457464,
+      "by_input_length": {
+        "1536": {
+          "ttft_ms": 523.1937528587878,
+          "tpot_ms": 17.42405450457464
+        }
+      },
+      "prefix_counter_delta": {
+        "hits": 0.0,
+        "queries": 4608.0
+      },
+      "prefix_hit_ratio": 0.0
+    },
+    "mixed": {
+      "successful_requests": 12,
+      "elapsed_s": 10.009113932959735,
+      "output_tokens_per_second": 28.77377577366004,
+      "ttft_p50_ms": 1067.6840315572917,
+      "tpot_p50_ms": 27.0908126283599,
+      "by_input_length": {
+        "128": {
+          "ttft_ms": 1085.2083491627127,
+          "tpot_ms": 27.036707959664255
+        },
+        "1536": {
+          "ttft_ms": 860.2594095282257,
+          "tpot_ms": 36.40978397680041
+        }
+      },
+      "prefix_counter_delta": {
+        "hits": 0.0,
+        "queries": 9984.0
+      },
+      "prefix_hit_ratio": 0.0
+    }
+  }
+}

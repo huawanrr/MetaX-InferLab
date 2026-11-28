@@ -1,0 +1,598 @@
+{
+  "traceEvents": [
+    {
+      "args": {
+        "block": {
+          "x": 1024,
+          "y": 1,
+          "z": 1
+        },
+        "co_id": 56,
+        "complete_ts": 1795879843306922159,
+        "device_id": 0,
+        "dispatch_id": 0,
+        "grid": {
+          "x": 8192,
+          "y": 1,
+          "z": 1
+        },
+        "hw_queue_id": [
+          0
+        ],
+        "is_dynamic_parallel": false,
+        "is_recompiled": true,
+        "launch_type": 0,
+        "link": true,
+        "max_block_size": 1024,
+        "mem": {
+          "dynamic_shared": 0,
+          "private_per_thread": 0,
+          "private_total": 0,
+          "registers_per_thread": 30,
+          "static_shared": 88
+        },
+        "mtreg_occupancy(%)": 5,
+        "name": "_Z21rms_norm_kernel_alignIN3c108BFloat16ES1_6float4Li8ELi1ES2_Li1024ELb0EEvPT_PKS3_PKT0_fibS4_S4_",
+        "queue_id": 0,
+        "queue_ts": 1795879843280340854,
+        "shared_memeory_occupancy(%)": 0,
+        "submit_ts": 1795879843280363302
+      },
+      "ph": "X",
+      "ts": 1795879843280403200,
+      "dur": 169216,
+      "name": "void rms_norm_kernel_align<c10::BFloat16, c10::BFloat16, float4, 8, 1, float4, 1024, false>(c10::BFloat16*, c10::BFloat16 const*, c10::BFloat16 const*, float, int, bool, c10::BFloat16*, c10::BFloat16*)",
+      "cat": "0"
+    },
+    {
+      "args": {
+        "block": {
+          "x": 1024,
+          "y": 1,
+          "z": 1
+        },
+        "co_id": 63,
+        "complete_ts": 1795879843712813861,
+        "device_id": 0,
+        "dispatch_id": 0,
+        "grid": {
+          "x": 8192,
+          "y": 1,
+          "z": 1
+        },
+        "hw_queue_id": [
+          0
+        ],
+        "is_dynamic_parallel": false,
+        "is_recompiled": true,
+        "launch_type": 0,
+        "link": true,
+        "max_block_size": 1024,
+        "mem": {
+          "dynamic_shared": 0,
+          "private_per_thread": 0,
+          "private_total": 0,
+          "registers_per_thread": 30,
+          "static_shared": 88
+        },
+        "mtreg_occupancy(%)": 5,
+        "name": "_Z21rms_norm_kernel_alignIN3c108BFloat16ES1_6float4Li8ELi1ES2_Li1024ELb0EEvPT_PKS3_PKT0_fibS4_S4_",
+        "queue_id": 0,
+        "queue_ts": 1795879843710997828,
+        "shared_memeory_occupancy(%)": 0,
+        "submit_ts": 1795879843711020564
+      },
+      "ph": "X",
+      "ts": 1795879843711067904,
+      "dur": 168960,
+      "name": "void rms_norm_kernel_align<c10::BFloat16, c10::BFloat16, float4, 8, 1, float4, 1024, false>(c10::BFloat16*, c10::BFloat16 const*, c10::BFloat16 const*, float, int, bool, c10::BFloat16*, c10::BFloat16*)",
+      "cat": "0"
+    },
+    {
+      "args": {
+        "block": {
+          "x": 1024,
+          "y": 1,
+          "z": 1
+        },
+        "co_id": 65,
+        "complete_ts": 1795879843712829361,
+        "device_id": 0,
+        "dispatch_id": 0,
+        "grid": {
+          "x": 8192,
+          "y": 1,
+          "z": 1
+        },
+        "hw_queue_id": [
+          0
+        ],
+        "is_dynamic_parallel": false,
+        "is_recompiled": true,
+        "launch_type": 0,
+        "link": true,
+        "max_block_size": 1024,
+        "mem": {
+          "dynamic_shared": 0,
+          "private_per_thread": 0,
+          "private_total": 0,
+          "registers_per_thread": 30,
+          "static_shared": 88
+        },
+        "mtreg_occupancy(%)": 5,
+        "name": "_Z21rms_norm_kernel_alignIN3c108BFloat16ES1_6float4Li8ELi1ES2_Li1024ELb0EEvPT_PKS3_PKT0_fibS4_S4_",
+        "queue_id": 0,
+        "queue_ts": 1795879843711018253,
+        "shared_memeory_occupancy(%)": 0,
+        "submit_ts": 1795879843711067878
+      },
+      "ph": "X",
+      "ts": 1795879843711239168,
+      "dur": 166144,
+      "name": "void rms_norm_kernel_align<c10::BFloat16, c10::BFloat16, float4, 8, 1, float4, 1024, false>(c10::BFloat16*, c10::BFloat16 const*, c10::BFloat16 const*, float, int, bool, c10::BFloat16*, c10::BFloat16*)",
+      "cat": "0"
+    },
+    {
+      "args": {
+        "block": {
+          "x": 1024,
+          "y": 1,
+          "z": 1
+        },
+        "co_id": 67,
+        "complete_ts": 1795879843712833881,
+        "device_id": 0,
+        "dispatch_id": 0,
+        "grid": {
+          "x": 8192,
+          "y": 1,
+          "z": 1
+        },
+        "hw_queue_id": [
+          0
+        ],
+        "is_dynamic_parallel": false,
+        "is_recompiled": true,
+        "launch_type": 0,
+        "link": true,
+        "max_block_size": 1024,
+        "mem": {
+          "dynamic_shared": 0,
+          "private_per_thread": 0,
+          "private_total": 0,
+          "registers_per_thread": 30,
+          "static_shared": 88
+        },
+        "mtreg_occupancy(%)": 5,
+        "name": "_Z21rms_norm_kernel_alignIN3c108BFloat16ES1_6float4Li8ELi1ES2_Li1024ELb0EEvPT_PKS3_PKT0_fibS4_S4_",
+        "queue_id": 0,
+        "queue_ts": 1795879843711027303,
+        "shared_memeory_occupancy(%)": 0,
+        "submit_ts": 1795879843711082780
+      },
+      "ph": "X",
+      "ts": 1795879843711407872,
+      "dur": 166400,
+      "name": "void rms_norm_kernel_align<c10::BFloat16, c10::BFloat16, float4, 8, 1, float4, 1024, false>(c10::BFloat16*, c10::BFloat16 const*, c10::BFloat16 const*, float, int, bool, c10::BFloat16*, c10::BFloat16*)",
+      "cat": "0"
+    },
+    {
+      "args": {
+        "block": {
+          "x": 1024,
+          "y": 1,
+          "z": 1
+        },
+        "co_id": 69,
+        "complete_ts": 1795879843712838433,
+        "device_id": 0,
+        "dispatch_id": 0,
+        "grid": {
+          "x": 8192,
+          "y": 1,
+          "z": 1
+        },
+        "hw_queue_id": [
+          0
+        ],
+        "is_dynamic_parallel": false,
+        "is_recompiled": true,
+        "launch_type": 0,
+        "link": true,
+        "max_block_size": 1024,
+        "mem": {
+          "dynamic_shared": 0,
+          "private_per_thread": 0,
+          "private_total": 0,
+          "registers_per_thread": 30,
+          "static_shared": 88
+        },
+        "mtreg_occupancy(%)": 5,
+        "name": "_Z21rms_norm_kernel_alignIN3c108BFloat16ES1_6float4Li8ELi1ES2_Li1024ELb0EEvPT_PKS3_PKT0_fibS4_S4_",
+        "queue_id": 0,
+        "queue_ts": 1795879843711034122,
+        "shared_memeory_occupancy(%)": 0,
+        "submit_ts": 1795879843711088738
+      },
+      "ph": "X",
+      "ts": 1795879843711576576,
+      "dur": 166144,
+      "name": "void rms_norm_kernel_align<c10::BFloat16, c10::BFloat16, float4, 8, 1, float4, 1024, false>(c10::BFloat16*, c10::BFloat16 const*, c10::BFloat16 const*, float, int, bool, c10::BFloat16*, c10::BFloat16*)",
+      "cat": "0"
+    },
+    {
+      "args": {
+        "block": {
+          "x": 1024,
+          "y": 1,
+          "z": 1
+        },
+        "co_id": 71,
+        "complete_ts": 1795879843712842756,
+        "device_id": 0,
+        "dispatch_id": 0,
+        "grid": {
+          "x": 8192,
+          "y": 1,
+          "z": 1
+        },
+        "hw_queue_id": [
+          0
+        ],
+        "is_dynamic_parallel": false,
+        "is_recompiled": true,
+        "launch_type": 0,
+        "link": true,
+        "max_block_size": 1024,
+        "mem": {
+          "dynamic_shared": 0,
+          "private_per_thread": 0,
+          "private_total": 0,
+          "registers_per_thread": 30,
+          "static_shared": 88
+        },
+        "mtreg_occupancy(%)": 5,
+        "name": "_Z21rms_norm_kernel_alignIN3c108BFloat16ES1_6float4Li8ELi1ES2_Li1024ELb0EEvPT_PKS3_PKT0_fibS4_S4_",
+        "queue_id": 0,
+        "queue_ts": 1795879843711040189,
+        "shared_memeory_occupancy(%)": 0,
+        "submit_ts": 1795879843711099124
+      },
+      "ph": "X",
+      "ts": 1795879843711745280,
+      "dur": 166144,
+      "name": "void rms_norm_kernel_align<c10::BFloat16, c10::BFloat16, float4, 8, 1, float4, 1024, false>(c10::BFloat16*, c10::BFloat16 const*, c10::BFloat16 const*, float, int, bool, c10::BFloat16*, c10::BFloat16*)",
+      "cat": "0"
+    },
+    {
+      "args": {
+        "block": {
+          "x": 1024,
+          "y": 1,
+          "z": 1
+        },
+        "co_id": 73,
+        "complete_ts": 1795879843712845849,
+        "device_id": 0,
+        "dispatch_id": 0,
+        "grid": {
+          "x": 8192,
+          "y": 1,
+          "z": 1
+        },
+        "hw_queue_id": [
+          0
+        ],
+        "is_dynamic_parallel": false,
+        "is_recompiled": true,
+        "launch_type": 0,
+        "link": true,
+        "max_block_size": 1024,
+        "mem": {
+          "dynamic_shared": 0,
+          "private_per_thread": 0,
+          "private_total": 0,
+          "registers_per_thread": 30,
+          "static_shared": 88
+        },
+        "mtreg_occupancy(%)": 5,
+        "name": "_Z21rms_norm_kernel_alignIN3c108BFloat16ES1_6float4Li8ELi1ES2_Li1024ELb0EEvPT_PKS3_PKT0_fibS4_S4_",
+        "queue_id": 0,
+        "queue_ts": 1795879843711045977,
+        "shared_memeory_occupancy(%)": 0,
+        "submit_ts": 1795879843711108445
+      },
+      "ph": "X",
+      "ts": 1795879843711913984,
+      "dur": 166400,
+      "name": "void rms_norm_kernel_align<c10::BFloat16, c10::BFloat16, float4, 8, 1, float4, 1024, false>(c10::BFloat16*, c10::BFloat16 const*, c10::BFloat16 const*, float, int, bool, c10::BFloat16*, c10::BFloat16*)",
+      "cat": "0"
+    },
+    {
+      "args": {
+        "block": {
+          "x": 1024,
+          "y": 1,
+          "z": 1
+        },
+        "co_id": 75,
+        "complete_ts": 1795879843712849505,
+        "device_id": 0,
+        "dispatch_id": 0,
+        "grid": {
+          "x": 8192,
+          "y": 1,
+          "z": 1
+        },
+        "hw_queue_id": [
+          0
+        ],
+        "is_dynamic_parallel": false,
+        "is_recompiled": true,
+        "launch_type": 0,
+        "link": true,
+        "max_block_size": 1024,
+        "mem": {
+          "dynamic_shared": 0,
+          "private_per_thread": 0,
+          "private_total": 0,
+          "registers_per_thread": 30,
+          "static_shared": 88
+        },
+        "mtreg_occupancy(%)": 5,
+        "name": "_Z21rms_norm_kernel_alignIN3c108BFloat16ES1_6float4Li8ELi1ES2_Li1024ELb0EEvPT_PKS3_PKT0_fibS4_S4_",
+        "queue_id": 0,
+        "queue_ts": 1795879843711053110,
+        "shared_memeory_occupancy(%)": 0,
+        "submit_ts": 1795879843711117087
+      },
+      "ph": "X",
+      "ts": 1795879843712082688,
+      "dur": 166144,
+      "name": "void rms_norm_kernel_align<c10::BFloat16, c10::BFloat16, float4, 8, 1, float4, 1024, false>(c10::BFloat16*, c10::BFloat16 const*, c10::BFloat16 const*, float, int, bool, c10::BFloat16*, c10::BFloat16*)",
+      "cat": "0"
+    },
+    {
+      "args": {
+        "block": {
+          "x": 1024,
+          "y": 1,
+          "z": 1
+        },
+        "co_id": 77,
+        "complete_ts": 1795879843712853093,
+        "device_id": 0,
+        "dispatch_id": 0,
+        "grid": {
+          "x": 8192,
+          "y": 1,
+          "z": 1
+        },
+        "hw_queue_id": [
+          0
+        ],
+        "is_dynamic_parallel": false,
+        "is_recompiled": true,
+        "launch_type": 0,
+        "link": true,
+        "max_block_size": 1024,
+        "mem": {
+          "dynamic_shared": 0,
+          "private_per_thread": 0,
+          "private_total": 0,
+          "registers_per_thread": 30,
+          "static_shared": 88
+        },
+        "mtreg_occupancy(%)": 5,
+        "name": "_Z21rms_norm_kernel_alignIN3c108BFloat16ES1_6float4Li8ELi1ES2_Li1024ELb0EEvPT_PKS3_PKT0_fibS4_S4_",
+        "queue_id": 0,
+        "queue_ts": 1795879843711059739,
+        "shared_memeory_occupancy(%)": 0,
+        "submit_ts": 1795879843711122359
+      },
+      "ph": "X",
+      "ts": 1795879843712251648,
+      "dur": 166400,
+      "name": "void rms_norm_kernel_align<c10::BFloat16, c10::BFloat16, float4, 8, 1, float4, 1024, false>(c10::BFloat16*, c10::BFloat16 const*, c10::BFloat16 const*, float, int, bool, c10::BFloat16*, c10::BFloat16*)",
+      "cat": "0"
+    },
+    {
+      "args": {
+        "block": {
+          "x": 1024,
+          "y": 1,
+          "z": 1
+        },
+        "co_id": 79,
+        "complete_ts": 1795879843712856522,
+        "device_id": 0,
+        "dispatch_id": 0,
+        "grid": {
+          "x": 8192,
+          "y": 1,
+          "z": 1
+        },
+        "hw_queue_id": [
+          0
+        ],
+        "is_dynamic_parallel": false,
+        "is_recompiled": true,
+        "launch_type": 0,
+        "link": true,
+        "max_block_size": 1024,
+        "mem": {
+          "dynamic_shared": 0,
+          "private_per_thread": 0,
+          "private_total": 0,
+          "registers_per_thread": 30,
+          "static_shared": 88
+        },
+        "mtreg_occupancy(%)": 5,
+        "name": "_Z21rms_norm_kernel_alignIN3c108BFloat16ES1_6float4Li8ELi1ES2_Li1024ELb0EEvPT_PKS3_PKT0_fibS4_S4_",
+        "queue_id": 0,
+        "queue_ts": 1795879843711065423,
+        "shared_memeory_occupancy(%)": 0,
+        "submit_ts": 1795879843711128521
+      },
+      "ph": "X",
+      "ts": 1795879843712420352,
+      "dur": 166144,
+      "name": "void rms_norm_kernel_align<c10::BFloat16, c10::BFloat16, float4, 8, 1, float4, 1024, false>(c10::BFloat16*, c10::BFloat16 const*, c10::BFloat16 const*, float, int, bool, c10::BFloat16*, c10::BFloat16*)",
+      "cat": "0"
+    },
+    {
+      "args": {
+        "block": {
+          "x": 1024,
+          "y": 1,
+          "z": 1
+        },
+        "co_id": 81,
+        "complete_ts": 1795879843712859929,
+        "device_id": 0,
+        "dispatch_id": 0,
+        "grid": {
+          "x": 8192,
+          "y": 1,
+          "z": 1
+        },
+        "hw_queue_id": [
+          0
+        ],
+        "is_dynamic_parallel": false,
+        "is_recompiled": true,
+        "launch_type": 0,
+        "link": true,
+        "max_block_size": 1024,
+        "mem": {
+          "dynamic_shared": 0,
+          "private_per_thread": 0,
+          "private_total": 0,
+          "registers_per_thread": 30,
+          "static_shared": 88
+        },
+        "mtreg_occupancy(%)": 5,
+        "name": "_Z21rms_norm_kernel_alignIN3c108BFloat16ES1_6float4Li8ELi1ES2_Li1024ELb0EEvPT_PKS3_PKT0_fibS4_S4_",
+        "queue_id": 0,
+        "queue_ts": 1795879843711071100,
+        "shared_memeory_occupancy(%)": 0,
+        "submit_ts": 1795879843711134165
+      },
+      "ph": "X",
+      "ts": 1795879843712588800,
+      "dur": 166400,
+      "name": "void rms_norm_kernel_align<c10::BFloat16, c10::BFloat16, float4, 8, 1, float4, 1024, false>(c10::BFloat16*, c10::BFloat16 const*, c10::BFloat16 const*, float, int, bool, c10::BFloat16*, c10::BFloat16*)",
+      "cat": "0"
+    },
+    {
+      "args": {
+        "co_id": 86,
+        "link": false,
+        "ret": 0
+      },
+      "ph": "X",
+      "ts": 1795879843712977823,
+      "dur": 823,
+      "name": "mcProfilerStart"
+    },
+    {
+      "args": {
+        "block": {
+          "x": 1024,
+          "y": 1,
+          "z": 1
+        },
+        "co_id": 88,
+        "complete_ts": 1795879843713209752,
+        "device_id": 0,
+        "dispatch_id": 0,
+        "grid": {
+          "x": 8192,
+          "y": 1,
+          "z": 1
+        },
+        "hw_queue_id": [
+          0
+        ],
+        "is_dynamic_parallel": false,
+        "is_recompiled": true,
+        "launch_type": 0,
+        "link": true,
+        "max_block_size": 1024,
+        "mem": {
+          "dynamic_shared": 0,
+          "private_per_thread": 0,
+          "private_total": 0,
+          "registers_per_thread": 30,
+          "static_shared": 88
+        },
+        "mtreg_occupancy(%)": 5,
+        "name": "_Z21rms_norm_kernel_alignIN3c108BFloat16ES1_6float4Li8ELi1ES2_Li1024ELb0EEvPT_PKS3_PKT0_fibS4_S4_",
+        "queue_id": 0,
+        "queue_ts": 1795879843713000746,
+        "shared_memeory_occupancy(%)": 0,
+        "submit_ts": 1795879843713012946
+      },
+      "ph": "X",
+      "ts": 1795879843713030656,
+      "dur": 167168,
+      "name": "void rms_norm_kernel_align<c10::BFloat16, c10::BFloat16, float4, 8, 1, float4, 1024, false>(c10::BFloat16*, c10::BFloat16 const*, c10::BFloat16 const*, float, int, bool, c10::BFloat16*, c10::BFloat16*)",
+      "cat": "0"
+    },
+    {
+      "args": {
+        "co_id": 93,
+        "link": false,
+        "ret": 0
+      },
+      "ph": "X",
+      "ts": 1795879843713236060,
+      "dur": 423,
+      "name": "mcProfilerStop"
+    },
+    {
+      "args": {
+        "block": {
+          "x": 1024,
+          "y": 1,
+          "z": 1
+        },
+        "co_id": 105,
+        "complete_ts": 1795879843713656542,
+        "device_id": 0,
+        "dispatch_id": 0,
+        "grid": {
+          "x": 8192,
+          "y": 1,
+          "z": 1
+        },
+        "hw_queue_id": [
+          0
+        ],
+        "is_dynamic_parallel": false,
+        "is_recompiled": true,
+        "launch_type": 0,
+        "link": true,
+        "max_block_size": 1024,
+        "mem": {
+          "dynamic_shared": 0,
+          "private_per_thread": 0,
+          "private_total": 0,
+          "registers_per_thread": 30,
+          "static_shared": 88
+        },
+        "mtreg_occupancy(%)": 5,
+        "name": "_Z21rms_norm_kernel_alignIN3c108BFloat16ES1_6float4Li8ELi1ES2_Li1024ELb0EEvPT_PKS3_PKT0_fibS4_S4_",
+        "queue_id": 0,
+        "queue_ts": 1795879843713441380,
+        "shared_memeory_occupancy(%)": 0,
+        "submit_ts": 1795879843713460645
+      },
+      "ph": "X",
+      "ts": 1795879843713477632,
+      "dur": 166912,
+      "name": "void rms_norm_kernel_align<c10::BFloat16, c10::BFloat16, float4, 8, 1, float4, 1024, false>(c10::BFloat16*, c10::BFloat16 const*, c10::BFloat16 const*, float, int, bool, c10::BFloat16*, c10::BFloat16*)",
+      "cat": "0"
+    }
+  ]
+}

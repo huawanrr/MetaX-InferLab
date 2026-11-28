@@ -1,0 +1,110 @@
+{
+  "run": "31b-tp1-capacity-U69SmF",
+  "startup": {
+    "engine": {
+      "start_to_ready_s": 142.0,
+      "weight_memory_gib": 57.82,
+      "weight_load_s": 37.103353,
+      "available_kv_gib": 2.79,
+      "kv_tokens": 4279.0
+    }
+  },
+  "gpu_peaks": {},
+  "workloads": [
+    {
+      "input_len": 512,
+      "output_len": 128,
+      "concurrency": 4,
+      "repeats": 3,
+      "measured_requests": 36,
+      "median_of_repeats": {
+        "output_throughput": 30.686719183842467,
+        "p50_ttft_ms": 2299.216654151678,
+        "p95_ttft_ms": 2544.685434969142,
+        "p99_ttft_ms": 2545.0727120880038,
+        "p50_tpot_ms": 112.71542402563661,
+        "p95_tpot_ms": 126.80509295791212,
+        "p99_tpot_ms": 126.81116248979637,
+        "p50_itl_ms": 112.04939614981413,
+        "p95_itl_ms": 116.50774588342756,
+        "p99_itl_ms": 118.41916865669191,
+        "p50_e2el_ms": 16856.259600957856,
+        "p95_e2el_ms": 16861.002783779986,
+        "p99_e2el_ms": 16861.380121023394,
+        "server_prefill_hist_count_including_warmup": 42,
+        "server_prefill_mean_ms_including_warmup": 1442.0219141590808,
+        "server_decode_hist_count_including_warmup": 42,
+        "server_decode_mean_ms_including_warmup": 14614.306047647482,
+        "prefix_cache_hit_pct_including_warmup": 13.392857142857142
+      },
+      "samples": [
+        {
+          "output_throughput": 30.61942619695139,
+          "p50_ttft_ms": 2299.216654151678,
+          "p95_ttft_ms": 2549.686089041643,
+          "p99_ttft_ms": 2549.9930802499875,
+          "p50_tpot_ms": 113.11953166301736,
+          "p95_tpot_ms": 127.18191072124782,
+          "p99_tpot_ms": 127.56752989144893,
+          "p50_itl_ms": 112.19797702506185,
+          "p95_itl_ms": 116.63222298957407,
+          "p99_itl_ms": 118.55770494788885,
+          "p50_e2el_ms": 16856.259600957856,
+          "p95_e2el_ms": 16971.624529687688,
+          "p99_e2el_ms": 16972.422102605924,
+          "repeat": 1,
+          "prefill_hist_count": 14,
+          "prefill_hist_total_s": 23.089362962171435,
+          "decode_hist_count": 14,
+          "decode_hist_total_s": 216.19823646405712,
+          "prefix_cache_hits": 960,
+          "prefix_cache_queries": 7168
+        },
+        {
+          "output_throughput": 30.686719183842467,
+          "p50_ttft_ms": 2294.782829005271,
+          "p95_ttft_ms": 2544.685434969142,
+          "p99_ttft_ms": 2545.0727120880038,
+          "p50_tpot_ms": 112.71542402563661,
+          "p95_tpot_ms": 126.80509295791212,
+          "p99_tpot_ms": 126.81116248979637,
+          "p50_itl_ms": 112.04939614981413,
+          "p95_itl_ms": 116.50282281916589,
+          "p99_itl_ms": 118.2771861506626,
+          "p50_e2el_ms": 16857.781425584108,
+          "p95_e2el_ms": 16861.002783779986,
+          "p99_e2el_ms": 16861.380121023394,
+          "repeat": 2,
+          "prefill_hist_count": 14,
+          "prefill_hist_total_s": 18.20133474515751,
+          "decode_hist_count": 14,
+          "decode_hist_total_s": 198.5392522723414,
+          "prefix_cache_hits": 960,
+          "prefix_cache_queries": 7168
+        },
+        {
+          "output_throughput": 30.688803690776485,
+          "p50_ttft_ms": 2307.207523379475,
+          "p95_ttft_ms": 2543.434034497477,
+          "p99_ttft_ms": 2543.64835311193,
+          "p50_tpot_ms": 112.58798426449827,
+          "p95_tpot_ms": 126.66748535551689,
+          "p99_tpot_ms": 126.69311136392305,
+          "p50_itl_ms": 111.53647978790104,
+          "p95_itl_ms": 116.50774588342756,
+          "p99_itl_ms": 118.41916865669191,
+          "p50_e2el_ms": 16836.514551891014,
+          "p95_e2el_ms": 16837.519357772544,
+          "p99_e2el_ms": 16837.867022091523,
+          "repeat": 3,
+          "prefill_hist_count": 14,
+          "prefill_hist_total_s": 19.27422268735245,
+          "decode_hist_count": 14,
+          "decode_hist_total_s": 199.06336526479572,
+          "prefix_cache_hits": 960,
+          "prefix_cache_queries": 7168
+        }
+      ]
+    }
+  ]
+}

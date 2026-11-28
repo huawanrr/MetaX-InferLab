@@ -1,0 +1,612 @@
+{
+  "workers": [
+    {
+      "coordinates_in_filename": {
+        "rank": 0
+      },
+      "distributed_rank": 0,
+      "sha256": "3b2e8f4e9000e199151ad6e41811b28b04173e98c7fac017374b8f3ae0914d4f",
+      "complete_events_by_category": {
+        "user_annotation": 22,
+        "cpu_op": 5436,
+        "cuda_runtime": 2477,
+        "gpu_memcpy": 39,
+        "kernel": 1036,
+        "gpu_user_annotation": 6,
+        "Trace": 1
+      },
+      "kernel_count": 1036,
+      "summed_device_kernel_us": 37378.8564453125,
+      "merged_device_kernel_active_us": 37378.8564453125,
+      "merged_named_p2p_kernel_us": 46.84765625,
+      "named_p2p_events": [
+        {
+          "category": "cpu_op",
+          "name": "c10d::send",
+          "durations_us": [
+            51.892,
+            10.512,
+            186.896,
+            49.891,
+            10.181,
+            166.533,
+            50.247,
+            10.991,
+            172.679
+          ]
+        },
+        {
+          "category": "gpu_user_annotation",
+          "name": "nccl:send 0->1",
+          "durations_us": [
+            14.85,
+            14.594,
+            17.41
+          ]
+        },
+        {
+          "category": "kernel",
+          "name": "mcclKernel_SendRecv_RING_SIMPLE_Sum_int8_t(mcclDevComm*, unsigned long, mcclWork*)",
+          "durations_us": [
+            17.408,
+            14.592,
+            14.848
+          ]
+        },
+        {
+          "category": "user_annotation",
+          "name": "gloo:send",
+          "durations_us": [
+            22.051,
+            128.073,
+            22.954,
+            111.752,
+            17.646,
+            127.698
+          ]
+        },
+        {
+          "category": "user_annotation",
+          "name": "nccl:send 0->1",
+          "durations_us": [
+            106.767,
+            100.115,
+            104.778
+          ]
+        }
+      ],
+      "largest_kernels_by_total_duration": [
+        {
+          "name": "void b16gemvt_kernel<256, 8, 8, 8, int, float, __maca_bfloat16, __maca_bfloat16>(int, int, float, long long, __maca_bfloat16 const*, long long, int, long long, __maca_bfloat16 const*, long long, long long, float, long long, __maca_bfloat16*, long long, long long, int)",
+          "count": 60,
+          "total_us": 12303.359999999999
+        },
+        {
+          "name": "mcblas__Mck_bf16gemm_tn_128x64x256_2m1n8k_256t_bf16_bf16_fp32_sb_0_0",
+          "count": 15,
+          "total_us": 5388.544
+        },
+        {
+          "name": "void b16gemvt_wave_kernel<256, 8, 4, int, float, __maca_bfloat16, __maca_bfloat16>(int, int, float, long long, __maca_bfloat16 const*, long long, int, long long, __maca_bfloat16 const*, long long, long long, float, long long, __maca_bfloat16*, long long, long long, int)",
+          "count": 34,
+          "total_us": 5111.552
+        },
+        {
+          "name": "mcblas__Mck_bf16gemm_tn_128x64x256_2m1n8k_256t_bf16_bf16_fp32_sb_0_2",
+          "count": 30,
+          "total_us": 3676.416
+        },
+        {
+          "name": "kernel_unified_attention",
+          "count": 45,
+          "total_us": 2467.072
+        },
+        {
+          "name": "void b16gemvt_wave_kernel<64, 8, 2, int, float, __maca_bfloat16, __maca_bfloat16>(int, int, float, long long, __maca_bfloat16 const*, long long, int, long long, __maca_bfloat16 const*, long long, long long, float, long long, __maca_bfloat16*, long long, long long, int)",
+          "count": 26,
+          "total_us": 1701.888
+        },
+        {
+          "name": "mcblas__Mck_bf16gemm_tn_64x32x256_2m1n8k_256t_bf16_bf16_fp32_sb_0_2",
+          "count": 13,
+          "total_us": 1620.224
+        },
+        {
+          "name": "void vllm::act_and_mul_kernel<c10::BFloat16, __maca_bfloat162, &(c10::BFloat16 vllm::gelu_tanh_kernel<c10::BFloat16>(c10::BFloat16 const&, float)), &(__maca_bfloat162 vllm::packed_gelu_tanh_kernel<__maca_bfloat162>(__maca_bfloat162 const&, float)), true, true, false, false>(c10::BFloat16*, c10::BFloat16 const*, int, float, float, float, bool)",
+          "count": 45,
+          "total_us": 852.4799999999999
+        },
+        {
+          "name": "void vllm::rms_norm_cached_kernel<c10::BFloat16, 8, 2, true, false, 512, 2>(c10::BFloat16*, c10::BFloat16 const*, long, long, long, long, long, c10::BFloat16 const*, long, float, int, int)",
+          "count": 180,
+          "total_us": 849.664
+        },
+        {
+          "name": "void vllm::rotary_embedding_kernel<c10::BFloat16, c10::BFloat16, true>(long const*, c10::BFloat16*, c10::BFloat16*, c10::BFloat16 const*, int, long, long, long, int, int, int, long, bool)",
+          "count": 39,
+          "total_us": 477.184
+        }
+      ]
+    },
+    {
+      "coordinates_in_filename": {
+        "rank": 1
+      },
+      "distributed_rank": 1,
+      "sha256": "4f5331e83ae28941bc59424e030a42fc2cc16ae1ee16148dcbe19d53abef6526",
+      "complete_events_by_category": {
+        "cpu_op": 5673,
+        "user_annotation": 31,
+        "cuda_runtime": 2573,
+        "kernel": 1077,
+        "gpu_memcpy": 42,
+        "gpu_user_annotation": 9,
+        "Trace": 1
+      },
+      "kernel_count": 1077,
+      "summed_device_kernel_us": 42568.2451171875,
+      "merged_device_kernel_active_us": 42562.1005859375,
+      "merged_named_p2p_kernel_us": 3827.7109375,
+      "named_p2p_events": [
+        {
+          "category": "cpu_op",
+          "name": "c10d::recv_",
+          "durations_us": [
+            39.265,
+            28.046,
+            234.644,
+            36.192,
+            23.341,
+            492.985,
+            36.159,
+            25.604,
+            524.945
+          ]
+        },
+        {
+          "category": "cpu_op",
+          "name": "c10d::send",
+          "durations_us": [
+            84.203,
+            19.46,
+            258.043,
+            77.679,
+            21.501,
+            270.798,
+            129.598,
+            31.848,
+            471.886
+          ]
+        },
+        {
+          "category": "gpu_user_annotation",
+          "name": "nccl:recv 1<-0",
+          "durations_us": [
+            1177.346,
+            1101.058,
+            1502.466
+          ]
+        },
+        {
+          "category": "gpu_user_annotation",
+          "name": "nccl:send 1->2",
+          "durations_us": [
+            14.594,
+            14.594,
+            17.666
+          ]
+        },
+        {
+          "category": "kernel",
+          "name": "mcclKernel_SendRecv_RING_SIMPLE_Sum_int8_t(mcclDevComm*, unsigned long, mcclWork*)",
+          "durations_us": [
+            1502.464,
+            17.664,
+            1101.056,
+            14.592,
+            1177.344,
+            14.592
+          ]
+        },
+        {
+          "category": "user_annotation",
+          "name": "gloo:recv",
+          "durations_us": [
+            24874.384,
+            64.608,
+            19388.291,
+            84.898,
+            19448.078,
+            63.408
+          ]
+        },
+        {
+          "category": "user_annotation",
+          "name": "gloo:send",
+          "durations_us": [
+            29.893,
+            188.528,
+            33.202,
+            276.81,
+            46.285,
+            137.526
+          ]
+        },
+        {
+          "category": "user_annotation",
+          "name": "nccl:recv 1<-0",
+          "durations_us": [
+            116.068,
+            363.093,
+            382.795
+          ]
+        },
+        {
+          "category": "user_annotation",
+          "name": "nccl:send 1->2",
+          "durations_us": [
+            147.527,
+            162.805,
+            255.874
+          ]
+        }
+      ],
+      "largest_kernels_by_total_duration": [
+        {
+          "name": "void b16gemvt_kernel<256, 8, 8, 8, int, float, __maca_bfloat16, __maca_bfloat16>(int, int, float, long long, __maca_bfloat16 const*, long long, int, long long, __maca_bfloat16 const*, long long, long long, float, long long, __maca_bfloat16*, long long, long long, int)",
+          "count": 60,
+          "total_us": 12376.576
+        },
+        {
+          "name": "mcblas__Mck_bf16gemm_tn_128x64x256_2m1n8k_256t_bf16_bf16_fp32_sb_0_0",
+          "count": 15,
+          "total_us": 5390.08
+        },
+        {
+          "name": "void b16gemvt_wave_kernel<256, 8, 4, int, float, __maca_bfloat16, __maca_bfloat16>(int, int, float, long long, __maca_bfloat16 const*, long long, int, long long, __maca_bfloat16 const*, long long, long long, float, long long, __maca_bfloat16*, long long, long long, int)",
+          "count": 36,
+          "total_us": 5345.28
+        },
+        {
+          "name": "mcclKernel_SendRecv_RING_SIMPLE_Sum_int8_t(mcclDevComm*, unsigned long, mcclWork*)",
+          "count": 6,
+          "total_us": 3827.712
+        },
+        {
+          "name": "mcblas__Mck_bf16gemm_tn_128x64x256_2m1n8k_256t_bf16_bf16_fp32_sb_0_2",
+          "count": 30,
+          "total_us": 3771.1360000000004
+        },
+        {
+          "name": "kernel_unified_attention",
+          "count": 45,
+          "total_us": 2451.456
+        },
+        {
+          "name": "void b16gemvt_wave_kernel<64, 8, 2, int, float, __maca_bfloat16, __maca_bfloat16>(int, int, float, long long, __maca_bfloat16 const*, long long, int, long long, __maca_bfloat16 const*, long long, long long, float, long long, __maca_bfloat16*, long long, long long, int)",
+          "count": 24,
+          "total_us": 1563.392
+        },
+        {
+          "name": "mcblas__Mck_bf16gemm_tn_64x32x256_2m1n8k_256t_bf16_bf16_fp32_sb_0_2",
+          "count": 12,
+          "total_us": 1504.2559999999999
+        },
+        {
+          "name": "void vllm::rms_norm_cached_kernel<c10::BFloat16, 8, 2, true, false, 512, 2>(c10::BFloat16*, c10::BFloat16 const*, long, long, long, long, long, c10::BFloat16 const*, long, float, int, int)",
+          "count": 180,
+          "total_us": 891.904
+        },
+        {
+          "name": "void vllm::act_and_mul_kernel<c10::BFloat16, __maca_bfloat162, &(c10::BFloat16 vllm::gelu_tanh_kernel<c10::BFloat16>(c10::BFloat16 const&, float)), &(__maca_bfloat162 vllm::packed_gelu_tanh_kernel<__maca_bfloat162>(__maca_bfloat162 const&, float)), true, true, false, false>(c10::BFloat16*, c10::BFloat16 const*, int, float, float, float, bool)",
+          "count": 45,
+          "total_us": 870.144
+        }
+      ]
+    },
+    {
+      "coordinates_in_filename": {
+        "rank": 2
+      },
+      "distributed_rank": 2,
+      "sha256": "6592eb74ea63084267cbc0acab185bc5c9e107e0929a5a3c245a66d4b218c649",
+      "complete_events_by_category": {
+        "cpu_op": 5472,
+        "user_annotation": 31,
+        "cuda_runtime": 2525,
+        "kernel": 1030,
+        "gpu_memcpy": 42,
+        "gpu_user_annotation": 9,
+        "Trace": 1
+      },
+      "kernel_count": 1030,
+      "summed_device_kernel_us": 39382.318359375,
+      "merged_device_kernel_active_us": 39382.318359375,
+      "merged_named_p2p_kernel_us": 1870.3359375,
+      "named_p2p_events": [
+        {
+          "category": "cpu_op",
+          "name": "c10d::recv_",
+          "durations_us": [
+            45.143,
+            43.781,
+            415.713,
+            71.67,
+            42.661,
+            1475.638,
+            43.327,
+            45.544,
+            680.974
+          ]
+        },
+        {
+          "category": "cpu_op",
+          "name": "c10d::send",
+          "durations_us": [
+            89.39,
+            22.709,
+            310.188,
+            91.609,
+            21.7,
+            367.898,
+            95.502,
+            20.994,
+            316.753
+          ]
+        },
+        {
+          "category": "gpu_user_annotation",
+          "name": "nccl:recv 2<-1",
+          "durations_us": [
+            870.146,
+            14.082,
+            940.29
+          ]
+        },
+        {
+          "category": "gpu_user_annotation",
+          "name": "nccl:send 2->3",
+          "durations_us": [
+            14.338,
+            14.594,
+            16.898
+          ]
+        },
+        {
+          "category": "kernel",
+          "name": "mcclKernel_SendRecv_RING_SIMPLE_Sum_int8_t(mcclDevComm*, unsigned long, mcclWork*)",
+          "durations_us": [
+            940.288,
+            16.896,
+            14.08,
+            14.592,
+            870.144,
+            14.336
+          ]
+        },
+        {
+          "category": "user_annotation",
+          "name": "gloo:recv",
+          "durations_us": [
+            73181.998,
+            76.446,
+            61317.777,
+            105.748,
+            71084.862,
+            81.138
+          ]
+        },
+        {
+          "category": "user_annotation",
+          "name": "gloo:send",
+          "durations_us": [
+            33.356,
+            184.826,
+            32.848,
+            197.706,
+            39.859,
+            174.661
+          ]
+        },
+        {
+          "category": "user_annotation",
+          "name": "nccl:recv 2<-1",
+          "durations_us": [
+            212.896,
+            1196.94,
+            503.083
+          ]
+        },
+        {
+          "category": "user_annotation",
+          "name": "nccl:send 2->3",
+          "durations_us": [
+            177.915,
+            226.511,
+            190.709
+          ]
+        }
+      ],
+      "largest_kernels_by_total_duration": [
+        {
+          "name": "void b16gemvt_kernel<256, 8, 8, 8, int, float, __maca_bfloat16, __maca_bfloat16>(int, int, float, long long, __maca_bfloat16 const*, long long, int, long long, __maca_bfloat16 const*, long long, long long, float, long long, __maca_bfloat16*, long long, long long, int)",
+          "count": 60,
+          "total_us": 12287.744
+        },
+        {
+          "name": "mcblas__Mck_bf16gemm_tn_128x64x256_2m1n8k_256t_bf16_bf16_fp32_sb_0_0",
+          "count": 15,
+          "total_us": 5390.848
+        },
+        {
+          "name": "void b16gemvt_wave_kernel<256, 8, 4, int, float, __maca_bfloat16, __maca_bfloat16>(int, int, float, long long, __maca_bfloat16 const*, long long, int, long long, __maca_bfloat16 const*, long long, long long, float, long long, __maca_bfloat16*, long long, long long, int)",
+          "count": 34,
+          "total_us": 5101.056
+        },
+        {
+          "name": "mcblas__Mck_bf16gemm_tn_128x64x256_2m1n8k_256t_bf16_bf16_fp32_sb_0_2",
+          "count": 30,
+          "total_us": 3710.4640000000004
+        },
+        {
+          "name": "kernel_unified_attention",
+          "count": 45,
+          "total_us": 2468.608
+        },
+        {
+          "name": "mcclKernel_SendRecv_RING_SIMPLE_Sum_int8_t(mcclDevComm*, unsigned long, mcclWork*)",
+          "count": 6,
+          "total_us": 1870.336
+        },
+        {
+          "name": "void b16gemvt_wave_kernel<64, 8, 2, int, float, __maca_bfloat16, __maca_bfloat16>(int, int, float, long long, __maca_bfloat16 const*, long long, int, long long, __maca_bfloat16 const*, long long, long long, float, long long, __maca_bfloat16*, long long, long long, int)",
+          "count": 26,
+          "total_us": 1690.368
+        },
+        {
+          "name": "mcblas__Mck_bf16gemm_tn_64x32x256_2m1n8k_256t_bf16_bf16_fp32_sb_0_2",
+          "count": 13,
+          "total_us": 1626.368
+        },
+        {
+          "name": "void vllm::rms_norm_cached_kernel<c10::BFloat16, 8, 2, true, false, 512, 2>(c10::BFloat16*, c10::BFloat16 const*, long, long, long, long, long, c10::BFloat16 const*, long, float, int, int)",
+          "count": 180,
+          "total_us": 907.776
+        },
+        {
+          "name": "void vllm::act_and_mul_kernel<c10::BFloat16, __maca_bfloat162, &(c10::BFloat16 vllm::gelu_tanh_kernel<c10::BFloat16>(c10::BFloat16 const&, float)), &(__maca_bfloat162 vllm::packed_gelu_tanh_kernel<__maca_bfloat162>(__maca_bfloat162 const&, float)), true, true, false, false>(c10::BFloat16*, c10::BFloat16 const*, int, float, float, float, bool)",
+          "count": 45,
+          "total_us": 851.4559999999999
+        }
+      ]
+    },
+    {
+      "coordinates_in_filename": {
+        "rank": 3
+      },
+      "distributed_rank": 3,
+      "sha256": "18b01f05aeef161a3f53b9f06c66db0440d8b4389c4d3a20e4f7ac3d8aa016b7",
+      "complete_events_by_category": {
+        "cpu_op": 5790,
+        "user_annotation": 22,
+        "cuda_runtime": 2565,
+        "kernel": 1110,
+        "gpu_memcpy": 45,
+        "gpu_user_annotation": 6,
+        "Trace": 1
+      },
+      "kernel_count": 1110,
+      "summed_device_kernel_us": 44377.3671875,
+      "merged_device_kernel_active_us": 44377.3671875,
+      "merged_named_p2p_kernel_us": 1054.9755859375,
+      "named_p2p_events": [
+        {
+          "category": "cpu_op",
+          "name": "c10d::recv_",
+          "durations_us": [
+            49.387,
+            44.846,
+            410.073,
+            60.827,
+            53.989,
+            411.855,
+            64.685,
+            45.952,
+            428.94
+          ]
+        },
+        {
+          "category": "gpu_user_annotation",
+          "name": "nccl:recv 3<-2",
+          "durations_us": [
+            274.178,
+            362.498,
+            418.306
+          ]
+        },
+        {
+          "category": "kernel",
+          "name": "mcclKernel_SendRecv_RING_SIMPLE_Sum_int8_t(mcclDevComm*, unsigned long, mcclWork*)",
+          "durations_us": [
+            418.304,
+            362.496,
+            274.176
+          ]
+        },
+        {
+          "category": "user_annotation",
+          "name": "gloo:recv",
+          "durations_us": [
+            135991.177,
+            82.914,
+            117735.674,
+            77.269,
+            127303.168,
+            81.931
+          ]
+        },
+        {
+          "category": "user_annotation",
+          "name": "nccl:recv 3<-2",
+          "durations_us": [
+            214.534,
+            230.895,
+            241.728
+          ]
+        }
+      ],
+      "largest_kernels_by_total_duration": [
+        {
+          "name": "void b16gemvt_kernel<256, 8, 8, 8, int, float, __maca_bfloat16, __maca_bfloat16>(int, int, float, long long, __maca_bfloat16 const*, long long, int, long long, __maca_bfloat16 const*, long long, long long, float, long long, __maca_bfloat16*, long long, long long, int)",
+          "count": 63,
+          "total_us": 17496.832
+        },
+        {
+          "name": "mcblas__Mck_bf16gemm_tn_128x64x256_2m1n8k_256t_bf16_bf16_fp32_sb_0_0",
+          "count": 15,
+          "total_us": 5380.096
+        },
+        {
+          "name": "void b16gemvt_wave_kernel<256, 8, 4, int, float, __maca_bfloat16, __maca_bfloat16>(int, int, float, long long, __maca_bfloat16 const*, long long, int, long long, __maca_bfloat16 const*, long long, long long, float, long long, __maca_bfloat16*, long long, long long, int)",
+          "count": 36,
+          "total_us": 5330.432
+        },
+        {
+          "name": "mcblas__Mck_bf16gemm_tn_128x64x256_2m1n8k_256t_bf16_bf16_fp32_sb_0_2",
+          "count": 30,
+          "total_us": 3769.856
+        },
+        {
+          "name": "kernel_unified_attention",
+          "count": 45,
+          "total_us": 2452.736
+        },
+        {
+          "name": "void b16gemvt_wave_kernel<64, 8, 2, int, float, __maca_bfloat16, __maca_bfloat16>(int, int, float, long long, __maca_bfloat16 const*, long long, int, long long, __maca_bfloat16 const*, long long, long long, float, long long, __maca_bfloat16*, long long, long long, int)",
+          "count": 24,
+          "total_us": 1571.328
+        },
+        {
+          "name": "mcblas__Mck_bf16gemm_tn_64x32x256_2m1n8k_256t_bf16_bf16_fp32_sb_0_2",
+          "count": 12,
+          "total_us": 1503.488
+        },
+        {
+          "name": "mcclKernel_SendRecv_RING_SIMPLE_Sum_int8_t(mcclDevComm*, unsigned long, mcclWork*)",
+          "count": 3,
+          "total_us": 1054.9759999999999
+        },
+        {
+          "name": "void vllm::rms_norm_cached_kernel<c10::BFloat16, 8, 2, true, false, 512, 2>(c10::BFloat16*, c10::BFloat16 const*, long, long, long, long, long, c10::BFloat16 const*, long, float, int, int)",
+          "count": 183,
+          "total_us": 919.296
+        },
+        {
+          "name": "void vllm::act_and_mul_kernel<c10::BFloat16, __maca_bfloat162, &(c10::BFloat16 vllm::gelu_tanh_kernel<c10::BFloat16>(c10::BFloat16 const&, float)), &(__maca_bfloat162 vllm::packed_gelu_tanh_kernel<__maca_bfloat162>(__maca_bfloat162 const&, float)), true, true, false, false>(c10::BFloat16*, c10::BFloat16 const*, int, float, float, float, bool)",
+          "count": 45,
+          "total_us": 854.016
+        }
+      ]
+    }
+  ]
+}

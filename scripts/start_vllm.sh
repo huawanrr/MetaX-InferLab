@@ -10,6 +10,8 @@ tp=$6
 shift 6
 
 mkdir -p "$run"
+mkdir "$run/.launch-lock" || { echo "This run already has a launcher: $run" >&2; exit 1; }
+trap 'rmdir "$run/.launch-lock"' EXIT
 [[ ! -e "$run/start.txt" ]] || { echo "Experiment already exists: $run" >&2; exit 1; }
 python3 - "$port" <<'PY'
 import socket
@@ -48,7 +50,7 @@ fi
   if [[ -n $python_paths ]]; then
     printf 'export PYTHONPATH=%q${PYTHONPATH:+:$PYTHONPATH}\n' "$python_paths"
   fi
-  for name in VLLM_HOST_IP VLLM_MOONCAKE_BOOTSTRAP_PORT; do
+  for name in VLLM_HOST_IP VLLM_MOONCAKE_BOOTSTRAP_PORT VLLM_NIXL_SIDE_CHANNEL_HOST VLLM_NIXL_SIDE_CHANNEL_PORT; do
     if [[ -v $name ]]; then
       printf 'export %s=%q\n' "$name" "${!name}"
     fi
@@ -62,6 +64,6 @@ fi
   printf '\n'
 } >"$run/command.sh"
 date -Is >"$run/start.txt"
-setsid bash "$run/command.sh" >"$run/stdout.log" 2>"$run/stderr.log" </dev/null &
-printf '%s\n' "$!" >"$run/server.pid"
-printf '%s server=%s port=%s\n' "$run" "$(cat "$run/server.pid")" "$port"
+here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+pid=$(python3 "$here/vllm_process.py" launch "$run")
+printf '%s server=%s port=%s\n' "$run" "$pid" "$port"

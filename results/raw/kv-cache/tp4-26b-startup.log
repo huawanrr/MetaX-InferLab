@@ -1,0 +1,18 @@
+(APIServer pid=817) INFO 11-28 13:58:51 [model.py:672] Resolved architecture: Gemma4ForConditionalGeneration
+(Worker_TP2 pid=1737) INFO 11-28 13:59:55 [platform.py:476] Using AttentionBackendEnum.TRITON_ATTN backend.
+(Worker_TP1 pid=1736) INFO 11-28 13:59:55 [platform.py:476] Using AttentionBackendEnum.TRITON_ATTN backend.
+(Worker_TP3 pid=1741) INFO 11-28 13:59:55 [platform.py:476] Using AttentionBackendEnum.TRITON_ATTN backend.
+(Worker_TP2 pid=1737) INFO 11-28 13:59:55 [platform.py:476] Using AttentionBackendEnum.TRITON_ATTN backend.
+(Worker_TP1 pid=1736) INFO 11-28 13:59:55 [platform.py:476] Using AttentionBackendEnum.TRITON_ATTN backend.
+(Worker_TP0 pid=1735) INFO 11-28 13:59:55 [platform.py:476] Using AttentionBackendEnum.TRITON_ATTN backend.
+(Worker_TP3 pid=1741) INFO 11-28 13:59:55 [platform.py:476] Using AttentionBackendEnum.TRITON_ATTN backend.
+(Worker_TP0 pid=1735) INFO 11-28 13:59:55 [platform.py:476] Using AttentionBackendEnum.TRITON_ATTN backend.
+(Worker_TP0 pid=1735) INFO 11-28 14:00:09 [unquantized.py:181] Using TritonExperts MoE backend
+(Worker_TP0 pid=1735) INFO 11-28 14:00:10 [gpu_model_runner.py:5515] Model loading took 12.21 GiB memory and 13.933370 seconds
+(Worker_TP0 pid=1735) INFO 11-28 14:01:20 [gpu_worker.py:578] Available KV cache memory: 39.75 GiB
+(EngineCore pid=1333) INFO 11-28 14:01:20 [kv_cache_utils.py:1869] GPU KV cache size: 873,893 tokens, Maximum concurrency for 4,096 tokens per request: 213.35x
+(Worker_TP3 pid=1741) INFO 11-28 14:01:30 [gpu_worker.py:804] Free memory on device (60.72/63.59 GiB) on startup. Desired GPU memory utilization is (0.85, 54.05 GiB). Actual usage is 13.68 GiB for consumed memory (weights + non-torch), 0.13 GiB for peak activation, and 0.07 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=42980167680` (40.03 GiB) to fit into requested memory, or `--kv-cache-memory=50133233664` (46.69 GiB) to fully utilize gpu memory. Current kv cache memory in use is 40.25 GiB.
+(Worker_TP2 pid=1737) INFO 11-28 14:01:30 [gpu_worker.py:804] Free memory on device (59.47/63.59 GiB) on startup. Desired GPU memory utilization is (0.85, 54.05 GiB). Actual usage is 13.61 GiB for consumed memory (weights + non-torch), 0.13 GiB for peak activation, and 0.08 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=43047059456` (40.09 GiB) to fit into requested memory, or `--kv-cache-memory=48857948160` (45.5 GiB) to fully utilize gpu memory. Current kv cache memory in use is 40.31 GiB.
+(Worker_TP0 pid=1735) INFO 11-28 14:01:30 [gpu_model_runner.py:7048] Graph capturing finished in 9 secs, took 0.07 GiB
+(Worker_TP0 pid=1735) INFO 11-28 14:01:30 [gpu_worker.py:804] Free memory on device (60.72/63.59 GiB) on startup. Desired GPU memory utilization is (0.85, 54.05 GiB). Actual usage is 14.18 GiB for consumed memory (weights + non-torch), 0.13 GiB for peak activation, and 0.07 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=42443833344` (39.53 GiB) to fit into requested memory, or `--kv-cache-memory=49596796928` (46.19 GiB) to fully utilize gpu memory. Current kv cache memory in use is 39.75 GiB.
+(Worker_TP1 pid=1736) INFO 11-28 14:01:30 [gpu_worker.py:804] Free memory on device (59.47/63.59 GiB) on startup. Desired GPU memory utilization is (0.85, 54.05 GiB). Actual usage is 13.61 GiB for consumed memory (weights + non-torch), 0.13 GiB for peak activation, and 0.08 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=43047059456` (40.09 GiB) to fit into requested memory, or `--kv-cache-memory=48857948160` (45.5 GiB) to fully utilize gpu memory. Current kv cache memory in use is 40.31 GiB.

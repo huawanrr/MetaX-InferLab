@@ -1,0 +1,2284 @@
+{
+  "runtime_init": 0,
+  "device_get": 0,
+  "version": {
+    "api": {
+      "code": 0,
+      "name": "MCPTI_SUCCESS"
+    },
+    "value": 18
+  },
+  "profiler_initialize": {
+    "code": 0,
+    "name": "MCPTI_SUCCESS"
+  },
+  "domains": {
+    "count_api": {
+      "code": 0,
+      "name": "MCPTI_SUCCESS"
+    },
+    "count": 5,
+    "enumerate_api": {
+      "code": 0,
+      "name": "MCPTI_SUCCESS"
+    },
+    "0": {
+      "count_api": {
+        "code": 0,
+        "name": "MCPTI_SUCCESS"
+      },
+      "count": 6,
+      "enumerate_api": {
+        "code": 0,
+        "name": "MCPTI_SUCCESS"
+      },
+      "events": [
+        {
+          "id": 103,
+          "name": "ce_riscv_prog_perf3_p0",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 104,
+          "name": "ce_riscv_prog_perf3_p1",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 105,
+          "name": "ce_riscv_prog_perf3_p2",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 106,
+          "name": "ce_riscv_prog_perf3_p3",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 72,
+          "name": "sm_cta_launched",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 98,
+          "name": "test_event_ce_send_rm_workgroups",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        }
+      ]
+    },
+    "1": {
+      "count_api": {
+        "code": 0,
+        "name": "MCPTI_SUCCESS"
+      },
+      "count": 14,
+      "enumerate_api": {
+        "code": 0,
+        "name": "MCPTI_SUCCESS"
+      },
+      "events": [
+        {
+          "id": 0,
+          "name": "active_cycles",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 1,
+          "name": "active_cycles_pm",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 2,
+          "name": "active_cycles_sys",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 6,
+          "name": "elapsed_cycles_pm",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 7,
+          "name": "elapsed_cycles_sm",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 8,
+          "name": "elapsed_cycles_sys",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 89,
+          "name": "tensor_pipe_active_cycles_s0",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 90,
+          "name": "tensor_pipe_active_cycles_s1",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 91,
+          "name": "tensor_pipe_active_cycles_s2",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 92,
+          "name": "tensor_pipe_active_cycles_s3",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 99,
+          "name": "test_rm_dispatch_workgroups_p0",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 100,
+          "name": "test_rm_dispatch_workgroups_p1",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 101,
+          "name": "test_rm_dispatch_workgroups_p2",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 102,
+          "name": "test_rm_dispatch_workgroups_p3",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        }
+      ]
+    },
+    "2": {
+      "count_api": {
+        "code": 0,
+        "name": "MCPTI_SUCCESS"
+      },
+      "count": 44,
+      "enumerate_api": {
+        "code": 0,
+        "name": "MCPTI_SUCCESS"
+      },
+      "events": [
+        {
+          "id": 3,
+          "name": "active_warps",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 4,
+          "name": "active_warps_pm",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 5,
+          "name": "atom_count",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 96,
+          "name": "ex_inst_executed",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 75,
+          "name": "generic_load",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 76,
+          "name": "generic_store",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 79,
+          "name": "global_atom",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 13,
+          "name": "global_atom_cas",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 77,
+          "name": "global_load",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 80,
+          "name": "global_reduction",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 78,
+          "name": "global_store",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 14,
+          "name": "gred_count",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 15,
+          "name": "inst_executed",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 32,
+          "name": "inst_executed_control",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 16,
+          "name": "inst_executed_fma_pipe_s0",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 17,
+          "name": "inst_executed_fma_pipe_s1",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 18,
+          "name": "inst_executed_fma_pipe_s2",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 19,
+          "name": "inst_executed_fma_pipe_s3",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 20,
+          "name": "inst_executed_fp16_pipe_s0",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 21,
+          "name": "inst_executed_fp16_pipe_s1",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 22,
+          "name": "inst_executed_fp16_pipe_s2",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 23,
+          "name": "inst_executed_fp16_pipe_s3",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 28,
+          "name": "inst_executed_fp32_pipe_s0",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 29,
+          "name": "inst_executed_fp32_pipe_s1",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 30,
+          "name": "inst_executed_fp32_pipe_s2",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 31,
+          "name": "inst_executed_fp32_pipe_s3",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 24,
+          "name": "inst_executed_fp64_pipe_s0",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 25,
+          "name": "inst_executed_fp64_pipe_s1",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 26,
+          "name": "inst_executed_fp64_pipe_s2",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 27,
+          "name": "inst_executed_fp64_pipe_s3",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 71,
+          "name": "inst_issued0",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 39,
+          "name": "inst_issued1",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 81,
+          "name": "local_load",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 82,
+          "name": "local_store",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 60,
+          "name": "not_predicated_off_thread_inst_executed",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 83,
+          "name": "shared_atom",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 84,
+          "name": "shared_atom_cas",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 85,
+          "name": "shared_ld_bank_conflict",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 87,
+          "name": "shared_ld_transactions",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 73,
+          "name": "shared_load",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 86,
+          "name": "shared_st_bank_conflict",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 88,
+          "name": "shared_st_transactions",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 74,
+          "name": "shared_store",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 93,
+          "name": "thread_inst_executed",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        }
+      ]
+    },
+    "6": {
+      "count_api": {
+        "code": 0,
+        "name": "MCPTI_SUCCESS"
+      },
+      "count": 41,
+      "enumerate_api": {
+        "code": 0,
+        "name": "MCPTI_SUCCESS"
+      },
+      "events": [
+        {
+          "id": 9,
+          "name": "fb_subp0_read_sectors",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 11,
+          "name": "fb_subp0_write_sectors",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 10,
+          "name": "fb_subp1_read_sectors",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 12,
+          "name": "fb_subp1_write_sectors",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 36,
+          "name": "inst_executed_surface_atom",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 33,
+          "name": "inst_executed_surface_ld",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 35,
+          "name": "inst_executed_surface_red",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 34,
+          "name": "inst_executed_surface_st",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 37,
+          "name": "inst_executed_texture_ld",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 38,
+          "name": "inst_executed_texture_st",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 40,
+          "name": "l2_subp0_read_sector_misses",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 42,
+          "name": "l2_subp0_read_sysmem_sector_queries",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 44,
+          "name": "l2_subp0_read_tex_hit_sectors",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 46,
+          "name": "l2_subp0_read_tex_sector_queries",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 48,
+          "name": "l2_subp0_total_read_sector_queries",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 50,
+          "name": "l2_subp0_total_write_sector_queries",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 52,
+          "name": "l2_subp0_write_sector_misses",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 54,
+          "name": "l2_subp0_write_sysmem_sector_queries",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 56,
+          "name": "l2_subp0_write_tex_hit_sectors",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 58,
+          "name": "l2_subp0_write_tex_sector_queries",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 41,
+          "name": "l2_subp1_read_sector_misses",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 43,
+          "name": "l2_subp1_read_sysmem_sector_queries",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 45,
+          "name": "l2_subp1_read_tex_hit_sectors",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 47,
+          "name": "l2_subp1_read_tex_sector_queries",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 49,
+          "name": "l2_subp1_total_read_sector_queries",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 53,
+          "name": "l2_subp1_write_sector_misses",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 55,
+          "name": "l2_subp1_write_sysmem_sector_queries",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 57,
+          "name": "l2_subp1_write_tex_hit_sectors",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 59,
+          "name": "l2_subp1_write_tex_sector_queries",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 61,
+          "name": "pcie_rx_active_pulse",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 62,
+          "name": "pcie_tx_active_pulse",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 63,
+          "name": "prof_trigger_00",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 64,
+          "name": "prof_trigger_01",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 65,
+          "name": "prof_trigger_02",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 66,
+          "name": "prof_trigger_03",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 67,
+          "name": "prof_trigger_04",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 68,
+          "name": "prof_trigger_05",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 69,
+          "name": "prof_trigger_06",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 70,
+          "name": "prof_trigger_07",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 95,
+          "name": "tex_cache_hit",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        },
+        {
+          "id": 94,
+          "name": "tex_cache_trans",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        }
+      ]
+    },
+    "7": {
+      "count_api": {
+        "code": 0,
+        "name": "MCPTI_SUCCESS"
+      },
+      "count": 1,
+      "enumerate_api": {
+        "code": 0,
+        "name": "MCPTI_SUCCESS"
+      },
+      "events": [
+        {
+          "id": 51,
+          "name": "l2_subp1_total_write_sector_queries",
+          "status": {
+            "code": 0,
+            "name": "MCPTI_SUCCESS"
+          }
+        }
+      ]
+    }
+  },
+  "metrics": {
+    "count_api": {
+      "code": 0,
+      "name": "MCPTI_SUCCESS"
+    },
+    "count": 166,
+    "enumerate_api": {
+      "code": 0,
+      "name": "MCPTI_SUCCESS"
+    },
+    "metrics": [
+      {
+        "id": 0,
+        "name": "achieved_occupancy",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 1,
+        "name": "atomic_transactions",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 2,
+        "name": "atomic_transactions_per_request",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 3,
+        "name": "branch_efficiency",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 164,
+        "name": "ce_4pipe_test",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 163,
+        "name": "ce_test",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 4,
+        "name": "cf_executed",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 5,
+        "name": "cf_fu_utilization",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 6,
+        "name": "cf_issued",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 7,
+        "name": "double_precision_fu_utilization",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 8,
+        "name": "dram_read_bytes",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 9,
+        "name": "dram_read_throughput",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 10,
+        "name": "dram_read_transactions",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 11,
+        "name": "dram_utilization",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 12,
+        "name": "dram_write_bytes",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 13,
+        "name": "dram_write_throughput",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 14,
+        "name": "dram_write_transactions",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 15,
+        "name": "ecc_throughput",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 16,
+        "name": "ecc_transactions",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 17,
+        "name": "eligible_warps_per_cycle",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 18,
+        "name": "flop_count_dp",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 19,
+        "name": "flop_count_dp_add",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 20,
+        "name": "flop_count_dp_fma",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 21,
+        "name": "flop_count_dp_mul",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 22,
+        "name": "flop_count_hp",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 23,
+        "name": "flop_count_hp_add",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 24,
+        "name": "flop_count_hp_fma",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 25,
+        "name": "flop_count_hp_mul",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 26,
+        "name": "flop_count_sp",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 27,
+        "name": "flop_count_sp_add",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 28,
+        "name": "flop_count_sp_fma",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 29,
+        "name": "flop_count_sp_mul",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 30,
+        "name": "flop_count_sp_special",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 31,
+        "name": "flop_dp_efficiency",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 32,
+        "name": "flop_hp_efficiency",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 33,
+        "name": "flop_sp_efficiency",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 34,
+        "name": "gld_efficiency",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 35,
+        "name": "gld_requested_throughput",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 36,
+        "name": "gld_throughput",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 37,
+        "name": "gld_transactions",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 38,
+        "name": "gld_transactions_per_request",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 39,
+        "name": "global_atomic_requests",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 40,
+        "name": "global_hit_rate",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 41,
+        "name": "global_load_requests",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 42,
+        "name": "global_reduction_requests",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 43,
+        "name": "global_store_requests",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 44,
+        "name": "gst_efficiency",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 45,
+        "name": "gst_requested_throughput",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 46,
+        "name": "gst_throughput",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 47,
+        "name": "gst_transactions",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 48,
+        "name": "gst_transactions_per_request",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 49,
+        "name": "half_precision_fu_utilization",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 50,
+        "name": "inst_bit_convert",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 51,
+        "name": "inst_compute_ld_st",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 52,
+        "name": "inst_control",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 53,
+        "name": "inst_executed",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 54,
+        "name": "inst_executed_global_atomics",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 55,
+        "name": "inst_executed_global_loads",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 56,
+        "name": "inst_executed_global_reductions",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 57,
+        "name": "inst_executed_global_stores",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 58,
+        "name": "inst_executed_local_loads",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 59,
+        "name": "inst_executed_local_stores",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 60,
+        "name": "inst_executed_shared_atomics",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 61,
+        "name": "inst_executed_shared_loads",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 62,
+        "name": "inst_executed_shared_stores",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 63,
+        "name": "inst_executed_surface_atomics",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 64,
+        "name": "inst_executed_surface_loads",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 65,
+        "name": "inst_executed_surface_reductions",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 66,
+        "name": "inst_executed_surface_stores",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 67,
+        "name": "inst_executed_tex_ops",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 68,
+        "name": "inst_fp_16",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 69,
+        "name": "inst_fp_32",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 70,
+        "name": "inst_fp_64",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 71,
+        "name": "inst_integer",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 72,
+        "name": "inst_inter_thread_communication",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 73,
+        "name": "inst_issued",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 74,
+        "name": "inst_misc",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 75,
+        "name": "inst_per_warp",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 76,
+        "name": "inst_replay_overhead",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 77,
+        "name": "ipc",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 78,
+        "name": "issue_slot_utilization",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 79,
+        "name": "issue_slots",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 80,
+        "name": "issued_ipc",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 165,
+        "name": "isu_test",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 81,
+        "name": "l2_atomic_throughput",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 82,
+        "name": "l2_atomic_transactions",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 83,
+        "name": "l2_global_atomic_store_bytes",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 84,
+        "name": "l2_global_load_bytes",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 85,
+        "name": "l2_global_reduction_bytes",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 86,
+        "name": "l2_local_global_store_bytes",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 87,
+        "name": "l2_local_load_bytes",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 88,
+        "name": "l2_read_throughput",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 89,
+        "name": "l2_read_transactions",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 90,
+        "name": "l2_surface_atomic_store_bytes",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 91,
+        "name": "l2_surface_load_bytes",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 92,
+        "name": "l2_surface_reduction_bytes",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 93,
+        "name": "l2_surface_store_bytes",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 94,
+        "name": "l2_tex_hit_rate",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 95,
+        "name": "l2_tex_read_hit_rate",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 96,
+        "name": "l2_tex_read_throughput",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 97,
+        "name": "l2_tex_read_transactions",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 98,
+        "name": "l2_tex_write_hit_rate",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 99,
+        "name": "l2_tex_write_throughput",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 100,
+        "name": "l2_tex_write_transactions",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 101,
+        "name": "l2_utilization",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 102,
+        "name": "l2_write_throughput",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 103,
+        "name": "l2_write_transactions",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 104,
+        "name": "ldst_executed",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 105,
+        "name": "ldst_fu_utilization",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 106,
+        "name": "ldst_issued",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 107,
+        "name": "local_hit_rate",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 108,
+        "name": "local_load_requests",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 109,
+        "name": "local_load_throughput",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 110,
+        "name": "local_load_transactions",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 111,
+        "name": "local_load_transactions_per_request",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 112,
+        "name": "local_memory_overhead",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 113,
+        "name": "local_store_requests",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 114,
+        "name": "local_store_throughput",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 115,
+        "name": "local_store_transactions",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 116,
+        "name": "local_store_transactions_per_request",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 117,
+        "name": "pcie_total_data_received",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 118,
+        "name": "pcie_total_data_transmitted",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 162,
+        "name": "rm_4pipe_test",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 119,
+        "name": "shared_efficiency",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 120,
+        "name": "shared_load_throughput",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 121,
+        "name": "shared_load_transactions",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 122,
+        "name": "shared_load_transactions_per_request",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 123,
+        "name": "shared_store_throughput",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 124,
+        "name": "shared_store_transactions",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 125,
+        "name": "shared_store_transactions_per_request",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 126,
+        "name": "shared_utilization",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 127,
+        "name": "single_precision_fu_utilization",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 128,
+        "name": "sm_efficiency",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 129,
+        "name": "special_fu_utilization",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 130,
+        "name": "stall_constant_memory_dependency",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 131,
+        "name": "stall_exec_dependency",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 132,
+        "name": "stall_inst_fetch",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 133,
+        "name": "stall_memory_dependency",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 134,
+        "name": "stall_memory_throttle",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 135,
+        "name": "stall_not_selected",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 136,
+        "name": "stall_other",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 137,
+        "name": "stall_pipe_busy",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 138,
+        "name": "stall_sync",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 139,
+        "name": "stall_texture",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 140,
+        "name": "surface_atomic_requests",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 141,
+        "name": "surface_load_requests",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 142,
+        "name": "surface_reduction_requests",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 143,
+        "name": "surface_store_requests",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 144,
+        "name": "sysmem_read_bytes",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 145,
+        "name": "sysmem_read_throughput",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 146,
+        "name": "sysmem_read_transactions",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 147,
+        "name": "sysmem_read_utilization",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 148,
+        "name": "sysmem_utilization",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 149,
+        "name": "sysmem_write_bytes",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 150,
+        "name": "sysmem_write_throughput",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 151,
+        "name": "sysmem_write_transactions",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 152,
+        "name": "sysmem_write_utilization",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 161,
+        "name": "test_metric",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 153,
+        "name": "tex_cache_hit_rate",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 154,
+        "name": "tex_cache_throughput",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 155,
+        "name": "tex_cache_transactions",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 156,
+        "name": "tex_fu_utilization",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 157,
+        "name": "tex_utilization",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 158,
+        "name": "texture_load_requests",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 159,
+        "name": "warp_execution_efficiency",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      },
+      {
+        "id": 160,
+        "name": "warp_nonpred_execution_efficiency",
+        "status": {
+          "code": 0,
+          "name": "MCPTI_SUCCESS"
+        }
+      }
+    ]
+  },
+  "profiler_deinitialize": {
+    "code": 0,
+    "name": "MCPTI_SUCCESS"
+  }
+}

@@ -1,0 +1,388 @@
+mx-smi  version: 2.3.4
+{
+    "timestamp": "Sat Nov 28 23:49:36 2026",
+    "smi_version": "2.3.4",
+    "maca_version": "3.8.2.6",
+    "driver_version": "3.9.35",
+    "attached_gpus": 4,
+    "0000:45:00.0": {
+        "device_id": 0,
+        "vbios_version": "1.35.2.0",
+        "unavailable_reason": "",
+        "hotspot": "41.000",
+        "utilization": 1,
+        "clocks": {
+            "XCORE": 1125,
+            "MC": 1800,
+            "VPUE": 535,
+            "VPUD": 525
+        },
+        "ras_status": {
+            "PCIE register0": "0xd000",
+            "MCCTL0 register0": "0xfb3000",
+            "MCCTL1 register0": "0xff3000",
+            "MCCTL2 register0": "0xff3000",
+            "MCCTL3 register0": "0xff3000",
+            "SMP0 register0": "0x0",
+            "SMP1 register0": "0x1000",
+            "FUSE register0": "0x2000",
+            "INT register0": "0x9000",
+            "INT register1": "0xa000",
+            "CCX0 register0": "0xc000",
+            "CCX0 register1": "0xa000",
+            "CCX1 register0": "0xc000",
+            "CCX1 register1": "0xa000",
+            "CCX2 register0": "0xc000",
+            "CCX2 register1": "0xa000",
+            "DHUB1 register0": "0xe000",
+            "DHUB2 register0": "0xe000",
+            "DHUB3 register0": "0xe000",
+            "DHUB4 register0": "0xe000",
+            "DHUB5 register0": "0xe000",
+            "DHUB6 register0": "0xe000",
+            "DHUB7 register0": "0xe000",
+            "VPUE0 register0": "0xa000",
+            "VPUD0 register0": "0xa000",
+            "VPUD1 register0": "0xa000",
+            "VPUD2 register0": "0xa000",
+            "VPUD3 register0": "0xa000",
+            "VPUD4 register0": "0xa000",
+            "VPUD5 register0": "0xa000",
+            "VPUD6 register0": "0xa000",
+            "VPUD7 register0": "0xa000",
+            "HAG register0": "0xa000",
+            "DMA0 register0": "0x9000",
+            "DMA0 register1": "0xa000",
+            "DMA1 register0": "0x9000",
+            "DMA1 register1": "0xa000",
+            "DMA2 register0": "0x9000",
+            "DMA2 register1": "0xa000",
+            "DMA3 register0": "0x9000",
+            "DMA3 register1": "0xa000",
+            "DMA4 register0": "0x9000",
+            "DMA4 register1": "0xa000",
+            "ATH register0": "0xa000",
+            "ATUL20 register0": "0xa000",
+            "ATUL20 register1": "0xa000",
+            "ATUL21 register0": "0xa000",
+            "ATUL21 register1": "0xa000",
+            "XSC register0": "0x7000",
+            "CE register0": "0x7000"
+        },
+        "ras_count": {
+            "uncorrected_error": {},
+            "corrected_error": {}
+        },
+        "board_power": {
+            "voltage": {
+                "Way0": "12.184",
+                "Way1": "12.184",
+                "Way2": "12.184"
+            },
+            "current": {
+                "Way0": "1.960",
+                "Way1": "1.912",
+                "Way2": "0.804"
+            },
+            "power": {
+                "Way0": "23.880",
+                "Way1": "23.295",
+                "Way2": "9.795"
+            }
+        },
+        "pci_event_info": {
+            "aer_ue": [],
+            "aer_ce": [],
+            "synfld": [],
+            "dbe": [],
+            "mmio": []
+        },
+        "sgpu_count": 0,
+        "sgpu_info": []
+    },
+    "0000:58:00.0": {
+        "device_id": 1,
+        "vbios_version": "1.35.4.0",
+        "unavailable_reason": "",
+        "hotspot": "45.000",
+        "utilization": 2,
+        "clocks": {
+            "XCORE": 1125,
+            "MC": 1800,
+            "VPUE": 535,
+            "VPUD": 525
+        },
+        "ras_status": {
+            "PCIE register0": "0xd000",
+            "MCCTL0 register0": "0xf63000",
+            "MCCTL1 register0": "0xff3000",
+            "MCCTL2 register0": "0xff3000",
+            "MCCTL3 register0": "0xff3000",
+            "SMP0 register0": "0x0",
+            "SMP1 register0": "0x1000",
+            "FUSE register0": "0x2000",
+            "INT register0": "0x9000",
+            "INT register1": "0xa000",
+            "CCX0 register0": "0xc000",
+            "CCX0 register1": "0xa000",
+            "CCX1 register0": "0xc000",
+            "CCX1 register1": "0xa000",
+            "CCX2 register0": "0xc000",
+            "CCX2 register1": "0xa000",
+            "DHUB1 register0": "0xe000",
+            "DHUB2 register0": "0xe000",
+            "DHUB3 register0": "0xe000",
+            "DHUB4 register0": "0xe000",
+            "DHUB5 register0": "0xe000",
+            "DHUB6 register0": "0xe000",
+            "DHUB7 register0": "0xe000",
+            "VPUE0 register0": "0xa000",
+            "VPUD0 register0": "0xa000",
+            "VPUD1 register0": "0xa000",
+            "VPUD2 register0": "0xa000",
+            "VPUD3 register0": "0xa000",
+            "VPUD4 register0": "0xa000",
+            "VPUD5 register0": "0xa000",
+            "VPUD6 register0": "0xa000",
+            "VPUD7 register0": "0xa000",
+            "HAG register0": "0xa000",
+            "DMA0 register0": "0x9000",
+            "DMA0 register1": "0xa000",
+            "DMA1 register0": "0x9000",
+            "DMA1 register1": "0xa000",
+            "DMA2 register0": "0x9000",
+            "DMA2 register1": "0xa000",
+            "DMA3 register0": "0x9000",
+            "DMA3 register1": "0xa000",
+            "DMA4 register0": "0x9000",
+            "DMA4 register1": "0xa000",
+            "ATH register0": "0xa000",
+            "ATUL20 register0": "0xa000",
+            "ATUL20 register1": "0xa000",
+            "ATUL21 register0": "0xa000",
+            "ATUL21 register1": "0xa000",
+            "XSC register0": "0x7000",
+            "CE register0": "0x7000"
+        },
+        "ras_count": {
+            "uncorrected_error": {},
+            "corrected_error": {}
+        },
+        "board_power": {
+            "voltage": {
+                "Way0": "12.176",
+                "Way1": "12.176",
+                "Way2": "12.184"
+            },
+            "current": {
+                "Way0": "2.000",
+                "Way1": "2.112",
+                "Way2": "0.836"
+            },
+            "power": {
+                "Way0": "24.352",
+                "Way1": "25.715",
+                "Way2": "10.185"
+            }
+        },
+        "pci_event_info": {
+            "aer_ue": [],
+            "aer_ce": [],
+            "synfld": [],
+            "dbe": [],
+            "mmio": []
+        },
+        "sgpu_count": 0,
+        "sgpu_info": []
+    },
+    "0000:84:00.0": {
+        "device_id": 2,
+        "vbios_version": "1.35.4.0",
+        "unavailable_reason": "",
+        "hotspot": "40.250",
+        "utilization": 2,
+        "clocks": {
+            "XCORE": 1125,
+            "MC": 1800,
+            "VPUE": 535,
+            "VPUD": 525
+        },
+        "ras_status": {
+            "PCIE register0": "0xd000",
+            "MCCTL0 register0": "0xff3000",
+            "MCCTL1 register0": "0xff3000",
+            "MCCTL2 register0": "0xff3000",
+            "MCCTL3 register0": "0xff3000",
+            "SMP0 register0": "0x0",
+            "SMP1 register0": "0x1000",
+            "FUSE register0": "0x2000",
+            "INT register0": "0x9000",
+            "INT register1": "0xa000",
+            "CCX0 register0": "0xc000",
+            "CCX0 register1": "0xa000",
+            "CCX1 register0": "0xc000",
+            "CCX1 register1": "0xa000",
+            "CCX2 register0": "0xc000",
+            "CCX2 register1": "0xa000",
+            "DHUB1 register0": "0xe000",
+            "DHUB2 register0": "0xe000",
+            "DHUB3 register0": "0xe000",
+            "DHUB4 register0": "0xe000",
+            "DHUB5 register0": "0xe000",
+            "DHUB6 register0": "0xe000",
+            "DHUB7 register0": "0xe000",
+            "VPUE0 register0": "0xa000",
+            "VPUD0 register0": "0xa000",
+            "VPUD1 register0": "0xa000",
+            "VPUD2 register0": "0xa000",
+            "VPUD3 register0": "0xa000",
+            "VPUD4 register0": "0xa000",
+            "VPUD5 register0": "0xa000",
+            "VPUD6 register0": "0xa000",
+            "VPUD7 register0": "0xa000",
+            "HAG register0": "0xa000",
+            "DMA0 register0": "0x9000",
+            "DMA0 register1": "0xa000",
+            "DMA1 register0": "0x9000",
+            "DMA1 register1": "0xa000",
+            "DMA2 register0": "0x9000",
+            "DMA2 register1": "0xa000",
+            "DMA3 register0": "0x9000",
+            "DMA3 register1": "0xa000",
+            "DMA4 register0": "0x9000",
+            "DMA4 register1": "0xa000",
+            "ATH register0": "0xa000",
+            "ATUL20 register0": "0xa000",
+            "ATUL20 register1": "0xa000",
+            "ATUL21 register0": "0xa000",
+            "ATUL21 register1": "0xa000",
+            "XSC register0": "0x7000",
+            "CE register0": "0x7000"
+        },
+        "ras_count": {
+            "uncorrected_error": {},
+            "corrected_error": {}
+        },
+        "board_power": {
+            "voltage": {
+                "Way0": "12.184",
+                "Way1": "12.184",
+                "Way2": "12.176"
+            },
+            "current": {
+                "Way0": "2.008",
+                "Way1": "1.920",
+                "Way2": "0.804"
+            },
+            "power": {
+                "Way0": "24.465",
+                "Way1": "23.393",
+                "Way2": "9.789"
+            }
+        },
+        "pci_event_info": {
+            "aer_ue": [],
+            "aer_ce": [],
+            "synfld": [],
+            "dbe": [],
+            "mmio": []
+        },
+        "sgpu_count": 0,
+        "sgpu_info": []
+    },
+    "0000:ac:00.0": {
+        "device_id": 3,
+        "vbios_version": "1.35.2.0",
+        "unavailable_reason": "",
+        "hotspot": "41.750",
+        "utilization": 2,
+        "clocks": {
+            "XCORE": 1125,
+            "MC": 1800,
+            "VPUE": 535,
+            "VPUD": 525
+        },
+        "ras_status": {
+            "PCIE register0": "0xd000",
+            "MCCTL0 register0": "0xff3000",
+            "MCCTL1 register0": "0xff3000",
+            "MCCTL2 register0": "0xff3000",
+            "MCCTL3 register0": "0xff3000",
+            "SMP0 register0": "0x0",
+            "SMP1 register0": "0x1000",
+            "FUSE register0": "0x2000",
+            "INT register0": "0x9000",
+            "INT register1": "0xa000",
+            "CCX0 register0": "0xc000",
+            "CCX0 register1": "0xa000",
+            "CCX1 register0": "0xc000",
+            "CCX1 register1": "0xa000",
+            "CCX2 register0": "0xc000",
+            "CCX2 register1": "0xa000",
+            "DHUB1 register0": "0xe000",
+            "DHUB2 register0": "0xe000",
+            "DHUB3 register0": "0xe000",
+            "DHUB4 register0": "0xe000",
+            "DHUB5 register0": "0xe000",
+            "DHUB6 register0": "0xe000",
+            "DHUB7 register0": "0xe000",
+            "VPUE0 register0": "0xa000",
+            "VPUD0 register0": "0xa000",
+            "VPUD1 register0": "0xa000",
+            "VPUD2 register0": "0xa000",
+            "VPUD3 register0": "0xa000",
+            "VPUD4 register0": "0xa000",
+            "VPUD5 register0": "0xa000",
+            "VPUD6 register0": "0xa000",
+            "VPUD7 register0": "0xa000",
+            "HAG register0": "0xa000",
+            "DMA0 register0": "0x9000",
+            "DMA0 register1": "0xa000",
+            "DMA1 register0": "0x9000",
+            "DMA1 register1": "0xa000",
+            "DMA2 register0": "0x9000",
+            "DMA2 register1": "0xa000",
+            "DMA3 register0": "0x9000",
+            "DMA3 register1": "0xa000",
+            "DMA4 register0": "0x9000",
+            "DMA4 register1": "0xa000",
+            "ATH register0": "0xa000",
+            "ATUL20 register0": "0xa000",
+            "ATUL20 register1": "0xa000",
+            "ATUL21 register0": "0xa000",
+            "ATUL21 register1": "0xa000",
+            "XSC register0": "0x7000",
+            "CE register0": "0x7000"
+        },
+        "ras_count": {
+            "uncorrected_error": {},
+            "corrected_error": {}
+        },
+        "board_power": {
+            "voltage": {
+                "Way0": "12.184",
+                "Way1": "12.184",
+                "Way2": "12.184"
+            },
+            "current": {
+                "Way0": "1.824",
+                "Way1": "2.112",
+                "Way2": "0.836"
+            },
+            "power": {
+                "Way0": "22.223",
+                "Way1": "25.732",
+                "Way2": "10.185"
+            }
+        },
+        "pci_event_info": {
+            "aer_ue": [],
+            "aer_ce": [],
+            "synfld": [],
+            "dbe": [],
+            "mmio": []
+        },
+        "sgpu_count": 0,
+        "sgpu_info": []
+    }
+}

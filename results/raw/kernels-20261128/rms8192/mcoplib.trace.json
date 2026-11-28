@@ -1,0 +1,118 @@
+[
+  {
+    "name": "void rms_norm_kernel_align<c10::BFloat16, c10::BFloat16, float4, 8, 1, float4, 1024, false>(c10::BFloat16*, c10::BFloat16 const*, c10::BFloat16 const*, float, int, bool, c10::BFloat16*, c10::BFloat16*)",
+    "cat": "kernel",
+    "ph": "X",
+    "ts": 5022579033737.472,
+    "dur": 167.168,
+    "args": {
+      "queued": 1795879605033700519,
+      "device": 0,
+      "context": 0,
+      "stream": 0,
+      "correlation": 2,
+      "registers per thread": 30,
+      "shared memory": 88,
+      "blocks per SM": 78.769234,
+      "warps per SM": 2520.615479,
+      "grid": [
+        8192,
+        1,
+        1
+      ],
+      "block": [
+        1024,
+        1,
+        1
+      ],
+      "est. achieved occupancy %": 100
+    }
+  },
+  {
+    "name": "void rms_norm_kernel_align<c10::BFloat16, c10::BFloat16, float4, 8, 1, float4, 1024, false>(c10::BFloat16*, c10::BFloat16 const*, c10::BFloat16 const*, float, int, bool, c10::BFloat16*, c10::BFloat16*)",
+    "cat": "kernel",
+    "ph": "X",
+    "ts": 5022579033907.2,
+    "dur": 166.144,
+    "args": {
+      "queued": 1795879605033717250,
+      "device": 0,
+      "context": 0,
+      "stream": 0,
+      "correlation": 4,
+      "registers per thread": 30,
+      "shared memory": 88,
+      "blocks per SM": 78.769234,
+      "warps per SM": 2520.615479,
+      "grid": [
+        8192,
+        1,
+        1
+      ],
+      "block": [
+        1024,
+        1,
+        1
+      ],
+      "est. achieved occupancy %": 100
+    }
+  },
+  {
+    "name": "void rms_norm_kernel_align<c10::BFloat16, c10::BFloat16, float4, 8, 1, float4, 1024, false>(c10::BFloat16*, c10::BFloat16 const*, c10::BFloat16 const*, float, int, bool, c10::BFloat16*, c10::BFloat16*)",
+    "cat": "kernel",
+    "ph": "X",
+    "ts": 5022579034075.648,
+    "dur": 166.144,
+    "args": {
+      "queued": 1795879605033724066,
+      "device": 0,
+      "context": 0,
+      "stream": 0,
+      "correlation": 6,
+      "registers per thread": 30,
+      "shared memory": 88,
+      "blocks per SM": 78.769234,
+      "warps per SM": 2520.615479,
+      "grid": [
+        8192,
+        1,
+        1
+      ],
+      "block": [
+        1024,
+        1,
+        1
+      ],
+      "est. achieved occupancy %": 100
+    }
+  },
+  {
+    "name": "void rms_norm_kernel_align<c10::BFloat16, c10::BFloat16, float4, 8, 1, float4, 1024, false>(c10::BFloat16*, c10::BFloat16 const*, c10::BFloat16 const*, float, int, bool, c10::BFloat16*, c10::BFloat16*)",
+    "cat": "kernel",
+    "ph": "X",
+    "ts": 5022579034244.096,
+    "dur": 166.4,
+    "args": {
+      "queued": 1795879605033730434,
+      "device": 0,
+      "context": 0,
+      "stream": 0,
+      "correlation": 8,
+      "registers per thread": 30,
+      "shared memory": 88,
+      "blocks per SM": 78.769234,
+      "warps per SM": 2520.615479,
+      "grid": [
+        8192,
+        1,
+        1
+      ],
+      "block": [
+        1024,
+        1,
+        1
+      ],
+      "est. achieved occupancy %": 100
+    }
+  }
+]

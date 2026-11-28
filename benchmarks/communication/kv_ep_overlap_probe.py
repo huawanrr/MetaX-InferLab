@@ -1,6 +1,8 @@
 """Measure same-node Mooncake TCP writes alongside two independent EP2 groups.
 
-torchrun --standalone --nproc-per-node=4 scripts/kv_ep_overlap_probe.py --output run.json
+From the repository root:
+  torchrun --standalone --nproc-per-node=4 benchmarks/communication/kv_ep_overlap_probe.py \
+    --output results/reruns/overlap/run1.json
 
 Use an outer timeout for the torchrun job. Four additional local processes own
 the registered GPU buffers in every condition, so synchronous Python bindings

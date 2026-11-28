@@ -1,0 +1,16 @@
+(APIServer pid=18477) INFO 11-28 23:31:45 [api_utils.py:272] non-default args: {'model_tag': '/data/models/gemma-4-26B-A4B-it', 'host': '127.0.0.1', 'port': 18322, 'model': '/data/models/gemma-4-26B-A4B-it', 'dtype': 'bfloat16', 'max_model_len': 4096, 'served_model_name': ['gemma-4-26B-A4B-it'], 'attention_backend': 'TRITON_ATTN', 'tensor_parallel_size': 2, 'gpu_memory_utilization': 0.85, 'enable_prefix_caching': False, 'language_model_only': True, 'max_num_batched_tokens': 2048, 'max_num_seqs': 4, 'enable_chunked_prefill': True}
+(APIServer pid=18477) INFO 11-28 23:31:45 [model.py:672] Resolved architecture: Gemma4ForConditionalGeneration
+(Worker_TP0 pid=20088) INFO 11-28 23:32:49 [platform.py:476] Using AttentionBackendEnum.TRITON_ATTN backend.
+(Worker_TP1 pid=20089) INFO 11-28 23:32:49 [platform.py:476] Using AttentionBackendEnum.TRITON_ATTN backend.
+(Worker_TP0 pid=20088) INFO 11-28 23:32:49 [platform.py:476] Using AttentionBackendEnum.TRITON_ATTN backend.
+(Worker_TP1 pid=20089) INFO 11-28 23:32:49 [platform.py:476] Using AttentionBackendEnum.TRITON_ATTN backend.
+(Worker_TP0 pid=20088) INFO 11-28 23:33:06 [gpu_model_runner.py:5515] Model loading took 23.92 GiB memory and 16.702710 seconds
+(EngineCore pid=19223) INFO 11-28 23:33:06 [torch_utils.py:262] Reducing Torch threads from 24 to 1 for serving. Set OMP_NUM_THREADS in the external environment to override.
+(Worker_TP0 pid=20088) INFO 11-28 23:33:19 [gpu_worker.py:578] Available KV cache memory: 28.65 GiB
+(EngineCore pid=19223) INFO 11-28 23:33:19 [kv_cache_utils.py:1869] GPU KV cache size: 351,825 tokens, Maximum concurrency for 4,096 tokens per request: 85.89x
+(Worker_TP0 pid=20088) INFO 11-28 23:33:22 [gpu_model_runner.py:7048] Graph capturing finished in 2 secs, took 0.07 GiB
+(Worker_TP0 pid=20088) INFO 11-28 23:33:22 [gpu_worker.py:741] CUDA graph pool memory: 0.07 GiB (actual), 0.08 GiB (estimated), difference: 0.0 GiB (6.7%).
+(Worker_TP0 pid=20088) INFO 11-28 23:33:22 [gpu_worker.py:804] Free memory on device (60.72/63.59 GiB) on startup. Desired GPU memory utilization is (0.85, 54.05 GiB). Actual usage is 25.33 GiB for consumed memory (weights + non-torch), 0.08 GiB for peak activation, and 0.07 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=30528323584` (28.43 GiB) to fit into requested memory, or `--kv-cache-memory=37682556928` (35.09 GiB) to fully utilize gpu memory. Current kv cache memory in use is 28.65 GiB.
+(Worker_TP1 pid=20089) INFO 11-28 23:33:22 [gpu_worker.py:741] CUDA graph pool memory: 0.07 GiB (actual), 0.08 GiB (estimated), difference: 0.0 GiB (6.7%).
+(Worker_TP1 pid=20089) INFO 11-28 23:33:22 [gpu_worker.py:804] Free memory on device (60.72/63.59 GiB) on startup. Desired GPU memory utilization is (0.85, 54.05 GiB). Actual usage is 25.33 GiB for consumed memory (weights + non-torch), 0.08 GiB for peak activation, and 0.07 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=30528573440` (28.43 GiB) to fit into requested memory, or `--kv-cache-memory=37682774016` (35.09 GiB) to fully utilize gpu memory. Current kv cache memory in use is 28.65 GiB.
+(Worker_TP0 pid=20088) INFO 11-28 23:33:23 [torch_utils.py:262] Reducing Torch threads from 24 to 1 for serving. Set OMP_NUM_THREADS in the external environment to override.

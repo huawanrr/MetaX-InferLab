@@ -1,0 +1,15 @@
+INFO 11-27 23:26:02 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 11-27 23:26:02 [__init__.py:54] - metax -> vllm_metax:register
+INFO 11-27 23:26:02 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 11-27 23:26:02 [__init__.py:254] Platform plugin metax is activated
+INFO 11-27 23:26:02 [envs.py:136] vllm-metax would try to sets VLLM_USE_FLASHINFER_SAMPLER default to False. Reason: controlled by VLLM_METAX_USE_FLASHINFER_SAMPLER; disabled by default
+INFO 11-27 23:26:02 [envs.py:136] vllm-metax would try to sets VLLM_ENGINE_READY_TIMEOUT_S default to 7200. Reason: set timeout to 7200s for model loading
+INFO 11-27 23:26:02 [envs.py:136] vllm-metax would try to sets VLLM_FLOAT32_MATMUL_PRECISION default to high. Reason: set float32 matmul precision to high for better performance on Maca platform
+INFO 11-27 23:26:02 [envs.py:136] vllm-metax would try to sets VLLM_USE_V2_MODEL_RUNNER default to False. Reason: v2 model runner is still under development and not fully tested on Maca platform, disable it by default
+INFO 11-27 23:26:02 [envs.py:136] vllm-metax would try to sets VLLM_USE_DEEP_GEMM_E8M0 default to False. Reason: USE_DEEP_GEMM_E8M0 default to false on Maca platform
+INFO 11-27 23:26:02 [envs.py:136] vllm-metax would try to sets VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS default to False. Reason: disable CUDA graph memory estimate in the KV cache budget on Maca platform
+Attention module: /data/C500-MoE-PDServe/scripts/c500_triton_attention/triton_unified_attention.py
+PASS (256, 4, 32, 16, 48): max_abs_error=0.003891
+PASS (512, 1, 32, 16, 0): max_abs_error=0.002766
+PASS (512, 1, 1, 16, 0): max_abs_error=0.002064
+PASS (512, 1, 32, 32, 0): max_abs_error=0.002766

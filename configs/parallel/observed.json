@@ -1,0 +1,346 @@
+[
+  {
+    "command": "results/raw/baselines/26b-dp4-ep4/command.sh",
+    "model": "gemma-4-26B-A4B-it",
+    "devices": [
+      "0",
+      "1",
+      "2",
+      "3"
+    ],
+    "explicit_options": {
+      "tensor-parallel-size": "1",
+      "data-parallel-size": "4",
+      "data-parallel-size-local": "4",
+      "enable-expert-parallel": true,
+      "all2all-backend": "deepep_high_throughput",
+      "dtype": "bfloat16",
+      "max-model-len": "4096",
+      "max-num-seqs": "4",
+      "gpu-memory-utilization": "0.85",
+      "attention-backend": "TRITON_ATTN"
+    }
+  },
+  {
+    "command": "results/raw/baselines/26b-tp4/command.sh",
+    "model": "gemma-4-26B-A4B-it",
+    "devices": [
+      "0",
+      "1",
+      "2",
+      "3"
+    ],
+    "explicit_options": {
+      "tensor-parallel-size": "4",
+      "dtype": "bfloat16",
+      "max-model-len": "4096",
+      "max-num-seqs": "4",
+      "gpu-memory-utilization": "0.85",
+      "attention-backend": "TRITON_ATTN"
+    }
+  },
+  {
+    "command": "results/raw/baselines/26b-tp4-ep4/command.sh",
+    "model": "gemma-4-26B-A4B-it",
+    "devices": [
+      "0",
+      "1",
+      "2",
+      "3"
+    ],
+    "explicit_options": {
+      "tensor-parallel-size": "4",
+      "enable-expert-parallel": true,
+      "dtype": "bfloat16",
+      "max-model-len": "4096",
+      "max-num-seqs": "4",
+      "gpu-memory-utilization": "0.85",
+      "attention-backend": "TRITON_ATTN"
+    }
+  },
+  {
+    "command": "results/raw/baselines/31b-stock-flash/command.sh",
+    "model": "gemma-4-31B-it",
+    "devices": [
+      "0",
+      "1",
+      "2",
+      "3"
+    ],
+    "explicit_options": {
+      "tensor-parallel-size": "4",
+      "dtype": "bfloat16",
+      "max-model-len": "4096",
+      "max-num-seqs": "4",
+      "gpu-memory-utilization": "0.85",
+      "attention-backend": "FLASH_ATTN"
+    }
+  },
+  {
+    "command": "results/raw/baselines/31b-stock-triton/command.sh",
+    "model": "gemma-4-31B-it",
+    "devices": [
+      "0",
+      "1",
+      "2",
+      "3"
+    ],
+    "explicit_options": {
+      "tensor-parallel-size": "4",
+      "dtype": "bfloat16",
+      "max-model-len": "4096",
+      "max-num-seqs": "4",
+      "gpu-memory-utilization": "0.85"
+    }
+  },
+  {
+    "command": "results/raw/baselines/31b-tp1/command.sh",
+    "model": "gemma-4-31B-it",
+    "devices": [
+      "0"
+    ],
+    "explicit_options": {
+      "tensor-parallel-size": "1",
+      "dtype": "bfloat16",
+      "max-model-len": "4096",
+      "max-num-seqs": "4",
+      "gpu-memory-utilization": "0.85",
+      "attention-backend": "TRITON_ATTN"
+    }
+  },
+  {
+    "command": "results/raw/baselines/31b-tp2/command.sh",
+    "model": "gemma-4-31B-it",
+    "devices": [
+      "0",
+      "1"
+    ],
+    "explicit_options": {
+      "tensor-parallel-size": "2",
+      "dtype": "bfloat16",
+      "max-model-len": "4096",
+      "max-num-seqs": "4",
+      "gpu-memory-utilization": "0.85",
+      "attention-backend": "TRITON_ATTN"
+    }
+  },
+  {
+    "command": "results/raw/baselines/31b-tp4/command.sh",
+    "model": "gemma-4-31B-it",
+    "devices": [
+      "0",
+      "1",
+      "2",
+      "3"
+    ],
+    "explicit_options": {
+      "tensor-parallel-size": "4",
+      "dtype": "bfloat16",
+      "max-model-len": "4096",
+      "max-num-seqs": "4",
+      "gpu-memory-utilization": "0.85",
+      "attention-backend": "TRITON_ATTN"
+    }
+  },
+  {
+    "command": "results/raw/baselines/replica-scheduler/replica_a/command.sh",
+    "model": "gemma-4-26B-A4B-it",
+    "devices": [
+      "0",
+      "1"
+    ],
+    "explicit_options": {
+      "tensor-parallel-size": "2",
+      "enable-expert-parallel": true,
+      "dtype": "bfloat16",
+      "max-model-len": "4096",
+      "max-num-seqs": "4",
+      "gpu-memory-utilization": "0.85",
+      "attention-backend": "TRITON_ATTN"
+    }
+  },
+  {
+    "command": "results/raw/baselines/replica-scheduler/replica_b/command.sh",
+    "model": "gemma-4-26B-A4B-it",
+    "devices": [
+      "2",
+      "3"
+    ],
+    "explicit_options": {
+      "tensor-parallel-size": "2",
+      "enable-expert-parallel": true,
+      "dtype": "bfloat16",
+      "max-model-len": "4096",
+      "max-num-seqs": "4",
+      "gpu-memory-utilization": "0.85",
+      "attention-backend": "TRITON_ATTN"
+    }
+  },
+  {
+    "command": "results/raw/baselines/routing/command.sh",
+    "model": "gemma-4-26B-A4B-it",
+    "devices": [
+      "0",
+      "1",
+      "2",
+      "3"
+    ],
+    "explicit_options": {
+      "tensor-parallel-size": "4",
+      "enable-expert-parallel": true,
+      "dtype": "bfloat16",
+      "max-model-len": "4096",
+      "max-num-seqs": "4",
+      "gpu-memory-utilization": "0.85",
+      "attention-backend": "TRITON_ATTN",
+      "enforce-eager": true
+    }
+  },
+  {
+    "command": "results/raw/kv-ablation-20261128/baseline/command.sh",
+    "model": "gemma-4-26B-A4B-it",
+    "devices": [
+      "2",
+      "3"
+    ],
+    "explicit_options": {
+      "tensor-parallel-size": "2",
+      "dtype": "bfloat16",
+      "max-model-len": "4096",
+      "max-num-seqs": "4",
+      "gpu-memory-utilization": "0.85",
+      "attention-backend": "TRITON_ATTN",
+      "enable-prefix-caching": true,
+      "max-num-batched-tokens": "2048"
+    }
+  },
+  {
+    "command": "results/raw/kv-ablation-20261128/eager/command.sh",
+    "model": "gemma-4-26B-A4B-it",
+    "devices": [
+      "2",
+      "3"
+    ],
+    "explicit_options": {
+      "tensor-parallel-size": "2",
+      "dtype": "bfloat16",
+      "max-model-len": "4096",
+      "max-num-seqs": "4",
+      "gpu-memory-utilization": "0.85",
+      "attention-backend": "TRITON_ATTN",
+      "enforce-eager": true,
+      "enable-prefix-caching": true,
+      "max-num-batched-tokens": "2048"
+    }
+  },
+  {
+    "command": "results/raw/kv-ablation-20261128/no_prefix/command.sh",
+    "model": "gemma-4-26B-A4B-it",
+    "devices": [
+      "2",
+      "3"
+    ],
+    "explicit_options": {
+      "tensor-parallel-size": "2",
+      "dtype": "bfloat16",
+      "max-model-len": "4096",
+      "max-num-seqs": "4",
+      "gpu-memory-utilization": "0.85",
+      "attention-backend": "TRITON_ATTN",
+      "no-enable-prefix-caching": true,
+      "max-num-batched-tokens": "2048"
+    }
+  },
+  {
+    "command": "results/raw/kv-ablation-20261128/small_chunk/command.sh",
+    "model": "gemma-4-26B-A4B-it",
+    "devices": [
+      "2",
+      "3"
+    ],
+    "explicit_options": {
+      "tensor-parallel-size": "2",
+      "dtype": "bfloat16",
+      "max-model-len": "4096",
+      "max-num-seqs": "4",
+      "gpu-memory-utilization": "0.85",
+      "attention-backend": "TRITON_ATTN",
+      "enable-prefix-caching": true,
+      "max-num-batched-tokens": "512"
+    }
+  },
+  {
+    "command": "results/raw/parallel/26b-ep2/command.sh",
+    "model": "gemma-4-26B-A4B-it",
+    "devices": [
+      "2",
+      "3"
+    ],
+    "explicit_options": {
+      "tensor-parallel-size": "1",
+      "data-parallel-size": "2",
+      "data-parallel-size-local": "2",
+      "enable-expert-parallel": true,
+      "all2all-backend": "deepep_high_throughput",
+      "dtype": "bfloat16",
+      "max-model-len": "4096",
+      "max-num-seqs": "4",
+      "gpu-memory-utilization": "0.85",
+      "attention-backend": "TRITON_ATTN",
+      "enforce-eager": true
+    }
+  },
+  {
+    "command": "results/raw/parallel/31b-dp1/command.sh",
+    "model": "gemma-4-31B-it",
+    "devices": [
+      "1"
+    ],
+    "explicit_options": {
+      "tensor-parallel-size": "1",
+      "dtype": "bfloat16",
+      "max-model-len": "4096",
+      "max-num-seqs": "4",
+      "gpu-memory-utilization": "0.97",
+      "attention-backend": "TRITON_ATTN",
+      "enforce-eager": true
+    }
+  },
+  {
+    "command": "results/raw/parallel/31b-dp2/command.sh",
+    "model": "gemma-4-31B-it",
+    "devices": [
+      "0",
+      "1"
+    ],
+    "explicit_options": {
+      "tensor-parallel-size": "1",
+      "data-parallel-size": "2",
+      "data-parallel-size-local": "2",
+      "dtype": "bfloat16",
+      "max-model-len": "4096",
+      "max-num-seqs": "4",
+      "gpu-memory-utilization": "0.97",
+      "attention-backend": "TRITON_ATTN",
+      "enforce-eager": true
+    }
+  },
+  {
+    "command": "results/raw/parallel/31b-pp2/command.sh",
+    "model": "gemma-4-31B-it",
+    "devices": [
+      "2",
+      "3"
+    ],
+    "explicit_options": {
+      "tensor-parallel-size": "1",
+      "pipeline-parallel-size": "2",
+      "dtype": "bfloat16",
+      "max-model-len": "4096",
+      "max-num-seqs": "4",
+      "gpu-memory-utilization": "0.85",
+      "attention-backend": "TRITON_ATTN",
+      "enforce-eager": true
+    }
+  }
+]

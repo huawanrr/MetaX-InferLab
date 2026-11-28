@@ -1,0 +1,125 @@
+{
+  "started_utc": "2026-11-28T15:24:23.353417+00:00",
+  "torch": "2.10.0+metax3.8.2.2",
+  "device_names": [
+    "cpu"
+  ],
+  "visible_devices": null,
+  "args": {
+    "device": "cpu",
+    "dtype": "fp32",
+    "tokens": 16,
+    "hidden": 32,
+    "heads": 4,
+    "ffn": 64,
+    "seed": 20261128,
+    "warmup": 1,
+    "samples": 2,
+    "profile_samples": 1,
+    "placements": [
+      "0,1,2,3"
+    ]
+  },
+  "cases": [
+    {
+      "placement_attention_then_experts": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "routes_by_attention_and_expert": [
+        [
+          0,
+          16
+        ],
+        [
+          9,
+          7
+        ]
+      ],
+      "correct": true,
+      "max_abs_errors_by_attention": [
+        0.0,
+        0.0
+      ],
+      "validation_rtol": 0.0001,
+      "validation_atol": 1e-05,
+      "bytes_each_direction_all_tokens": 4096,
+      "end_to_end_ms": {
+        "colocated": [
+          0.175366,
+          0.167015
+        ],
+        "split": [
+          0.194885,
+          0.187035
+        ]
+      },
+      "end_to_end_median_ms": {
+        "colocated": 0.1711905,
+        "split": 0.19096000000000002
+      },
+      "synchronously_profiled_stages": {
+        "colocated": [
+          {
+            "attention": {
+              "wall_ms": 0.070996,
+              "submit_ms": 0.070566,
+              "wait_ms": 0.00043
+            },
+            "router_and_pack": {
+              "wall_ms": 0.047773,
+              "submit_ms": 0.04732,
+              "wait_ms": 0.000453
+            },
+            "experts": {
+              "wall_ms": 0.031554,
+              "submit_ms": 0.031275,
+              "wait_ms": 0.000279
+            },
+            "restore_token_order": {
+              "wall_ms": 0.014807,
+              "submit_ms": 0.014612,
+              "wait_ms": 0.000195
+            }
+          }
+        ],
+        "split": [
+          {
+            "attention": {
+              "wall_ms": 0.069917,
+              "submit_ms": 0.06968,
+              "wait_ms": 0.000237
+            },
+            "router_and_pack": {
+              "wall_ms": 0.04563,
+              "submit_ms": 0.045332,
+              "wait_ms": 0.000298
+            },
+            "send_to_experts": {
+              "wall_ms": 0.005744,
+              "submit_ms": 0.00558,
+              "wait_ms": 0.000164
+            },
+            "experts": {
+              "wall_ms": 0.038923,
+              "submit_ms": 0.038744,
+              "wait_ms": 0.000179
+            },
+            "send_to_attention": {
+              "wall_ms": 0.005023,
+              "submit_ms": 0.004871,
+              "wait_ms": 0.000152
+            },
+            "restore_token_order": {
+              "wall_ms": 0.015689,
+              "submit_ms": 0.015489,
+              "wait_ms": 0.0002
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "run": "31b-dp2-first-TAdtz8",
+  "startup": {
+    "engine": {
+      "start_to_ready_s": 154.0,
+      "weight_memory_gib": 57.82,
+      "weight_load_s": 41.217426,
+      "available_kv_gib": 2.79,
+      "kv_tokens": 4279.0
+    }
+  },
+  "gpu_peaks": {
+    "0": {
+      "sampled_util_peak_pct": 83,
+      "sampled_memory_peak_mib": 63722
+    },
+    "1": {
+      "sampled_util_peak_pct": 82,
+      "sampled_memory_peak_mib": 63720
+    },
+    "2": {
+      "sampled_util_peak_pct": 66,
+      "sampled_memory_peak_mib": 57737
+    },
+    "3": {
+      "sampled_util_peak_pct": 61,
+      "sampled_memory_peak_mib": 57737
+    }
+  },
+  "workloads": [
+    {
+      "input_len": 512,
+      "output_len": 128,
+      "concurrency": 4,
+      "repeats": 3,
+      "measured_requests": 36,
+      "median_of_repeats": {
+        "output_throughput": 41.213390372339106,
+        "p50_ttft_ms": 779.4584876392037,
+        "p95_ttft_ms": 1105.2254565060134,
+        "p99_ttft_ms": 1350.0840070843701,
+        "p50_tpot_ms": 89.95090425931151,
+        "p95_tpot_ms": 95.00964073277277,
+        "p99_tpot_ms": 97.21839581817889,
+        "p50_itl_ms": 84.75820301100612,
+        "p95_itl_ms": 90.11187420692295,
+        "p99_itl_ms": 103.14118339680135,
+        "p50_e2el_ms": 12180.745979538187,
+        "p95_e2el_ms": 13142.749317060225,
+        "p99_e2el_ms": 13181.058544679545
+      },
+      "samples": [
+        {
+          "output_throughput": 40.906071601918086,
+          "p50_ttft_ms": 776.0091880336404,
+          "p95_ttft_ms": 1131.9113102043043,
+          "p99_ttft_ms": 1371.999073182233,
+          "p50_tpot_ms": 90.65722428650896,
+          "p95_tpot_ms": 96.46297323473502,
+          "p99_tpot_ms": 98.77644077024064,
+          "p50_itl_ms": 84.74457054398954,
+          "p95_itl_ms": 90.35908090882003,
+          "p99_itl_ms": 156.13270999398082,
+          "p50_e2el_ms": 12196.425419067964,
+          "p95_e2el_ms": 13334.312498918734,
+          "p99_e2el_ms": 13372.727083112113,
+          "repeat": 1
+        },
+        {
+          "output_throughput": 41.213390372339106,
+          "p50_ttft_ms": 781.2419615220279,
+          "p95_ttft_ms": 1105.2254565060134,
+          "p99_ttft_ms": 1350.0840070843701,
+          "p50_tpot_ms": 89.95090425931151,
+          "p95_tpot_ms": 95.00964073277277,
+          "p99_tpot_ms": 97.21839581817889,
+          "p50_itl_ms": 84.96521948836744,
+          "p95_itl_ms": 90.11187420692295,
+          "p99_itl_ms": 103.1183540681377,
+          "p50_e2el_ms": 12180.745979538187,
+          "p95_e2el_ms": 13142.749317060225,
+          "p99_e2el_ms": 13181.058544679545,
+          "repeat": 2,
+          "prefill_hist_count": 14,
+          "prefill_hist_total_s": 9.166486535221338,
+          "decode_hist_count": 14,
+          "decode_hist_total_s": 153.9359702654183,
+          "prefix_cache_hits": 480,
+          "prefix_cache_queries": 7168
+        },
+        {
+          "output_throughput": 41.2935267461855,
+          "p50_ttft_ms": 779.4584876392037,
+          "p95_ttft_ms": 1099.4372630491848,
+          "p99_ttft_ms": 1338.7126732990148,
+          "p50_tpot_ms": 89.64404461384699,
+          "p95_tpot_ms": 94.74340133152639,
+          "p99_tpot_ms": 96.94026472593298,
+          "p50_itl_ms": 84.75820301100612,
+          "p95_itl_ms": 89.93779285810888,
+          "p99_itl_ms": 103.14118339680135,
+          "p50_e2el_ms": 12134.161785943434,
+          "p95_e2el_ms": 13097.885816521011,
+          "p99_e2el_ms": 13136.05788111221,
+          "repeat": 3,
+          "prefill_hist_count": 14,
+          "prefill_hist_total_s": 9.160980760585517,
+          "decode_hist_count": 14,
+          "decode_hist_total_s": 153.60816605389118,
+          "prefix_cache_hits": 480,
+          "prefix_cache_queries": 7168
+        }
+      ]
+    }
+  ],
+  "provenance": "First pass: 3 complete client result files copied before a duplicate benchmark pass. Its first pre-run Prometheus snapshot was overwritten; no combined server counter or round-1 server deltas are reported."
+}

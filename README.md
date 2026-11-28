@@ -14,7 +14,12 @@
 | 从 HTTP 请求走到调度、KV 分配和模型 | [请求执行链路](docs/02_vllm_architecture.md) |
 | Global / Sliding Window 两类层的缓存占用 | [KV 估算和实测](docs/03_kv_cache.md) |
 | 为什么原版后端需要单独验收 | [Attention 数值与资源限制](docs/04_attention.md) |
+| 算子快了多少，生成请求有没有跟着变快 | [RMSNorm、Grouped GEMM 与真实请求](docs/05_kernel_optimization.md) |
+| 张量并行、流水线并行和多副本怎样分工 | [各配置的请求与设备记录](docs/06_parallelism.md) |
+| 专家负载如何影响通信 | [路由与 DeepEP 微基准](docs/07_moe.md) · [服务里的设备 trace](docs/07_moe_trace.md) |
 | Decode 怎样使用 Prefill 传来的 KV | [分离部署与逐轮计数](docs/08_pd_disaggregation.md) |
+| 同一层跨 GPU 拆开是否划算 | [Attention / FFN 四卡原型](docs/09_af_disaggregation.md) |
+| 哪些结果能放在同一张表里 | [性能分析与测量范围](docs/10_performance_analysis.md) · [基线清单](results/reports/baseline-inventory.md) |
 
 ## 在同版镜像上复现
 

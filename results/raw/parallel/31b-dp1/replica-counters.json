@@ -1,0 +1,53 @@
+[
+  {
+    "workload": "i512_o128_c4_r1",
+    "before_sha256": "e16c310b90cddea3cadbea7647088cd13953649c2abd0be87d889f1f37326cb7",
+    "after_sha256": "33950bd1aab755f036afc820e30952a567b423452a5a8137ebb67de617ffb8a1",
+    "engines": {
+      "0": {
+        "prefix_cache_queries": 7168.0,
+        "prefix_cache_hits": 960.0,
+        "prompt_tokens": 7168.0,
+        "prompt_tokens_by_source/local_compute": 6208.0,
+        "prompt_tokens_by_source/local_cache_hit": 960.0,
+        "prompt_tokens_by_source/external_kv_transfer": 0.0,
+        "generation_tokens": 1792.0,
+        "request_success": 14.0
+      }
+    }
+  },
+  {
+    "workload": "i512_o128_c4_r2",
+    "before_sha256": "642f5b2c0a8b5b2349ab30e87e0415c294af38714f2c67f931f8b80e79071908",
+    "after_sha256": "11c8d12d5ceb750ed45630f00f8c8979c3b559513ad85d4dfa74ab7f87e77c79",
+    "engines": {
+      "0": {
+        "prefix_cache_queries": 7168.0,
+        "prefix_cache_hits": 960.0,
+        "prompt_tokens": 7168.0,
+        "prompt_tokens_by_source/local_compute": 6208.0,
+        "prompt_tokens_by_source/local_cache_hit": 960.0,
+        "prompt_tokens_by_source/external_kv_transfer": 0.0,
+        "generation_tokens": 1792.0,
+        "request_success": 14.0
+      }
+    }
+  },
+  {
+    "workload": "i512_o128_c4_r3",
+    "before_sha256": "11d601e4fcab27090a4d02c41ec6ba1bbc17b86c803086b35a284fabff05c64b",
+    "after_sha256": "ce03a75dbd06a6e21b69d30a28c99c5235fae1a218937689f82e76a18173d301",
+    "engines": {
+      "0": {
+        "prefix_cache_queries": 7168.0,
+        "prefix_cache_hits": 960.0,
+        "prompt_tokens": 7168.0,
+        "prompt_tokens_by_source/local_compute": 6208.0,
+        "prompt_tokens_by_source/local_cache_hit": 960.0,
+        "prompt_tokens_by_source/external_kv_transfer": 0.0,
+        "generation_tokens": 1792.0,
+        "request_success": 14.0
+      }
+    }
+  }
+]

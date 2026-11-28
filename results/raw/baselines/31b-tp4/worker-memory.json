@@ -1,0 +1,49 @@
+{
+  "source_sha256": "50ba6fbf79abc93b0303bc89549aada7957aae6ced558f8c54cc3ed407937740",
+  "rows": [
+    {
+      "source_line": 313,
+      "worker": "Worker_TP3",
+      "free_on_start_gib": 61.4,
+      "device_capacity_gib": 63.59,
+      "weights_and_non_torch_gib": 16.14,
+      "peak_activation_gib": 0.12,
+      "graph_gib": 0.07,
+      "profiled_kv_budget_gib": 37.79,
+      "text": "Free memory on device (61.4/63.59 GiB) on startup. Desired GPU memory utilization is (0.85, 54.05 GiB). Actual usage is 16.14 GiB for consumed memory (weights + non-torch), 0.12 GiB for peak activation, and 0.07 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=40345493504` (37.57 GiB) to fit into requested memory, or `--kv-cache-memory=48237019136` (44.92 GiB) to fully utilize gpu memory. Current kv cache memory in use is 37.79 GiB."
+    },
+    {
+      "source_line": 315,
+      "worker": "Worker_TP2",
+      "free_on_start_gib": 60.78,
+      "device_capacity_gib": 63.59,
+      "weights_and_non_torch_gib": 16.08,
+      "peak_activation_gib": 0.12,
+      "graph_gib": 0.07,
+      "profiled_kv_budget_gib": 37.86,
+      "text": "Free memory on device (60.78/63.59 GiB) on startup. Desired GPU memory utilization is (0.85, 54.05 GiB). Actual usage is 16.08 GiB for consumed memory (weights + non-torch), 0.12 GiB for peak activation, and 0.07 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=40412450816` (37.64 GiB) to fit into requested memory, or `--kv-cache-memory=47632818176` (44.36 GiB) to fully utilize gpu memory. Current kv cache memory in use is 37.86 GiB."
+    },
+    {
+      "source_line": 317,
+      "worker": "Worker_TP1",
+      "free_on_start_gib": 60.78,
+      "device_capacity_gib": 63.59,
+      "weights_and_non_torch_gib": 16.08,
+      "peak_activation_gib": 0.12,
+      "graph_gib": 0.07,
+      "profiled_kv_budget_gib": 37.86,
+      "text": "Free memory on device (60.78/63.59 GiB) on startup. Desired GPU memory utilization is (0.85, 54.05 GiB). Actual usage is 16.08 GiB for consumed memory (weights + non-torch), 0.12 GiB for peak activation, and 0.07 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=40412315648` (37.64 GiB) to fit into requested memory, or `--kv-cache-memory=47632818176` (44.36 GiB) to fully utilize gpu memory. Current kv cache memory in use is 37.86 GiB."
+    },
+    {
+      "source_line": 320,
+      "worker": "Worker_TP0",
+      "free_on_start_gib": 61.4,
+      "device_capacity_gib": 63.59,
+      "weights_and_non_torch_gib": 16.64,
+      "peak_activation_gib": 0.12,
+      "graph_gib": 0.07,
+      "profiled_kv_budget_gib": 37.29,
+      "text": "Free memory on device (61.4/63.59 GiB) on startup. Desired GPU memory utilization is (0.85, 54.05 GiB). Actual usage is 16.64 GiB for consumed memory (weights + non-torch), 0.12 GiB for peak activation, and 0.07 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=39808909312` (37.07 GiB) to fit into requested memory, or `--kv-cache-memory=47700365312` (44.42 GiB) to fully utilize gpu memory. Current kv cache memory in use is 37.29 GiB."
+    }
+  ]
+}

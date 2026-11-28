@@ -1,6 +1,5 @@
 """Plot throughput and latency from the three repeated 31B serving benchmarks."""
 import json
-import sys
 from pathlib import Path
 
 import matplotlib
@@ -24,7 +23,8 @@ def main():
             ax.plot(x,y,marker="o",color=COLORS[tp],label=f"TP{tp}",lw=2)
             for i,v in enumerate(vals):
                 ax.scatter([x[i]]*len(v["samples"]),[s[key] for s in v["samples"]],s=11,color=COLORS[tp],alpha=.45)
-                ax.annotate(f"{y[i]:.1f}",(x[i],y[i]),xytext=(0,10),textcoords="offset points",
+                offset = -16 if key == "output_throughput" and tp == 2 else 10
+                ax.annotate(f"{y[i]:.1f}",(x[i],y[i]),xytext=(0,offset),textcoords="offset points",
                             ha="center",fontsize=9,color=COLORS[tp])
             ax.set_ylabel(unit);ax.set_xlabel("Client concurrency");ax.set_xticks([1,4]);ax.set_xlim(.45,4.55)
             ax.grid(axis="y",alpha=.18)

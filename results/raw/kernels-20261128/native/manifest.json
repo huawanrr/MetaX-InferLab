@@ -1,0 +1,19 @@
+{
+  "tool": "MCTracer 3.8.2.6-00717f5",
+  "raw_filename": "tracer_out-15571.json",
+  "raw_sha256": "1502865eb756b27752fec0b43163684773b0bcfce821c060f426bb2e11d92371",
+  "total_events": 179,
+  "device": "MetaX C500",
+  "kept_names": "rms_norm_kernel, mcProfilerStart, mcProfilerStop",
+  "removed_fields": [
+    "pid",
+    "tid",
+    "args.process_id",
+    "args.thread_id"
+  ],
+  "output": "rms_mctracer.json",
+  "counter_names_present": {
+    "CE_PERF": false,
+    "RM_PERF": false
+  }
+}

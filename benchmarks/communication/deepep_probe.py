@@ -1,7 +1,10 @@
 """Time the installed MetaX DeepEP intranode BF16 layout, dispatch and combine.
 
-Run with torchrun --standalone --nproc-per-node=4 scripts/deepep_probe.py
---output <new-json-path>. The two patterns each send one copy to two ranks per
+From the repository root:
+  torchrun --standalone --nproc-per-node=4 benchmarks/communication/deepep_probe.py \
+    --output results/reruns/deepep/run1.json
+
+The two patterns each send one copy to two ranks per
 token. Balanced rotates the destination pair, while hot_rank0 always includes
 rank 0. Inputs and routes are synthetic. There is no router or expert GEMM.
 """

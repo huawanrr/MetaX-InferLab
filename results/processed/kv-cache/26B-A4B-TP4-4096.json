@@ -1,0 +1,44 @@
+{
+  "tp": 4,
+  "max_model_len": 4096,
+  "sequences": 1,
+  "kv_dtype": "bfloat16",
+  "base_block_size": 16,
+  "max_in_flight_tokens": 2048,
+  "sliding_window": 1024,
+  "groups": {
+    "full_attention": {
+      "layers": 5,
+      "kv_heads_total": 2,
+      "kv_heads_per_rank": 1,
+      "head_dim": 512,
+      "bytes_per_token_per_layer": 2048,
+      "tokens_per_page": 16,
+      "groups": 1,
+      "retained_tokens_per_sequence": 4096,
+      "admission_blocks_per_group": 256,
+      "payload_bytes_per_sequence_per_rank": 41943040
+    },
+    "sliding_attention": {
+      "layers": 25,
+      "kv_heads_total": 8,
+      "kv_heads_per_rank": 2,
+      "head_dim": 256,
+      "bytes_per_token_per_layer": 2048,
+      "tokens_per_page": 16,
+      "groups": 5,
+      "retained_tokens_per_sequence": 1024,
+      "admission_blocks_per_group": 193,
+      "payload_bytes_per_sequence_per_rank": 52428800
+    }
+  },
+  "pool_bytes_per_block_per_rank": 163840,
+  "admission_blocks_per_sequence": 1221,
+  "payload_bytes_per_rank": 94371840,
+  "admission_bytes_per_rank": 200048640,
+  "pool_blocks": 260504,
+  "pool_bytes_per_rank": 42680975360,
+  "max_concurrency_from_pool": 213.35298935298934,
+  "token_capacity_from_pool": 873893,
+  "config_sha256": "ed0c1eb3633de771906e9ba004a44cc5635bcc06ee2062077c3d2e88a50707d3"
+}

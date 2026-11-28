@@ -1,7 +1,8 @@
 """Run on four idle C500s with torchrun --standalone --nproc-per-node=4.
 
-Example: torchrun --standalone --nproc-per-node=4 scripts/collective_probe.py \
-    --output /data/C500-MoE-PDServe/experiments/collectives/run1.json
+From the repository root:
+  torchrun --standalone --nproc-per-node=4 benchmarks/communication/collective_probe.py \
+    --output results/reruns/collectives/run1.json
 
 Reports isolated BF16 torch.distributed collectives. A sample is the slowest
 rank's host-observed synchronous call in microseconds, including launch and

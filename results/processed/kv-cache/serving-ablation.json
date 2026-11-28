@@ -1,0 +1,267 @@
+{
+  "model": "gemma-4-26B-A4B-it",
+  "prompt_file_sha256": "cb43a5a5eb395243abc7c3e2db426e79a114a24c54f205e52c7855c07a9015f6",
+  "output_tokens": 24,
+  "cases": {
+    "baseline": {
+      "repeated_prefix": {
+        "successful_requests": 3,
+        "elapsed_s": 1.472881379071623,
+        "output_tokens_per_second": 48.88377368541557,
+        "ttft_p50_ms": 88.4610079228878,
+        "tpot_p50_ms": 17.487375247899603,
+        "by_input_length": {
+          "1536": {
+            "ttft_ms": 88.4610079228878,
+            "tpot_ms": 17.487375247899603
+          }
+        },
+        "prefix_counter_delta": {
+          "hits": 4512.0,
+          "queries": 4608.0
+        },
+        "prefix_hit_ratio": 0.9791666666666666
+      },
+      "unique_prefix": {
+        "successful_requests": 3,
+        "elapsed_s": 2.7796636410057545,
+        "output_tokens_per_second": 25.90241457198344,
+        "ttft_p50_ms": 523.1937528587878,
+        "tpot_p50_ms": 17.42405450457464,
+        "by_input_length": {
+          "1536": {
+            "ttft_ms": 523.1937528587878,
+            "tpot_ms": 17.42405450457464
+          }
+        },
+        "prefix_counter_delta": {
+          "hits": 0.0,
+          "queries": 4608.0
+        },
+        "prefix_hit_ratio": 0.0
+      },
+      "mixed": {
+        "successful_requests": 12,
+        "elapsed_s": 10.009113932959735,
+        "output_tokens_per_second": 28.77377577366004,
+        "ttft_p50_ms": 1067.6840315572917,
+        "tpot_p50_ms": 27.0908126283599,
+        "by_input_length": {
+          "128": {
+            "ttft_ms": 1085.2083491627127,
+            "tpot_ms": 27.036707959664255
+          },
+          "1536": {
+            "ttft_ms": 860.2594095282257,
+            "tpot_ms": 36.40978397680041
+          }
+        },
+        "prefix_counter_delta": {
+          "hits": 0.0,
+          "queries": 9984.0
+        },
+        "prefix_hit_ratio": 0.0,
+        "last_two_waves": {
+          "requests": 8,
+          "ttft_p50_ms": 1065.8207980450243,
+          "tpot_p50_ms": 26.988712159673806
+        }
+      }
+    },
+    "no_prefix": {
+      "repeated_prefix": {
+        "successful_requests": 3,
+        "elapsed_s": 2.7694231062196195,
+        "output_tokens_per_second": 25.99819429479776,
+        "ttft_p50_ms": 520.2545900829136,
+        "tpot_p50_ms": 17.503130796324946,
+        "by_input_length": {
+          "1536": {
+            "ttft_ms": 520.2545900829136,
+            "tpot_ms": 17.503130796324946
+          }
+        },
+        "prefix_counter_delta": {
+          "hits": 0.0,
+          "queries": 0.0
+        },
+        "prefix_hit_ratio": null
+      },
+      "unique_prefix": {
+        "successful_requests": 3,
+        "elapsed_s": 2.7781020919792354,
+        "output_tokens_per_second": 25.91697411260513,
+        "ttft_p50_ms": 523.7216372042894,
+        "tpot_p50_ms": 17.433865421006214,
+        "by_input_length": {
+          "1536": {
+            "ttft_ms": 523.7216372042894,
+            "tpot_ms": 17.433865421006214
+          }
+        },
+        "prefix_counter_delta": {
+          "hits": 0.0,
+          "queries": 0.0
+        },
+        "prefix_hit_ratio": null
+      },
+      "mixed": {
+        "successful_requests": 12,
+        "elapsed_s": 5.1313223340548575,
+        "output_tokens_per_second": 56.12588359313174,
+        "ttft_p50_ms": 1062.4579803552479,
+        "tpot_p50_ms": 27.5140630648188,
+        "by_input_length": {
+          "128": {
+            "ttft_ms": 1063.7098343577236,
+            "tpot_ms": 27.350897819775604
+          },
+          "1536": {
+            "ttft_ms": 796.4766800869256,
+            "tpot_ms": 38.50908765731298
+          }
+        },
+        "prefix_counter_delta": {
+          "hits": 0.0,
+          "queries": 0.0
+        },
+        "prefix_hit_ratio": null,
+        "last_two_waves": {
+          "requests": 8,
+          "ttft_p50_ms": 1062.1915119700134,
+          "tpot_p50_ms": 27.34929016467346
+        }
+      }
+    },
+    "small_chunk": {
+      "repeated_prefix": {
+        "successful_requests": 3,
+        "elapsed_s": 1.4697573808953166,
+        "output_tokens_per_second": 48.98767710636739,
+        "ttft_p50_ms": 85.54948633536696,
+        "tpot_p50_ms": 17.482718209857527,
+        "by_input_length": {
+          "1536": {
+            "ttft_ms": 85.54948633536696,
+            "tpot_ms": 17.482718209857527
+          }
+        },
+        "prefix_counter_delta": {
+          "hits": 4512.0,
+          "queries": 4608.0
+        },
+        "prefix_hit_ratio": 0.9791666666666666
+      },
+      "unique_prefix": {
+        "successful_requests": 3,
+        "elapsed_s": 3.08379989489913,
+        "output_tokens_per_second": 23.34781842333356,
+        "ttft_p50_ms": 622.8010896593332,
+        "tpot_p50_ms": 17.701873049625885,
+        "by_input_length": {
+          "1536": {
+            "ttft_ms": 622.8010896593332,
+            "tpot_ms": 17.701873049625885
+          }
+        },
+        "prefix_counter_delta": {
+          "hits": 0.0,
+          "queries": 4608.0
+        },
+        "prefix_hit_ratio": 0.0
+      },
+      "mixed": {
+        "successful_requests": 12,
+        "elapsed_s": 10.839318573009223,
+        "output_tokens_per_second": 26.56993592910381,
+        "ttft_p50_ms": 1036.6619597189128,
+        "tpot_p50_ms": 49.58289703759162,
+        "by_input_length": {
+          "128": {
+            "ttft_ms": 1037.4223177786916,
+            "tpot_ms": 49.58289703759162
+          },
+          "1536": {
+            "ttft_ms": 984.2464553657919,
+            "tpot_ms": 39.81668953581349
+          }
+        },
+        "prefix_counter_delta": {
+          "hits": 0.0,
+          "queries": 9984.0
+        },
+        "prefix_hit_ratio": 0.0,
+        "last_two_waves": {
+          "requests": 8,
+          "ttft_p50_ms": 733.2688339520246,
+          "tpot_p50_ms": 50.156180999930136
+        }
+      }
+    },
+    "eager": {
+      "repeated_prefix": {
+        "successful_requests": 3,
+        "elapsed_s": 4.4490684871561825,
+        "output_tokens_per_second": 16.18316288181528,
+        "ttft_p50_ms": 91.6211074218154,
+        "tpot_p50_ms": 59.463061068368994,
+        "by_input_length": {
+          "1536": {
+            "ttft_ms": 91.6211074218154,
+            "tpot_ms": 59.463061068368994
+          }
+        },
+        "prefix_counter_delta": {
+          "hits": 4512.0,
+          "queries": 4608.0
+        },
+        "prefix_hit_ratio": 0.9791666666666666
+      },
+      "unique_prefix": {
+        "successful_requests": 3,
+        "elapsed_s": 5.693315868265927,
+        "output_tokens_per_second": 12.646408817982866,
+        "ttft_p50_ms": 531.1078927479684,
+        "tpot_p50_ms": 58.7683593975785,
+        "by_input_length": {
+          "1536": {
+            "ttft_ms": 531.1078927479684,
+            "tpot_ms": 58.7683593975785
+          }
+        },
+        "prefix_counter_delta": {
+          "hits": 0.0,
+          "queries": 4608.0
+        },
+        "prefix_hit_ratio": 0.0
+      },
+      "mixed": {
+        "successful_requests": 12,
+        "elapsed_s": 19.405706878285855,
+        "output_tokens_per_second": 14.840995064305517,
+        "ttft_p50_ms": 1074.276914121583,
+        "tpot_p50_ms": 74.0409702082853,
+        "by_input_length": {
+          "128": {
+            "ttft_ms": 1081.598551478237,
+            "tpot_ms": 65.95854448033091
+          },
+          "1536": {
+            "ttft_ms": 802.7624115347862,
+            "tpot_ms": 84.64750629323332
+          }
+        },
+        "prefix_counter_delta": {
+          "hits": 0.0,
+          "queries": 9984.0
+        },
+        "prefix_hit_ratio": 0.0,
+        "last_two_waves": {
+          "requests": 8,
+          "ttft_p50_ms": 1068.1929907295853,
+          "tpot_p50_ms": 65.95854448033091
+        }
+      }
+    }
+  }
+}

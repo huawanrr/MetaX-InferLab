@@ -1,0 +1,930 @@
+[
+  {
+    "name": "mcblas__Mck_bf16gemm_nn_64x32x256_8m1n8k_256t_4stage_bf16_bf16_fp32_sb_0_0",
+    "cat": "kernel",
+    "ph": "X",
+    "ts": 5022606447342.848,
+    "dur": 20.48,
+    "args": {
+      "queued": 1795879632447326804,
+      "device": 0,
+      "context": 0,
+      "stream": 26,
+      "correlation": 332,
+      "registers per thread": 113,
+      "shared memory": 65536,
+      "blocks per SM": 0.423077,
+      "warps per SM": 3.384615,
+      "grid": [
+        11,
+        4,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "est. achieved occupancy %": 5
+    }
+  },
+  {
+    "name": "mcblas__Mck_bf16gemm_nn_64x32x256_8m1n8k_256t_4stage_bf16_bf16_fp32_sb_0_0",
+    "cat": "kernel",
+    "ph": "X",
+    "ts": 5022606447403.008,
+    "dur": 20.736,
+    "args": {
+      "queued": 1795879632447386975,
+      "device": 0,
+      "context": 0,
+      "stream": 29,
+      "correlation": 337,
+      "registers per thread": 113,
+      "shared memory": 65536,
+      "blocks per SM": 0.423077,
+      "warps per SM": 3.384615,
+      "grid": [
+        11,
+        4,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "est. achieved occupancy %": 5
+    }
+  },
+  {
+    "name": "mcblas__Mck_bf16gemm_nn_64x32x256_8m1n8k_256t_4stage_bf16_bf16_fp32_sb_0_0",
+    "cat": "kernel",
+    "ph": "X",
+    "ts": 5022606447460.864,
+    "dur": 20.224,
+    "args": {
+      "queued": 1795879632447447943,
+      "device": 0,
+      "context": 0,
+      "stream": 32,
+      "correlation": 342,
+      "registers per thread": 113,
+      "shared memory": 65536,
+      "blocks per SM": 0.423077,
+      "warps per SM": 3.384615,
+      "grid": [
+        11,
+        4,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "est. achieved occupancy %": 5
+    }
+  },
+  {
+    "name": "mcblas__Mck_bf16gemm_nn_64x32x256_8m1n8k_256t_4stage_bf16_bf16_fp32_sb_0_0",
+    "cat": "kernel",
+    "ph": "X",
+    "ts": 5022606447520.512,
+    "dur": 20.992,
+    "args": {
+      "queued": 1795879632447498356,
+      "device": 0,
+      "context": 0,
+      "stream": 35,
+      "correlation": 347,
+      "registers per thread": 113,
+      "shared memory": 65536,
+      "blocks per SM": 0.423077,
+      "warps per SM": 3.384615,
+      "grid": [
+        11,
+        4,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "est. achieved occupancy %": 5
+    }
+  },
+  {
+    "name": "mcblas__Mck_bf16gemm_nn_64x32x256_8m1n8k_256t_4stage_bf16_bf16_fp32_sb_0_0",
+    "cat": "kernel",
+    "ph": "X",
+    "ts": 5022606447600.128,
+    "dur": 20.992,
+    "args": {
+      "queued": 1795879632447571894,
+      "device": 0,
+      "context": 0,
+      "stream": 26,
+      "correlation": 352,
+      "registers per thread": 113,
+      "shared memory": 65536,
+      "blocks per SM": 0.423077,
+      "warps per SM": 3.384615,
+      "grid": [
+        11,
+        4,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "est. achieved occupancy %": 5
+    }
+  },
+  {
+    "name": "mcblas__Mck_bf16gemm_nn_64x32x256_8m1n8k_256t_4stage_bf16_bf16_fp32_sb_0_0",
+    "cat": "kernel",
+    "ph": "X",
+    "ts": 5022606447668.224,
+    "dur": 20.48,
+    "args": {
+      "queued": 1795879632447640262,
+      "device": 0,
+      "context": 0,
+      "stream": 29,
+      "correlation": 357,
+      "registers per thread": 113,
+      "shared memory": 65536,
+      "blocks per SM": 0.423077,
+      "warps per SM": 3.384615,
+      "grid": [
+        11,
+        4,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "est. achieved occupancy %": 5
+    }
+  },
+  {
+    "name": "mcblas__Mck_bf16gemm_nn_64x32x256_8m1n8k_256t_4stage_bf16_bf16_fp32_sb_0_0",
+    "cat": "kernel",
+    "ph": "X",
+    "ts": 5022606447728.128,
+    "dur": 20.48,
+    "args": {
+      "queued": 1795879632447712991,
+      "device": 0,
+      "context": 0,
+      "stream": 32,
+      "correlation": 362,
+      "registers per thread": 113,
+      "shared memory": 65536,
+      "blocks per SM": 0.423077,
+      "warps per SM": 3.384615,
+      "grid": [
+        11,
+        4,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "est. achieved occupancy %": 5
+    }
+  },
+  {
+    "name": "mcblas__Mck_bf16gemm_nn_64x32x256_8m1n8k_256t_4stage_bf16_bf16_fp32_sb_0_0",
+    "cat": "kernel",
+    "ph": "X",
+    "ts": 5022606447791.36,
+    "dur": 20.48,
+    "args": {
+      "queued": 1795879632447762579,
+      "device": 0,
+      "context": 0,
+      "stream": 35,
+      "correlation": 367,
+      "registers per thread": 113,
+      "shared memory": 65536,
+      "blocks per SM": 0.423077,
+      "warps per SM": 3.384615,
+      "grid": [
+        11,
+        4,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "est. achieved occupancy %": 5
+    }
+  },
+  {
+    "name": "mcblas__Mck_bf16gemm_nn_64x32x256_8m1n8k_256t_4stage_bf16_bf16_fp32_sb_0_0",
+    "cat": "kernel",
+    "ph": "X",
+    "ts": 5022606447918.848,
+    "dur": 20.48,
+    "args": {
+      "queued": 1795879632447892162,
+      "device": 0,
+      "context": 0,
+      "stream": 38,
+      "correlation": 406,
+      "registers per thread": 113,
+      "shared memory": 65536,
+      "blocks per SM": 0.423077,
+      "warps per SM": 3.384615,
+      "grid": [
+        11,
+        4,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "est. achieved occupancy %": 5
+    }
+  },
+  {
+    "name": "mcblas__Mck_bf16gemm_nn_64x32x256_8m1n8k_256t_4stage_bf16_bf16_fp32_sb_0_0",
+    "cat": "kernel",
+    "ph": "X",
+    "ts": 5022606447977.728,
+    "dur": 20.736,
+    "args": {
+      "queued": 1795879632447962093,
+      "device": 0,
+      "context": 0,
+      "stream": 41,
+      "correlation": 411,
+      "registers per thread": 113,
+      "shared memory": 65536,
+      "blocks per SM": 0.423077,
+      "warps per SM": 3.384615,
+      "grid": [
+        11,
+        4,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "est. achieved occupancy %": 5
+    }
+  },
+  {
+    "name": "mcblas__Mck_bf16gemm_nn_64x32x256_8m1n8k_256t_4stage_bf16_bf16_fp32_sb_0_0",
+    "cat": "kernel",
+    "ph": "X",
+    "ts": 5022606448037.632,
+    "dur": 20.48,
+    "args": {
+      "queued": 1795879632448017828,
+      "device": 0,
+      "context": 0,
+      "stream": 44,
+      "correlation": 416,
+      "registers per thread": 113,
+      "shared memory": 65536,
+      "blocks per SM": 0.423077,
+      "warps per SM": 3.384615,
+      "grid": [
+        11,
+        4,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "est. achieved occupancy %": 5
+    }
+  },
+  {
+    "name": "mcblas__Mck_bf16gemm_nn_64x32x256_8m1n8k_256t_4stage_bf16_bf16_fp32_sb_0_0",
+    "cat": "kernel",
+    "ph": "X",
+    "ts": 5022606448106.752,
+    "dur": 20.992,
+    "args": {
+      "queued": 1795879632448083281,
+      "device": 0,
+      "context": 0,
+      "stream": 47,
+      "correlation": 421,
+      "registers per thread": 113,
+      "shared memory": 65536,
+      "blocks per SM": 0.423077,
+      "warps per SM": 3.384615,
+      "grid": [
+        11,
+        4,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "est. achieved occupancy %": 5
+    }
+  },
+  {
+    "name": "mcblas__Mck_bf16gemm_nn_64x32x256_8m1n8k_256t_4stage_bf16_bf16_fp32_sb_0_0",
+    "cat": "kernel",
+    "ph": "X",
+    "ts": 5022606448181.248,
+    "dur": 20.736,
+    "args": {
+      "queued": 1795879632448150314,
+      "device": 0,
+      "context": 0,
+      "stream": 38,
+      "correlation": 426,
+      "registers per thread": 113,
+      "shared memory": 65536,
+      "blocks per SM": 0.423077,
+      "warps per SM": 3.384615,
+      "grid": [
+        11,
+        4,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "est. achieved occupancy %": 5
+    }
+  },
+  {
+    "name": "mcblas__Mck_bf16gemm_nn_64x32x256_8m1n8k_256t_4stage_bf16_bf16_fp32_sb_0_0",
+    "cat": "kernel",
+    "ph": "X",
+    "ts": 5022606448259.328,
+    "dur": 20.224,
+    "args": {
+      "queued": 1795879632448225253,
+      "device": 0,
+      "context": 0,
+      "stream": 41,
+      "correlation": 431,
+      "registers per thread": 113,
+      "shared memory": 65536,
+      "blocks per SM": 0.423077,
+      "warps per SM": 3.384615,
+      "grid": [
+        11,
+        4,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "est. achieved occupancy %": 5
+    }
+  },
+  {
+    "name": "mcblas__Mck_bf16gemm_nn_64x32x256_8m1n8k_256t_4stage_bf16_bf16_fp32_sb_0_0",
+    "cat": "kernel",
+    "ph": "X",
+    "ts": 5022606448328.448,
+    "dur": 20.736,
+    "args": {
+      "queued": 1795879632448298782,
+      "device": 0,
+      "context": 0,
+      "stream": 44,
+      "correlation": 436,
+      "registers per thread": 113,
+      "shared memory": 65536,
+      "blocks per SM": 0.423077,
+      "warps per SM": 3.384615,
+      "grid": [
+        11,
+        4,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "est. achieved occupancy %": 5
+    }
+  },
+  {
+    "name": "mcblas__Mck_bf16gemm_nn_64x32x256_8m1n8k_256t_4stage_bf16_bf16_fp32_sb_0_0",
+    "cat": "kernel",
+    "ph": "X",
+    "ts": 5022606448403.2,
+    "dur": 20.736,
+    "args": {
+      "queued": 1795879632448370452,
+      "device": 0,
+      "context": 0,
+      "stream": 47,
+      "correlation": 441,
+      "registers per thread": 113,
+      "shared memory": 65536,
+      "blocks per SM": 0.423077,
+      "warps per SM": 3.384615,
+      "grid": [
+        11,
+        4,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "est. achieved occupancy %": 5
+    }
+  },
+  {
+    "name": "mcblas__Mck_bf16gemm_nn_64x32x256_8m1n8k_256t_4stage_bf16_bf16_fp32_sb_0_0",
+    "cat": "kernel",
+    "ph": "X",
+    "ts": 5022606448518.144,
+    "dur": 20.48,
+    "args": {
+      "queued": 1795879632448489851,
+      "device": 0,
+      "context": 0,
+      "stream": 50,
+      "correlation": 480,
+      "registers per thread": 113,
+      "shared memory": 65536,
+      "blocks per SM": 0.423077,
+      "warps per SM": 3.384615,
+      "grid": [
+        11,
+        4,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "est. achieved occupancy %": 5
+    }
+  },
+  {
+    "name": "mcblas__Mck_bf16gemm_nn_64x32x256_8m1n8k_256t_4stage_bf16_bf16_fp32_sb_0_0",
+    "cat": "kernel",
+    "ph": "X",
+    "ts": 5022606448579.328,
+    "dur": 20.736,
+    "args": {
+      "queued": 1795879632448559862,
+      "device": 0,
+      "context": 0,
+      "stream": 53,
+      "correlation": 485,
+      "registers per thread": 113,
+      "shared memory": 65536,
+      "blocks per SM": 0.423077,
+      "warps per SM": 3.384615,
+      "grid": [
+        11,
+        4,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "est. achieved occupancy %": 5
+    }
+  },
+  {
+    "name": "mcblas__Mck_bf16gemm_nn_64x32x256_8m1n8k_256t_4stage_bf16_bf16_fp32_sb_0_0",
+    "cat": "kernel",
+    "ph": "X",
+    "ts": 5022606448644.864,
+    "dur": 20.48,
+    "args": {
+      "queued": 1795879632448625509,
+      "device": 0,
+      "context": 0,
+      "stream": 56,
+      "correlation": 490,
+      "registers per thread": 113,
+      "shared memory": 65536,
+      "blocks per SM": 0.423077,
+      "warps per SM": 3.384615,
+      "grid": [
+        11,
+        4,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "est. achieved occupancy %": 5
+    }
+  },
+  {
+    "name": "mcblas__Mck_bf16gemm_nn_64x32x256_8m1n8k_256t_4stage_bf16_bf16_fp32_sb_0_0",
+    "cat": "kernel",
+    "ph": "X",
+    "ts": 5022606448710.4,
+    "dur": 20.992,
+    "args": {
+      "queued": 1795879632448687501,
+      "device": 0,
+      "context": 0,
+      "stream": 59,
+      "correlation": 495,
+      "registers per thread": 113,
+      "shared memory": 65536,
+      "blocks per SM": 0.423077,
+      "warps per SM": 3.384615,
+      "grid": [
+        11,
+        4,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "est. achieved occupancy %": 5
+    }
+  },
+  {
+    "name": "mcblas__Mck_bf16gemm_nn_64x32x256_8m1n8k_256t_4stage_bf16_bf16_fp32_sb_0_0",
+    "cat": "kernel",
+    "ph": "X",
+    "ts": 5022606448789.248,
+    "dur": 20.992,
+    "args": {
+      "queued": 1795879632448759204,
+      "device": 0,
+      "context": 0,
+      "stream": 50,
+      "correlation": 500,
+      "registers per thread": 113,
+      "shared memory": 65536,
+      "blocks per SM": 0.423077,
+      "warps per SM": 3.384615,
+      "grid": [
+        11,
+        4,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "est. achieved occupancy %": 5
+    }
+  },
+  {
+    "name": "mcblas__Mck_bf16gemm_nn_64x32x256_8m1n8k_256t_4stage_bf16_bf16_fp32_sb_0_0",
+    "cat": "kernel",
+    "ph": "X",
+    "ts": 5022606448858.624,
+    "dur": 20.224,
+    "args": {
+      "queued": 1795879632448829732,
+      "device": 0,
+      "context": 0,
+      "stream": 53,
+      "correlation": 505,
+      "registers per thread": 113,
+      "shared memory": 65536,
+      "blocks per SM": 0.423077,
+      "warps per SM": 3.384615,
+      "grid": [
+        11,
+        4,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "est. achieved occupancy %": 5
+    }
+  },
+  {
+    "name": "mcblas__Mck_bf16gemm_nn_64x32x256_8m1n8k_256t_4stage_bf16_bf16_fp32_sb_0_0",
+    "cat": "kernel",
+    "ph": "X",
+    "ts": 5022606448930.816,
+    "dur": 20.48,
+    "args": {
+      "queued": 1795879632448900794,
+      "device": 0,
+      "context": 0,
+      "stream": 56,
+      "correlation": 510,
+      "registers per thread": 113,
+      "shared memory": 65536,
+      "blocks per SM": 0.423077,
+      "warps per SM": 3.384615,
+      "grid": [
+        11,
+        4,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "est. achieved occupancy %": 5
+    }
+  },
+  {
+    "name": "mcblas__Mck_bf16gemm_nn_64x32x256_8m1n8k_256t_4stage_bf16_bf16_fp32_sb_0_0",
+    "cat": "kernel",
+    "ph": "X",
+    "ts": 5022606449000.704,
+    "dur": 20.48,
+    "args": {
+      "queued": 1795879632448971038,
+      "device": 0,
+      "context": 0,
+      "stream": 59,
+      "correlation": 515,
+      "registers per thread": 113,
+      "shared memory": 65536,
+      "blocks per SM": 0.423077,
+      "warps per SM": 3.384615,
+      "grid": [
+        11,
+        4,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "est. achieved occupancy %": 5
+    }
+  },
+  {
+    "name": "mcblas__Mck_bf16gemm_nn_64x32x256_8m1n8k_256t_4stage_bf16_bf16_fp32_sb_0_0",
+    "cat": "kernel",
+    "ph": "X",
+    "ts": 5022606449136.384,
+    "dur": 20.736,
+    "args": {
+      "queued": 1795879632449090219,
+      "device": 0,
+      "context": 0,
+      "stream": 62,
+      "correlation": 554,
+      "registers per thread": 113,
+      "shared memory": 65536,
+      "blocks per SM": 0.423077,
+      "warps per SM": 3.384615,
+      "grid": [
+        11,
+        4,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "est. achieved occupancy %": 5
+    }
+  },
+  {
+    "name": "mcblas__Mck_bf16gemm_nn_64x32x256_8m1n8k_256t_4stage_bf16_bf16_fp32_sb_0_0",
+    "cat": "kernel",
+    "ph": "X",
+    "ts": 5022606449199.104,
+    "dur": 20.736,
+    "args": {
+      "queued": 1795879632449183066,
+      "device": 0,
+      "context": 0,
+      "stream": 65,
+      "correlation": 559,
+      "registers per thread": 113,
+      "shared memory": 65536,
+      "blocks per SM": 0.423077,
+      "warps per SM": 3.384615,
+      "grid": [
+        11,
+        4,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "est. achieved occupancy %": 5
+    }
+  },
+  {
+    "name": "mcblas__Mck_bf16gemm_nn_64x32x256_8m1n8k_256t_4stage_bf16_bf16_fp32_sb_0_0",
+    "cat": "kernel",
+    "ph": "X",
+    "ts": 5022606449260.8,
+    "dur": 20.224,
+    "args": {
+      "queued": 1795879632449240908,
+      "device": 0,
+      "context": 0,
+      "stream": 68,
+      "correlation": 564,
+      "registers per thread": 113,
+      "shared memory": 65536,
+      "blocks per SM": 0.423077,
+      "warps per SM": 3.384615,
+      "grid": [
+        11,
+        4,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "est. achieved occupancy %": 5
+    }
+  },
+  {
+    "name": "mcblas__Mck_bf16gemm_nn_64x32x256_8m1n8k_256t_4stage_bf16_bf16_fp32_sb_0_0",
+    "cat": "kernel",
+    "ph": "X",
+    "ts": 5022606449331.712,
+    "dur": 20.736,
+    "args": {
+      "queued": 1795879632449309800,
+      "device": 0,
+      "context": 0,
+      "stream": 71,
+      "correlation": 569,
+      "registers per thread": 113,
+      "shared memory": 65536,
+      "blocks per SM": 0.423077,
+      "warps per SM": 3.384615,
+      "grid": [
+        11,
+        4,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "est. achieved occupancy %": 5
+    }
+  },
+  {
+    "name": "mcblas__Mck_bf16gemm_nn_64x32x256_8m1n8k_256t_4stage_bf16_bf16_fp32_sb_0_0",
+    "cat": "kernel",
+    "ph": "X",
+    "ts": 5022606449402.88,
+    "dur": 20.736,
+    "args": {
+      "queued": 1795879632449374043,
+      "device": 0,
+      "context": 0,
+      "stream": 62,
+      "correlation": 574,
+      "registers per thread": 113,
+      "shared memory": 65536,
+      "blocks per SM": 0.423077,
+      "warps per SM": 3.384615,
+      "grid": [
+        11,
+        4,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "est. achieved occupancy %": 5
+    }
+  },
+  {
+    "name": "mcblas__Mck_bf16gemm_nn_64x32x256_8m1n8k_256t_4stage_bf16_bf16_fp32_sb_0_0",
+    "cat": "kernel",
+    "ph": "X",
+    "ts": 5022606449472.512,
+    "dur": 19.968,
+    "args": {
+      "queued": 1795879632449444327,
+      "device": 0,
+      "context": 0,
+      "stream": 65,
+      "correlation": 579,
+      "registers per thread": 113,
+      "shared memory": 65536,
+      "blocks per SM": 0.423077,
+      "warps per SM": 3.384615,
+      "grid": [
+        11,
+        4,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "est. achieved occupancy %": 5
+    }
+  },
+  {
+    "name": "mcblas__Mck_bf16gemm_nn_64x32x256_8m1n8k_256t_4stage_bf16_bf16_fp32_sb_0_0",
+    "cat": "kernel",
+    "ph": "X",
+    "ts": 5022606449547.008,
+    "dur": 20.48,
+    "args": {
+      "queued": 1795879632449512395,
+      "device": 0,
+      "context": 0,
+      "stream": 68,
+      "correlation": 584,
+      "registers per thread": 113,
+      "shared memory": 65536,
+      "blocks per SM": 0.423077,
+      "warps per SM": 3.384615,
+      "grid": [
+        11,
+        4,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "est. achieved occupancy %": 5
+    }
+  },
+  {
+    "name": "mcblas__Mck_bf16gemm_nn_64x32x256_8m1n8k_256t_4stage_bf16_bf16_fp32_sb_0_0",
+    "cat": "kernel",
+    "ph": "X",
+    "ts": 5022606449617.664,
+    "dur": 20.224,
+    "args": {
+      "queued": 1795879632449589333,
+      "device": 0,
+      "context": 0,
+      "stream": 71,
+      "correlation": 589,
+      "registers per thread": 113,
+      "shared memory": 65536,
+      "blocks per SM": 0.423077,
+      "warps per SM": 3.384615,
+      "grid": [
+        11,
+        4,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "est. achieved occupancy %": 5
+    }
+  }
+]

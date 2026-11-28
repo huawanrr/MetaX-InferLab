@@ -1,7 +1,8 @@
 """Compare three client-side routing rules on two already-running vLLM replicas.
 
-python3 scheduler_probe.py --endpoints http://127.0.0.1:8040 http://127.0.0.1:8050 \
-    --model gemma-4-E2B-it --output-dir /data/C500-MoE-PDServe/experiments/phase5_scheduler/run01
+From the repository root:
+  python3 benchmarks/serving/scheduler_probe.py --endpoints http://127.0.0.1:8040 http://127.0.0.1:8050 \
+    --model gemma-4-E2B-it --output-dir results/reruns/scheduler/run01
 
 The two base URLs must serve the same model and runtime configuration. Work is
 estimated as input IDs plus the common output budget, charged until completion.

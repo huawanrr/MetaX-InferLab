@@ -1,0 +1,12 @@
+{
+  "device": "cpu",
+  "python": "3.10.12",
+  "wheel_sha256": "80b4f007ed8306b758558dcbd98a4fa543e50d30eedb70f427445029df4eba7e",
+  "oneflow_wheel": "oneflow-0.9.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+  "numpy": "1.26.4",
+  "protobuf": "3.20.3",
+  "nvidia_cublas_cu11": "11.11.3.6",
+  "nvidia_cudnn_cu11": "8.9.6.50",
+  "pythonpath": "isolated package target",
+  "cuda_visible_devices": ""
+}

@@ -1,0 +1,187 @@
+{
+  "experiment": "resume_20261128_135812",
+  "rounds": [
+    {
+      "round": "i512_o128_c4_r1",
+      "completed": 12,
+      "failed": 0,
+      "measured_input_tokens": 6144,
+      "measured_output_tokens": 1536,
+      "prefill": {
+        "delta": {
+          "external_kv_transfer": 0,
+          "local_cache_hit": 960,
+          "local_compute": 6208
+        },
+        "before": {
+          "file": "i512_o128_c4_r1.prefill.before.prom",
+          "sha256": "c5687001e8ba1be4fc941ccd733de81a58629a29753c8d827387b6ba720a8935",
+          "lines": [
+            "vllm:prompt_tokens_by_source_total{engine=\"0\",model_name=\"gemma-4-26B-A4B-it\",source=\"local_compute\"} 343.0",
+            "vllm:prompt_tokens_by_source_total{engine=\"0\",model_name=\"gemma-4-26B-A4B-it\",source=\"local_cache_hit\"} 0.0",
+            "vllm:prompt_tokens_by_source_total{engine=\"0\",model_name=\"gemma-4-26B-A4B-it\",source=\"external_kv_transfer\"} 0.0"
+          ]
+        },
+        "after": {
+          "file": "i512_o128_c4_r1.prefill.after.prom",
+          "sha256": "7be3a113587aa1947aa64598476fed6d6fc99eff985a2263c779ffd70c55f5c9",
+          "lines": [
+            "vllm:prompt_tokens_by_source_total{engine=\"0\",model_name=\"gemma-4-26B-A4B-it\",source=\"local_compute\"} 6551.0",
+            "vllm:prompt_tokens_by_source_total{engine=\"0\",model_name=\"gemma-4-26B-A4B-it\",source=\"local_cache_hit\"} 960.0",
+            "vllm:prompt_tokens_by_source_total{engine=\"0\",model_name=\"gemma-4-26B-A4B-it\",source=\"external_kv_transfer\"} 0.0"
+          ]
+        }
+      },
+      "decode": {
+        "delta": {
+          "external_kv_transfer": 6688,
+          "local_cache_hit": 480,
+          "local_compute": 0
+        },
+        "before": {
+          "file": "i512_o128_c4_r1.before.prom",
+          "sha256": "40a79cfff452cb56307523f51846d2562ee193a21bd15904263753367200f6bb",
+          "lines": [
+            "vllm:prompt_tokens_by_source_total{engine=\"0\",model_name=\"gemma-4-26B-A4B-it\",source=\"local_compute\"} 0.0",
+            "vllm:prompt_tokens_by_source_total{engine=\"0\",model_name=\"gemma-4-26B-A4B-it\",source=\"local_cache_hit\"} 0.0",
+            "vllm:prompt_tokens_by_source_total{engine=\"0\",model_name=\"gemma-4-26B-A4B-it\",source=\"external_kv_transfer\"} 343.0"
+          ]
+        },
+        "after": {
+          "file": "i512_o128_c4_r1.after.prom",
+          "sha256": "ab8359d62abebab2a5e4f06b6587947bc8216dde5990048b56621c2df49139a0",
+          "lines": [
+            "vllm:prompt_tokens_by_source_total{engine=\"0\",model_name=\"gemma-4-26B-A4B-it\",source=\"local_compute\"} 0.0",
+            "vllm:prompt_tokens_by_source_total{engine=\"0\",model_name=\"gemma-4-26B-A4B-it\",source=\"local_cache_hit\"} 480.0",
+            "vllm:prompt_tokens_by_source_total{engine=\"0\",model_name=\"gemma-4-26B-A4B-it\",source=\"external_kv_transfer\"} 7031.0"
+          ]
+        }
+      }
+    },
+    {
+      "round": "i512_o128_c4_r2",
+      "completed": 12,
+      "failed": 0,
+      "measured_input_tokens": 6144,
+      "measured_output_tokens": 1536,
+      "prefill": {
+        "delta": {
+          "external_kv_transfer": 0,
+          "local_cache_hit": 960,
+          "local_compute": 6208
+        },
+        "before": {
+          "file": "i512_o128_c4_r2.prefill.before.prom",
+          "sha256": "0329e6d61d863b0f13856e4935a3dfa45c52ca49feec509816300d7a2380215c",
+          "lines": [
+            "vllm:prompt_tokens_by_source_total{engine=\"0\",model_name=\"gemma-4-26B-A4B-it\",source=\"local_compute\"} 6551.0",
+            "vllm:prompt_tokens_by_source_total{engine=\"0\",model_name=\"gemma-4-26B-A4B-it\",source=\"local_cache_hit\"} 960.0",
+            "vllm:prompt_tokens_by_source_total{engine=\"0\",model_name=\"gemma-4-26B-A4B-it\",source=\"external_kv_transfer\"} 0.0"
+          ]
+        },
+        "after": {
+          "file": "i512_o128_c4_r2.prefill.after.prom",
+          "sha256": "865650cb8b25568c68563170b75c78b4dffbc1826ec026f13ba4b163eca664e1",
+          "lines": [
+            "vllm:prompt_tokens_by_source_total{engine=\"0\",model_name=\"gemma-4-26B-A4B-it\",source=\"local_compute\"} 12759.0",
+            "vllm:prompt_tokens_by_source_total{engine=\"0\",model_name=\"gemma-4-26B-A4B-it\",source=\"local_cache_hit\"} 1920.0",
+            "vllm:prompt_tokens_by_source_total{engine=\"0\",model_name=\"gemma-4-26B-A4B-it\",source=\"external_kv_transfer\"} 0.0"
+          ]
+        }
+      },
+      "decode": {
+        "delta": {
+          "external_kv_transfer": 6688,
+          "local_cache_hit": 480,
+          "local_compute": 0
+        },
+        "before": {
+          "file": "i512_o128_c4_r2.before.prom",
+          "sha256": "ee928c03b4ccac7520ad81814ed2b1f5f10c606141aa6a62b0d718b13817bdd7",
+          "lines": [
+            "vllm:prompt_tokens_by_source_total{engine=\"0\",model_name=\"gemma-4-26B-A4B-it\",source=\"local_compute\"} 0.0",
+            "vllm:prompt_tokens_by_source_total{engine=\"0\",model_name=\"gemma-4-26B-A4B-it\",source=\"local_cache_hit\"} 480.0",
+            "vllm:prompt_tokens_by_source_total{engine=\"0\",model_name=\"gemma-4-26B-A4B-it\",source=\"external_kv_transfer\"} 7031.0"
+          ]
+        },
+        "after": {
+          "file": "i512_o128_c4_r2.after.prom",
+          "sha256": "53f0d30c002a2cdaecd01c2ec187034bf14110af3559d9fed991f84eeb2546ba",
+          "lines": [
+            "vllm:prompt_tokens_by_source_total{engine=\"0\",model_name=\"gemma-4-26B-A4B-it\",source=\"local_compute\"} 0.0",
+            "vllm:prompt_tokens_by_source_total{engine=\"0\",model_name=\"gemma-4-26B-A4B-it\",source=\"local_cache_hit\"} 960.0",
+            "vllm:prompt_tokens_by_source_total{engine=\"0\",model_name=\"gemma-4-26B-A4B-it\",source=\"external_kv_transfer\"} 13719.0"
+          ]
+        }
+      }
+    },
+    {
+      "round": "i512_o128_c4_r3",
+      "completed": 12,
+      "failed": 0,
+      "measured_input_tokens": 6144,
+      "measured_output_tokens": 1536,
+      "prefill": {
+        "delta": {
+          "external_kv_transfer": 0,
+          "local_cache_hit": 960,
+          "local_compute": 6208
+        },
+        "before": {
+          "file": "i512_o128_c4_r3.prefill.before.prom",
+          "sha256": "0b34190d12468ecdbb8dfd3c71322a9f6315899459eddd9247387eb1b24d3f73",
+          "lines": [
+            "vllm:prompt_tokens_by_source_total{engine=\"0\",model_name=\"gemma-4-26B-A4B-it\",source=\"local_compute\"} 12759.0",
+            "vllm:prompt_tokens_by_source_total{engine=\"0\",model_name=\"gemma-4-26B-A4B-it\",source=\"local_cache_hit\"} 1920.0",
+            "vllm:prompt_tokens_by_source_total{engine=\"0\",model_name=\"gemma-4-26B-A4B-it\",source=\"external_kv_transfer\"} 0.0"
+          ]
+        },
+        "after": {
+          "file": "i512_o128_c4_r3.prefill.after.prom",
+          "sha256": "47a7bb484368d59230c7d5f0226af441fcbabd9c8da108a46bc274d240da1431",
+          "lines": [
+            "vllm:prompt_tokens_by_source_total{engine=\"0\",model_name=\"gemma-4-26B-A4B-it\",source=\"local_compute\"} 18967.0",
+            "vllm:prompt_tokens_by_source_total{engine=\"0\",model_name=\"gemma-4-26B-A4B-it\",source=\"local_cache_hit\"} 2880.0",
+            "vllm:prompt_tokens_by_source_total{engine=\"0\",model_name=\"gemma-4-26B-A4B-it\",source=\"external_kv_transfer\"} 0.0"
+          ]
+        }
+      },
+      "decode": {
+        "delta": {
+          "external_kv_transfer": 6688,
+          "local_cache_hit": 480,
+          "local_compute": 0
+        },
+        "before": {
+          "file": "i512_o128_c4_r3.before.prom",
+          "sha256": "25b57aa3535f2efd0ab9d786175c3814b2df2c3e98c712a7d289a70e3788c5b0",
+          "lines": [
+            "vllm:prompt_tokens_by_source_total{engine=\"0\",model_name=\"gemma-4-26B-A4B-it\",source=\"local_compute\"} 0.0",
+            "vllm:prompt_tokens_by_source_total{engine=\"0\",model_name=\"gemma-4-26B-A4B-it\",source=\"local_cache_hit\"} 960.0",
+            "vllm:prompt_tokens_by_source_total{engine=\"0\",model_name=\"gemma-4-26B-A4B-it\",source=\"external_kv_transfer\"} 13719.0"
+          ]
+        },
+        "after": {
+          "file": "i512_o128_c4_r3.after.prom",
+          "sha256": "4acff495e125e81e7c40109db2731b9d7d425426cd2723137b1ccbd89ad96dd0",
+          "lines": [
+            "vllm:prompt_tokens_by_source_total{engine=\"0\",model_name=\"gemma-4-26B-A4B-it\",source=\"local_compute\"} 0.0",
+            "vllm:prompt_tokens_by_source_total{engine=\"0\",model_name=\"gemma-4-26B-A4B-it\",source=\"local_cache_hit\"} 1440.0",
+            "vllm:prompt_tokens_by_source_total{engine=\"0\",model_name=\"gemma-4-26B-A4B-it\",source=\"external_kv_transfer\"} 20407.0"
+          ]
+        }
+      }
+    }
+  ],
+  "sender_log_sha256": "748f7481afd309b7104ca15ef6408e9bc028a41cd32e7ea88d9875fb400ec970",
+  "sender_windows": [
+    "KV Transfer metrics: Num successful transfers=2, Avg xfer time (ms)=6.798, P90 xfer time (ms)=7.191, Avg MB per transfer=32.812, Throughput (MB/s)=4826.927, Avg number of descriptors=30.0, Num failed transfers=0, Num failed recvs=0, Num KV expired reqs=0",
+    "KV Transfer metrics: Num successful transfers=4, Avg xfer time (ms)=0.83, P90 xfer time (ms)=0.929, Avg MB per transfer=3.438, Throughput (MB/s)=4141.778, Avg number of descriptors=50.0, Num failed transfers=0, Num failed recvs=0, Num KV expired reqs=0",
+    "KV Transfer metrics: Num successful transfers=12, Avg xfer time (ms)=8.803, P90 xfer time (ms)=17.95, Avg MB per transfer=55.573, Throughput (MB/s)=6313.056, Avg number of descriptors=73.3, Num failed transfers=0, Num failed recvs=0, Num KV expired reqs=0",
+    "KV Transfer metrics: Num successful transfers=14, Avg xfer time (ms)=5.941, P90 xfer time (ms)=10.707, Avg MB per transfer=55.0, Throughput (MB/s)=9257.262, Avg number of descriptors=91.4, Num failed transfers=0, Num failed recvs=0, Num KV expired reqs=0",
+    "KV Transfer metrics: Num successful transfers=4, Avg xfer time (ms)=5.337, P90 xfer time (ms)=7.529, Avg MB per transfer=55.0, Throughput (MB/s)=10305.687, Avg number of descriptors=100.0, Num failed transfers=0, Num failed recvs=0, Num KV expired reqs=0",
+    "KV Transfer metrics: Num successful transfers=22, Avg xfer time (ms)=4.555, P90 xfer time (ms)=6.559, Avg MB per transfer=55.312, Throughput (MB/s)=12144.013, Avg number of descriptors=79.5, Num failed transfers=0, Num failed recvs=0, Num KV expired reqs=0",
+    "KV Transfer metrics: Num successful transfers=18, Avg xfer time (ms)=5.176, P90 xfer time (ms)=6.922, Avg MB per transfer=61.493, Throughput (MB/s)=11881.487, Avg number of descriptors=85.6, Num failed transfers=0, Num failed recvs=0, Num KV expired reqs=0",
+    "KV Transfer metrics: Num successful transfers=6, Avg xfer time (ms)=5.966, P90 xfer time (ms)=10.924, Avg MB per transfer=55.0, Throughput (MB/s)=9218.358, Avg number of descriptors=85.0, Num failed transfers=0, Num failed recvs=0, Num KV expired reqs=0"
+  ]
+}

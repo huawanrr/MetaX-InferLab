@@ -1,0 +1,122 @@
+[
+  {
+    "name": "mcblas__Mck_bf16gemm_tn_128x64x256_4m1n8k_256t_bf16_bf16_fp32_sb_0_0",
+    "cat": "kernel",
+    "ph": "X",
+    "ts": 5022606454068.224,
+    "dur": 39.424,
+    "args": {
+      "External id": 1,
+      "queued": 1795879632454035358,
+      "device": 0,
+      "context": 0,
+      "stream": 0,
+      "correlation": 619,
+      "registers per thread": 256,
+      "shared memory": 65536,
+      "blocks per SM": 0.923077,
+      "warps per SM": 7.384615,
+      "grid": [
+        12,
+        1,
+        8
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "est. achieved occupancy %": 12
+    }
+  },
+  {
+    "name": "mcblas__Mck_bf16gemm_tn_128x64x256_4m1n8k_256t_bf16_bf16_fp32_sb_0_0",
+    "cat": "kernel",
+    "ph": "X",
+    "ts": 5022606454110.464,
+    "dur": 38.144,
+    "args": {
+      "External id": 2,
+      "queued": 1795879632454061743,
+      "device": 0,
+      "context": 0,
+      "stream": 0,
+      "correlation": 627,
+      "registers per thread": 256,
+      "shared memory": 65536,
+      "blocks per SM": 0.923077,
+      "warps per SM": 7.384615,
+      "grid": [
+        12,
+        1,
+        8
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "est. achieved occupancy %": 12
+    }
+  },
+  {
+    "name": "mcblas__Mck_bf16gemm_tn_128x64x256_4m1n8k_256t_bf16_bf16_fp32_sb_0_0",
+    "cat": "kernel",
+    "ph": "X",
+    "ts": 5022606454151.424,
+    "dur": 38.912,
+    "args": {
+      "External id": 3,
+      "queued": 1795879632454076098,
+      "device": 0,
+      "context": 0,
+      "stream": 0,
+      "correlation": 635,
+      "registers per thread": 256,
+      "shared memory": 65536,
+      "blocks per SM": 0.923077,
+      "warps per SM": 7.384615,
+      "grid": [
+        12,
+        1,
+        8
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "est. achieved occupancy %": 12
+    }
+  },
+  {
+    "name": "mcblas__Mck_bf16gemm_tn_128x64x256_4m1n8k_256t_bf16_bf16_fp32_sb_0_0",
+    "cat": "kernel",
+    "ph": "X",
+    "ts": 5022606454192.896,
+    "dur": 38.4,
+    "args": {
+      "External id": 4,
+      "queued": 1795879632454090406,
+      "device": 0,
+      "context": 0,
+      "stream": 0,
+      "correlation": 643,
+      "registers per thread": 256,
+      "shared memory": 65536,
+      "blocks per SM": 0.923077,
+      "warps per SM": 7.384615,
+      "grid": [
+        12,
+        1,
+        8
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "est. achieved occupancy %": 12
+    }
+  }
+]

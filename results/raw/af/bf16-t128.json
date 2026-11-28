@@ -1,0 +1,917 @@
+{
+  "started_utc": "2026-11-28T15:47:08.367780+00:00",
+  "torch": "2.10.0+metax3.8.2.2",
+  "device_names": [
+    "MetaX C500",
+    "MetaX C500",
+    "MetaX C500",
+    "MetaX C500"
+  ],
+  "visible_devices": "0,1,2,3",
+  "args": {
+    "device": "cuda",
+    "dtype": "bf16",
+    "tokens": 128,
+    "hidden": 512,
+    "heads": 8,
+    "ffn": 1024,
+    "seed": 20261128,
+    "warmup": 3,
+    "samples": 12,
+    "profile_samples": 7,
+    "placements": [
+      "0,1,2,3",
+      "0,2,1,3"
+    ]
+  },
+  "cases": [
+    {
+      "placement_attention_then_experts": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "routes_by_attention_and_expert": [
+        [
+          95,
+          33
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "correct": true,
+      "max_abs_errors_by_attention": [
+        0.001953125,
+        0.00390625
+      ],
+      "validation_rtol": 0.015625,
+      "validation_atol": 0.00390625,
+      "bytes_each_direction_all_tokens": 262144,
+      "end_to_end_ms": {
+        "colocated": [
+          1.381851,
+          1.409973,
+          1.343741,
+          1.364072,
+          1.303534,
+          1.339879,
+          1.269651,
+          1.293076,
+          1.345279,
+          1.234034,
+          1.223359,
+          1.252647
+        ],
+        "split": [
+          1.9649,
+          1.979968,
+          1.89928,
+          1.870005,
+          1.831289,
+          1.911646,
+          1.785969,
+          1.858043,
+          1.873514,
+          1.785688,
+          1.697688,
+          1.76482
+        ]
+      },
+      "end_to_end_median_ms": {
+        "colocated": 1.3217065,
+        "split": 1.864024
+      },
+      "synchronously_profiled_stages": {
+        "colocated": [
+          {
+            "attention": {
+              "wall_ms": 0.424502,
+              "submit_ms": 0.306663,
+              "wait_ms": 0.117839
+            },
+            "router_and_pack": {
+              "wall_ms": 0.603619,
+              "submit_ms": 0.509877,
+              "wait_ms": 0.093742
+            },
+            "experts": {
+              "wall_ms": 0.253981,
+              "submit_ms": 0.170671,
+              "wait_ms": 0.08331
+            },
+            "restore_token_order": {
+              "wall_ms": 0.138067,
+              "submit_ms": 0.068009,
+              "wait_ms": 0.070058
+            }
+          },
+          {
+            "attention": {
+              "wall_ms": 0.418348,
+              "submit_ms": 0.307396,
+              "wait_ms": 0.110952
+            },
+            "router_and_pack": {
+              "wall_ms": 0.604662,
+              "submit_ms": 0.51288,
+              "wait_ms": 0.091782
+            },
+            "experts": {
+              "wall_ms": 0.252748,
+              "submit_ms": 0.16943,
+              "wait_ms": 0.083318
+            },
+            "restore_token_order": {
+              "wall_ms": 0.136457,
+              "submit_ms": 0.067641,
+              "wait_ms": 0.068816
+            }
+          },
+          {
+            "attention": {
+              "wall_ms": 0.382468,
+              "submit_ms": 0.272057,
+              "wait_ms": 0.110411
+            },
+            "router_and_pack": {
+              "wall_ms": 0.574269,
+              "submit_ms": 0.484678,
+              "wait_ms": 0.089591
+            },
+            "experts": {
+              "wall_ms": 0.249735,
+              "submit_ms": 0.166105,
+              "wait_ms": 0.08363
+            },
+            "restore_token_order": {
+              "wall_ms": 0.135225,
+              "submit_ms": 0.065735,
+              "wait_ms": 0.06949
+            }
+          },
+          {
+            "attention": {
+              "wall_ms": 0.411335,
+              "submit_ms": 0.301373,
+              "wait_ms": 0.109962
+            },
+            "router_and_pack": {
+              "wall_ms": 0.606498,
+              "submit_ms": 0.509343,
+              "wait_ms": 0.097155
+            },
+            "experts": {
+              "wall_ms": 0.254859,
+              "submit_ms": 0.174003,
+              "wait_ms": 0.080856
+            },
+            "restore_token_order": {
+              "wall_ms": 0.132933,
+              "submit_ms": 0.065402,
+              "wait_ms": 0.067531
+            }
+          },
+          {
+            "attention": {
+              "wall_ms": 0.382355,
+              "submit_ms": 0.27359,
+              "wait_ms": 0.108765
+            },
+            "router_and_pack": {
+              "wall_ms": 0.56234,
+              "submit_ms": 0.474559,
+              "wait_ms": 0.087781
+            },
+            "experts": {
+              "wall_ms": 0.238269,
+              "submit_ms": 0.158162,
+              "wait_ms": 0.080107
+            },
+            "restore_token_order": {
+              "wall_ms": 0.131973,
+              "submit_ms": 0.064884,
+              "wait_ms": 0.067089
+            }
+          },
+          {
+            "attention": {
+              "wall_ms": 0.419619,
+              "submit_ms": 0.309262,
+              "wait_ms": 0.110357
+            },
+            "router_and_pack": {
+              "wall_ms": 0.587604,
+              "submit_ms": 0.49887,
+              "wait_ms": 0.088734
+            },
+            "experts": {
+              "wall_ms": 0.247501,
+              "submit_ms": 0.165398,
+              "wait_ms": 0.082103
+            },
+            "restore_token_order": {
+              "wall_ms": 0.134971,
+              "submit_ms": 0.067489,
+              "wait_ms": 0.067482
+            }
+          },
+          {
+            "attention": {
+              "wall_ms": 0.37332,
+              "submit_ms": 0.265673,
+              "wait_ms": 0.107647
+            },
+            "router_and_pack": {
+              "wall_ms": 0.569813,
+              "submit_ms": 0.481099,
+              "wait_ms": 0.088714
+            },
+            "experts": {
+              "wall_ms": 0.239585,
+              "submit_ms": 0.160538,
+              "wait_ms": 0.079047
+            },
+            "restore_token_order": {
+              "wall_ms": 0.132886,
+              "submit_ms": 0.065179,
+              "wait_ms": 0.067707
+            }
+          }
+        ],
+        "split": [
+          {
+            "attention": {
+              "wall_ms": 0.420449,
+              "submit_ms": 0.301945,
+              "wait_ms": 0.118504
+            },
+            "router_and_pack": {
+              "wall_ms": 0.581445,
+              "submit_ms": 0.493446,
+              "wait_ms": 0.087999
+            },
+            "send_to_experts": {
+              "wall_ms": 0.25339,
+              "submit_ms": 0.208718,
+              "wait_ms": 0.044672
+            },
+            "experts": {
+              "wall_ms": 0.330094,
+              "submit_ms": 0.214035,
+              "wait_ms": 0.116059
+            },
+            "send_to_attention": {
+              "wall_ms": 0.259848,
+              "submit_ms": 0.214368,
+              "wait_ms": 0.04548
+            },
+            "restore_token_order": {
+              "wall_ms": 0.15844,
+              "submit_ms": 0.080995,
+              "wait_ms": 0.077445
+            }
+          },
+          {
+            "attention": {
+              "wall_ms": 0.416881,
+              "submit_ms": 0.304043,
+              "wait_ms": 0.112838
+            },
+            "router_and_pack": {
+              "wall_ms": 0.615429,
+              "submit_ms": 0.527531,
+              "wait_ms": 0.087898
+            },
+            "send_to_experts": {
+              "wall_ms": 0.233773,
+              "submit_ms": 0.189519,
+              "wait_ms": 0.044254
+            },
+            "experts": {
+              "wall_ms": 0.30979,
+              "submit_ms": 0.204685,
+              "wait_ms": 0.105105
+            },
+            "send_to_attention": {
+              "wall_ms": 0.253766,
+              "submit_ms": 0.210362,
+              "wait_ms": 0.043404
+            },
+            "restore_token_order": {
+              "wall_ms": 0.154012,
+              "submit_ms": 0.080004,
+              "wait_ms": 0.074008
+            }
+          },
+          {
+            "attention": {
+              "wall_ms": 0.386996,
+              "submit_ms": 0.276926,
+              "wait_ms": 0.11007
+            },
+            "router_and_pack": {
+              "wall_ms": 0.572702,
+              "submit_ms": 0.482911,
+              "wait_ms": 0.089791
+            },
+            "send_to_experts": {
+              "wall_ms": 0.26543,
+              "submit_ms": 0.221044,
+              "wait_ms": 0.044386
+            },
+            "experts": {
+              "wall_ms": 0.322667,
+              "submit_ms": 0.208195,
+              "wait_ms": 0.114472
+            },
+            "send_to_attention": {
+              "wall_ms": 0.218502,
+              "submit_ms": 0.178515,
+              "wait_ms": 0.039987
+            },
+            "restore_token_order": {
+              "wall_ms": 0.155683,
+              "submit_ms": 0.080707,
+              "wait_ms": 0.074976
+            }
+          },
+          {
+            "attention": {
+              "wall_ms": 0.405881,
+              "submit_ms": 0.296209,
+              "wait_ms": 0.109672
+            },
+            "router_and_pack": {
+              "wall_ms": 0.599234,
+              "submit_ms": 0.508966,
+              "wait_ms": 0.090268
+            },
+            "send_to_experts": {
+              "wall_ms": 0.240933,
+              "submit_ms": 0.19788,
+              "wait_ms": 0.043053
+            },
+            "experts": {
+              "wall_ms": 0.318375,
+              "submit_ms": 0.201125,
+              "wait_ms": 0.11725
+            },
+            "send_to_attention": {
+              "wall_ms": 0.254392,
+              "submit_ms": 0.209907,
+              "wait_ms": 0.044485
+            },
+            "restore_token_order": {
+              "wall_ms": 0.153382,
+              "submit_ms": 0.07671,
+              "wait_ms": 0.076672
+            }
+          },
+          {
+            "attention": {
+              "wall_ms": 0.383637,
+              "submit_ms": 0.26492,
+              "wait_ms": 0.118717
+            },
+            "router_and_pack": {
+              "wall_ms": 0.549639,
+              "submit_ms": 0.462537,
+              "wait_ms": 0.087102
+            },
+            "send_to_experts": {
+              "wall_ms": 0.256639,
+              "submit_ms": 0.213711,
+              "wait_ms": 0.042928
+            },
+            "experts": {
+              "wall_ms": 0.309837,
+              "submit_ms": 0.201257,
+              "wait_ms": 0.10858
+            },
+            "send_to_attention": {
+              "wall_ms": 0.223999,
+              "submit_ms": 0.183059,
+              "wait_ms": 0.04094
+            },
+            "restore_token_order": {
+              "wall_ms": 0.154215,
+              "submit_ms": 0.077991,
+              "wait_ms": 0.076224
+            }
+          },
+          {
+            "attention": {
+              "wall_ms": 0.407952,
+              "submit_ms": 0.292226,
+              "wait_ms": 0.115726
+            },
+            "router_and_pack": {
+              "wall_ms": 0.592725,
+              "submit_ms": 0.502996,
+              "wait_ms": 0.089729
+            },
+            "send_to_experts": {
+              "wall_ms": 0.244114,
+              "submit_ms": 0.203654,
+              "wait_ms": 0.04046
+            },
+            "experts": {
+              "wall_ms": 0.311101,
+              "submit_ms": 0.206978,
+              "wait_ms": 0.104123
+            },
+            "send_to_attention": {
+              "wall_ms": 0.242025,
+              "submit_ms": 0.189322,
+              "wait_ms": 0.052703
+            },
+            "restore_token_order": {
+              "wall_ms": 0.152375,
+              "submit_ms": 0.077304,
+              "wait_ms": 0.075071
+            }
+          },
+          {
+            "attention": {
+              "wall_ms": 0.380289,
+              "submit_ms": 0.271929,
+              "wait_ms": 0.10836
+            },
+            "router_and_pack": {
+              "wall_ms": 0.562083,
+              "submit_ms": 0.474869,
+              "wait_ms": 0.087214
+            },
+            "send_to_experts": {
+              "wall_ms": 0.218424,
+              "submit_ms": 0.180511,
+              "wait_ms": 0.037913
+            },
+            "experts": {
+              "wall_ms": 0.304653,
+              "submit_ms": 0.198301,
+              "wait_ms": 0.106352
+            },
+            "send_to_attention": {
+              "wall_ms": 0.225214,
+              "submit_ms": 0.186195,
+              "wait_ms": 0.039019
+            },
+            "restore_token_order": {
+              "wall_ms": 0.151698,
+              "submit_ms": 0.077299,
+              "wait_ms": 0.074399
+            }
+          }
+        ]
+      }
+    },
+    {
+      "placement_attention_then_experts": [
+        0,
+        2,
+        1,
+        3
+      ],
+      "routes_by_attention_and_expert": [
+        [
+          95,
+          33
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "correct": true,
+      "max_abs_errors_by_attention": [
+        0.001953125,
+        0.00390625
+      ],
+      "validation_rtol": 0.015625,
+      "validation_atol": 0.00390625,
+      "bytes_each_direction_all_tokens": 262144,
+      "end_to_end_ms": {
+        "colocated": [
+          1.123557,
+          1.134248,
+          1.112026,
+          1.114366,
+          1.059583,
+          1.096167,
+          1.115415,
+          1.065388,
+          1.066249,
+          1.067651,
+          1.04113,
+          1.088368
+        ],
+        "split": [
+          1.557482,
+          1.523138,
+          1.444866,
+          1.47944,
+          1.442621,
+          1.517542,
+          1.435441,
+          1.444931,
+          1.409986,
+          1.487658,
+          1.535859,
+          1.506222
+        ]
+      },
+      "end_to_end_median_ms": {
+        "colocated": 1.0922675,
+        "split": 1.483549
+      },
+      "synchronously_profiled_stages": {
+        "colocated": [
+          {
+            "attention": {
+              "wall_ms": 0.329121,
+              "submit_ms": 0.220582,
+              "wait_ms": 0.108539
+            },
+            "router_and_pack": {
+              "wall_ms": 0.516225,
+              "submit_ms": 0.433514,
+              "wait_ms": 0.082711
+            },
+            "experts": {
+              "wall_ms": 0.216209,
+              "submit_ms": 0.136807,
+              "wait_ms": 0.079402
+            },
+            "restore_token_order": {
+              "wall_ms": 0.118887,
+              "submit_ms": 0.055348,
+              "wait_ms": 0.063539
+            }
+          },
+          {
+            "attention": {
+              "wall_ms": 0.361219,
+              "submit_ms": 0.251781,
+              "wait_ms": 0.109438
+            },
+            "router_and_pack": {
+              "wall_ms": 0.54399,
+              "submit_ms": 0.460264,
+              "wait_ms": 0.083726
+            },
+            "experts": {
+              "wall_ms": 0.223232,
+              "submit_ms": 0.144607,
+              "wait_ms": 0.078625
+            },
+            "restore_token_order": {
+              "wall_ms": 0.11922,
+              "submit_ms": 0.054791,
+              "wait_ms": 0.064429
+            }
+          },
+          {
+            "attention": {
+              "wall_ms": 0.326484,
+              "submit_ms": 0.217535,
+              "wait_ms": 0.108949
+            },
+            "router_and_pack": {
+              "wall_ms": 0.516574,
+              "submit_ms": 0.434599,
+              "wait_ms": 0.081975
+            },
+            "experts": {
+              "wall_ms": 0.214147,
+              "submit_ms": 0.137207,
+              "wait_ms": 0.07694
+            },
+            "restore_token_order": {
+              "wall_ms": 0.11629,
+              "submit_ms": 0.054285,
+              "wait_ms": 0.062005
+            }
+          },
+          {
+            "attention": {
+              "wall_ms": 0.355202,
+              "submit_ms": 0.247892,
+              "wait_ms": 0.10731
+            },
+            "router_and_pack": {
+              "wall_ms": 0.544337,
+              "submit_ms": 0.459259,
+              "wait_ms": 0.085078
+            },
+            "experts": {
+              "wall_ms": 0.223116,
+              "submit_ms": 0.142891,
+              "wait_ms": 0.080225
+            },
+            "restore_token_order": {
+              "wall_ms": 0.118261,
+              "submit_ms": 0.055704,
+              "wait_ms": 0.062557
+            }
+          },
+          {
+            "attention": {
+              "wall_ms": 0.325912,
+              "submit_ms": 0.217754,
+              "wait_ms": 0.108158
+            },
+            "router_and_pack": {
+              "wall_ms": 0.515357,
+              "submit_ms": 0.4327,
+              "wait_ms": 0.082657
+            },
+            "experts": {
+              "wall_ms": 0.213865,
+              "submit_ms": 0.136973,
+              "wait_ms": 0.076892
+            },
+            "restore_token_order": {
+              "wall_ms": 0.117067,
+              "submit_ms": 0.053567,
+              "wait_ms": 0.0635
+            }
+          },
+          {
+            "attention": {
+              "wall_ms": 0.364407,
+              "submit_ms": 0.259495,
+              "wait_ms": 0.104912
+            },
+            "router_and_pack": {
+              "wall_ms": 0.562727,
+              "submit_ms": 0.478363,
+              "wait_ms": 0.084364
+            },
+            "experts": {
+              "wall_ms": 0.223627,
+              "submit_ms": 0.144803,
+              "wait_ms": 0.078824
+            },
+            "restore_token_order": {
+              "wall_ms": 0.121614,
+              "submit_ms": 0.057325,
+              "wait_ms": 0.064289
+            }
+          },
+          {
+            "attention": {
+              "wall_ms": 0.333502,
+              "submit_ms": 0.228092,
+              "wait_ms": 0.10541
+            },
+            "router_and_pack": {
+              "wall_ms": 0.521516,
+              "submit_ms": 0.44069,
+              "wait_ms": 0.080826
+            },
+            "experts": {
+              "wall_ms": 0.214144,
+              "submit_ms": 0.13655,
+              "wait_ms": 0.077594
+            },
+            "restore_token_order": {
+              "wall_ms": 0.120223,
+              "submit_ms": 0.05509,
+              "wait_ms": 0.065133
+            }
+          }
+        ],
+        "split": [
+          {
+            "attention": {
+              "wall_ms": 0.33514,
+              "submit_ms": 0.22821,
+              "wait_ms": 0.10693
+            },
+            "router_and_pack": {
+              "wall_ms": 0.526734,
+              "submit_ms": 0.439981,
+              "wait_ms": 0.086753
+            },
+            "send_to_experts": {
+              "wall_ms": 0.180204,
+              "submit_ms": 0.149305,
+              "wait_ms": 0.030899
+            },
+            "experts": {
+              "wall_ms": 0.249679,
+              "submit_ms": 0.169682,
+              "wait_ms": 0.079997
+            },
+            "send_to_attention": {
+              "wall_ms": 0.191613,
+              "submit_ms": 0.157236,
+              "wait_ms": 0.034377
+            },
+            "restore_token_order": {
+              "wall_ms": 0.146821,
+              "submit_ms": 0.071118,
+              "wait_ms": 0.075703
+            }
+          },
+          {
+            "attention": {
+              "wall_ms": 0.354504,
+              "submit_ms": 0.247635,
+              "wait_ms": 0.106869
+            },
+            "router_and_pack": {
+              "wall_ms": 0.537002,
+              "submit_ms": 0.455182,
+              "wait_ms": 0.08182
+            },
+            "send_to_experts": {
+              "wall_ms": 0.207342,
+              "submit_ms": 0.173289,
+              "wait_ms": 0.034053
+            },
+            "experts": {
+              "wall_ms": 0.252885,
+              "submit_ms": 0.172805,
+              "wait_ms": 0.08008
+            },
+            "send_to_attention": {
+              "wall_ms": 0.208525,
+              "submit_ms": 0.16494,
+              "wait_ms": 0.043585
+            },
+            "restore_token_order": {
+              "wall_ms": 0.144527,
+              "submit_ms": 0.069123,
+              "wait_ms": 0.075404
+            }
+          },
+          {
+            "attention": {
+              "wall_ms": 0.325375,
+              "submit_ms": 0.218495,
+              "wait_ms": 0.10688
+            },
+            "router_and_pack": {
+              "wall_ms": 0.525823,
+              "submit_ms": 0.442755,
+              "wait_ms": 0.083068
+            },
+            "send_to_experts": {
+              "wall_ms": 0.198205,
+              "submit_ms": 0.165339,
+              "wait_ms": 0.032866
+            },
+            "experts": {
+              "wall_ms": 0.25131,
+              "submit_ms": 0.171865,
+              "wait_ms": 0.079445
+            },
+            "send_to_attention": {
+              "wall_ms": 0.199988,
+              "submit_ms": 0.164622,
+              "wait_ms": 0.035366
+            },
+            "restore_token_order": {
+              "wall_ms": 0.145608,
+              "submit_ms": 0.068591,
+              "wait_ms": 0.077017
+            }
+          },
+          {
+            "attention": {
+              "wall_ms": 0.352758,
+              "submit_ms": 0.246612,
+              "wait_ms": 0.106146
+            },
+            "router_and_pack": {
+              "wall_ms": 0.54565,
+              "submit_ms": 0.463103,
+              "wait_ms": 0.082547
+            },
+            "send_to_experts": {
+              "wall_ms": 0.189802,
+              "submit_ms": 0.157645,
+              "wait_ms": 0.032157
+            },
+            "experts": {
+              "wall_ms": 0.240614,
+              "submit_ms": 0.163671,
+              "wait_ms": 0.076943
+            },
+            "send_to_attention": {
+              "wall_ms": 0.197785,
+              "submit_ms": 0.165171,
+              "wait_ms": 0.032614
+            },
+            "restore_token_order": {
+              "wall_ms": 0.143755,
+              "submit_ms": 0.070796,
+              "wait_ms": 0.072959
+            }
+          },
+          {
+            "attention": {
+              "wall_ms": 0.32725,
+              "submit_ms": 0.214937,
+              "wait_ms": 0.112313
+            },
+            "router_and_pack": {
+              "wall_ms": 0.51859,
+              "submit_ms": 0.436094,
+              "wait_ms": 0.082496
+            },
+            "send_to_experts": {
+              "wall_ms": 0.198442,
+              "submit_ms": 0.163879,
+              "wait_ms": 0.034563
+            },
+            "experts": {
+              "wall_ms": 0.270765,
+              "submit_ms": 0.175222,
+              "wait_ms": 0.095543
+            },
+            "send_to_attention": {
+              "wall_ms": 0.180712,
+              "submit_ms": 0.14914,
+              "wait_ms": 0.031572
+            },
+            "restore_token_order": {
+              "wall_ms": 0.159799,
+              "submit_ms": 0.070061,
+              "wait_ms": 0.089738
+            }
+          },
+          {
+            "attention": {
+              "wall_ms": 0.353082,
+              "submit_ms": 0.247711,
+              "wait_ms": 0.105371
+            },
+            "router_and_pack": {
+              "wall_ms": 0.536749,
+              "submit_ms": 0.454287,
+              "wait_ms": 0.082462
+            },
+            "send_to_experts": {
+              "wall_ms": 0.213961,
+              "submit_ms": 0.180242,
+              "wait_ms": 0.033719
+            },
+            "experts": {
+              "wall_ms": 0.246116,
+              "submit_ms": 0.169595,
+              "wait_ms": 0.076521
+            },
+            "send_to_attention": {
+              "wall_ms": 0.60335,
+              "submit_ms": 0.565888,
+              "wait_ms": 0.037462
+            },
+            "restore_token_order": {
+              "wall_ms": 0.161672,
+              "submit_ms": 0.074643,
+              "wait_ms": 0.087029
+            }
+          },
+          {
+            "attention": {
+              "wall_ms": 0.323097,
+              "submit_ms": 0.216616,
+              "wait_ms": 0.106481
+            },
+            "router_and_pack": {
+              "wall_ms": 0.512773,
+              "submit_ms": 0.430136,
+              "wait_ms": 0.082637
+            },
+            "send_to_experts": {
+              "wall_ms": 0.202121,
+              "submit_ms": 0.16877,
+              "wait_ms": 0.033351
+            },
+            "experts": {
+              "wall_ms": 0.26871,
+              "submit_ms": 0.176193,
+              "wait_ms": 0.092517
+            },
+            "send_to_attention": {
+              "wall_ms": 0.196908,
+              "submit_ms": 0.163871,
+              "wait_ms": 0.033037
+            },
+            "restore_token_order": {
+              "wall_ms": 0.146994,
+              "submit_ms": 0.070801,
+              "wait_ms": 0.076193
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

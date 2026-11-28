@@ -1,0 +1,96 @@
+[
+  {
+    "command": "results/raw/baselines/26b-pd/decode/command.sh",
+    "model": "gemma-4-26B-A4B-it",
+    "devices": [
+      "2",
+      "3"
+    ],
+    "explicit_options": {
+      "tensor-parallel-size": "2",
+      "enable-expert-parallel": true,
+      "dtype": "bfloat16",
+      "max-model-len": "4096",
+      "max-num-seqs": "4",
+      "gpu-memory-utilization": "0.85",
+      "attention-backend": "TRITON_ATTN",
+      "kv-transfer-config": {
+        "kv_connector": "MooncakeConnector",
+        "kv_role": "kv_consumer",
+        "kv_connector_extra_config": {
+          "mooncake_protocol": "tcp"
+        }
+      }
+    }
+  },
+  {
+    "command": "results/raw/baselines/26b-pd/prefill/command.sh",
+    "model": "gemma-4-26B-A4B-it",
+    "devices": [
+      "0",
+      "1"
+    ],
+    "explicit_options": {
+      "tensor-parallel-size": "2",
+      "enable-expert-parallel": true,
+      "dtype": "bfloat16",
+      "max-model-len": "4096",
+      "max-num-seqs": "4",
+      "gpu-memory-utilization": "0.85",
+      "attention-backend": "TRITON_ATTN",
+      "kv-transfer-config": {
+        "kv_connector": "MooncakeConnector",
+        "kv_role": "kv_producer",
+        "kv_connector_extra_config": {
+          "mooncake_protocol": "tcp"
+        }
+      }
+    }
+  },
+  {
+    "command": "results/raw/baselines/31b-pd/decode/command.sh",
+    "model": "gemma-4-31B-it",
+    "devices": [
+      "2",
+      "3"
+    ],
+    "explicit_options": {
+      "tensor-parallel-size": "2",
+      "dtype": "bfloat16",
+      "max-model-len": "4096",
+      "max-num-seqs": "4",
+      "gpu-memory-utilization": "0.85",
+      "attention-backend": "TRITON_ATTN",
+      "kv-transfer-config": {
+        "kv_connector": "MooncakeConnector",
+        "kv_role": "kv_consumer",
+        "kv_connector_extra_config": {
+          "mooncake_protocol": "tcp"
+        }
+      }
+    }
+  },
+  {
+    "command": "results/raw/baselines/31b-pd/prefill/command.sh",
+    "model": "gemma-4-31B-it",
+    "devices": [
+      "0",
+      "1"
+    ],
+    "explicit_options": {
+      "tensor-parallel-size": "2",
+      "dtype": "bfloat16",
+      "max-model-len": "4096",
+      "max-num-seqs": "4",
+      "gpu-memory-utilization": "0.85",
+      "attention-backend": "TRITON_ATTN",
+      "kv-transfer-config": {
+        "kv_connector": "MooncakeConnector",
+        "kv_role": "kv_producer",
+        "kv_connector_extra_config": {
+          "mooncake_protocol": "tcp"
+        }
+      }
+    }
+  }
+]
