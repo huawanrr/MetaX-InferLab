@@ -1,0 +1,3766 @@
+{
+  "dp0_pp0_tp0_dcp0_ep0": {
+    "complete_events_by_category": {
+      "user_annotation": 17,
+      "cpu_op": 47787,
+      "gpu_memcpy": 416,
+      "cuda_runtime": 23411,
+      "kernel": 8958,
+      "gpu_user_annotation": 18,
+      "Trace": 1
+    },
+    "device_copy_events": {
+      "gpu_memcpy": 416
+    },
+    "devices": [
+      {
+        "device": 0,
+        "kernel_count": 8958,
+        "kernel_active_union_us": 255202.5185546875,
+        "kernel_span_us": 859737.087890625,
+        "stages": {
+          "router_topk": {
+            "count": 180,
+            "summed_kernel_us": 1226.7783203125,
+            "union_us": 1226.7783203125,
+            "fraction_of_kernel_active_union": 0.004807077638811048
+          },
+          "expert_gemm": {
+            "count": 358,
+            "summed_kernel_us": 12899.8408203125,
+            "union_us": 12899.8408203125,
+            "fraction_of_kernel_active_union": 0.05054746674668176
+          },
+          "dispatch_layout": {
+            "count": 180,
+            "summed_kernel_us": 2109.396484375,
+            "union_us": 2109.396484375,
+            "fraction_of_kernel_active_union": 0.00826557863269275
+          },
+          "dispatch_notify": {
+            "count": 180,
+            "summed_kernel_us": 99264.765625,
+            "union_us": 99264.765625,
+            "fraction_of_kernel_active_union": 0.3889646786684376
+          },
+          "dispatch": {
+            "count": 180,
+            "summed_kernel_us": 26703.357421875,
+            "union_us": 26703.357421875,
+            "fraction_of_kernel_active_union": 0.10463594784685763
+          },
+          "combine_notify": {
+            "count": 180,
+            "summed_kernel_us": 26079.234375,
+            "union_us": 26079.234375,
+            "fraction_of_kernel_active_union": 0.10219034875790799
+          },
+          "combine": {
+            "count": 180,
+            "summed_kernel_us": 17859.578125,
+            "union_us": 17859.578125,
+            "fraction_of_kernel_active_union": 0.06998198225529212
+          },
+          "token_permutation": {
+            "count": 179,
+            "summed_kernel_us": 1434.603515625,
+            "union_us": 1434.603515625,
+            "fraction_of_kernel_active_union": 0.005621431652593891
+          },
+          "expert_weighted_sum": {
+            "count": 179,
+            "summed_kernel_us": 1094.8955078125,
+            "union_us": 1094.8955078125,
+            "fraction_of_kernel_active_union": 0.004290300558212846
+          },
+          "shared_expert": {
+            "count": 0,
+            "summed_kernel_us": 0,
+            "union_us": 0,
+            "fraction_of_kernel_active_union": 0.0
+          },
+          "unattributed": {
+            "count": 7162,
+            "summed_kernel_us": 66530.068359375,
+            "union_us": 66530.068359375,
+            "fraction_of_kernel_active_union": 0.2606951872425124
+          }
+        },
+        "communication_expert_overlap": {
+          "data": {
+            "comm_union_us": 44562.935546875,
+            "overlap_us": 0.0,
+            "fraction_of_communication_overlapped": 0.0
+          },
+          "data_and_notifications": {
+            "comm_union_us": 169906.935546875,
+            "overlap_us": 0.0,
+            "fraction_of_communication_overlapped": 0.0
+          }
+        }
+      }
+    ],
+    "kernel_work_by_gpu_annotation": [
+      {
+        "device": 0,
+        "scope": "execute_context_0(0)_generation_1(1)",
+        "stage": "combine",
+        "count": 30,
+        "summed_kernel_us": 1260.2879999999996
+      },
+      {
+        "device": 0,
+        "scope": "execute_context_0(0)_generation_1(1)",
+        "stage": "combine_notify",
+        "count": 30,
+        "summed_kernel_us": 19430.912
+      },
+      {
+        "device": 0,
+        "scope": "execute_context_0(0)_generation_1(1)",
+        "stage": "dispatch",
+        "count": 30,
+        "summed_kernel_us": 1756.6719999999998
+      },
+      {
+        "device": 0,
+        "scope": "execute_context_0(0)_generation_1(1)",
+        "stage": "dispatch_layout",
+        "count": 30,
+        "summed_kernel_us": 337.9200000000001
+      },
+      {
+        "device": 0,
+        "scope": "execute_context_0(0)_generation_1(1)",
+        "stage": "dispatch_notify",
+        "count": 30,
+        "summed_kernel_us": 62795.264
+      },
+      {
+        "device": 0,
+        "scope": "execute_context_0(0)_generation_1(1)",
+        "stage": "expert_gemm",
+        "count": 60,
+        "summed_kernel_us": 1733.3760000000004
+      },
+      {
+        "device": 0,
+        "scope": "execute_context_0(0)_generation_1(1)",
+        "stage": "expert_weighted_sum",
+        "count": 30,
+        "summed_kernel_us": 170.24000000000007
+      },
+      {
+        "device": 0,
+        "scope": "execute_context_0(0)_generation_1(1)",
+        "stage": "router_topk",
+        "count": 30,
+        "summed_kernel_us": 202.49600000000012
+      },
+      {
+        "device": 0,
+        "scope": "execute_context_0(0)_generation_1(1)",
+        "stage": "token_permutation",
+        "count": 30,
+        "summed_kernel_us": 237.56800000000015
+      },
+      {
+        "device": 0,
+        "scope": "execute_context_0(0)_generation_1(1)",
+        "stage": "unattributed",
+        "count": 1223,
+        "summed_kernel_us": 11914.496000000026
+      },
+      {
+        "device": 0,
+        "scope": "execute_context_1(15)_generation_0(0)",
+        "stage": "combine",
+        "count": 30,
+        "summed_kernel_us": 6683.904
+      },
+      {
+        "device": 0,
+        "scope": "execute_context_1(15)_generation_0(0)",
+        "stage": "combine_notify",
+        "count": 30,
+        "summed_kernel_us": 595.4560000000001
+      },
+      {
+        "device": 0,
+        "scope": "execute_context_1(15)_generation_0(0)",
+        "stage": "dispatch",
+        "count": 30,
+        "summed_kernel_us": 11853.568
+      },
+      {
+        "device": 0,
+        "scope": "execute_context_1(15)_generation_0(0)",
+        "stage": "dispatch_layout",
+        "count": 30,
+        "summed_kernel_us": 425.98400000000015
+      },
+      {
+        "device": 0,
+        "scope": "execute_context_1(15)_generation_0(0)",
+        "stage": "dispatch_notify",
+        "count": 30,
+        "summed_kernel_us": 1065.9840000000004
+      },
+      {
+        "device": 0,
+        "scope": "execute_context_1(15)_generation_0(0)",
+        "stage": "expert_gemm",
+        "count": 60,
+        "summed_kernel_us": 3041.536
+      },
+      {
+        "device": 0,
+        "scope": "execute_context_1(15)_generation_0(0)",
+        "stage": "expert_weighted_sum",
+        "count": 30,
+        "summed_kernel_us": 212.99200000000013
+      },
+      {
+        "device": 0,
+        "scope": "execute_context_1(15)_generation_0(0)",
+        "stage": "router_topk",
+        "count": 30,
+        "summed_kernel_us": 199.93600000000012
+      },
+      {
+        "device": 0,
+        "scope": "execute_context_1(15)_generation_0(0)",
+        "stage": "token_permutation",
+        "count": 30,
+        "summed_kernel_us": 243.96800000000016
+      },
+      {
+        "device": 0,
+        "scope": "execute_context_1(15)_generation_0(0)",
+        "stage": "unattributed",
+        "count": 1222,
+        "summed_kernel_us": 11613.440000000022
+      },
+      {
+        "device": 0,
+        "scope": "outside_unique_annotation",
+        "stage": "combine",
+        "count": 120,
+        "summed_kernel_us": 9915.391999999994
+      },
+      {
+        "device": 0,
+        "scope": "outside_unique_annotation",
+        "stage": "combine_notify",
+        "count": 120,
+        "summed_kernel_us": 6052.864000000001
+      },
+      {
+        "device": 0,
+        "scope": "outside_unique_annotation",
+        "stage": "dispatch",
+        "count": 120,
+        "summed_kernel_us": 13093.120000000012
+      },
+      {
+        "device": 0,
+        "scope": "outside_unique_annotation",
+        "stage": "dispatch_layout",
+        "count": 120,
+        "summed_kernel_us": 1345.5359999999991
+      },
+      {
+        "device": 0,
+        "scope": "outside_unique_annotation",
+        "stage": "dispatch_notify",
+        "count": 120,
+        "summed_kernel_us": 35403.51999999997
+      },
+      {
+        "device": 0,
+        "scope": "outside_unique_annotation",
+        "stage": "expert_gemm",
+        "count": 238,
+        "summed_kernel_us": 8124.927999999999
+      },
+      {
+        "device": 0,
+        "scope": "outside_unique_annotation",
+        "stage": "expert_weighted_sum",
+        "count": 119,
+        "summed_kernel_us": 711.6799999999989
+      },
+      {
+        "device": 0,
+        "scope": "outside_unique_annotation",
+        "stage": "router_topk",
+        "count": 120,
+        "summed_kernel_us": 824.3200000000003
+      },
+      {
+        "device": 0,
+        "scope": "outside_unique_annotation",
+        "stage": "token_permutation",
+        "count": 119,
+        "summed_kernel_us": 953.0880000000006
+      },
+      {
+        "device": 0,
+        "scope": "outside_unique_annotation",
+        "stage": "unattributed",
+        "count": 4717,
+        "summed_kernel_us": 43002.111999999994
+      }
+    ],
+    "host_named_events": [
+      {
+        "stage": "token_permutation",
+        "name": "_moe_C::moe_align_block_size",
+        "count": 179,
+        "inclusive_host_us": 3709.3300000000004
+      }
+    ],
+    "kernel_symbols": [
+      {
+        "device": 0,
+        "stage": "dispatch_notify",
+        "evidence": "kernel_symbol",
+        "name": "void deep_ep::intranode::notify_dispatch<4>(int const*, int*, int const*, int*, int, int, int, bool const*, int*, int*, int, int, void**, long**, int, int)",
+        "count": 180,
+        "summed_kernel_us": 99264.768
+      },
+      {
+        "device": 0,
+        "stage": "dispatch",
+        "evidence": "kernel_symbol",
+        "name": "void deep_ep::intranode::dispatch<4, 512>(int4*, float*, int*, long*, float*, int*, int*, int4 const*, float const*, long const*, float const*, bool const*, int const*, int, int, int, int, int, void**, int, int, int)",
+        "count": 180,
+        "summed_kernel_us": 26703.359999999986
+      },
+      {
+        "device": 0,
+        "stage": "combine_notify",
+        "evidence": "kernel_symbol",
+        "name": "void deep_ep::intranode::cached_notify_combine<4>(void**, int*, int, int, int, long**, int, int)",
+        "count": 180,
+        "summed_kernel_us": 26079.23200000001
+      },
+      {
+        "device": 0,
+        "stage": "combine",
+        "evidence": "kernel_symbol",
+        "name": "void deep_ep::intranode::combine<__maca_bfloat16, 4, 1024>(__maca_bfloat16*, float*, __maca_bfloat16 const*, float const*, int const*, int const*, int const*, int*, int, int, int, int, void**, int, int, int)",
+        "count": 180,
+        "summed_kernel_us": 17859.58400000002
+      },
+      {
+        "device": 0,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "mcclKernel_AllReduce_TREE_LL_Sum_mccl_bfloat16(mcclDevComm*, unsigned long, mcclWork*)",
+        "count": 305,
+        "summed_kernel_us": 13005.056000000008
+      },
+      {
+        "device": 0,
+        "stage": "expert_gemm",
+        "evidence": "kernel_symbol",
+        "name": "void mctlass::Kernel<mctlass::gemm::kernel::MacaGemmMoe<mctlass::gemm::threadblock::MacaMoeMmaMultistage<mctlass::gemm::GemmShape<16, 128, 128>, mctlass::gemm::GemmShape<16, 32, 128>, __maca_bfloat16, mctlass::layout::RowMajor, __maca_bfloat16, mctlass::layout::ColumnMajor, int, mctlass::layout::RowMajor, 2, 1, true, false, mctlass::arch::Sm80, false, bool>, mctlass::epilogue::threadblock::MacaMoeGemmEpilogueDirectStore<mctlass::gemm::GemmShape<16, 128, 128>, __maca_bfloat16, mctlass::layout::RowMajor, __maca_bfloat16, mctlass::layout::ColumnMajor, 1, mctlass::epilogue::thread::MacaLinearCombinationMoe<float, 2, float, __maca_bfloat16, (mctlass::epilogue::thread::ScaleType::ScaleBiasKind)11, false, (mctlass::FloatRoundStyle)2>, __maca_bfloat16, mctlass::layout::RowMajor, int, 2, 1, true, false, bool>, mctlass::gemm::threadblock::GemmBatchedIdentityThreadblockSwizzle, bool> >(mctlass::gemm::kernel::MacaGemmMoe<mctlass::gemm::threadblock::MacaMoeMmaMultistage<mctlass::gemm::GemmShape<16, 128, 128>, mctlass::gemm::GemmShape<16, 32, 128>, __maca_bfloat16, mctlass::layout::RowMajor, __maca_bfloat16, mctlass::layout::ColumnMajor, int, mctlass::layout::RowMajor, 2, 1, true, false, mctlass::arch::Sm80, false, bool>, mctlass::epilogue::threadblock::MacaMoeGemmEpilogueDirectStore<mctlass::gemm::GemmShape<16, 128, 128>, __maca_bfloat16, mctlass::layout::RowMajor, __maca_bfloat16, mctlass::layout::ColumnMajor, 1, mctlass::epilogue::thread::MacaLinearCombinationMoe<float, 2, float, __maca_bfloat16, (mctlass::epilogue::thread::ScaleType::ScaleBiasKind)11, false, (mctlass::FloatRoundStyle)2>, __maca_bfloat16, mctlass::layout::RowMajor, int, 2, 1, true, false, bool>, mctlass::gemm::threadblock::GemmBatchedIdentityThreadblockSwizzle, bool>::Params)",
+        "count": 179,
+        "summed_kernel_us": 8704.511999999995
+      },
+      {
+        "device": 0,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "mcclKernel_AllReduce_TREE_LL_Sum_int32_t(mcclDevComm*, unsigned long, mcclWork*)",
+        "count": 6,
+        "summed_kernel_us": 7403.264
+      },
+      {
+        "device": 0,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void vllm::rms_norm_cached_kernel<c10::BFloat16, 8, 2, true, false, 256, 2>(c10::BFloat16*, c10::BFloat16 const*, long, long, long, long, long, c10::BFloat16 const*, long, float, int, int)",
+        "count": 1266,
+        "summed_kernel_us": 6209.791999999972
+      },
+      {
+        "device": 0,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void b16gemvt_kernel<256, 8, 4, 2, int, float, __maca_bfloat16, __maca_bfloat16>(int, int, float, long long, __maca_bfloat16 const*, long long, int, long long, __maca_bfloat16 const*, long long, long long, float, long long, __maca_bfloat16*, long long, long long, int)",
+        "count": 275,
+        "summed_kernel_us": 4541.440000000007
+      },
+      {
+        "device": 0,
+        "stage": "expert_gemm",
+        "evidence": "kernel_symbol",
+        "name": "void mctlass::Kernel<mctlass::gemm::kernel::MacaGemmMoe<mctlass::gemm::threadblock::MacaMoeMmaMultistage<mctlass::gemm::GemmShape<16, 128, 128>, mctlass::gemm::GemmShape<16, 32, 128>, __maca_bfloat16, mctlass::layout::RowMajor, __maca_bfloat16, mctlass::layout::ColumnMajor, int, mctlass::layout::RowMajor, 2, 1, true, false, mctlass::arch::Sm80, false, bool>, mctlass::epilogue::threadblock::MacaMoeGemmEpilogueDirectStore<mctlass::gemm::GemmShape<16, 128, 128>, __maca_bfloat16, mctlass::layout::RowMajor, __maca_bfloat16, mctlass::layout::ColumnMajor, 1, mctlass::epilogue::thread::MacaLinearCombinationMoe<float, 2, float, __maca_bfloat16, (mctlass::epilogue::thread::ScaleType::ScaleBiasKind)11, true, (mctlass::FloatRoundStyle)2>, __maca_bfloat16, mctlass::layout::RowMajor, int, 2, 1, true, false, bool>, mctlass::gemm::threadblock::GemmBatchedIdentityThreadblockSwizzle, bool> >(mctlass::gemm::kernel::MacaGemmMoe<mctlass::gemm::threadblock::MacaMoeMmaMultistage<mctlass::gemm::GemmShape<16, 128, 128>, mctlass::gemm::GemmShape<16, 32, 128>, __maca_bfloat16, mctlass::layout::RowMajor, __maca_bfloat16, mctlass::layout::ColumnMajor, int, mctlass::layout::RowMajor, 2, 1, true, false, mctlass::arch::Sm80, false, bool>, mctlass::epilogue::threadblock::MacaMoeGemmEpilogueDirectStore<mctlass::gemm::GemmShape<16, 128, 128>, __maca_bfloat16, mctlass::layout::RowMajor, __maca_bfloat16, mctlass::layout::ColumnMajor, 1, mctlass::epilogue::thread::MacaLinearCombinationMoe<float, 2, float, __maca_bfloat16, (mctlass::epilogue::thread::ScaleType::ScaleBiasKind)11, true, (mctlass::FloatRoundStyle)2>, __maca_bfloat16, mctlass::layout::RowMajor, int, 2, 1, true, false, bool>, mctlass::gemm::threadblock::GemmBatchedIdentityThreadblockSwizzle, bool>::Params)",
+        "count": 179,
+        "summed_kernel_us": 4195.328000000001
+      },
+      {
+        "device": 0,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "kernel_unified_attention",
+        "count": 60,
+        "summed_kernel_us": 3251.456
+      },
+      {
+        "device": 0,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_add<c10::BFloat16>, at::detail::Array<char*, 3> >(int, at::native::CUDAFunctor_add<c10::BFloat16>, at::detail::Array<char*, 3>)",
+        "count": 660,
+        "summed_kernel_us": 2301.18399999999
+      },
+      {
+        "device": 0,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void vllm::act_and_mul_kernel<c10::BFloat16, __maca_bfloat162, &(c10::BFloat16 vllm::gelu_tanh_kernel<c10::BFloat16>(c10::BFloat16 const&, float)), &(__maca_bfloat162 vllm::packed_gelu_tanh_kernel<__maca_bfloat162>(__maca_bfloat162 const&, float)), true, true, false, false>(c10::BFloat16*, c10::BFloat16 const*, int, float, float, float, bool)",
+        "count": 359,
+        "summed_kernel_us": 2211.0719999999915
+      },
+      {
+        "device": 0,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void vllm::rms_norm_default_kernel<c10::BFloat16, 8, 3, true, false>(c10::BFloat16*, c10::BFloat16 const*, long, long, long, long, long, c10::BFloat16 const*, long, float, int, int)",
+        "count": 335,
+        "summed_kernel_us": 2194.1759999999913
+      },
+      {
+        "device": 0,
+        "stage": "dispatch_layout",
+        "evidence": "kernel_symbol",
+        "name": "void deep_ep::internode::get_dispatch_layout<256, 32, 8>(long const*, int*, int*, int*, bool*, int, int, int, int)",
+        "count": 180,
+        "summed_kernel_us": 2109.439999999996
+      },
+      {
+        "device": 0,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void b16gemvt_kernel<64, 8, 4, 4, int, float, __maca_bfloat16, __maca_bfloat16>(int, int, float, long long, __maca_bfloat16 const*, long long, int, long long, __maca_bfloat16 const*, long long, long long, float, long long, __maca_bfloat16*, long long, long long, int)",
+        "count": 175,
+        "summed_kernel_us": 2077.695999999999
+      },
+      {
+        "device": 0,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "mcblas__Mck_bf16gemm_tn_64x32x256_2m1n8k_256t_bf16_bf16_fp32_sb_0_0",
+        "count": 90,
+        "summed_kernel_us": 1991.1680000000006
+      },
+      {
+        "device": 0,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void b16gemvt_wave_kernel<64, 4, 4, int, float, __maca_bfloat16, __maca_bfloat16>(int, int, float, long long, __maca_bfloat16 const*, long long, int, long long, __maca_bfloat16 const*, long long, long long, float, long long, __maca_bfloat16*, long long, long long, int)",
+        "count": 125,
+        "summed_kernel_us": 1660.6719999999996
+      },
+      {
+        "device": 0,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::elementwise_kernel_1_2_broadcast<512, 4, c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> >, unsigned int, unsigned int, false>(long, char*, char*, char*, unsigned int, unsigned int, unsigned int, unsigned int, at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> >)",
+        "count": 366,
+        "summed_kernel_us": 1523.4559999999954
+      },
+      {
+        "device": 0,
+        "stage": "token_permutation",
+        "evidence": "kernel_symbol",
+        "name": "void vllm::moe::moe_align_block_size_opt_128_expert_kernel<long, unsigned short, 128, 512>(long*, int*, int*, int*, int*, int, int, unsigned long, int, bool)",
+        "count": 179,
+        "summed_kernel_us": 1434.6239999999987
+      },
+      {
+        "device": 0,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, at::detail::Array<char*, 2>, 4, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1> >(int, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, at::detail::Array<char*, 2>, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1>)",
+        "count": 180,
+        "summed_kernel_us": 1364.9919999999977
+      },
+      {
+        "device": 0,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void b16gemvt_kernel<64, 8, 8, 4, int, float, __maca_bfloat16, __maca_bfloat16>(int, int, float, long long, __maca_bfloat16 const*, long long, int, long long, __maca_bfloat16 const*, long long, long long, float, long long, __maca_bfloat16*, long long, long long, int)",
+        "count": 150,
+        "summed_kernel_us": 1340.4160000000006
+      },
+      {
+        "device": 0,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#4}::operator()() const::{lambda(long)#1}, at::detail::Array<char*, 2>, 4, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1> >(int, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#4}::operator()() const::{lambda(long)#1}, at::detail::Array<char*, 2>, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1>)",
+        "count": 186,
+        "summed_kernel_us": 1268.2239999999983
+      },
+      {
+        "device": 0,
+        "stage": "router_topk",
+        "evidence": "kernel_symbol",
+        "name": "_gemma4_routing_kernel",
+        "count": 180,
+        "summed_kernel_us": 1226.7520000000009
+      },
+      {
+        "device": 0,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_maca_arity3<at::native::(anonymous namespace)::where_kernel_impl(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#8}::operator()() const::{lambda(bool, long, long)#1}>(at::TensorIteratorBase&, at::native::(anonymous namespace)::where_kernel_impl(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#8}::operator()() const::{lambda(bool, long, long)#1} const&)::{lambda(int)#1}>(int, at::native::gpu_kernel_impl_maca_arity3<at::native::(anonymous namespace)::where_kernel_impl(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#8}::operator()() const::{lambda(bool, long, long)#1}>(at::TensorIteratorBase&, at::native::(anonymous namespace)::where_kernel_impl(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#8}::operator()() const::{lambda(bool, long, long)#1} const&)::{lambda(int)#1})",
+        "count": 179,
+        "summed_kernel_us": 1168.6400000000003
+      },
+      {
+        "device": 0,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "mcclKernel_AllReduce_RING_LL_Sum_mccl_bfloat16(mcclDevComm*, unsigned long, mcclWork*)",
+        "count": 61,
+        "summed_kernel_us": 1109.2479999999996
+      },
+      {
+        "device": 0,
+        "stage": "expert_weighted_sum",
+        "evidence": "kernel_symbol",
+        "name": "void vllm::moe::moe_sum_vec_kernel<c10::BFloat16, int, 8, false>(c10::BFloat16*, c10::BFloat16 const*, long, int, long, long, int const*, int const*, long, long)",
+        "count": 179,
+        "summed_kernel_us": 1094.9119999999982
+      },
+      {
+        "device": 0,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void vllm::rms_norm_default_kernel<c10::BFloat16, 8, 3, false, false>(c10::BFloat16*, c10::BFloat16 const*, long, long, long, long, long, c10::BFloat16 const*, long, float, int, int)",
+        "count": 155,
+        "summed_kernel_us": 1045.5039999999992
+      },
+      {
+        "device": 0,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void vllm::rotary_embedding_kernel<c10::BFloat16, c10::BFloat16, true>(long const*, c10::BFloat16*, c10::BFloat16*, c10::BFloat16 const*, int, long, long, long, int, int, int, long, bool)",
+        "count": 150,
+        "summed_kernel_us": 963.839999999998
+      },
+      {
+        "device": 0,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void b16gemvt_wave_kernel<64, 2, 8, int, float, __maca_bfloat16, __maca_bfloat16>(int, int, float, long long, __maca_bfloat16 const*, long long, int, long long, __maca_bfloat16 const*, long long, long long, float, long long, __maca_bfloat16*, long long, long long, int)",
+        "count": 2,
+        "summed_kernel_us": 909.056
+      },
+      {
+        "device": 0,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::vectorized_elementwise_kernel<4, at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> >, at::detail::Array<char*, 3> >(int, at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> >, at::detail::Array<char*, 3>)",
+        "count": 250,
+        "summed_kernel_us": 884.9919999999985
+      },
+      {
+        "device": 0,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void vllm::rms_norm_cached_kernel<c10::BFloat16, 8, 2, false, false, 256, 2>(c10::BFloat16*, c10::BFloat16 const*, long, long, long, long, long, c10::BFloat16 const*, long, float, int, int)",
+        "count": 180,
+        "summed_kernel_us": 765.9519999999983
+      },
+      {
+        "device": 0,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "mcblas__Mck_bf16gemm_tn_64x32x256_4m1n8k_256t_bf16_bf16_fp32_sb_0_0",
+        "count": 30,
+        "summed_kernel_us": 700.1600000000001
+      },
+      {
+        "device": 0,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::vectorized_elementwise_kernel<2, at::native::CUDAFunctorOnSelf_add<long>, std::array<char*, 2ul> >(int, at::native::CUDAFunctorOnSelf_add<long>, std::array<char*, 2ul>)",
+        "count": 179,
+        "summed_kernel_us": 671.4879999999984
+      },
+      {
+        "device": 0,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::elementwise_kernel_2_2_broadcast<512, 4, c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> >, unsigned int, unsigned int, false>(long, char*, char*, char*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> >, int, int)",
+        "count": 130,
+        "summed_kernel_us": 664.0639999999987
+      },
+      {
+        "device": 0,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::vectorized_elementwise_kernel<2, at::native::FillFunctor<long>, at::detail::Array<char*, 1> >(int, at::native::FillFunctor<long>, at::detail::Array<char*, 1>)",
+        "count": 204,
+        "summed_kernel_us": 624.1279999999995
+      },
+      {
+        "device": 0,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::vectorized_elementwise_kernel<4, at::native::AUnaryFunctor<long, long, bool, at::native::(anonymous namespace)::CompareEqFunctor<long> >, std::array<char*, 2ul> >(int, at::native::AUnaryFunctor<long, long, bool, at::native::(anonymous namespace)::CompareEqFunctor<long> >, std::array<char*, 2ul>)",
+        "count": 179,
+        "summed_kernel_us": 604.6719999999981
+      },
+      {
+        "device": 0,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "reshape_and_cache_kernel_flash",
+        "count": 180,
+        "summed_kernel_us": 543.2319999999993
+      },
+      {
+        "device": 0,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void b16gemvt_wave_kernel<128, 8, 4, int, float, __maca_bfloat16, __maca_bfloat16>(int, int, float, long long, __maca_bfloat16 const*, long long, int, long long, __maca_bfloat16 const*, long long, long long, float, long long, __maca_bfloat16*, long long, long long, int)",
+        "count": 25,
+        "summed_kernel_us": 497.9199999999999
+      },
+      {
+        "device": 0,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::vectorized_elementwise_kernel_nullary_opt<1024, 8, c10::BFloat16, at::native::FillFunctor<c10::BFloat16>, at::detail::Array<char*, 1>, 0, 0>(int, at::native::FillFunctor<c10::BFloat16>, char*)",
+        "count": 161,
+        "summed_kernel_us": 472.8319999999991
+      },
+      {
+        "device": 0,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<c10::BFloat16>, at::detail::Array<char*, 1> >(int, at::native::FillFunctor<c10::BFloat16>, at::detail::Array<char*, 1>)",
+        "count": 138,
+        "summed_kernel_us": 345.8559999999999
+      },
+      {
+        "device": 0,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::(anonymous namespace)::MACA_CatArrayBatchedCopyNoPartialWrite_2_3_2_0<c10::BFloat16, unsigned int, 3, 8, 128, 1>(c10::BFloat16*, at::native::(anonymous namespace)::CatArrInputTensorMetadata<c10::BFloat16, unsigned int, 128, 1>, long, long, long, int, long, long, long, long, long, long, long, long, long, long, long, long)",
+        "count": 60,
+        "summed_kernel_us": 316.41599999999994
+      },
+      {
+        "device": 0,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::(anonymous namespace)::MACA_CatArrayBatchedCopyNoPartialWrite_any_any_any_0<c10::BFloat16, unsigned int, 3, 4, 128, 1>(c10::BFloat16*, at::native::(anonymous namespace)::CatArrInputTensorMetadata<c10::BFloat16, unsigned int, 128, 1>, int, at::native::(anonymous namespace)::CatArrTensorMetadataNoPartialWriteInfo)",
+        "count": 60,
+        "summed_kernel_us": 269.0560000000001
+      },
+      {
+        "device": 0,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::indexSelectSmallIndexWithoutAssert<c10::BFloat16, long, unsigned int, 2, 2, -2>(at::cuda::detail::TensorInfo<c10::BFloat16, unsigned int>, at::cuda::detail::TensorInfo<c10::BFloat16 const, unsigned int>, at::cuda::detail::TensorInfo<long const, unsigned int>, int, int, unsigned int, long)",
+        "count": 36,
+        "summed_kernel_us": 213.2480000000001
+      },
+      {
+        "device": 0,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "mcblas__Mck_bf16gemm_tn_16x16x64_1m1n1k_256t_bf16_bf16_fp32_sb_0_2",
+        "count": 30,
+        "summed_kernel_us": 198.91200000000012
+      },
+      {
+        "device": 0,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "reduce_segments",
+        "count": 30,
+        "summed_kernel_us": 175.87200000000007
+      },
+      {
+        "device": 0,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void mcblas::DevDstElementwiseAdd<__maca_bfloat16, float, float, 0>(__maca_bfloat16*, __maca_bfloat16 const*, float const*, unsigned int, int, int, int, int, int, long long, long long, long long, long long, float, mcblasFillMode_t, bool)",
+        "count": 30,
+        "summed_kernel_us": 144.38400000000004
+      },
+      {
+        "device": 0,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void vllm::rms_norm_subwarp_kernel<c10::BFloat16, 8, 3, true, false, 256, 16, 2>(c10::BFloat16*, c10::BFloat16 const*, long, long, long, long, long, c10::BFloat16 const*, long, float, int, int)",
+        "count": 25,
+        "summed_kernel_us": 130.04800000000003
+      },
+      {
+        "device": 0,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void vllm::rms_norm_subwarp_kernel<c10::BFloat16, 8, 3, false, false, 256, 16, 2>(c10::BFloat16*, c10::BFloat16 const*, long, long, long, long, long, c10::BFloat16 const*, long, float, int, int)",
+        "count": 25,
+        "summed_kernel_us": 120.06400000000004
+      },
+      {
+        "device": 0,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::elementwise_kernel_3_2_dim0_contiguous<128, 8, c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> >, unsigned int, unsigned int>(long, char*, char*, char*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> >)",
+        "count": 20,
+        "summed_kernel_us": 99.58400000000002
+      },
+      {
+        "device": 0,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "_compute_slot_mapping_kernel",
+        "count": 12,
+        "summed_kernel_us": 82.68799999999999
+      },
+      {
+        "device": 0,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::elementwise_kernel_2_2_template<128, 8, 8, 8, 8, c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> >, unsigned int, unsigned int>(long, char*, char*, char*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> >)",
+        "count": 20,
+        "summed_kernel_us": 62.20800000000002
+      },
+      {
+        "device": 0,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "mcclKernel_AllGather_RING_SIMPLE_Sum_int8_t(mcclDevComm*, unsigned long, mcclWork*)",
+        "count": 2,
+        "summed_kernel_us": 59.392
+      },
+      {
+        "device": 0,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::reduce_kernel_maca<true, 4, bool, long, bool, 4, 512, 1, at::native::func_wrapper_t<bool, at::native::and_kernel_cuda(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#12}::operator()() const::{lambda(bool, bool)#1}>, bool, OffsetCalculator<1, unsigned int, false>, OffsetCalculator<2, unsigned int, false> >(at::native::func_wrapper_t<bool, at::native::and_kernel_cuda(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#12}::operator()() const::{lambda(bool, bool)#1}>, bool, at::native::ReduceConfigCUDA, OffsetCalculator<1, unsigned int, false>, OffsetCalculator<2, unsigned int, false>, void const*, char const*, char const*, void*, void*, int*, long, bool, bool, int)",
+        "count": 6,
+        "summed_kernel_us": 46.848
+      },
+      {
+        "device": 0,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::reduce_kernel_maca<true, 4, int, long, int, 4, 512, 1, at::native::func_wrapper_t<int, at::native::MinNanFunctor<int> >, int, OffsetCalculator<1, unsigned int, false>, OffsetCalculator<2, unsigned int, false> >(at::native::func_wrapper_t<int, at::native::MinNanFunctor<int> >, int, at::native::ReduceConfigCUDA, OffsetCalculator<1, unsigned int, false>, OffsetCalculator<2, unsigned int, false>, void const*, char const*, char const*, void*, void*, int*, long, bool, bool, int)",
+        "count": 6,
+        "summed_kernel_us": 40.704
+      },
+      {
+        "device": 0,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::index_elementwise_kernel_1_1<128, 4, at::native::index_kernel_impl_maca<at::native::OpaqueType<2> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>, bool)::{lambda(char*, char*, long)#1}, unsigned int, unsigned int>(int, char*, char*, long, long, char*, unsigned int, unsigned int, unsigned int, unsigned int, at::native::index_kernel_impl_maca<at::native::OpaqueType<2> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>, bool)::{lambda(char*, char*, long)#1})",
+        "count": 6,
+        "summed_kernel_us": 38.656
+      },
+      {
+        "device": 0,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "std::enable_if<((std::is_same<thrust::pair<float, long>, thrust::pair<float, long> >::value||std::is_same<thrust::pair<float, long>, thrust::pair<long, long> >::value)||std::is_same<thrust::pair<float, long>, thrust::pair<float, long> >::value)&&(!std::is_same<thrust::pair<float, long>, thrust::pair<long, long> >::value), void>::type at::native::InputPerOutputContinuousReduceKernel<float, long, thrust::pair<float, long>, 4, false, false, at::native::ArgMaxOps<float>, at::native::reduce::OffsetCalculator<1, unsigned int, false>, at::native::reduce::OffsetCalculator<2, unsigned int, false> >(float const*, at::native::ArgMaxOps<float>, thrust::pair<float, long>, int, int, at::native::reduce::OffsetCalculator<1, unsigned int, false>, at::native::reduce::OffsetCalculator<2, unsigned int, false>, int, bool, char const*, char const*, void*, int*, void*, long, bool, bool)",
+        "count": 2,
+        "summed_kernel_us": 32.0
+      },
+      {
+        "device": 0,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::vectorized_elementwise_kernel<4, at::native::AUnaryFunctor<int, int, bool, at::native::(anonymous namespace)::CompareEqFunctor<int> >, std::array<char*, 2ul> >(int, at::native::AUnaryFunctor<int, int, bool, at::native::(anonymous namespace)::CompareEqFunctor<int> >, std::array<char*, 2ul>)",
+        "count": 6,
+        "summed_kernel_us": 22.272
+      },
+      {
+        "device": 0,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::elementwise_kernel_1_2_broadcast<512, 4, c10::BFloat16, c10::BFloat16, bool, at::native::(anonymous namespace)::masked_fill_kernel(at::TensorIterator&, c10::Scalar const&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(c10::BFloat16, bool)#1}, unsigned int, unsigned int, false>(long, char*, char*, char*, unsigned int, unsigned int, unsigned int, unsigned int, at::native::(anonymous namespace)::masked_fill_kernel(at::TensorIterator&, c10::Scalar const&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(c10::BFloat16, bool)#1})",
+        "count": 5,
+        "summed_kernel_us": 18.176
+      },
+      {
+        "device": 0,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::unrolled_elementwise_kernel_copy_cast<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, unsigned long, float, c10::BFloat16, 4>(at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, char*, char*)",
+        "count": 2,
+        "summed_kernel_us": 15.104
+      },
+      {
+        "device": 0,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "triton_poi_fused_add_bitwise_and_bitwise_or_ge_lt_mul_sub_0",
+        "count": 5,
+        "summed_kernel_us": 13.823999999999998
+      },
+      {
+        "device": 0,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "triton_poi_fused_bitwise_and_bitwise_not_bitwise_or_ge_lt_1",
+        "count": 5,
+        "summed_kernel_us": 13.311999999999998
+      },
+      {
+        "device": 0,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#3}::operator()() const::{lambda(int)#1}, at::detail::Array<char*, 2>, 4, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1> >(int, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#3}::operator()() const::{lambda(int)#1}, at::detail::Array<char*, 2>, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1>)",
+        "count": 2,
+        "summed_kernel_us": 12.8
+      },
+      {
+        "device": 0,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::vectorized_elementwise_kernel<4, at::native::tanh_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#4}::operator()() const::{lambda(c10::BFloat16)#1}, at::detail::Array<char*, 2> >(int, at::native::tanh_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#4}::operator()() const::{lambda(c10::BFloat16)#1}, at::detail::Array<char*, 2>)",
+        "count": 2,
+        "summed_kernel_us": 9.216
+      },
+      {
+        "device": 0,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::vectorized_elementwise_kernel<2, at::native::CUDAFunctor_add<long>, at::detail::Array<char*, 3> >(int, at::native::CUDAFunctor_add<long>, at::detail::Array<char*, 3>)",
+        "count": 2,
+        "summed_kernel_us": 8.448
+      },
+      {
+        "device": 0,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::vectorized_elementwise_kernel<4, at::native::BUnaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> >, at::detail::Array<char*, 2> >(int, at::native::BUnaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> >, at::detail::Array<char*, 2>)",
+        "count": 2,
+        "summed_kernel_us": 7.4239999999999995
+      },
+      {
+        "device": 0,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_add<int>, at::detail::Array<char*, 3> >(int, at::native::CUDAFunctor_add<int>, at::detail::Array<char*, 3>)",
+        "count": 2,
+        "summed_kernel_us": 7.167999999999999
+      },
+      {
+        "device": 0,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::vectorized_elementwise_kernel<4, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#3}::operator()() const::{lambda(int)#1}, at::detail::Array<char*, 2> >(int, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#3}::operator()() const::{lambda(int)#1}, at::detail::Array<char*, 2>)",
+        "count": 2,
+        "summed_kernel_us": 6.912
+      },
+      {
+        "device": 0,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::vectorized_elementwise_kernel<4, at::native::AUnaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> >, at::detail::Array<char*, 2> >(int, at::native::AUnaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> >, at::detail::Array<char*, 2>)",
+        "count": 2,
+        "summed_kernel_us": 6.656
+      },
+      {
+        "device": 0,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::index_elementwise_kernel_1_1<128, 4, at::native::index_kernel_impl_maca<at::native::OpaqueType<4> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>, bool)::{lambda(char*, char*, long)#1}, unsigned int, unsigned int>(int, char*, char*, long, long, char*, unsigned int, unsigned int, unsigned int, unsigned int, at::native::index_kernel_impl_maca<at::native::OpaqueType<4> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>, bool)::{lambda(char*, char*, long)#1})",
+        "count": 2,
+        "summed_kernel_us": 6.4
+      },
+      {
+        "device": 0,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::vectorized_elementwise_kernel<2, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#4}::operator()() const::{lambda(long)#1}, at::detail::Array<char*, 2> >(int, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#4}::operator()() const::{lambda(long)#1}, at::detail::Array<char*, 2>)",
+        "count": 2,
+        "summed_kernel_us": 6.4
+      },
+      {
+        "device": 0,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::unrolled_elementwise_kernel<at::native::CUDAFunctorOnSelf_add<int>, std::array<char*, 2ul>, 4, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithoutCast, at::native::memory::StoreWithoutCast>(int, at::native::CUDAFunctorOnSelf_add<int>, std::array<char*, 2ul>, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithoutCast, at::native::memory::StoreWithoutCast)",
+        "count": 2,
+        "summed_kernel_us": 6.144
+      },
+      {
+        "device": 0,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "at::native::semaphores_reset_impl(int*, int)",
+        "count": 2,
+        "summed_kernel_us": 5.632
+      },
+      {
+        "device": 0,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<int>, at::detail::Array<char*, 1> >(int, at::native::FillFunctor<int>, at::detail::Array<char*, 1>)",
+        "count": 2,
+        "summed_kernel_us": 5.3759999999999994
+      },
+      {
+        "device": 0,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::unrolled_elementwise_kernel<at::native::FillFunctor<int>, at::detail::Array<char*, 1>, 4, TrivialOffsetCalculator<0, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithoutCast, at::native::memory::StoreWithoutCast>(int, at::native::FillFunctor<int>, at::detail::Array<char*, 1>, TrivialOffsetCalculator<0, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithoutCast, at::native::memory::StoreWithoutCast)",
+        "count": 2,
+        "summed_kernel_us": 5.12
+      },
+      {
+        "device": 0,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::elementwise_kernel_2_2_broadcast_arity1_dim0<128, 8, c10::BFloat16, c10::BFloat16, bool, at::native::(anonymous namespace)::masked_fill_kernel(at::TensorIterator&, c10::Scalar const&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(c10::BFloat16, bool)#1}, unsigned int, unsigned int>(long, char*, char*, char*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, at::native::(anonymous namespace)::masked_fill_kernel(at::TensorIterator&, c10::Scalar const&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(c10::BFloat16, bool)#1})",
+        "count": 1,
+        "summed_kernel_us": 5.12
+      },
+      {
+        "device": 0,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "triton_poi_fused_add_bitwise_and_bitwise_not_bitwise_or_ge_lt_mul_sub_0",
+        "count": 1,
+        "summed_kernel_us": 2.816
+      }
+    ],
+    "source_sha256": "1e5f43f85660b63d2e0d28ea2066829e8c4a8b7078edaaecadbb15f34476581b"
+  },
+  "dp0_pp0_tp1_dcp0_ep1": {
+    "complete_events_by_category": {
+      "user_annotation": 17,
+      "cpu_op": 47747,
+      "gpu_memcpy": 416,
+      "cuda_runtime": 23487,
+      "kernel": 8949,
+      "gpu_user_annotation": 18,
+      "Trace": 1
+    },
+    "device_copy_events": {
+      "gpu_memcpy": 416
+    },
+    "devices": [
+      {
+        "device": 1,
+        "kernel_count": 8949,
+        "kernel_active_union_us": 312817.748046875,
+        "kernel_span_us": 860598.2724609375,
+        "stages": {
+          "router_topk": {
+            "count": 180,
+            "summed_kernel_us": 1211.9306640625,
+            "union_us": 1211.9306640625,
+            "fraction_of_kernel_active_union": 0.0038742388231785847
+          },
+          "expert_gemm": {
+            "count": 356,
+            "summed_kernel_us": 12877.5615234375,
+            "union_us": 12877.5615234375,
+            "fraction_of_kernel_active_union": 0.04116633919859249
+          },
+          "dispatch_layout": {
+            "count": 180,
+            "summed_kernel_us": 2101.2080078125,
+            "union_us": 2101.2080078125,
+            "fraction_of_kernel_active_union": 0.006717035784995291
+          },
+          "dispatch_notify": {
+            "count": 180,
+            "summed_kernel_us": 118637.828125,
+            "union_us": 118637.828125,
+            "fraction_of_kernel_active_union": 0.379255425453745
+          },
+          "dispatch": {
+            "count": 180,
+            "summed_kernel_us": 25329.9208984375,
+            "union_us": 25329.9208984375,
+            "fraction_of_kernel_active_union": 0.080973413614121
+          },
+          "combine_notify": {
+            "count": 180,
+            "summed_kernel_us": 29262.0830078125,
+            "union_us": 29262.0830078125,
+            "fraction_of_kernel_active_union": 0.0935435511268614
+          },
+          "combine": {
+            "count": 180,
+            "summed_kernel_us": 17465.8505859375,
+            "union_us": 17465.8505859375,
+            "fraction_of_kernel_active_union": 0.05583395026333443
+          },
+          "token_permutation": {
+            "count": 178,
+            "summed_kernel_us": 1437.4365234375,
+            "union_us": 1437.4365234375,
+            "fraction_of_kernel_active_union": 0.0045951245810455215
+          },
+          "expert_weighted_sum": {
+            "count": 178,
+            "summed_kernel_us": 1300.7197265625,
+            "union_us": 1300.7197265625,
+            "fraction_of_kernel_active_union": 0.004158075220104168
+          },
+          "shared_expert": {
+            "count": 0,
+            "summed_kernel_us": 0,
+            "union_us": 0,
+            "fraction_of_kernel_active_union": 0.0
+          },
+          "unattributed": {
+            "count": 7157,
+            "summed_kernel_us": 103193.208984375,
+            "union_us": 103193.208984375,
+            "fraction_of_kernel_active_union": 0.32988284593402206
+          }
+        },
+        "communication_expert_overlap": {
+          "data": {
+            "comm_union_us": 42795.771484375,
+            "overlap_us": 0.0,
+            "fraction_of_communication_overlapped": 0.0
+          },
+          "data_and_notifications": {
+            "comm_union_us": 190695.6826171875,
+            "overlap_us": 0.0,
+            "fraction_of_communication_overlapped": 0.0
+          }
+        }
+      }
+    ],
+    "kernel_work_by_gpu_annotation": [
+      {
+        "device": 1,
+        "scope": "execute_context_0(0)_generation_1(1)",
+        "stage": "combine",
+        "count": 30,
+        "summed_kernel_us": 1236.9920000000002
+      },
+      {
+        "device": 1,
+        "scope": "execute_context_0(0)_generation_1(1)",
+        "stage": "combine_notify",
+        "count": 30,
+        "summed_kernel_us": 19622.65599999999
+      },
+      {
+        "device": 1,
+        "scope": "execute_context_0(0)_generation_1(1)",
+        "stage": "dispatch",
+        "count": 30,
+        "summed_kernel_us": 1620.9920000000004
+      },
+      {
+        "device": 1,
+        "scope": "execute_context_0(0)_generation_1(1)",
+        "stage": "dispatch_layout",
+        "count": 30,
+        "summed_kernel_us": 335.872
+      },
+      {
+        "device": 1,
+        "scope": "execute_context_0(0)_generation_1(1)",
+        "stage": "dispatch_notify",
+        "count": 30,
+        "summed_kernel_us": 61548.544
+      },
+      {
+        "device": 1,
+        "scope": "execute_context_0(0)_generation_1(1)",
+        "stage": "expert_gemm",
+        "count": 58,
+        "summed_kernel_us": 1695.7439999999992
+      },
+      {
+        "device": 1,
+        "scope": "execute_context_0(0)_generation_1(1)",
+        "stage": "expert_weighted_sum",
+        "count": 29,
+        "summed_kernel_us": 179.45600000000007
+      },
+      {
+        "device": 1,
+        "scope": "execute_context_0(0)_generation_1(1)",
+        "stage": "router_topk",
+        "count": 30,
+        "summed_kernel_us": 201.47200000000012
+      },
+      {
+        "device": 1,
+        "scope": "execute_context_0(0)_generation_1(1)",
+        "stage": "token_permutation",
+        "count": 29,
+        "summed_kernel_us": 231.16800000000015
+      },
+      {
+        "device": 1,
+        "scope": "execute_context_0(0)_generation_1(1)",
+        "stage": "unattributed",
+        "count": 1218,
+        "summed_kernel_us": 10670.848000000025
+      },
+      {
+        "device": 1,
+        "scope": "execute_context_1(15)_generation_0(0)",
+        "stage": "combine",
+        "count": 30,
+        "summed_kernel_us": 6739.968
+      },
+      {
+        "device": 1,
+        "scope": "execute_context_1(15)_generation_0(0)",
+        "stage": "combine_notify",
+        "count": 30,
+        "summed_kernel_us": 4018.176
+      },
+      {
+        "device": 1,
+        "scope": "execute_context_1(15)_generation_0(0)",
+        "stage": "dispatch",
+        "count": 30,
+        "summed_kernel_us": 11058.432
+      },
+      {
+        "device": 1,
+        "scope": "execute_context_1(15)_generation_0(0)",
+        "stage": "dispatch_layout",
+        "count": 30,
+        "summed_kernel_us": 424.96000000000004
+      },
+      {
+        "device": 1,
+        "scope": "execute_context_1(15)_generation_0(0)",
+        "stage": "dispatch_notify",
+        "count": 30,
+        "summed_kernel_us": 19855.103999999992
+      },
+      {
+        "device": 1,
+        "scope": "execute_context_1(15)_generation_0(0)",
+        "stage": "expert_gemm",
+        "count": 60,
+        "summed_kernel_us": 3063.5519999999997
+      },
+      {
+        "device": 1,
+        "scope": "execute_context_1(15)_generation_0(0)",
+        "stage": "expert_weighted_sum",
+        "count": 30,
+        "summed_kernel_us": 288.7680000000001
+      },
+      {
+        "device": 1,
+        "scope": "execute_context_1(15)_generation_0(0)",
+        "stage": "router_topk",
+        "count": 30,
+        "summed_kernel_us": 194.8160000000001
+      },
+      {
+        "device": 1,
+        "scope": "execute_context_1(15)_generation_0(0)",
+        "stage": "token_permutation",
+        "count": 30,
+        "summed_kernel_us": 247.55200000000016
+      },
+      {
+        "device": 1,
+        "scope": "execute_context_1(15)_generation_0(0)",
+        "stage": "unattributed",
+        "count": 1222,
+        "summed_kernel_us": 45447.167999999954
+      },
+      {
+        "device": 1,
+        "scope": "outside_unique_annotation",
+        "stage": "combine",
+        "count": 120,
+        "summed_kernel_us": 9488.895999999992
+      },
+      {
+        "device": 1,
+        "scope": "outside_unique_annotation",
+        "stage": "combine_notify",
+        "count": 120,
+        "summed_kernel_us": 5621.248000000002
+      },
+      {
+        "device": 1,
+        "scope": "outside_unique_annotation",
+        "stage": "dispatch",
+        "count": 120,
+        "summed_kernel_us": 12650.49599999999
+      },
+      {
+        "device": 1,
+        "scope": "outside_unique_annotation",
+        "stage": "dispatch_layout",
+        "count": 120,
+        "summed_kernel_us": 1340.4159999999997
+      },
+      {
+        "device": 1,
+        "scope": "outside_unique_annotation",
+        "stage": "dispatch_notify",
+        "count": 120,
+        "summed_kernel_us": 37234.175999999985
+      },
+      {
+        "device": 1,
+        "scope": "outside_unique_annotation",
+        "stage": "expert_gemm",
+        "count": 238,
+        "summed_kernel_us": 8118.2719999999945
+      },
+      {
+        "device": 1,
+        "scope": "outside_unique_annotation",
+        "stage": "expert_weighted_sum",
+        "count": 119,
+        "summed_kernel_us": 832.5119999999994
+      },
+      {
+        "device": 1,
+        "scope": "outside_unique_annotation",
+        "stage": "router_topk",
+        "count": 120,
+        "summed_kernel_us": 815.6160000000003
+      },
+      {
+        "device": 1,
+        "scope": "outside_unique_annotation",
+        "stage": "token_permutation",
+        "count": 119,
+        "summed_kernel_us": 958.7200000000004
+      },
+      {
+        "device": 1,
+        "scope": "outside_unique_annotation",
+        "stage": "unattributed",
+        "count": 4717,
+        "summed_kernel_us": 47075.072000000044
+      }
+    ],
+    "host_named_events": [
+      {
+        "stage": "token_permutation",
+        "name": "_moe_C::moe_align_block_size",
+        "count": 178,
+        "inclusive_host_us": 3564.786
+      }
+    ],
+    "kernel_symbols": [
+      {
+        "device": 1,
+        "stage": "dispatch_notify",
+        "evidence": "kernel_symbol",
+        "name": "void deep_ep::intranode::notify_dispatch<4>(int const*, int*, int const*, int*, int, int, int, bool const*, int*, int*, int, int, void**, long**, int, int)",
+        "count": 180,
+        "summed_kernel_us": 118637.82399999998
+      },
+      {
+        "device": 1,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "mcclKernel_AllReduce_RING_LL_Sum_mccl_bfloat16(mcclDevComm*, unsigned long, mcclWork*)",
+        "count": 61,
+        "summed_kernel_us": 34239.744
+      },
+      {
+        "device": 1,
+        "stage": "combine_notify",
+        "evidence": "kernel_symbol",
+        "name": "void deep_ep::intranode::cached_notify_combine<4>(void**, int*, int, int, int, long**, int, int)",
+        "count": 180,
+        "summed_kernel_us": 29262.08
+      },
+      {
+        "device": 1,
+        "stage": "dispatch",
+        "evidence": "kernel_symbol",
+        "name": "void deep_ep::intranode::dispatch<4, 512>(int4*, float*, int*, long*, float*, int*, int*, int4 const*, float const*, long const*, float const*, bool const*, int const*, int, int, int, int, int, void**, int, int, int)",
+        "count": 180,
+        "summed_kernel_us": 25329.919999999995
+      },
+      {
+        "device": 1,
+        "stage": "combine",
+        "evidence": "kernel_symbol",
+        "name": "void deep_ep::intranode::combine<__maca_bfloat16, 4, 1024>(__maca_bfloat16*, float*, __maca_bfloat16 const*, float const*, int const*, int const*, int const*, int*, int, int, int, int, void**, int, int, int)",
+        "count": 180,
+        "summed_kernel_us": 17465.856000000018
+      },
+      {
+        "device": 1,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "mcclKernel_AllReduce_TREE_LL_Sum_mccl_bfloat16(mcclDevComm*, unsigned long, mcclWork*)",
+        "count": 305,
+        "summed_kernel_us": 15055.872000000008
+      },
+      {
+        "device": 1,
+        "stage": "expert_gemm",
+        "evidence": "kernel_symbol",
+        "name": "void mctlass::Kernel<mctlass::gemm::kernel::MacaGemmMoe<mctlass::gemm::threadblock::MacaMoeMmaMultistage<mctlass::gemm::GemmShape<16, 128, 128>, mctlass::gemm::GemmShape<16, 32, 128>, __maca_bfloat16, mctlass::layout::RowMajor, __maca_bfloat16, mctlass::layout::ColumnMajor, int, mctlass::layout::RowMajor, 2, 1, true, false, mctlass::arch::Sm80, false, bool>, mctlass::epilogue::threadblock::MacaMoeGemmEpilogueDirectStore<mctlass::gemm::GemmShape<16, 128, 128>, __maca_bfloat16, mctlass::layout::RowMajor, __maca_bfloat16, mctlass::layout::ColumnMajor, 1, mctlass::epilogue::thread::MacaLinearCombinationMoe<float, 2, float, __maca_bfloat16, (mctlass::epilogue::thread::ScaleType::ScaleBiasKind)11, false, (mctlass::FloatRoundStyle)2>, __maca_bfloat16, mctlass::layout::RowMajor, int, 2, 1, true, false, bool>, mctlass::gemm::threadblock::GemmBatchedIdentityThreadblockSwizzle, bool> >(mctlass::gemm::kernel::MacaGemmMoe<mctlass::gemm::threadblock::MacaMoeMmaMultistage<mctlass::gemm::GemmShape<16, 128, 128>, mctlass::gemm::GemmShape<16, 32, 128>, __maca_bfloat16, mctlass::layout::RowMajor, __maca_bfloat16, mctlass::layout::ColumnMajor, int, mctlass::layout::RowMajor, 2, 1, true, false, mctlass::arch::Sm80, false, bool>, mctlass::epilogue::threadblock::MacaMoeGemmEpilogueDirectStore<mctlass::gemm::GemmShape<16, 128, 128>, __maca_bfloat16, mctlass::layout::RowMajor, __maca_bfloat16, mctlass::layout::ColumnMajor, 1, mctlass::epilogue::thread::MacaLinearCombinationMoe<float, 2, float, __maca_bfloat16, (mctlass::epilogue::thread::ScaleType::ScaleBiasKind)11, false, (mctlass::FloatRoundStyle)2>, __maca_bfloat16, mctlass::layout::RowMajor, int, 2, 1, true, false, bool>, mctlass::gemm::threadblock::GemmBatchedIdentityThreadblockSwizzle, bool>::Params)",
+        "count": 178,
+        "summed_kernel_us": 8690.175999999998
+      },
+      {
+        "device": 1,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "mcclKernel_AllReduce_TREE_LL_Sum_int32_t(mcclDevComm*, unsigned long, mcclWork*)",
+        "count": 6,
+        "summed_kernel_us": 6982.911999999999
+      },
+      {
+        "device": 1,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void vllm::rms_norm_cached_kernel<c10::BFloat16, 8, 2, true, false, 256, 2>(c10::BFloat16*, c10::BFloat16 const*, long, long, long, long, long, c10::BFloat16 const*, long, float, int, int)",
+        "count": 1266,
+        "summed_kernel_us": 6155.519999999954
+      },
+      {
+        "device": 1,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void b16gemvt_kernel<256, 8, 4, 2, int, float, __maca_bfloat16, __maca_bfloat16>(int, int, float, long long, __maca_bfloat16 const*, long long, int, long long, __maca_bfloat16 const*, long long, long long, float, long long, __maca_bfloat16*, long long, long long, int)",
+        "count": 275,
+        "summed_kernel_us": 4734.97600000001
+      },
+      {
+        "device": 1,
+        "stage": "expert_gemm",
+        "evidence": "kernel_symbol",
+        "name": "void mctlass::Kernel<mctlass::gemm::kernel::MacaGemmMoe<mctlass::gemm::threadblock::MacaMoeMmaMultistage<mctlass::gemm::GemmShape<16, 128, 128>, mctlass::gemm::GemmShape<16, 32, 128>, __maca_bfloat16, mctlass::layout::RowMajor, __maca_bfloat16, mctlass::layout::ColumnMajor, int, mctlass::layout::RowMajor, 2, 1, true, false, mctlass::arch::Sm80, false, bool>, mctlass::epilogue::threadblock::MacaMoeGemmEpilogueDirectStore<mctlass::gemm::GemmShape<16, 128, 128>, __maca_bfloat16, mctlass::layout::RowMajor, __maca_bfloat16, mctlass::layout::ColumnMajor, 1, mctlass::epilogue::thread::MacaLinearCombinationMoe<float, 2, float, __maca_bfloat16, (mctlass::epilogue::thread::ScaleType::ScaleBiasKind)11, true, (mctlass::FloatRoundStyle)2>, __maca_bfloat16, mctlass::layout::RowMajor, int, 2, 1, true, false, bool>, mctlass::gemm::threadblock::GemmBatchedIdentityThreadblockSwizzle, bool> >(mctlass::gemm::kernel::MacaGemmMoe<mctlass::gemm::threadblock::MacaMoeMmaMultistage<mctlass::gemm::GemmShape<16, 128, 128>, mctlass::gemm::GemmShape<16, 32, 128>, __maca_bfloat16, mctlass::layout::RowMajor, __maca_bfloat16, mctlass::layout::ColumnMajor, int, mctlass::layout::RowMajor, 2, 1, true, false, mctlass::arch::Sm80, false, bool>, mctlass::epilogue::threadblock::MacaMoeGemmEpilogueDirectStore<mctlass::gemm::GemmShape<16, 128, 128>, __maca_bfloat16, mctlass::layout::RowMajor, __maca_bfloat16, mctlass::layout::ColumnMajor, 1, mctlass::epilogue::thread::MacaLinearCombinationMoe<float, 2, float, __maca_bfloat16, (mctlass::epilogue::thread::ScaleType::ScaleBiasKind)11, true, (mctlass::FloatRoundStyle)2>, __maca_bfloat16, mctlass::layout::RowMajor, int, 2, 1, true, false, bool>, mctlass::gemm::threadblock::GemmBatchedIdentityThreadblockSwizzle, bool>::Params)",
+        "count": 178,
+        "summed_kernel_us": 4187.392
+      },
+      {
+        "device": 1,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "kernel_unified_attention",
+        "count": 60,
+        "summed_kernel_us": 3251.1999999999994
+      },
+      {
+        "device": 1,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void vllm::act_and_mul_kernel<c10::BFloat16, __maca_bfloat162, &(c10::BFloat16 vllm::gelu_tanh_kernel<c10::BFloat16>(c10::BFloat16 const&, float)), &(__maca_bfloat162 vllm::packed_gelu_tanh_kernel<__maca_bfloat162>(__maca_bfloat162 const&, float)), true, true, false, false>(c10::BFloat16*, c10::BFloat16 const*, int, float, float, float, bool)",
+        "count": 358,
+        "summed_kernel_us": 2794.7519999999977
+      },
+      {
+        "device": 1,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void vllm::rms_norm_default_kernel<c10::BFloat16, 8, 3, true, false>(c10::BFloat16*, c10::BFloat16 const*, long, long, long, long, long, c10::BFloat16 const*, long, float, int, int)",
+        "count": 335,
+        "summed_kernel_us": 2455.807999999993
+      },
+      {
+        "device": 1,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_add<c10::BFloat16>, at::detail::Array<char*, 3> >(int, at::native::CUDAFunctor_add<c10::BFloat16>, at::detail::Array<char*, 3>)",
+        "count": 660,
+        "summed_kernel_us": 2307.583999999988
+      },
+      {
+        "device": 1,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::elementwise_kernel_1_2_broadcast<512, 4, c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> >, unsigned int, unsigned int, false>(long, char*, char*, char*, unsigned int, unsigned int, unsigned int, unsigned int, at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> >)",
+        "count": 366,
+        "summed_kernel_us": 2145.7920000000004
+      },
+      {
+        "device": 1,
+        "stage": "dispatch_layout",
+        "evidence": "kernel_symbol",
+        "name": "void deep_ep::internode::get_dispatch_layout<256, 32, 8>(long const*, int*, int*, int*, bool*, int, int, int, int)",
+        "count": 180,
+        "summed_kernel_us": 2101.2479999999973
+      },
+      {
+        "device": 1,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void b16gemvt_kernel<64, 8, 4, 4, int, float, __maca_bfloat16, __maca_bfloat16>(int, int, float, long long, __maca_bfloat16 const*, long long, int, long long, __maca_bfloat16 const*, long long, long long, float, long long, __maca_bfloat16*, long long, long long, int)",
+        "count": 175,
+        "summed_kernel_us": 2081.5359999999987
+      },
+      {
+        "device": 1,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "mcblas__Mck_bf16gemm_tn_64x32x256_2m1n8k_256t_bf16_bf16_fp32_sb_0_0",
+        "count": 90,
+        "summed_kernel_us": 1944.8319999999994
+      },
+      {
+        "device": 1,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void b16gemvt_wave_kernel<64, 4, 4, int, float, __maca_bfloat16, __maca_bfloat16>(int, int, float, long long, __maca_bfloat16 const*, long long, int, long long, __maca_bfloat16 const*, long long, long long, float, long long, __maca_bfloat16*, long long, long long, int)",
+        "count": 125,
+        "summed_kernel_us": 1670.9119999999987
+      },
+      {
+        "device": 1,
+        "stage": "token_permutation",
+        "evidence": "kernel_symbol",
+        "name": "void vllm::moe::moe_align_block_size_opt_128_expert_kernel<long, unsigned short, 128, 512>(long*, int*, int*, int*, int*, int, int, unsigned long, int, bool)",
+        "count": 178,
+        "summed_kernel_us": 1437.4399999999985
+      },
+      {
+        "device": 1,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, at::detail::Array<char*, 2>, 4, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1> >(int, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, at::detail::Array<char*, 2>, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1>)",
+        "count": 180,
+        "summed_kernel_us": 1369.8559999999984
+      },
+      {
+        "device": 1,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void b16gemvt_kernel<64, 8, 8, 4, int, float, __maca_bfloat16, __maca_bfloat16>(int, int, float, long long, __maca_bfloat16 const*, long long, int, long long, __maca_bfloat16 const*, long long, long long, float, long long, __maca_bfloat16*, long long, long long, int)",
+        "count": 150,
+        "summed_kernel_us": 1335.8080000000014
+      },
+      {
+        "device": 1,
+        "stage": "expert_weighted_sum",
+        "evidence": "kernel_symbol",
+        "name": "void vllm::moe::moe_sum_vec_kernel<c10::BFloat16, int, 8, false>(c10::BFloat16*, c10::BFloat16 const*, long, int, long, long, int const*, int const*, long, long)",
+        "count": 178,
+        "summed_kernel_us": 1300.7359999999999
+      },
+      {
+        "device": 1,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#4}::operator()() const::{lambda(long)#1}, at::detail::Array<char*, 2>, 4, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1> >(int, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#4}::operator()() const::{lambda(long)#1}, at::detail::Array<char*, 2>, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1>)",
+        "count": 186,
+        "summed_kernel_us": 1253.6319999999987
+      },
+      {
+        "device": 1,
+        "stage": "router_topk",
+        "evidence": "kernel_symbol",
+        "name": "_gemma4_routing_kernel",
+        "count": 180,
+        "summed_kernel_us": 1211.9039999999995
+      },
+      {
+        "device": 1,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_maca_arity3<at::native::(anonymous namespace)::where_kernel_impl(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#8}::operator()() const::{lambda(bool, long, long)#1}>(at::TensorIteratorBase&, at::native::(anonymous namespace)::where_kernel_impl(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#8}::operator()() const::{lambda(bool, long, long)#1} const&)::{lambda(int)#1}>(int, at::native::gpu_kernel_impl_maca_arity3<at::native::(anonymous namespace)::where_kernel_impl(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#8}::operator()() const::{lambda(bool, long, long)#1}>(at::TensorIteratorBase&, at::native::(anonymous namespace)::where_kernel_impl(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#8}::operator()() const::{lambda(bool, long, long)#1} const&)::{lambda(int)#1})",
+        "count": 178,
+        "summed_kernel_us": 1154.0480000000005
+      },
+      {
+        "device": 1,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void vllm::rms_norm_default_kernel<c10::BFloat16, 8, 3, false, false>(c10::BFloat16*, c10::BFloat16 const*, long, long, long, long, long, c10::BFloat16 const*, long, float, int, int)",
+        "count": 155,
+        "summed_kernel_us": 1062.4
+      },
+      {
+        "device": 1,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void vllm::rotary_embedding_kernel<c10::BFloat16, c10::BFloat16, true>(long const*, c10::BFloat16*, c10::BFloat16*, c10::BFloat16 const*, int, long, long, long, int, int, int, long, bool)",
+        "count": 150,
+        "summed_kernel_us": 1006.8479999999972
+      },
+      {
+        "device": 1,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void b16gemvt_wave_kernel<64, 2, 8, int, float, __maca_bfloat16, __maca_bfloat16>(int, int, float, long long, __maca_bfloat16 const*, long long, int, long long, __maca_bfloat16 const*, long long, long long, float, long long, __maca_bfloat16*, long long, long long, int)",
+        "count": 2,
+        "summed_kernel_us": 915.9680000000001
+      },
+      {
+        "device": 1,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::elementwise_kernel_2_2_broadcast<512, 4, c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> >, unsigned int, unsigned int, false>(long, char*, char*, char*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> >, int, int)",
+        "count": 130,
+        "summed_kernel_us": 901.6319999999998
+      },
+      {
+        "device": 1,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::vectorized_elementwise_kernel<4, at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> >, at::detail::Array<char*, 3> >(int, at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> >, at::detail::Array<char*, 3>)",
+        "count": 250,
+        "summed_kernel_us": 891.9039999999999
+      },
+      {
+        "device": 1,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void vllm::rms_norm_cached_kernel<c10::BFloat16, 8, 2, false, false, 256, 2>(c10::BFloat16*, c10::BFloat16 const*, long, long, long, long, long, c10::BFloat16 const*, long, float, int, int)",
+        "count": 180,
+        "summed_kernel_us": 741.119999999998
+      },
+      {
+        "device": 1,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "mcblas__Mck_bf16gemm_tn_64x32x256_4m1n8k_256t_bf16_bf16_fp32_sb_0_0",
+        "count": 30,
+        "summed_kernel_us": 693.7600000000002
+      },
+      {
+        "device": 1,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::vectorized_elementwise_kernel<2, at::native::CUDAFunctorOnSelf_add<long>, std::array<char*, 2ul> >(int, at::native::CUDAFunctorOnSelf_add<long>, std::array<char*, 2ul>)",
+        "count": 178,
+        "summed_kernel_us": 662.0159999999988
+      },
+      {
+        "device": 1,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::vectorized_elementwise_kernel<2, at::native::FillFunctor<long>, at::detail::Array<char*, 1> >(int, at::native::FillFunctor<long>, at::detail::Array<char*, 1>)",
+        "count": 204,
+        "summed_kernel_us": 624.1279999999992
+      },
+      {
+        "device": 1,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::vectorized_elementwise_kernel<4, at::native::AUnaryFunctor<long, long, bool, at::native::(anonymous namespace)::CompareEqFunctor<long> >, std::array<char*, 2ul> >(int, at::native::AUnaryFunctor<long, long, bool, at::native::(anonymous namespace)::CompareEqFunctor<long> >, std::array<char*, 2ul>)",
+        "count": 178,
+        "summed_kernel_us": 599.0399999999984
+      },
+      {
+        "device": 1,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "reshape_and_cache_kernel_flash",
+        "count": 180,
+        "summed_kernel_us": 534.783999999999
+      },
+      {
+        "device": 1,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void b16gemvt_wave_kernel<128, 8, 4, int, float, __maca_bfloat16, __maca_bfloat16>(int, int, float, long long, __maca_bfloat16 const*, long long, int, long long, __maca_bfloat16 const*, long long, long long, float, long long, __maca_bfloat16*, long long, long long, int)",
+        "count": 25,
+        "summed_kernel_us": 497.4080000000001
+      },
+      {
+        "device": 1,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::vectorized_elementwise_kernel_nullary_opt<1024, 8, c10::BFloat16, at::native::FillFunctor<c10::BFloat16>, at::detail::Array<char*, 1>, 0, 0>(int, at::native::FillFunctor<c10::BFloat16>, char*)",
+        "count": 161,
+        "summed_kernel_us": 464.38399999999893
+      },
+      {
+        "device": 1,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::(anonymous namespace)::MACA_CatArrayBatchedCopyNoPartialWrite_2_3_2_0<c10::BFloat16, unsigned int, 3, 8, 128, 1>(c10::BFloat16*, at::native::(anonymous namespace)::CatArrInputTensorMetadata<c10::BFloat16, unsigned int, 128, 1>, long, long, long, int, long, long, long, long, long, long, long, long, long, long, long, long)",
+        "count": 60,
+        "summed_kernel_us": 365.82399999999984
+      },
+      {
+        "device": 1,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<c10::BFloat16>, at::detail::Array<char*, 1> >(int, at::native::FillFunctor<c10::BFloat16>, at::detail::Array<char*, 1>)",
+        "count": 137,
+        "summed_kernel_us": 346.368
+      },
+      {
+        "device": 1,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::(anonymous namespace)::MACA_CatArrayBatchedCopyNoPartialWrite_any_any_any_0<c10::BFloat16, unsigned int, 3, 4, 128, 1>(c10::BFloat16*, at::native::(anonymous namespace)::CatArrInputTensorMetadata<c10::BFloat16, unsigned int, 128, 1>, int, at::native::(anonymous namespace)::CatArrTensorMetadataNoPartialWriteInfo)",
+        "count": 60,
+        "summed_kernel_us": 284.1600000000001
+      },
+      {
+        "device": 1,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::indexSelectSmallIndexWithoutAssert<c10::BFloat16, long, unsigned int, 2, 2, -2>(at::cuda::detail::TensorInfo<c10::BFloat16, unsigned int>, at::cuda::detail::TensorInfo<c10::BFloat16 const, unsigned int>, at::cuda::detail::TensorInfo<long const, unsigned int>, int, int, unsigned int, long)",
+        "count": 36,
+        "summed_kernel_us": 228.35200000000012
+      },
+      {
+        "device": 1,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "mcblas__Mck_bf16gemm_tn_16x16x64_1m1n1k_256t_bf16_bf16_fp32_sb_0_2",
+        "count": 30,
+        "summed_kernel_us": 178.43200000000007
+      },
+      {
+        "device": 1,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "reduce_segments",
+        "count": 30,
+        "summed_kernel_us": 174.59200000000007
+      },
+      {
+        "device": 1,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void mcblas::DevDstElementwiseAdd<__maca_bfloat16, float, float, 0>(__maca_bfloat16*, __maca_bfloat16 const*, float const*, unsigned int, int, int, int, int, int, long long, long long, long long, long long, float, mcblasFillMode_t, bool)",
+        "count": 30,
+        "summed_kernel_us": 138.49600000000007
+      },
+      {
+        "device": 1,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::elementwise_kernel_3_2_dim0_contiguous<128, 8, c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> >, unsigned int, unsigned int>(long, char*, char*, char*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> >)",
+        "count": 20,
+        "summed_kernel_us": 137.98400000000007
+      },
+      {
+        "device": 1,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void vllm::rms_norm_subwarp_kernel<c10::BFloat16, 8, 3, true, false, 256, 16, 2>(c10::BFloat16*, c10::BFloat16 const*, long, long, long, long, long, c10::BFloat16 const*, long, float, int, int)",
+        "count": 25,
+        "summed_kernel_us": 129.02400000000003
+      },
+      {
+        "device": 1,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void vllm::rms_norm_subwarp_kernel<c10::BFloat16, 8, 3, false, false, 256, 16, 2>(c10::BFloat16*, c10::BFloat16 const*, long, long, long, long, long, c10::BFloat16 const*, long, float, int, int)",
+        "count": 25,
+        "summed_kernel_us": 119.29600000000003
+      },
+      {
+        "device": 1,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "_compute_slot_mapping_kernel",
+        "count": 12,
+        "summed_kernel_us": 85.24799999999999
+      },
+      {
+        "device": 1,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::elementwise_kernel_2_2_template<128, 8, 8, 8, 8, c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> >, unsigned int, unsigned int>(long, char*, char*, char*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> >)",
+        "count": 20,
+        "summed_kernel_us": 62.20800000000002
+      },
+      {
+        "device": 1,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "mcclKernel_AllGather_RING_SIMPLE_Sum_int8_t(mcclDevComm*, unsigned long, mcclWork*)",
+        "count": 2,
+        "summed_kernel_us": 49.152
+      },
+      {
+        "device": 1,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::reduce_kernel_maca<true, 4, bool, long, bool, 4, 512, 1, at::native::func_wrapper_t<bool, at::native::and_kernel_cuda(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#12}::operator()() const::{lambda(bool, bool)#1}>, bool, OffsetCalculator<1, unsigned int, false>, OffsetCalculator<2, unsigned int, false> >(at::native::func_wrapper_t<bool, at::native::and_kernel_cuda(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#12}::operator()() const::{lambda(bool, bool)#1}>, bool, at::native::ReduceConfigCUDA, OffsetCalculator<1, unsigned int, false>, OffsetCalculator<2, unsigned int, false>, void const*, char const*, char const*, void*, void*, int*, long, bool, bool, int)",
+        "count": 6,
+        "summed_kernel_us": 47.104
+      },
+      {
+        "device": 1,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::reduce_kernel_maca<true, 4, int, long, int, 4, 512, 1, at::native::func_wrapper_t<int, at::native::MinNanFunctor<int> >, int, OffsetCalculator<1, unsigned int, false>, OffsetCalculator<2, unsigned int, false> >(at::native::func_wrapper_t<int, at::native::MinNanFunctor<int> >, int, at::native::ReduceConfigCUDA, OffsetCalculator<1, unsigned int, false>, OffsetCalculator<2, unsigned int, false>, void const*, char const*, char const*, void*, void*, int*, long, bool, bool, int)",
+        "count": 6,
+        "summed_kernel_us": 40.192
+      },
+      {
+        "device": 1,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::index_elementwise_kernel_1_1<128, 4, at::native::index_kernel_impl_maca<at::native::OpaqueType<2> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>, bool)::{lambda(char*, char*, long)#1}, unsigned int, unsigned int>(int, char*, char*, long, long, char*, unsigned int, unsigned int, unsigned int, unsigned int, at::native::index_kernel_impl_maca<at::native::OpaqueType<2> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>, bool)::{lambda(char*, char*, long)#1})",
+        "count": 6,
+        "summed_kernel_us": 37.12
+      },
+      {
+        "device": 1,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "std::enable_if<((std::is_same<thrust::pair<float, long>, thrust::pair<float, long> >::value||std::is_same<thrust::pair<float, long>, thrust::pair<long, long> >::value)||std::is_same<thrust::pair<float, long>, thrust::pair<float, long> >::value)&&(!std::is_same<thrust::pair<float, long>, thrust::pair<long, long> >::value), void>::type at::native::InputPerOutputContinuousReduceKernel<float, long, thrust::pair<float, long>, 4, false, false, at::native::ArgMaxOps<float>, at::native::reduce::OffsetCalculator<1, unsigned int, false>, at::native::reduce::OffsetCalculator<2, unsigned int, false> >(float const*, at::native::ArgMaxOps<float>, thrust::pair<float, long>, int, int, at::native::reduce::OffsetCalculator<1, unsigned int, false>, at::native::reduce::OffsetCalculator<2, unsigned int, false>, int, bool, char const*, char const*, void*, int*, void*, long, bool, bool)",
+        "count": 2,
+        "summed_kernel_us": 36.864
+      },
+      {
+        "device": 1,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::unrolled_elementwise_kernel_copy_cast<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, unsigned long, float, c10::BFloat16, 4>(at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, char*, char*)",
+        "count": 2,
+        "summed_kernel_us": 26.112000000000002
+      },
+      {
+        "device": 1,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::elementwise_kernel_1_2_broadcast<512, 4, c10::BFloat16, c10::BFloat16, bool, at::native::(anonymous namespace)::masked_fill_kernel(at::TensorIterator&, c10::Scalar const&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(c10::BFloat16, bool)#1}, unsigned int, unsigned int, false>(long, char*, char*, char*, unsigned int, unsigned int, unsigned int, unsigned int, at::native::(anonymous namespace)::masked_fill_kernel(at::TensorIterator&, c10::Scalar const&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(c10::BFloat16, bool)#1})",
+        "count": 5,
+        "summed_kernel_us": 23.296
+      },
+      {
+        "device": 1,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::vectorized_elementwise_kernel<4, at::native::AUnaryFunctor<int, int, bool, at::native::(anonymous namespace)::CompareEqFunctor<int> >, std::array<char*, 2ul> >(int, at::native::AUnaryFunctor<int, int, bool, at::native::(anonymous namespace)::CompareEqFunctor<int> >, std::array<char*, 2ul>)",
+        "count": 6,
+        "summed_kernel_us": 20.736
+      },
+      {
+        "device": 1,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "triton_poi_fused_add_bitwise_and_bitwise_or_ge_lt_mul_sub_0",
+        "count": 5,
+        "summed_kernel_us": 14.079999999999998
+      },
+      {
+        "device": 1,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#3}::operator()() const::{lambda(int)#1}, at::detail::Array<char*, 2>, 4, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1> >(int, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#3}::operator()() const::{lambda(int)#1}, at::detail::Array<char*, 2>, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1>)",
+        "count": 2,
+        "summed_kernel_us": 13.568
+      },
+      {
+        "device": 1,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "triton_poi_fused_bitwise_and_bitwise_not_bitwise_or_ge_lt_1",
+        "count": 5,
+        "summed_kernel_us": 13.312000000000001
+      },
+      {
+        "device": 1,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::vectorized_elementwise_kernel<4, at::native::tanh_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#4}::operator()() const::{lambda(c10::BFloat16)#1}, at::detail::Array<char*, 2> >(int, at::native::tanh_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#4}::operator()() const::{lambda(c10::BFloat16)#1}, at::detail::Array<char*, 2>)",
+        "count": 2,
+        "summed_kernel_us": 9.216
+      },
+      {
+        "device": 1,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::elementwise_kernel_2_2_broadcast_arity1_dim0<128, 8, c10::BFloat16, c10::BFloat16, bool, at::native::(anonymous namespace)::masked_fill_kernel(at::TensorIterator&, c10::Scalar const&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(c10::BFloat16, bool)#1}, unsigned int, unsigned int>(long, char*, char*, char*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, at::native::(anonymous namespace)::masked_fill_kernel(at::TensorIterator&, c10::Scalar const&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(c10::BFloat16, bool)#1})",
+        "count": 1,
+        "summed_kernel_us": 8.192
+      },
+      {
+        "device": 1,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::vectorized_elementwise_kernel<2, at::native::CUDAFunctor_add<long>, at::detail::Array<char*, 3> >(int, at::native::CUDAFunctor_add<long>, at::detail::Array<char*, 3>)",
+        "count": 2,
+        "summed_kernel_us": 7.936
+      },
+      {
+        "device": 1,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::vectorized_elementwise_kernel<4, at::native::BUnaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> >, at::detail::Array<char*, 2> >(int, at::native::BUnaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> >, at::detail::Array<char*, 2>)",
+        "count": 2,
+        "summed_kernel_us": 7.4239999999999995
+      },
+      {
+        "device": 1,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_add<int>, at::detail::Array<char*, 3> >(int, at::native::CUDAFunctor_add<int>, at::detail::Array<char*, 3>)",
+        "count": 2,
+        "summed_kernel_us": 6.912
+      },
+      {
+        "device": 1,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::vectorized_elementwise_kernel<4, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#3}::operator()() const::{lambda(int)#1}, at::detail::Array<char*, 2> >(int, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#3}::operator()() const::{lambda(int)#1}, at::detail::Array<char*, 2>)",
+        "count": 2,
+        "summed_kernel_us": 6.656
+      },
+      {
+        "device": 1,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::vectorized_elementwise_kernel<4, at::native::AUnaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> >, at::detail::Array<char*, 2> >(int, at::native::AUnaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> >, at::detail::Array<char*, 2>)",
+        "count": 2,
+        "summed_kernel_us": 6.656
+      },
+      {
+        "device": 1,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::index_elementwise_kernel_1_1<128, 4, at::native::index_kernel_impl_maca<at::native::OpaqueType<4> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>, bool)::{lambda(char*, char*, long)#1}, unsigned int, unsigned int>(int, char*, char*, long, long, char*, unsigned int, unsigned int, unsigned int, unsigned int, at::native::index_kernel_impl_maca<at::native::OpaqueType<4> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>, bool)::{lambda(char*, char*, long)#1})",
+        "count": 2,
+        "summed_kernel_us": 6.4
+      },
+      {
+        "device": 1,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::vectorized_elementwise_kernel<2, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#4}::operator()() const::{lambda(long)#1}, at::detail::Array<char*, 2> >(int, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#4}::operator()() const::{lambda(long)#1}, at::detail::Array<char*, 2>)",
+        "count": 2,
+        "summed_kernel_us": 6.4
+      },
+      {
+        "device": 1,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "at::native::semaphores_reset_impl(int*, int)",
+        "count": 2,
+        "summed_kernel_us": 6.144
+      },
+      {
+        "device": 1,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::unrolled_elementwise_kernel<at::native::CUDAFunctorOnSelf_add<int>, std::array<char*, 2ul>, 4, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithoutCast, at::native::memory::StoreWithoutCast>(int, at::native::CUDAFunctorOnSelf_add<int>, std::array<char*, 2ul>, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithoutCast, at::native::memory::StoreWithoutCast)",
+        "count": 2,
+        "summed_kernel_us": 5.888
+      },
+      {
+        "device": 1,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<int>, at::detail::Array<char*, 1> >(int, at::native::FillFunctor<int>, at::detail::Array<char*, 1>)",
+        "count": 2,
+        "summed_kernel_us": 5.632
+      },
+      {
+        "device": 1,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::unrolled_elementwise_kernel<at::native::FillFunctor<int>, at::detail::Array<char*, 1>, 4, TrivialOffsetCalculator<0, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithoutCast, at::native::memory::StoreWithoutCast>(int, at::native::FillFunctor<int>, at::detail::Array<char*, 1>, TrivialOffsetCalculator<0, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithoutCast, at::native::memory::StoreWithoutCast)",
+        "count": 2,
+        "summed_kernel_us": 4.864
+      },
+      {
+        "device": 1,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "triton_poi_fused_add_bitwise_and_bitwise_not_bitwise_or_ge_lt_mul_sub_0",
+        "count": 1,
+        "summed_kernel_us": 3.072
+      }
+    ],
+    "source_sha256": "d7da44b0094751a22afd2225b62fcf08a87ebf52cdc0cf01b36697d1959a4153"
+  },
+  "dp1_pp0_tp0_dcp0_ep2": {
+    "complete_events_by_category": {
+      "cpu_op": 47787,
+      "user_annotation": 17,
+      "gpu_memcpy": 416,
+      "cuda_runtime": 23546,
+      "kernel": 8958,
+      "gpu_user_annotation": 18,
+      "Trace": 1
+    },
+    "device_copy_events": {
+      "gpu_memcpy": 416
+    },
+    "devices": [
+      {
+        "device": 2,
+        "kernel_count": 8958,
+        "kernel_active_union_us": 337879.2421875,
+        "kernel_span_us": 861598.4638671875,
+        "stages": {
+          "router_topk": {
+            "count": 180,
+            "summed_kernel_us": 1199.888671875,
+            "union_us": 1199.888671875,
+            "fraction_of_kernel_active_union": 0.00355123524045654
+          },
+          "expert_gemm": {
+            "count": 358,
+            "summed_kernel_us": 12683.25390625,
+            "union_us": 12683.25390625,
+            "fraction_of_kernel_active_union": 0.037537831043233064
+          },
+          "dispatch_layout": {
+            "count": 180,
+            "summed_kernel_us": 2088.1591796875,
+            "union_us": 2088.1591796875,
+            "fraction_of_kernel_active_union": 0.0061801937466425165
+          },
+          "dispatch_notify": {
+            "count": 180,
+            "summed_kernel_us": 108670.7197265625,
+            "union_us": 108670.7197265625,
+            "fraction_of_kernel_active_union": 0.32162591292381804
+          },
+          "dispatch": {
+            "count": 180,
+            "summed_kernel_us": 29498.1142578125,
+            "union_us": 29498.1142578125,
+            "fraction_of_kernel_active_union": 0.08730371853220581
+          },
+          "combine_notify": {
+            "count": 180,
+            "summed_kernel_us": 34765.05859375,
+            "union_us": 34765.05859375,
+            "fraction_of_kernel_active_union": 0.10289196332001288
+          },
+          "combine": {
+            "count": 180,
+            "summed_kernel_us": 17896.703125,
+            "union_us": 17896.703125,
+            "fraction_of_kernel_active_union": 0.05296774968812244
+          },
+          "token_permutation": {
+            "count": 179,
+            "summed_kernel_us": 1423.5869140625,
+            "union_us": 1423.5869140625,
+            "fraction_of_kernel_active_union": 0.004213300896633674
+          },
+          "expert_weighted_sum": {
+            "count": 179,
+            "summed_kernel_us": 1083.8857421875,
+            "union_us": 1083.8857421875,
+            "fraction_of_kernel_active_union": 0.0032079086456161077
+          },
+          "shared_expert": {
+            "count": 0,
+            "summed_kernel_us": 0,
+            "union_us": 0,
+            "fraction_of_kernel_active_union": 0.0
+          },
+          "unattributed": {
+            "count": 7162,
+            "summed_kernel_us": 128569.8720703125,
+            "union_us": 128569.8720703125,
+            "fraction_of_kernel_active_union": 0.38052018596325893
+          }
+        },
+        "communication_expert_overlap": {
+          "data": {
+            "comm_union_us": 47394.8173828125,
+            "overlap_us": 0.0,
+            "fraction_of_communication_overlapped": 0.0
+          },
+          "data_and_notifications": {
+            "comm_union_us": 190830.595703125,
+            "overlap_us": 0.0,
+            "fraction_of_communication_overlapped": 0.0
+          }
+        }
+      }
+    ],
+    "kernel_work_by_gpu_annotation": [
+      {
+        "device": 2,
+        "scope": "execute_context_0(0)_generation_1(1)",
+        "stage": "combine",
+        "count": 30,
+        "summed_kernel_us": 1233.6640000000002
+      },
+      {
+        "device": 2,
+        "scope": "execute_context_0(0)_generation_1(1)",
+        "stage": "combine_notify",
+        "count": 30,
+        "summed_kernel_us": 2243.84
+      },
+      {
+        "device": 2,
+        "scope": "execute_context_0(0)_generation_1(1)",
+        "stage": "dispatch",
+        "count": 30,
+        "summed_kernel_us": 1680.8960000000002
+      },
+      {
+        "device": 2,
+        "scope": "execute_context_0(0)_generation_1(1)",
+        "stage": "dispatch_layout",
+        "count": 30,
+        "summed_kernel_us": 332.80000000000007
+      },
+      {
+        "device": 2,
+        "scope": "execute_context_0(0)_generation_1(1)",
+        "stage": "dispatch_notify",
+        "count": 30,
+        "summed_kernel_us": 2579.4560000000006
+      },
+      {
+        "device": 2,
+        "scope": "execute_context_0(0)_generation_1(1)",
+        "stage": "expert_gemm",
+        "count": 60,
+        "summed_kernel_us": 1693.6959999999997
+      },
+      {
+        "device": 2,
+        "scope": "execute_context_0(0)_generation_1(1)",
+        "stage": "expert_weighted_sum",
+        "count": 30,
+        "summed_kernel_us": 171.52000000000007
+      },
+      {
+        "device": 2,
+        "scope": "execute_context_0(0)_generation_1(1)",
+        "stage": "router_topk",
+        "count": 30,
+        "summed_kernel_us": 201.72800000000012
+      },
+      {
+        "device": 2,
+        "scope": "execute_context_0(0)_generation_1(1)",
+        "stage": "token_permutation",
+        "count": 30,
+        "summed_kernel_us": 234.24000000000015
+      },
+      {
+        "device": 2,
+        "scope": "execute_context_0(0)_generation_1(1)",
+        "stage": "unattributed",
+        "count": 1223,
+        "summed_kernel_us": 10442.496000000021
+      },
+      {
+        "device": 2,
+        "scope": "execute_context_1(15)_generation_0(0)",
+        "stage": "combine",
+        "count": 30,
+        "summed_kernel_us": 7215.615999999999
+      },
+      {
+        "device": 2,
+        "scope": "execute_context_1(15)_generation_0(0)",
+        "stage": "combine_notify",
+        "count": 30,
+        "summed_kernel_us": 2730.24
+      },
+      {
+        "device": 2,
+        "scope": "execute_context_1(15)_generation_0(0)",
+        "stage": "dispatch",
+        "count": 30,
+        "summed_kernel_us": 9769.216
+      },
+      {
+        "device": 2,
+        "scope": "execute_context_1(15)_generation_0(0)",
+        "stage": "dispatch_layout",
+        "count": 30,
+        "summed_kernel_us": 423.16800000000006
+      },
+      {
+        "device": 2,
+        "scope": "execute_context_1(15)_generation_0(0)",
+        "stage": "dispatch_notify",
+        "count": 30,
+        "summed_kernel_us": 2579.7119999999995
+      },
+      {
+        "device": 2,
+        "scope": "execute_context_1(15)_generation_0(0)",
+        "stage": "expert_gemm",
+        "count": 60,
+        "summed_kernel_us": 2974.4639999999995
+      },
+      {
+        "device": 2,
+        "scope": "execute_context_1(15)_generation_0(0)",
+        "stage": "expert_weighted_sum",
+        "count": 30,
+        "summed_kernel_us": 205.82400000000013
+      },
+      {
+        "device": 2,
+        "scope": "execute_context_1(15)_generation_0(0)",
+        "stage": "router_topk",
+        "count": 30,
+        "summed_kernel_us": 200.96000000000012
+      },
+      {
+        "device": 2,
+        "scope": "execute_context_1(15)_generation_0(0)",
+        "stage": "token_permutation",
+        "count": 30,
+        "summed_kernel_us": 244.73600000000016
+      },
+      {
+        "device": 2,
+        "scope": "execute_context_1(15)_generation_0(0)",
+        "stage": "unattributed",
+        "count": 1222,
+        "summed_kernel_us": 12809.472000000022
+      },
+      {
+        "device": 2,
+        "scope": "outside_unique_annotation",
+        "stage": "combine",
+        "count": 120,
+        "summed_kernel_us": 9447.424000000003
+      },
+      {
+        "device": 2,
+        "scope": "outside_unique_annotation",
+        "stage": "combine_notify",
+        "count": 120,
+        "summed_kernel_us": 29790.97600000001
+      },
+      {
+        "device": 2,
+        "scope": "outside_unique_annotation",
+        "stage": "dispatch",
+        "count": 120,
+        "summed_kernel_us": 18047.999999999996
+      },
+      {
+        "device": 2,
+        "scope": "outside_unique_annotation",
+        "stage": "dispatch_layout",
+        "count": 120,
+        "summed_kernel_us": 1332.2240000000004
+      },
+      {
+        "device": 2,
+        "scope": "outside_unique_annotation",
+        "stage": "dispatch_notify",
+        "count": 120,
+        "summed_kernel_us": 103511.55199999992
+      },
+      {
+        "device": 2,
+        "scope": "outside_unique_annotation",
+        "stage": "expert_gemm",
+        "count": 238,
+        "summed_kernel_us": 8015.103999999991
+      },
+      {
+        "device": 2,
+        "scope": "outside_unique_annotation",
+        "stage": "expert_weighted_sum",
+        "count": 119,
+        "summed_kernel_us": 706.5599999999991
+      },
+      {
+        "device": 2,
+        "scope": "outside_unique_annotation",
+        "stage": "router_topk",
+        "count": 120,
+        "summed_kernel_us": 797.1839999999993
+      },
+      {
+        "device": 2,
+        "scope": "outside_unique_annotation",
+        "stage": "token_permutation",
+        "count": 119,
+        "summed_kernel_us": 944.6400000000004
+      },
+      {
+        "device": 2,
+        "scope": "outside_unique_annotation",
+        "stage": "unattributed",
+        "count": 4717,
+        "summed_kernel_us": 105317.8879999984
+      }
+    ],
+    "host_named_events": [
+      {
+        "stage": "token_permutation",
+        "name": "_moe_C::moe_align_block_size",
+        "count": 179,
+        "inclusive_host_us": 3548.1859999999983
+      }
+    ],
+    "kernel_symbols": [
+      {
+        "device": 2,
+        "stage": "dispatch_notify",
+        "evidence": "kernel_symbol",
+        "name": "void deep_ep::intranode::notify_dispatch<4>(int const*, int*, int const*, int*, int, int, int, bool const*, int*, int*, int, int, void**, long**, int, int)",
+        "count": 180,
+        "summed_kernel_us": 108670.7199999999
+      },
+      {
+        "device": 2,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "mcclKernel_AllReduce_TREE_LL_Sum_mccl_bfloat16(mcclDevComm*, unsigned long, mcclWork*)",
+        "count": 305,
+        "summed_kernel_us": 72011.2640000001
+      },
+      {
+        "device": 2,
+        "stage": "combine_notify",
+        "evidence": "kernel_symbol",
+        "name": "void deep_ep::intranode::cached_notify_combine<4>(void**, int*, int, int, int, long**, int, int)",
+        "count": 180,
+        "summed_kernel_us": 34765.05600000001
+      },
+      {
+        "device": 2,
+        "stage": "dispatch",
+        "evidence": "kernel_symbol",
+        "name": "void deep_ep::intranode::dispatch<4, 512>(int4*, float*, int*, long*, float*, int*, int*, int4 const*, float const*, long const*, float const*, bool const*, int const*, int, int, int, int, int, void**, int, int, int)",
+        "count": 180,
+        "summed_kernel_us": 29498.111999999997
+      },
+      {
+        "device": 2,
+        "stage": "combine",
+        "evidence": "kernel_symbol",
+        "name": "void deep_ep::intranode::combine<__maca_bfloat16, 4, 1024>(__maca_bfloat16*, float*, __maca_bfloat16 const*, float const*, int const*, int const*, int const*, int*, int, int, int, int, void**, int, int, int)",
+        "count": 180,
+        "summed_kernel_us": 17896.704
+      },
+      {
+        "device": 2,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "mcclKernel_AllReduce_TREE_LL_Sum_int32_t(mcclDevComm*, unsigned long, mcclWork*)",
+        "count": 6,
+        "summed_kernel_us": 9469.952000000001
+      },
+      {
+        "device": 2,
+        "stage": "expert_gemm",
+        "evidence": "kernel_symbol",
+        "name": "void mctlass::Kernel<mctlass::gemm::kernel::MacaGemmMoe<mctlass::gemm::threadblock::MacaMoeMmaMultistage<mctlass::gemm::GemmShape<16, 128, 128>, mctlass::gemm::GemmShape<16, 32, 128>, __maca_bfloat16, mctlass::layout::RowMajor, __maca_bfloat16, mctlass::layout::ColumnMajor, int, mctlass::layout::RowMajor, 2, 1, true, false, mctlass::arch::Sm80, false, bool>, mctlass::epilogue::threadblock::MacaMoeGemmEpilogueDirectStore<mctlass::gemm::GemmShape<16, 128, 128>, __maca_bfloat16, mctlass::layout::RowMajor, __maca_bfloat16, mctlass::layout::ColumnMajor, 1, mctlass::epilogue::thread::MacaLinearCombinationMoe<float, 2, float, __maca_bfloat16, (mctlass::epilogue::thread::ScaleType::ScaleBiasKind)11, false, (mctlass::FloatRoundStyle)2>, __maca_bfloat16, mctlass::layout::RowMajor, int, 2, 1, true, false, bool>, mctlass::gemm::threadblock::GemmBatchedIdentityThreadblockSwizzle, bool> >(mctlass::gemm::kernel::MacaGemmMoe<mctlass::gemm::threadblock::MacaMoeMmaMultistage<mctlass::gemm::GemmShape<16, 128, 128>, mctlass::gemm::GemmShape<16, 32, 128>, __maca_bfloat16, mctlass::layout::RowMajor, __maca_bfloat16, mctlass::layout::ColumnMajor, int, mctlass::layout::RowMajor, 2, 1, true, false, mctlass::arch::Sm80, false, bool>, mctlass::epilogue::threadblock::MacaMoeGemmEpilogueDirectStore<mctlass::gemm::GemmShape<16, 128, 128>, __maca_bfloat16, mctlass::layout::RowMajor, __maca_bfloat16, mctlass::layout::ColumnMajor, 1, mctlass::epilogue::thread::MacaLinearCombinationMoe<float, 2, float, __maca_bfloat16, (mctlass::epilogue::thread::ScaleType::ScaleBiasKind)11, false, (mctlass::FloatRoundStyle)2>, __maca_bfloat16, mctlass::layout::RowMajor, int, 2, 1, true, false, bool>, mctlass::gemm::threadblock::GemmBatchedIdentityThreadblockSwizzle, bool>::Params)",
+        "count": 179,
+        "summed_kernel_us": 8591.871999999994
+      },
+      {
+        "device": 2,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void vllm::rms_norm_cached_kernel<c10::BFloat16, 8, 2, true, false, 256, 2>(c10::BFloat16*, c10::BFloat16 const*, long, long, long, long, long, c10::BFloat16 const*, long, float, int, int)",
+        "count": 1266,
+        "summed_kernel_us": 6176.767999999962
+      },
+      {
+        "device": 2,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void b16gemvt_kernel<256, 8, 4, 2, int, float, __maca_bfloat16, __maca_bfloat16>(int, int, float, long long, __maca_bfloat16 const*, long long, int, long long, __maca_bfloat16 const*, long long, long long, float, long long, __maca_bfloat16*, long long, long long, int)",
+        "count": 275,
+        "summed_kernel_us": 4537.600000000005
+      },
+      {
+        "device": 2,
+        "stage": "expert_gemm",
+        "evidence": "kernel_symbol",
+        "name": "void mctlass::Kernel<mctlass::gemm::kernel::MacaGemmMoe<mctlass::gemm::threadblock::MacaMoeMmaMultistage<mctlass::gemm::GemmShape<16, 128, 128>, mctlass::gemm::GemmShape<16, 32, 128>, __maca_bfloat16, mctlass::layout::RowMajor, __maca_bfloat16, mctlass::layout::ColumnMajor, int, mctlass::layout::RowMajor, 2, 1, true, false, mctlass::arch::Sm80, false, bool>, mctlass::epilogue::threadblock::MacaMoeGemmEpilogueDirectStore<mctlass::gemm::GemmShape<16, 128, 128>, __maca_bfloat16, mctlass::layout::RowMajor, __maca_bfloat16, mctlass::layout::ColumnMajor, 1, mctlass::epilogue::thread::MacaLinearCombinationMoe<float, 2, float, __maca_bfloat16, (mctlass::epilogue::thread::ScaleType::ScaleBiasKind)11, true, (mctlass::FloatRoundStyle)2>, __maca_bfloat16, mctlass::layout::RowMajor, int, 2, 1, true, false, bool>, mctlass::gemm::threadblock::GemmBatchedIdentityThreadblockSwizzle, bool> >(mctlass::gemm::kernel::MacaGemmMoe<mctlass::gemm::threadblock::MacaMoeMmaMultistage<mctlass::gemm::GemmShape<16, 128, 128>, mctlass::gemm::GemmShape<16, 32, 128>, __maca_bfloat16, mctlass::layout::RowMajor, __maca_bfloat16, mctlass::layout::ColumnMajor, int, mctlass::layout::RowMajor, 2, 1, true, false, mctlass::arch::Sm80, false, bool>, mctlass::epilogue::threadblock::MacaMoeGemmEpilogueDirectStore<mctlass::gemm::GemmShape<16, 128, 128>, __maca_bfloat16, mctlass::layout::RowMajor, __maca_bfloat16, mctlass::layout::ColumnMajor, 1, mctlass::epilogue::thread::MacaLinearCombinationMoe<float, 2, float, __maca_bfloat16, (mctlass::epilogue::thread::ScaleType::ScaleBiasKind)11, true, (mctlass::FloatRoundStyle)2>, __maca_bfloat16, mctlass::layout::RowMajor, int, 2, 1, true, false, bool>, mctlass::gemm::threadblock::GemmBatchedIdentityThreadblockSwizzle, bool>::Params)",
+        "count": 179,
+        "summed_kernel_us": 4091.3920000000016
+      },
+      {
+        "device": 2,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "kernel_unified_attention",
+        "count": 60,
+        "summed_kernel_us": 3266.8160000000007
+      },
+      {
+        "device": 2,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "mcclKernel_AllReduce_RING_LL_Sum_mccl_bfloat16(mcclDevComm*, unsigned long, mcclWork*)",
+        "count": 61,
+        "summed_kernel_us": 2396.4160000000006
+      },
+      {
+        "device": 2,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_add<c10::BFloat16>, at::detail::Array<char*, 3> >(int, at::native::CUDAFunctor_add<c10::BFloat16>, at::detail::Array<char*, 3>)",
+        "count": 660,
+        "summed_kernel_us": 2294.5279999999916
+      },
+      {
+        "device": 2,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void vllm::act_and_mul_kernel<c10::BFloat16, __maca_bfloat162, &(c10::BFloat16 vllm::gelu_tanh_kernel<c10::BFloat16>(c10::BFloat16 const&, float)), &(__maca_bfloat162 vllm::packed_gelu_tanh_kernel<__maca_bfloat162>(__maca_bfloat162 const&, float)), true, true, false, false>(c10::BFloat16*, c10::BFloat16 const*, int, float, float, float, bool)",
+        "count": 359,
+        "summed_kernel_us": 2157.567999999993
+      },
+      {
+        "device": 2,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void vllm::rms_norm_default_kernel<c10::BFloat16, 8, 3, true, false>(c10::BFloat16*, c10::BFloat16 const*, long, long, long, long, long, c10::BFloat16 const*, long, float, int, int)",
+        "count": 335,
+        "summed_kernel_us": 2146.303999999997
+      },
+      {
+        "device": 2,
+        "stage": "dispatch_layout",
+        "evidence": "kernel_symbol",
+        "name": "void deep_ep::internode::get_dispatch_layout<256, 32, 8>(long const*, int*, int*, int*, bool*, int, int, int, int)",
+        "count": 180,
+        "summed_kernel_us": 2088.1919999999986
+      },
+      {
+        "device": 2,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void b16gemvt_kernel<64, 8, 4, 4, int, float, __maca_bfloat16, __maca_bfloat16>(int, int, float, long long, __maca_bfloat16 const*, long long, int, long long, __maca_bfloat16 const*, long long, long long, float, long long, __maca_bfloat16*, long long, long long, int)",
+        "count": 175,
+        "summed_kernel_us": 2064.639999999999
+      },
+      {
+        "device": 2,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "mcblas__Mck_bf16gemm_tn_64x32x256_2m1n8k_256t_bf16_bf16_fp32_sb_0_0",
+        "count": 90,
+        "summed_kernel_us": 1980.4160000000004
+      },
+      {
+        "device": 2,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void b16gemvt_wave_kernel<64, 4, 4, int, float, __maca_bfloat16, __maca_bfloat16>(int, int, float, long long, __maca_bfloat16 const*, long long, int, long long, __maca_bfloat16 const*, long long, long long, float, long long, __maca_bfloat16*, long long, long long, int)",
+        "count": 125,
+        "summed_kernel_us": 1671.167999999999
+      },
+      {
+        "device": 2,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::elementwise_kernel_1_2_broadcast<512, 4, c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> >, unsigned int, unsigned int, false>(long, char*, char*, char*, unsigned int, unsigned int, unsigned int, unsigned int, at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> >)",
+        "count": 366,
+        "summed_kernel_us": 1510.9119999999969
+      },
+      {
+        "device": 2,
+        "stage": "token_permutation",
+        "evidence": "kernel_symbol",
+        "name": "void vllm::moe::moe_align_block_size_opt_128_expert_kernel<long, unsigned short, 128, 512>(long*, int*, int*, int*, int*, int, int, unsigned long, int, bool)",
+        "count": 179,
+        "summed_kernel_us": 1423.616
+      },
+      {
+        "device": 2,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, at::detail::Array<char*, 2>, 4, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1> >(int, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, at::detail::Array<char*, 2>, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1>)",
+        "count": 180,
+        "summed_kernel_us": 1350.1439999999996
+      },
+      {
+        "device": 2,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void b16gemvt_kernel<64, 8, 8, 4, int, float, __maca_bfloat16, __maca_bfloat16>(int, int, float, long long, __maca_bfloat16 const*, long long, int, long long, __maca_bfloat16 const*, long long, long long, float, long long, __maca_bfloat16*, long long, long long, int)",
+        "count": 150,
+        "summed_kernel_us": 1312.7680000000012
+      },
+      {
+        "device": 2,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#4}::operator()() const::{lambda(long)#1}, at::detail::Array<char*, 2>, 4, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1> >(int, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#4}::operator()() const::{lambda(long)#1}, at::detail::Array<char*, 2>, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1>)",
+        "count": 186,
+        "summed_kernel_us": 1242.3679999999995
+      },
+      {
+        "device": 2,
+        "stage": "router_topk",
+        "evidence": "kernel_symbol",
+        "name": "_gemma4_routing_kernel",
+        "count": 180,
+        "summed_kernel_us": 1199.8719999999973
+      },
+      {
+        "device": 2,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_maca_arity3<at::native::(anonymous namespace)::where_kernel_impl(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#8}::operator()() const::{lambda(bool, long, long)#1}>(at::TensorIteratorBase&, at::native::(anonymous namespace)::where_kernel_impl(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#8}::operator()() const::{lambda(bool, long, long)#1} const&)::{lambda(int)#1}>(int, at::native::gpu_kernel_impl_maca_arity3<at::native::(anonymous namespace)::where_kernel_impl(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#8}::operator()() const::{lambda(bool, long, long)#1}>(at::TensorIteratorBase&, at::native::(anonymous namespace)::where_kernel_impl(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#8}::operator()() const::{lambda(bool, long, long)#1} const&)::{lambda(int)#1})",
+        "count": 179,
+        "summed_kernel_us": 1160.1920000000005
+      },
+      {
+        "device": 2,
+        "stage": "expert_weighted_sum",
+        "evidence": "kernel_symbol",
+        "name": "void vllm::moe::moe_sum_vec_kernel<c10::BFloat16, int, 8, false>(c10::BFloat16*, c10::BFloat16 const*, long, int, long, long, int const*, int const*, long, long)",
+        "count": 179,
+        "summed_kernel_us": 1083.9039999999986
+      },
+      {
+        "device": 2,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void vllm::rms_norm_default_kernel<c10::BFloat16, 8, 3, false, false>(c10::BFloat16*, c10::BFloat16 const*, long, long, long, long, long, c10::BFloat16 const*, long, float, int, int)",
+        "count": 155,
+        "summed_kernel_us": 1036.2879999999996
+      },
+      {
+        "device": 2,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void vllm::rotary_embedding_kernel<c10::BFloat16, c10::BFloat16, true>(long const*, c10::BFloat16*, c10::BFloat16*, c10::BFloat16 const*, int, long, long, long, int, int, int, long, bool)",
+        "count": 150,
+        "summed_kernel_us": 959.2319999999983
+      },
+      {
+        "device": 2,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void b16gemvt_wave_kernel<64, 2, 8, int, float, __maca_bfloat16, __maca_bfloat16>(int, int, float, long long, __maca_bfloat16 const*, long long, int, long long, __maca_bfloat16 const*, long long, long long, float, long long, __maca_bfloat16*, long long, long long, int)",
+        "count": 2,
+        "summed_kernel_us": 912.384
+      },
+      {
+        "device": 2,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::vectorized_elementwise_kernel<4, at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> >, at::detail::Array<char*, 3> >(int, at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> >, at::detail::Array<char*, 3>)",
+        "count": 250,
+        "summed_kernel_us": 866.5600000000002
+      },
+      {
+        "device": 2,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void vllm::rms_norm_cached_kernel<c10::BFloat16, 8, 2, false, false, 256, 2>(c10::BFloat16*, c10::BFloat16 const*, long, long, long, long, long, c10::BFloat16 const*, long, float, int, int)",
+        "count": 180,
+        "summed_kernel_us": 745.9839999999981
+      },
+      {
+        "device": 2,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "mcblas__Mck_bf16gemm_tn_64x32x256_4m1n8k_256t_bf16_bf16_fp32_sb_0_0",
+        "count": 30,
+        "summed_kernel_us": 695.552
+      },
+      {
+        "device": 2,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::vectorized_elementwise_kernel<2, at::native::CUDAFunctorOnSelf_add<long>, std::array<char*, 2ul> >(int, at::native::CUDAFunctorOnSelf_add<long>, std::array<char*, 2ul>)",
+        "count": 179,
+        "summed_kernel_us": 671.2319999999985
+      },
+      {
+        "device": 2,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::elementwise_kernel_2_2_broadcast<512, 4, c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> >, unsigned int, unsigned int, false>(long, char*, char*, char*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> >, int, int)",
+        "count": 130,
+        "summed_kernel_us": 668.4159999999995
+      },
+      {
+        "device": 2,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::vectorized_elementwise_kernel<2, at::native::FillFunctor<long>, at::detail::Array<char*, 1> >(int, at::native::FillFunctor<long>, at::detail::Array<char*, 1>)",
+        "count": 204,
+        "summed_kernel_us": 617.4719999999996
+      },
+      {
+        "device": 2,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::vectorized_elementwise_kernel<4, at::native::AUnaryFunctor<long, long, bool, at::native::(anonymous namespace)::CompareEqFunctor<long> >, std::array<char*, 2ul> >(int, at::native::AUnaryFunctor<long, long, bool, at::native::(anonymous namespace)::CompareEqFunctor<long> >, std::array<char*, 2ul>)",
+        "count": 179,
+        "summed_kernel_us": 613.1199999999984
+      },
+      {
+        "device": 2,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "reshape_and_cache_kernel_flash",
+        "count": 180,
+        "summed_kernel_us": 538.6239999999991
+      },
+      {
+        "device": 2,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void b16gemvt_wave_kernel<128, 8, 4, int, float, __maca_bfloat16, __maca_bfloat16>(int, int, float, long long, __maca_bfloat16 const*, long long, int, long long, __maca_bfloat16 const*, long long, long long, float, long long, __maca_bfloat16*, long long, long long, int)",
+        "count": 25,
+        "summed_kernel_us": 499.712
+      },
+      {
+        "device": 2,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::vectorized_elementwise_kernel_nullary_opt<1024, 8, c10::BFloat16, at::native::FillFunctor<c10::BFloat16>, at::detail::Array<char*, 1>, 0, 0>(int, at::native::FillFunctor<c10::BFloat16>, char*)",
+        "count": 155,
+        "summed_kernel_us": 451.58399999999915
+      },
+      {
+        "device": 2,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<c10::BFloat16>, at::detail::Array<char*, 1> >(int, at::native::FillFunctor<c10::BFloat16>, at::detail::Array<char*, 1>)",
+        "count": 144,
+        "summed_kernel_us": 363.77599999999984
+      },
+      {
+        "device": 2,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::(anonymous namespace)::MACA_CatArrayBatchedCopyNoPartialWrite_2_3_2_0<c10::BFloat16, unsigned int, 3, 8, 128, 1>(c10::BFloat16*, at::native::(anonymous namespace)::CatArrInputTensorMetadata<c10::BFloat16, unsigned int, 128, 1>, long, long, long, int, long, long, long, long, long, long, long, long, long, long, long, long)",
+        "count": 60,
+        "summed_kernel_us": 311.04
+      },
+      {
+        "device": 2,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::(anonymous namespace)::MACA_CatArrayBatchedCopyNoPartialWrite_any_any_any_0<c10::BFloat16, unsigned int, 3, 4, 128, 1>(c10::BFloat16*, at::native::(anonymous namespace)::CatArrInputTensorMetadata<c10::BFloat16, unsigned int, 128, 1>, int, at::native::(anonymous namespace)::CatArrTensorMetadataNoPartialWriteInfo)",
+        "count": 60,
+        "summed_kernel_us": 266.2400000000001
+      },
+      {
+        "device": 2,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::indexSelectSmallIndexWithoutAssert<c10::BFloat16, long, unsigned int, 2, 2, -2>(at::cuda::detail::TensorInfo<c10::BFloat16, unsigned int>, at::cuda::detail::TensorInfo<c10::BFloat16 const, unsigned int>, at::cuda::detail::TensorInfo<long const, unsigned int>, int, int, unsigned int, long)",
+        "count": 36,
+        "summed_kernel_us": 212.22400000000007
+      },
+      {
+        "device": 2,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "mcblas__Mck_bf16gemm_tn_16x16x64_1m1n1k_256t_bf16_bf16_fp32_sb_0_2",
+        "count": 30,
+        "summed_kernel_us": 197.37600000000012
+      },
+      {
+        "device": 2,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "reduce_segments",
+        "count": 30,
+        "summed_kernel_us": 173.82400000000007
+      },
+      {
+        "device": 2,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void mcblas::DevDstElementwiseAdd<__maca_bfloat16, float, float, 0>(__maca_bfloat16*, __maca_bfloat16 const*, float const*, unsigned int, int, int, int, int, int, long long, long long, long long, long long, float, mcblasFillMode_t, bool)",
+        "count": 30,
+        "summed_kernel_us": 145.40800000000004
+      },
+      {
+        "device": 2,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void vllm::rms_norm_subwarp_kernel<c10::BFloat16, 8, 3, true, false, 256, 16, 2>(c10::BFloat16*, c10::BFloat16 const*, long, long, long, long, long, c10::BFloat16 const*, long, float, int, int)",
+        "count": 25,
+        "summed_kernel_us": 129.28000000000003
+      },
+      {
+        "device": 2,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void vllm::rms_norm_subwarp_kernel<c10::BFloat16, 8, 3, false, false, 256, 16, 2>(c10::BFloat16*, c10::BFloat16 const*, long, long, long, long, long, c10::BFloat16 const*, long, float, int, int)",
+        "count": 25,
+        "summed_kernel_us": 118.01600000000003
+      },
+      {
+        "device": 2,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::elementwise_kernel_3_2_dim0_contiguous<128, 8, c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> >, unsigned int, unsigned int>(long, char*, char*, char*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> >)",
+        "count": 20,
+        "summed_kernel_us": 97.02400000000002
+      },
+      {
+        "device": 2,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "_compute_slot_mapping_kernel",
+        "count": 12,
+        "summed_kernel_us": 83.20000000000002
+      },
+      {
+        "device": 2,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::elementwise_kernel_2_2_template<128, 8, 8, 8, 8, c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> >, unsigned int, unsigned int>(long, char*, char*, char*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> >)",
+        "count": 20,
+        "summed_kernel_us": 62.72000000000002
+      },
+      {
+        "device": 2,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::reduce_kernel_maca<true, 4, bool, long, bool, 4, 512, 1, at::native::func_wrapper_t<bool, at::native::and_kernel_cuda(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#12}::operator()() const::{lambda(bool, bool)#1}>, bool, OffsetCalculator<1, unsigned int, false>, OffsetCalculator<2, unsigned int, false> >(at::native::func_wrapper_t<bool, at::native::and_kernel_cuda(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#12}::operator()() const::{lambda(bool, bool)#1}>, bool, at::native::ReduceConfigCUDA, OffsetCalculator<1, unsigned int, false>, OffsetCalculator<2, unsigned int, false>, void const*, char const*, char const*, void*, void*, int*, long, bool, bool, int)",
+        "count": 6,
+        "summed_kernel_us": 46.336
+      },
+      {
+        "device": 2,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "mcclKernel_AllGather_RING_SIMPLE_Sum_int8_t(mcclDevComm*, unsigned long, mcclWork*)",
+        "count": 2,
+        "summed_kernel_us": 45.568
+      },
+      {
+        "device": 2,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::reduce_kernel_maca<true, 4, int, long, int, 4, 512, 1, at::native::func_wrapper_t<int, at::native::MinNanFunctor<int> >, int, OffsetCalculator<1, unsigned int, false>, OffsetCalculator<2, unsigned int, false> >(at::native::func_wrapper_t<int, at::native::MinNanFunctor<int> >, int, at::native::ReduceConfigCUDA, OffsetCalculator<1, unsigned int, false>, OffsetCalculator<2, unsigned int, false>, void const*, char const*, char const*, void*, void*, int*, long, bool, bool, int)",
+        "count": 6,
+        "summed_kernel_us": 39.424
+      },
+      {
+        "device": 2,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::index_elementwise_kernel_1_1<128, 4, at::native::index_kernel_impl_maca<at::native::OpaqueType<2> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>, bool)::{lambda(char*, char*, long)#1}, unsigned int, unsigned int>(int, char*, char*, long, long, char*, unsigned int, unsigned int, unsigned int, unsigned int, at::native::index_kernel_impl_maca<at::native::OpaqueType<2> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>, bool)::{lambda(char*, char*, long)#1})",
+        "count": 6,
+        "summed_kernel_us": 38.144
+      },
+      {
+        "device": 2,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "std::enable_if<((std::is_same<thrust::pair<float, long>, thrust::pair<float, long> >::value||std::is_same<thrust::pair<float, long>, thrust::pair<long, long> >::value)||std::is_same<thrust::pair<float, long>, thrust::pair<float, long> >::value)&&(!std::is_same<thrust::pair<float, long>, thrust::pair<long, long> >::value), void>::type at::native::InputPerOutputContinuousReduceKernel<float, long, thrust::pair<float, long>, 4, false, false, at::native::ArgMaxOps<float>, at::native::reduce::OffsetCalculator<1, unsigned int, false>, at::native::reduce::OffsetCalculator<2, unsigned int, false> >(float const*, at::native::ArgMaxOps<float>, thrust::pair<float, long>, int, int, at::native::reduce::OffsetCalculator<1, unsigned int, false>, at::native::reduce::OffsetCalculator<2, unsigned int, false>, int, bool, char const*, char const*, void*, int*, void*, long, bool, bool)",
+        "count": 2,
+        "summed_kernel_us": 31.232
+      },
+      {
+        "device": 2,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::vectorized_elementwise_kernel<4, at::native::AUnaryFunctor<int, int, bool, at::native::(anonymous namespace)::CompareEqFunctor<int> >, std::array<char*, 2ul> >(int, at::native::AUnaryFunctor<int, int, bool, at::native::(anonymous namespace)::CompareEqFunctor<int> >, std::array<char*, 2ul>)",
+        "count": 6,
+        "summed_kernel_us": 22.016
+      },
+      {
+        "device": 2,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::elementwise_kernel_1_2_broadcast<512, 4, c10::BFloat16, c10::BFloat16, bool, at::native::(anonymous namespace)::masked_fill_kernel(at::TensorIterator&, c10::Scalar const&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(c10::BFloat16, bool)#1}, unsigned int, unsigned int, false>(long, char*, char*, char*, unsigned int, unsigned int, unsigned int, unsigned int, at::native::(anonymous namespace)::masked_fill_kernel(at::TensorIterator&, c10::Scalar const&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(c10::BFloat16, bool)#1})",
+        "count": 5,
+        "summed_kernel_us": 18.176
+      },
+      {
+        "device": 2,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "triton_poi_fused_add_bitwise_and_bitwise_or_ge_lt_mul_sub_0",
+        "count": 5,
+        "summed_kernel_us": 14.335999999999999
+      },
+      {
+        "device": 2,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::unrolled_elementwise_kernel_copy_cast<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, unsigned long, float, c10::BFloat16, 4>(at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, char*, char*)",
+        "count": 2,
+        "summed_kernel_us": 13.824
+      },
+      {
+        "device": 2,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "triton_poi_fused_bitwise_and_bitwise_not_bitwise_or_ge_lt_1",
+        "count": 5,
+        "summed_kernel_us": 13.312000000000001
+      },
+      {
+        "device": 2,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#3}::operator()() const::{lambda(int)#1}, at::detail::Array<char*, 2>, 4, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1> >(int, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#3}::operator()() const::{lambda(int)#1}, at::detail::Array<char*, 2>, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1>)",
+        "count": 2,
+        "summed_kernel_us": 13.312
+      },
+      {
+        "device": 2,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::vectorized_elementwise_kernel<4, at::native::tanh_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#4}::operator()() const::{lambda(c10::BFloat16)#1}, at::detail::Array<char*, 2> >(int, at::native::tanh_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#4}::operator()() const::{lambda(c10::BFloat16)#1}, at::detail::Array<char*, 2>)",
+        "count": 2,
+        "summed_kernel_us": 9.216
+      },
+      {
+        "device": 2,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::vectorized_elementwise_kernel<2, at::native::CUDAFunctor_add<long>, at::detail::Array<char*, 3> >(int, at::native::CUDAFunctor_add<long>, at::detail::Array<char*, 3>)",
+        "count": 2,
+        "summed_kernel_us": 7.936
+      },
+      {
+        "device": 2,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::vectorized_elementwise_kernel<4, at::native::BUnaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> >, at::detail::Array<char*, 2> >(int, at::native::BUnaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> >, at::detail::Array<char*, 2>)",
+        "count": 2,
+        "summed_kernel_us": 7.4239999999999995
+      },
+      {
+        "device": 2,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::vectorized_elementwise_kernel<4, at::native::AUnaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> >, at::detail::Array<char*, 2> >(int, at::native::AUnaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> >, at::detail::Array<char*, 2>)",
+        "count": 2,
+        "summed_kernel_us": 6.912
+      },
+      {
+        "device": 2,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::vectorized_elementwise_kernel<2, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#4}::operator()() const::{lambda(long)#1}, at::detail::Array<char*, 2> >(int, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#4}::operator()() const::{lambda(long)#1}, at::detail::Array<char*, 2>)",
+        "count": 2,
+        "summed_kernel_us": 6.656
+      },
+      {
+        "device": 2,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_add<int>, at::detail::Array<char*, 3> >(int, at::native::CUDAFunctor_add<int>, at::detail::Array<char*, 3>)",
+        "count": 2,
+        "summed_kernel_us": 6.656
+      },
+      {
+        "device": 2,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::index_elementwise_kernel_1_1<128, 4, at::native::index_kernel_impl_maca<at::native::OpaqueType<4> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>, bool)::{lambda(char*, char*, long)#1}, unsigned int, unsigned int>(int, char*, char*, long, long, char*, unsigned int, unsigned int, unsigned int, unsigned int, at::native::index_kernel_impl_maca<at::native::OpaqueType<4> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>, bool)::{lambda(char*, char*, long)#1})",
+        "count": 2,
+        "summed_kernel_us": 6.4
+      },
+      {
+        "device": 2,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::vectorized_elementwise_kernel<4, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#3}::operator()() const::{lambda(int)#1}, at::detail::Array<char*, 2> >(int, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#3}::operator()() const::{lambda(int)#1}, at::detail::Array<char*, 2>)",
+        "count": 2,
+        "summed_kernel_us": 6.4
+      },
+      {
+        "device": 2,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "at::native::semaphores_reset_impl(int*, int)",
+        "count": 2,
+        "summed_kernel_us": 6.144
+      },
+      {
+        "device": 2,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::elementwise_kernel_2_2_broadcast_arity1_dim0<128, 8, c10::BFloat16, c10::BFloat16, bool, at::native::(anonymous namespace)::masked_fill_kernel(at::TensorIterator&, c10::Scalar const&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(c10::BFloat16, bool)#1}, unsigned int, unsigned int>(long, char*, char*, char*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, at::native::(anonymous namespace)::masked_fill_kernel(at::TensorIterator&, c10::Scalar const&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(c10::BFloat16, bool)#1})",
+        "count": 1,
+        "summed_kernel_us": 5.888
+      },
+      {
+        "device": 2,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::unrolled_elementwise_kernel<at::native::CUDAFunctorOnSelf_add<int>, std::array<char*, 2ul>, 4, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithoutCast, at::native::memory::StoreWithoutCast>(int, at::native::CUDAFunctorOnSelf_add<int>, std::array<char*, 2ul>, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithoutCast, at::native::memory::StoreWithoutCast)",
+        "count": 2,
+        "summed_kernel_us": 5.632
+      },
+      {
+        "device": 2,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<int>, at::detail::Array<char*, 1> >(int, at::native::FillFunctor<int>, at::detail::Array<char*, 1>)",
+        "count": 2,
+        "summed_kernel_us": 5.3759999999999994
+      },
+      {
+        "device": 2,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::unrolled_elementwise_kernel<at::native::FillFunctor<int>, at::detail::Array<char*, 1>, 4, TrivialOffsetCalculator<0, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithoutCast, at::native::memory::StoreWithoutCast>(int, at::native::FillFunctor<int>, at::detail::Array<char*, 1>, TrivialOffsetCalculator<0, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithoutCast, at::native::memory::StoreWithoutCast)",
+        "count": 2,
+        "summed_kernel_us": 4.608
+      },
+      {
+        "device": 2,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "triton_poi_fused_add_bitwise_and_bitwise_not_bitwise_or_ge_lt_mul_sub_0",
+        "count": 1,
+        "summed_kernel_us": 2.816
+      }
+    ],
+    "source_sha256": "e82b42f8886a78a7db9cf40541f6af95a73340dbdb5352cd823a6b20be03cdb9"
+  },
+  "dp1_pp0_tp1_dcp0_ep3": {
+    "complete_events_by_category": {
+      "cpu_op": 47787,
+      "user_annotation": 17,
+      "gpu_memcpy": 416,
+      "cuda_runtime": 23257,
+      "kernel": 8958,
+      "gpu_user_annotation": 18,
+      "Trace": 1
+    },
+    "device_copy_events": {
+      "gpu_memcpy": 416
+    },
+    "devices": [
+      {
+        "device": 3,
+        "kernel_count": 8958,
+        "kernel_active_union_us": 225703.69921875,
+        "kernel_span_us": 861713.6640625,
+        "stages": {
+          "router_topk": {
+            "count": 180,
+            "summed_kernel_us": 1222.939453125,
+            "union_us": 1222.939453125,
+            "fraction_of_kernel_active_union": 0.005418340316787356
+          },
+          "expert_gemm": {
+            "count": 358,
+            "summed_kernel_us": 12323.576171875,
+            "union_us": 12323.576171875,
+            "fraction_of_kernel_active_union": 0.05460068317237061
+          },
+          "dispatch_layout": {
+            "count": 180,
+            "summed_kernel_us": 2106.5810546875,
+            "union_us": 2106.5810546875,
+            "fraction_of_kernel_active_union": 0.00933339179632063
+          },
+          "dispatch_notify": {
+            "count": 180,
+            "summed_kernel_us": 73282.0439453125,
+            "union_us": 73282.0439453125,
+            "fraction_of_kernel_active_union": 0.3246825116246243
+          },
+          "dispatch": {
+            "count": 180,
+            "summed_kernel_us": 27219.45703125,
+            "union_us": 27219.45703125,
+            "fraction_of_kernel_active_union": 0.12059818747086261
+          },
+          "combine_notify": {
+            "count": 180,
+            "summed_kernel_us": 13426.4375,
+            "union_us": 13426.4375,
+            "fraction_of_kernel_active_union": 0.059487006843371305
+          },
+          "combine": {
+            "count": 180,
+            "summed_kernel_us": 17374.7197265625,
+            "union_us": 17374.7197265625,
+            "fraction_of_kernel_active_union": 0.07698021692468177
+          },
+          "token_permutation": {
+            "count": 179,
+            "summed_kernel_us": 1429.994140625,
+            "union_us": 1429.994140625,
+            "fraction_of_kernel_active_union": 0.006335714237625598
+          },
+          "expert_weighted_sum": {
+            "count": 179,
+            "summed_kernel_us": 1092.333984375,
+            "union_us": 1092.333984375,
+            "fraction_of_kernel_active_union": 0.004839681352835603
+          },
+          "shared_expert": {
+            "count": 0,
+            "summed_kernel_us": 0,
+            "union_us": 0,
+            "fraction_of_kernel_active_union": 0.0
+          },
+          "unattributed": {
+            "count": 7162,
+            "summed_kernel_us": 76225.6162109375,
+            "union_us": 76225.6162109375,
+            "fraction_of_kernel_active_union": 0.33772426626052027
+          }
+        },
+        "communication_expert_overlap": {
+          "data": {
+            "comm_union_us": 44594.1767578125,
+            "overlap_us": 0.0,
+            "fraction_of_communication_overlapped": 0.0
+          },
+          "data_and_notifications": {
+            "comm_union_us": 131302.658203125,
+            "overlap_us": 0.0,
+            "fraction_of_communication_overlapped": 0.0
+          }
+        }
+      }
+    ],
+    "kernel_work_by_gpu_annotation": [
+      {
+        "device": 3,
+        "scope": "execute_context_0(0)_generation_1(1)",
+        "stage": "combine",
+        "count": 30,
+        "summed_kernel_us": 1196.2879999999998
+      },
+      {
+        "device": 3,
+        "scope": "execute_context_0(0)_generation_1(1)",
+        "stage": "combine_notify",
+        "count": 30,
+        "summed_kernel_us": 2143.232
+      },
+      {
+        "device": 3,
+        "scope": "execute_context_0(0)_generation_1(1)",
+        "stage": "dispatch",
+        "count": 30,
+        "summed_kernel_us": 1438.2079999999999
+      },
+      {
+        "device": 3,
+        "scope": "execute_context_0(0)_generation_1(1)",
+        "stage": "dispatch_layout",
+        "count": 30,
+        "summed_kernel_us": 335.10400000000004
+      },
+      {
+        "device": 3,
+        "scope": "execute_context_0(0)_generation_1(1)",
+        "stage": "dispatch_notify",
+        "count": 30,
+        "summed_kernel_us": 3934.463999999999
+      },
+      {
+        "device": 3,
+        "scope": "execute_context_0(0)_generation_1(1)",
+        "stage": "expert_gemm",
+        "count": 60,
+        "summed_kernel_us": 1686.5280000000002
+      },
+      {
+        "device": 3,
+        "scope": "execute_context_0(0)_generation_1(1)",
+        "stage": "expert_weighted_sum",
+        "count": 30,
+        "summed_kernel_us": 169.47200000000007
+      },
+      {
+        "device": 3,
+        "scope": "execute_context_0(0)_generation_1(1)",
+        "stage": "router_topk",
+        "count": 30,
+        "summed_kernel_us": 204.28800000000012
+      },
+      {
+        "device": 3,
+        "scope": "execute_context_0(0)_generation_1(1)",
+        "stage": "token_permutation",
+        "count": 30,
+        "summed_kernel_us": 235.26400000000015
+      },
+      {
+        "device": 3,
+        "scope": "execute_context_0(0)_generation_1(1)",
+        "stage": "unattributed",
+        "count": 1223,
+        "summed_kernel_us": 13357.824000000095
+      },
+      {
+        "device": 3,
+        "scope": "execute_context_1(15)_generation_0(0)",
+        "stage": "combine",
+        "count": 30,
+        "summed_kernel_us": 7189.247999999999
+      },
+      {
+        "device": 3,
+        "scope": "execute_context_1(15)_generation_0(0)",
+        "stage": "combine_notify",
+        "count": 30,
+        "summed_kernel_us": 1701.888
+      },
+      {
+        "device": 3,
+        "scope": "execute_context_1(15)_generation_0(0)",
+        "stage": "dispatch",
+        "count": 30,
+        "summed_kernel_us": 9288.448
+      },
+      {
+        "device": 3,
+        "scope": "execute_context_1(15)_generation_0(0)",
+        "stage": "dispatch_layout",
+        "count": 30,
+        "summed_kernel_us": 425.4720000000001
+      },
+      {
+        "device": 3,
+        "scope": "execute_context_1(15)_generation_0(0)",
+        "stage": "dispatch_notify",
+        "count": 30,
+        "summed_kernel_us": 2808.8320000000003
+      },
+      {
+        "device": 3,
+        "scope": "execute_context_1(15)_generation_0(0)",
+        "stage": "expert_gemm",
+        "count": 60,
+        "summed_kernel_us": 2852.096000000001
+      },
+      {
+        "device": 3,
+        "scope": "execute_context_1(15)_generation_0(0)",
+        "stage": "expert_weighted_sum",
+        "count": 30,
+        "summed_kernel_us": 211.71200000000013
+      },
+      {
+        "device": 3,
+        "scope": "execute_context_1(15)_generation_0(0)",
+        "stage": "router_topk",
+        "count": 30,
+        "summed_kernel_us": 199.42400000000012
+      },
+      {
+        "device": 3,
+        "scope": "execute_context_1(15)_generation_0(0)",
+        "stage": "token_permutation",
+        "count": 30,
+        "summed_kernel_us": 244.99200000000016
+      },
+      {
+        "device": 3,
+        "scope": "execute_context_1(15)_generation_0(0)",
+        "stage": "unattributed",
+        "count": 1222,
+        "summed_kernel_us": 14338.560000000036
+      },
+      {
+        "device": 3,
+        "scope": "outside_unique_annotation",
+        "stage": "combine",
+        "count": 120,
+        "summed_kernel_us": 8989.183999999997
+      },
+      {
+        "device": 3,
+        "scope": "outside_unique_annotation",
+        "stage": "combine_notify",
+        "count": 120,
+        "summed_kernel_us": 9581.312000000002
+      },
+      {
+        "device": 3,
+        "scope": "outside_unique_annotation",
+        "stage": "dispatch",
+        "count": 120,
+        "summed_kernel_us": 16492.8
+      },
+      {
+        "device": 3,
+        "scope": "outside_unique_annotation",
+        "stage": "dispatch_layout",
+        "count": 120,
+        "summed_kernel_us": 1346.0479999999995
+      },
+      {
+        "device": 3,
+        "scope": "outside_unique_annotation",
+        "stage": "dispatch_notify",
+        "count": 120,
+        "summed_kernel_us": 66538.752
+      },
+      {
+        "device": 3,
+        "scope": "outside_unique_annotation",
+        "stage": "expert_gemm",
+        "count": 238,
+        "summed_kernel_us": 7784.959999999998
+      },
+      {
+        "device": 3,
+        "scope": "outside_unique_annotation",
+        "stage": "expert_weighted_sum",
+        "count": 119,
+        "summed_kernel_us": 711.167999999999
+      },
+      {
+        "device": 3,
+        "scope": "outside_unique_annotation",
+        "stage": "router_topk",
+        "count": 120,
+        "summed_kernel_us": 819.1999999999995
+      },
+      {
+        "device": 3,
+        "scope": "outside_unique_annotation",
+        "stage": "token_permutation",
+        "count": 119,
+        "summed_kernel_us": 949.7600000000002
+      },
+      {
+        "device": 3,
+        "scope": "outside_unique_annotation",
+        "stage": "unattributed",
+        "count": 4717,
+        "summed_kernel_us": 48529.1519999998
+      }
+    ],
+    "host_named_events": [
+      {
+        "stage": "token_permutation",
+        "name": "_moe_C::moe_align_block_size",
+        "count": 179,
+        "inclusive_host_us": 3798.8949999999973
+      }
+    ],
+    "kernel_symbols": [
+      {
+        "device": 3,
+        "stage": "dispatch_notify",
+        "evidence": "kernel_symbol",
+        "name": "void deep_ep::intranode::notify_dispatch<4>(int const*, int*, int const*, int*, int, int, int, bool const*, int*, int*, int, int, void**, long**, int, int)",
+        "count": 180,
+        "summed_kernel_us": 73282.04799999994
+      },
+      {
+        "device": 3,
+        "stage": "dispatch",
+        "evidence": "kernel_symbol",
+        "name": "void deep_ep::intranode::dispatch<4, 512>(int4*, float*, int*, long*, float*, int*, int*, int4 const*, float const*, long const*, float const*, bool const*, int const*, int, int, int, int, int, void**, int, int, int)",
+        "count": 180,
+        "summed_kernel_us": 27219.455999999984
+      },
+      {
+        "device": 3,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "mcclKernel_AllReduce_TREE_LL_Sum_mccl_bfloat16(mcclDevComm*, unsigned long, mcclWork*)",
+        "count": 305,
+        "summed_kernel_us": 19212.287999999964
+      },
+      {
+        "device": 3,
+        "stage": "combine",
+        "evidence": "kernel_symbol",
+        "name": "void deep_ep::intranode::combine<__maca_bfloat16, 4, 1024>(__maca_bfloat16*, float*, __maca_bfloat16 const*, float const*, int const*, int const*, int const*, int*, int, int, int, int, void**, int, int, int)",
+        "count": 180,
+        "summed_kernel_us": 17374.720000000005
+      },
+      {
+        "device": 3,
+        "stage": "combine_notify",
+        "evidence": "kernel_symbol",
+        "name": "void deep_ep::intranode::cached_notify_combine<4>(void**, int*, int, int, int, long**, int, int)",
+        "count": 180,
+        "summed_kernel_us": 13426.431999999999
+      },
+      {
+        "device": 3,
+        "stage": "expert_gemm",
+        "evidence": "kernel_symbol",
+        "name": "void mctlass::Kernel<mctlass::gemm::kernel::MacaGemmMoe<mctlass::gemm::threadblock::MacaMoeMmaMultistage<mctlass::gemm::GemmShape<16, 128, 128>, mctlass::gemm::GemmShape<16, 32, 128>, __maca_bfloat16, mctlass::layout::RowMajor, __maca_bfloat16, mctlass::layout::ColumnMajor, int, mctlass::layout::RowMajor, 2, 1, true, false, mctlass::arch::Sm80, false, bool>, mctlass::epilogue::threadblock::MacaMoeGemmEpilogueDirectStore<mctlass::gemm::GemmShape<16, 128, 128>, __maca_bfloat16, mctlass::layout::RowMajor, __maca_bfloat16, mctlass::layout::ColumnMajor, 1, mctlass::epilogue::thread::MacaLinearCombinationMoe<float, 2, float, __maca_bfloat16, (mctlass::epilogue::thread::ScaleType::ScaleBiasKind)11, false, (mctlass::FloatRoundStyle)2>, __maca_bfloat16, mctlass::layout::RowMajor, int, 2, 1, true, false, bool>, mctlass::gemm::threadblock::GemmBatchedIdentityThreadblockSwizzle, bool> >(mctlass::gemm::kernel::MacaGemmMoe<mctlass::gemm::threadblock::MacaMoeMmaMultistage<mctlass::gemm::GemmShape<16, 128, 128>, mctlass::gemm::GemmShape<16, 32, 128>, __maca_bfloat16, mctlass::layout::RowMajor, __maca_bfloat16, mctlass::layout::ColumnMajor, int, mctlass::layout::RowMajor, 2, 1, true, false, mctlass::arch::Sm80, false, bool>, mctlass::epilogue::threadblock::MacaMoeGemmEpilogueDirectStore<mctlass::gemm::GemmShape<16, 128, 128>, __maca_bfloat16, mctlass::layout::RowMajor, __maca_bfloat16, mctlass::layout::ColumnMajor, 1, mctlass::epilogue::thread::MacaLinearCombinationMoe<float, 2, float, __maca_bfloat16, (mctlass::epilogue::thread::ScaleType::ScaleBiasKind)11, false, (mctlass::FloatRoundStyle)2>, __maca_bfloat16, mctlass::layout::RowMajor, int, 2, 1, true, false, bool>, mctlass::gemm::threadblock::GemmBatchedIdentityThreadblockSwizzle, bool>::Params)",
+        "count": 179,
+        "summed_kernel_us": 8367.104000000003
+      },
+      {
+        "device": 3,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "mcclKernel_AllReduce_TREE_LL_Sum_int32_t(mcclDevComm*, unsigned long, mcclWork*)",
+        "count": 6,
+        "summed_kernel_us": 7960.832
+      },
+      {
+        "device": 3,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void vllm::rms_norm_cached_kernel<c10::BFloat16, 8, 2, true, false, 256, 2>(c10::BFloat16*, c10::BFloat16 const*, long, long, long, long, long, c10::BFloat16 const*, long, float, int, int)",
+        "count": 1266,
+        "summed_kernel_us": 6250.239999999966
+      },
+      {
+        "device": 3,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void b16gemvt_kernel<256, 8, 4, 2, int, float, __maca_bfloat16, __maca_bfloat16>(int, int, float, long long, __maca_bfloat16 const*, long long, int, long long, __maca_bfloat16 const*, long long, long long, float, long long, __maca_bfloat16*, long long, long long, int)",
+        "count": 275,
+        "summed_kernel_us": 4565.504000000001
+      },
+      {
+        "device": 3,
+        "stage": "expert_gemm",
+        "evidence": "kernel_symbol",
+        "name": "void mctlass::Kernel<mctlass::gemm::kernel::MacaGemmMoe<mctlass::gemm::threadblock::MacaMoeMmaMultistage<mctlass::gemm::GemmShape<16, 128, 128>, mctlass::gemm::GemmShape<16, 32, 128>, __maca_bfloat16, mctlass::layout::RowMajor, __maca_bfloat16, mctlass::layout::ColumnMajor, int, mctlass::layout::RowMajor, 2, 1, true, false, mctlass::arch::Sm80, false, bool>, mctlass::epilogue::threadblock::MacaMoeGemmEpilogueDirectStore<mctlass::gemm::GemmShape<16, 128, 128>, __maca_bfloat16, mctlass::layout::RowMajor, __maca_bfloat16, mctlass::layout::ColumnMajor, 1, mctlass::epilogue::thread::MacaLinearCombinationMoe<float, 2, float, __maca_bfloat16, (mctlass::epilogue::thread::ScaleType::ScaleBiasKind)11, true, (mctlass::FloatRoundStyle)2>, __maca_bfloat16, mctlass::layout::RowMajor, int, 2, 1, true, false, bool>, mctlass::gemm::threadblock::GemmBatchedIdentityThreadblockSwizzle, bool> >(mctlass::gemm::kernel::MacaGemmMoe<mctlass::gemm::threadblock::MacaMoeMmaMultistage<mctlass::gemm::GemmShape<16, 128, 128>, mctlass::gemm::GemmShape<16, 32, 128>, __maca_bfloat16, mctlass::layout::RowMajor, __maca_bfloat16, mctlass::layout::ColumnMajor, int, mctlass::layout::RowMajor, 2, 1, true, false, mctlass::arch::Sm80, false, bool>, mctlass::epilogue::threadblock::MacaMoeGemmEpilogueDirectStore<mctlass::gemm::GemmShape<16, 128, 128>, __maca_bfloat16, mctlass::layout::RowMajor, __maca_bfloat16, mctlass::layout::ColumnMajor, 1, mctlass::epilogue::thread::MacaLinearCombinationMoe<float, 2, float, __maca_bfloat16, (mctlass::epilogue::thread::ScaleType::ScaleBiasKind)11, true, (mctlass::FloatRoundStyle)2>, __maca_bfloat16, mctlass::layout::RowMajor, int, 2, 1, true, false, bool>, mctlass::gemm::threadblock::GemmBatchedIdentityThreadblockSwizzle, bool>::Params)",
+        "count": 179,
+        "summed_kernel_us": 3956.4799999999977
+      },
+      {
+        "device": 3,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "mcclKernel_AllReduce_RING_LL_Sum_mccl_bfloat16(mcclDevComm*, unsigned long, mcclWork*)",
+        "count": 61,
+        "summed_kernel_us": 3840.5120000000006
+      },
+      {
+        "device": 3,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "kernel_unified_attention",
+        "count": 60,
+        "summed_kernel_us": 3251.4560000000015
+      },
+      {
+        "device": 3,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_add<c10::BFloat16>, at::detail::Array<char*, 3> >(int, at::native::CUDAFunctor_add<c10::BFloat16>, at::detail::Array<char*, 3>)",
+        "count": 660,
+        "summed_kernel_us": 2360.8319999999912
+      },
+      {
+        "device": 3,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void vllm::act_and_mul_kernel<c10::BFloat16, __maca_bfloat162, &(c10::BFloat16 vllm::gelu_tanh_kernel<c10::BFloat16>(c10::BFloat16 const&, float)), &(__maca_bfloat162 vllm::packed_gelu_tanh_kernel<__maca_bfloat162>(__maca_bfloat162 const&, float)), true, true, false, false>(c10::BFloat16*, c10::BFloat16 const*, int, float, float, float, bool)",
+        "count": 359,
+        "summed_kernel_us": 2211.8399999999942
+      },
+      {
+        "device": 3,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void vllm::rms_norm_default_kernel<c10::BFloat16, 8, 3, true, false>(c10::BFloat16*, c10::BFloat16 const*, long, long, long, long, long, c10::BFloat16 const*, long, float, int, int)",
+        "count": 335,
+        "summed_kernel_us": 2177.2799999999966
+      },
+      {
+        "device": 3,
+        "stage": "dispatch_layout",
+        "evidence": "kernel_symbol",
+        "name": "void deep_ep::internode::get_dispatch_layout<256, 32, 8>(long const*, int*, int*, int*, bool*, int, int, int, int)",
+        "count": 180,
+        "summed_kernel_us": 2106.623999999999
+      },
+      {
+        "device": 3,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void b16gemvt_kernel<64, 8, 4, 4, int, float, __maca_bfloat16, __maca_bfloat16>(int, int, float, long long, __maca_bfloat16 const*, long long, int, long long, __maca_bfloat16 const*, long long, long long, float, long long, __maca_bfloat16*, long long, long long, int)",
+        "count": 175,
+        "summed_kernel_us": 2084.863999999999
+      },
+      {
+        "device": 3,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "mcblas__Mck_bf16gemm_tn_64x32x256_2m1n8k_256t_bf16_bf16_fp32_sb_0_0",
+        "count": 90,
+        "summed_kernel_us": 1982.7200000000007
+      },
+      {
+        "device": 3,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void b16gemvt_wave_kernel<64, 4, 4, int, float, __maca_bfloat16, __maca_bfloat16>(int, int, float, long long, __maca_bfloat16 const*, long long, int, long long, __maca_bfloat16 const*, long long, long long, float, long long, __maca_bfloat16*, long long, long long, int)",
+        "count": 125,
+        "summed_kernel_us": 1672.7039999999984
+      },
+      {
+        "device": 3,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::elementwise_kernel_1_2_broadcast<512, 4, c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> >, unsigned int, unsigned int, false>(long, char*, char*, char*, unsigned int, unsigned int, unsigned int, unsigned int, at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> >)",
+        "count": 366,
+        "summed_kernel_us": 1544.1919999999957
+      },
+      {
+        "device": 3,
+        "stage": "token_permutation",
+        "evidence": "kernel_symbol",
+        "name": "void vllm::moe::moe_align_block_size_opt_128_expert_kernel<long, unsigned short, 128, 512>(long*, int*, int*, int*, int*, int, int, unsigned long, int, bool)",
+        "count": 179,
+        "summed_kernel_us": 1430.0159999999985
+      },
+      {
+        "device": 3,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, at::detail::Array<char*, 2>, 4, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1> >(int, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, at::detail::Array<char*, 2>, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1>)",
+        "count": 180,
+        "summed_kernel_us": 1360.3839999999993
+      },
+      {
+        "device": 3,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void b16gemvt_kernel<64, 8, 8, 4, int, float, __maca_bfloat16, __maca_bfloat16>(int, int, float, long long, __maca_bfloat16 const*, long long, int, long long, __maca_bfloat16 const*, long long, long long, float, long long, __maca_bfloat16*, long long, long long, int)",
+        "count": 150,
+        "summed_kernel_us": 1335.0400000000002
+      },
+      {
+        "device": 3,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#4}::operator()() const::{lambda(long)#1}, at::detail::Array<char*, 2>, 4, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1> >(int, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#4}::operator()() const::{lambda(long)#1}, at::detail::Array<char*, 2>, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1>)",
+        "count": 186,
+        "summed_kernel_us": 1272.0639999999985
+      },
+      {
+        "device": 3,
+        "stage": "router_topk",
+        "evidence": "kernel_symbol",
+        "name": "_gemma4_routing_kernel",
+        "count": 180,
+        "summed_kernel_us": 1222.911999999998
+      },
+      {
+        "device": 3,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_maca_arity3<at::native::(anonymous namespace)::where_kernel_impl(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#8}::operator()() const::{lambda(bool, long, long)#1}>(at::TensorIteratorBase&, at::native::(anonymous namespace)::where_kernel_impl(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#8}::operator()() const::{lambda(bool, long, long)#1} const&)::{lambda(int)#1}>(int, at::native::gpu_kernel_impl_maca_arity3<at::native::(anonymous namespace)::where_kernel_impl(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#8}::operator()() const::{lambda(bool, long, long)#1}>(at::TensorIteratorBase&, at::native::(anonymous namespace)::where_kernel_impl(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#8}::operator()() const::{lambda(bool, long, long)#1} const&)::{lambda(int)#1})",
+        "count": 179,
+        "summed_kernel_us": 1160.7040000000006
+      },
+      {
+        "device": 3,
+        "stage": "expert_weighted_sum",
+        "evidence": "kernel_symbol",
+        "name": "void vllm::moe::moe_sum_vec_kernel<c10::BFloat16, int, 8, false>(c10::BFloat16*, c10::BFloat16 const*, long, int, long, long, int const*, int const*, long, long)",
+        "count": 179,
+        "summed_kernel_us": 1092.3519999999983
+      },
+      {
+        "device": 3,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void vllm::rms_norm_default_kernel<c10::BFloat16, 8, 3, false, false>(c10::BFloat16*, c10::BFloat16 const*, long, long, long, long, long, c10::BFloat16 const*, long, float, int, int)",
+        "count": 155,
+        "summed_kernel_us": 1039.1039999999994
+      },
+      {
+        "device": 3,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void vllm::rotary_embedding_kernel<c10::BFloat16, c10::BFloat16, true>(long const*, c10::BFloat16*, c10::BFloat16*, c10::BFloat16 const*, int, long, long, long, int, int, int, long, bool)",
+        "count": 150,
+        "summed_kernel_us": 967.9359999999983
+      },
+      {
+        "device": 3,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void b16gemvt_wave_kernel<64, 2, 8, int, float, __maca_bfloat16, __maca_bfloat16>(int, int, float, long long, __maca_bfloat16 const*, long long, int, long long, __maca_bfloat16 const*, long long, long long, float, long long, __maca_bfloat16*, long long, long long, int)",
+        "count": 2,
+        "summed_kernel_us": 910.592
+      },
+      {
+        "device": 3,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::vectorized_elementwise_kernel<4, at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> >, at::detail::Array<char*, 3> >(int, at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> >, at::detail::Array<char*, 3>)",
+        "count": 250,
+        "summed_kernel_us": 888.5759999999995
+      },
+      {
+        "device": 3,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void vllm::rms_norm_cached_kernel<c10::BFloat16, 8, 2, false, false, 256, 2>(c10::BFloat16*, c10::BFloat16 const*, long, long, long, long, long, c10::BFloat16 const*, long, float, int, int)",
+        "count": 180,
+        "summed_kernel_us": 759.8079999999985
+      },
+      {
+        "device": 3,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "mcblas__Mck_bf16gemm_tn_64x32x256_4m1n8k_256t_bf16_bf16_fp32_sb_0_0",
+        "count": 30,
+        "summed_kernel_us": 699.3919999999999
+      },
+      {
+        "device": 3,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::vectorized_elementwise_kernel<2, at::native::CUDAFunctorOnSelf_add<long>, std::array<char*, 2ul> >(int, at::native::CUDAFunctorOnSelf_add<long>, std::array<char*, 2ul>)",
+        "count": 179,
+        "summed_kernel_us": 659.7119999999986
+      },
+      {
+        "device": 3,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::elementwise_kernel_2_2_broadcast<512, 4, c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> >, unsigned int, unsigned int, false>(long, char*, char*, char*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> >, int, int)",
+        "count": 130,
+        "summed_kernel_us": 657.9199999999994
+      },
+      {
+        "device": 3,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::vectorized_elementwise_kernel<2, at::native::FillFunctor<long>, at::detail::Array<char*, 1> >(int, at::native::FillFunctor<long>, at::detail::Array<char*, 1>)",
+        "count": 204,
+        "summed_kernel_us": 614.6559999999996
+      },
+      {
+        "device": 3,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::vectorized_elementwise_kernel<4, at::native::AUnaryFunctor<long, long, bool, at::native::(anonymous namespace)::CompareEqFunctor<long> >, std::array<char*, 2ul> >(int, at::native::AUnaryFunctor<long, long, bool, at::native::(anonymous namespace)::CompareEqFunctor<long> >, std::array<char*, 2ul>)",
+        "count": 179,
+        "summed_kernel_us": 610.5599999999981
+      },
+      {
+        "device": 3,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "reshape_and_cache_kernel_flash",
+        "count": 180,
+        "summed_kernel_us": 535.2959999999991
+      },
+      {
+        "device": 3,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void b16gemvt_wave_kernel<128, 8, 4, int, float, __maca_bfloat16, __maca_bfloat16>(int, int, float, long long, __maca_bfloat16 const*, long long, int, long long, __maca_bfloat16 const*, long long, long long, float, long long, __maca_bfloat16*, long long, long long, int)",
+        "count": 25,
+        "summed_kernel_us": 500.48
+      },
+      {
+        "device": 3,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::vectorized_elementwise_kernel_nullary_opt<1024, 8, c10::BFloat16, at::native::FillFunctor<c10::BFloat16>, at::detail::Array<char*, 1>, 0, 0>(int, at::native::FillFunctor<c10::BFloat16>, char*)",
+        "count": 159,
+        "summed_kernel_us": 467.9679999999992
+      },
+      {
+        "device": 3,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<c10::BFloat16>, at::detail::Array<char*, 1> >(int, at::native::FillFunctor<c10::BFloat16>, at::detail::Array<char*, 1>)",
+        "count": 140,
+        "summed_kernel_us": 350.7199999999999
+      },
+      {
+        "device": 3,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::(anonymous namespace)::MACA_CatArrayBatchedCopyNoPartialWrite_2_3_2_0<c10::BFloat16, unsigned int, 3, 8, 128, 1>(c10::BFloat16*, at::native::(anonymous namespace)::CatArrInputTensorMetadata<c10::BFloat16, unsigned int, 128, 1>, long, long, long, int, long, long, long, long, long, long, long, long, long, long, long, long)",
+        "count": 60,
+        "summed_kernel_us": 313.856
+      },
+      {
+        "device": 3,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::(anonymous namespace)::MACA_CatArrayBatchedCopyNoPartialWrite_any_any_any_0<c10::BFloat16, unsigned int, 3, 4, 128, 1>(c10::BFloat16*, at::native::(anonymous namespace)::CatArrInputTensorMetadata<c10::BFloat16, unsigned int, 128, 1>, int, at::native::(anonymous namespace)::CatArrTensorMetadataNoPartialWriteInfo)",
+        "count": 60,
+        "summed_kernel_us": 266.7520000000002
+      },
+      {
+        "device": 3,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::indexSelectSmallIndexWithoutAssert<c10::BFloat16, long, unsigned int, 2, 2, -2>(at::cuda::detail::TensorInfo<c10::BFloat16, unsigned int>, at::cuda::detail::TensorInfo<c10::BFloat16 const, unsigned int>, at::cuda::detail::TensorInfo<long const, unsigned int>, int, int, unsigned int, long)",
+        "count": 36,
+        "summed_kernel_us": 210.68800000000007
+      },
+      {
+        "device": 3,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "mcblas__Mck_bf16gemm_tn_16x16x64_1m1n1k_256t_bf16_bf16_fp32_sb_0_2",
+        "count": 30,
+        "summed_kernel_us": 197.63200000000012
+      },
+      {
+        "device": 3,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "mcclKernel_AllGather_RING_SIMPLE_Sum_int8_t(mcclDevComm*, unsigned long, mcclWork*)",
+        "count": 2,
+        "summed_kernel_us": 179.2
+      },
+      {
+        "device": 3,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "reduce_segments",
+        "count": 30,
+        "summed_kernel_us": 178.68800000000007
+      },
+      {
+        "device": 3,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void mcblas::DevDstElementwiseAdd<__maca_bfloat16, float, float, 0>(__maca_bfloat16*, __maca_bfloat16 const*, float const*, unsigned int, int, int, int, int, int, long long, long long, long long, long long, float, mcblasFillMode_t, bool)",
+        "count": 30,
+        "summed_kernel_us": 144.12800000000004
+      },
+      {
+        "device": 3,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void vllm::rms_norm_subwarp_kernel<c10::BFloat16, 8, 3, true, false, 256, 16, 2>(c10::BFloat16*, c10::BFloat16 const*, long, long, long, long, long, c10::BFloat16 const*, long, float, int, int)",
+        "count": 25,
+        "summed_kernel_us": 130.04800000000003
+      },
+      {
+        "device": 3,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void vllm::rms_norm_subwarp_kernel<c10::BFloat16, 8, 3, false, false, 256, 16, 2>(c10::BFloat16*, c10::BFloat16 const*, long, long, long, long, long, c10::BFloat16 const*, long, float, int, int)",
+        "count": 25,
+        "summed_kernel_us": 117.76000000000003
+      },
+      {
+        "device": 3,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::elementwise_kernel_3_2_dim0_contiguous<128, 8, c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> >, unsigned int, unsigned int>(long, char*, char*, char*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> >)",
+        "count": 20,
+        "summed_kernel_us": 96.76800000000001
+      },
+      {
+        "device": 3,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "_compute_slot_mapping_kernel",
+        "count": 12,
+        "summed_kernel_us": 84.48000000000002
+      },
+      {
+        "device": 3,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::elementwise_kernel_2_2_template<128, 8, 8, 8, 8, c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> >, unsigned int, unsigned int>(long, char*, char*, char*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> >)",
+        "count": 20,
+        "summed_kernel_us": 63.48800000000002
+      },
+      {
+        "device": 3,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::reduce_kernel_maca<true, 4, bool, long, bool, 4, 512, 1, at::native::func_wrapper_t<bool, at::native::and_kernel_cuda(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#12}::operator()() const::{lambda(bool, bool)#1}>, bool, OffsetCalculator<1, unsigned int, false>, OffsetCalculator<2, unsigned int, false> >(at::native::func_wrapper_t<bool, at::native::and_kernel_cuda(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#12}::operator()() const::{lambda(bool, bool)#1}>, bool, at::native::ReduceConfigCUDA, OffsetCalculator<1, unsigned int, false>, OffsetCalculator<2, unsigned int, false>, void const*, char const*, char const*, void*, void*, int*, long, bool, bool, int)",
+        "count": 6,
+        "summed_kernel_us": 47.36
+      },
+      {
+        "device": 3,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::reduce_kernel_maca<true, 4, int, long, int, 4, 512, 1, at::native::func_wrapper_t<int, at::native::MinNanFunctor<int> >, int, OffsetCalculator<1, unsigned int, false>, OffsetCalculator<2, unsigned int, false> >(at::native::func_wrapper_t<int, at::native::MinNanFunctor<int> >, int, at::native::ReduceConfigCUDA, OffsetCalculator<1, unsigned int, false>, OffsetCalculator<2, unsigned int, false>, void const*, char const*, char const*, void*, void*, int*, long, bool, bool, int)",
+        "count": 6,
+        "summed_kernel_us": 40.448
+      },
+      {
+        "device": 3,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::index_elementwise_kernel_1_1<128, 4, at::native::index_kernel_impl_maca<at::native::OpaqueType<2> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>, bool)::{lambda(char*, char*, long)#1}, unsigned int, unsigned int>(int, char*, char*, long, long, char*, unsigned int, unsigned int, unsigned int, unsigned int, at::native::index_kernel_impl_maca<at::native::OpaqueType<2> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>, bool)::{lambda(char*, char*, long)#1})",
+        "count": 6,
+        "summed_kernel_us": 37.632
+      },
+      {
+        "device": 3,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "std::enable_if<((std::is_same<thrust::pair<float, long>, thrust::pair<float, long> >::value||std::is_same<thrust::pair<float, long>, thrust::pair<long, long> >::value)||std::is_same<thrust::pair<float, long>, thrust::pair<float, long> >::value)&&(!std::is_same<thrust::pair<float, long>, thrust::pair<long, long> >::value), void>::type at::native::InputPerOutputContinuousReduceKernel<float, long, thrust::pair<float, long>, 4, false, false, at::native::ArgMaxOps<float>, at::native::reduce::OffsetCalculator<1, unsigned int, false>, at::native::reduce::OffsetCalculator<2, unsigned int, false> >(float const*, at::native::ArgMaxOps<float>, thrust::pair<float, long>, int, int, at::native::reduce::OffsetCalculator<1, unsigned int, false>, at::native::reduce::OffsetCalculator<2, unsigned int, false>, int, bool, char const*, char const*, void*, int*, void*, long, bool, bool)",
+        "count": 2,
+        "summed_kernel_us": 30.976
+      },
+      {
+        "device": 3,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::vectorized_elementwise_kernel<4, at::native::AUnaryFunctor<int, int, bool, at::native::(anonymous namespace)::CompareEqFunctor<int> >, std::array<char*, 2ul> >(int, at::native::AUnaryFunctor<int, int, bool, at::native::(anonymous namespace)::CompareEqFunctor<int> >, std::array<char*, 2ul>)",
+        "count": 6,
+        "summed_kernel_us": 20.736
+      },
+      {
+        "device": 3,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::elementwise_kernel_1_2_broadcast<512, 4, c10::BFloat16, c10::BFloat16, bool, at::native::(anonymous namespace)::masked_fill_kernel(at::TensorIterator&, c10::Scalar const&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(c10::BFloat16, bool)#1}, unsigned int, unsigned int, false>(long, char*, char*, char*, unsigned int, unsigned int, unsigned int, unsigned int, at::native::(anonymous namespace)::masked_fill_kernel(at::TensorIterator&, c10::Scalar const&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(c10::BFloat16, bool)#1})",
+        "count": 5,
+        "summed_kernel_us": 16.896
+      },
+      {
+        "device": 3,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "triton_poi_fused_add_bitwise_and_bitwise_or_ge_lt_mul_sub_0",
+        "count": 5,
+        "summed_kernel_us": 14.079999999999998
+      },
+      {
+        "device": 3,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::unrolled_elementwise_kernel_copy_cast<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, unsigned long, float, c10::BFloat16, 4>(at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, char*, char*)",
+        "count": 2,
+        "summed_kernel_us": 13.824
+      },
+      {
+        "device": 3,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "triton_poi_fused_bitwise_and_bitwise_not_bitwise_or_ge_lt_1",
+        "count": 5,
+        "summed_kernel_us": 13.568
+      },
+      {
+        "device": 3,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#3}::operator()() const::{lambda(int)#1}, at::detail::Array<char*, 2>, 4, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1> >(int, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#3}::operator()() const::{lambda(int)#1}, at::detail::Array<char*, 2>, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1>)",
+        "count": 2,
+        "summed_kernel_us": 13.056000000000001
+      },
+      {
+        "device": 3,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::vectorized_elementwise_kernel<2, at::native::CUDAFunctor_add<long>, at::detail::Array<char*, 3> >(int, at::native::CUDAFunctor_add<long>, at::detail::Array<char*, 3>)",
+        "count": 2,
+        "summed_kernel_us": 8.192
+      },
+      {
+        "device": 3,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::vectorized_elementwise_kernel<4, at::native::tanh_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#4}::operator()() const::{lambda(c10::BFloat16)#1}, at::detail::Array<char*, 2> >(int, at::native::tanh_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#4}::operator()() const::{lambda(c10::BFloat16)#1}, at::detail::Array<char*, 2>)",
+        "count": 2,
+        "summed_kernel_us": 8.192
+      },
+      {
+        "device": 3,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::vectorized_elementwise_kernel<4, at::native::BUnaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> >, at::detail::Array<char*, 2> >(int, at::native::BUnaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> >, at::detail::Array<char*, 2>)",
+        "count": 2,
+        "summed_kernel_us": 7.68
+      },
+      {
+        "device": 3,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_add<int>, at::detail::Array<char*, 3> >(int, at::native::CUDAFunctor_add<int>, at::detail::Array<char*, 3>)",
+        "count": 2,
+        "summed_kernel_us": 7.168
+      },
+      {
+        "device": 3,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::vectorized_elementwise_kernel<4, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#3}::operator()() const::{lambda(int)#1}, at::detail::Array<char*, 2> >(int, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#3}::operator()() const::{lambda(int)#1}, at::detail::Array<char*, 2>)",
+        "count": 2,
+        "summed_kernel_us": 6.912
+      },
+      {
+        "device": 3,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::index_elementwise_kernel_1_1<128, 4, at::native::index_kernel_impl_maca<at::native::OpaqueType<4> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>, bool)::{lambda(char*, char*, long)#1}, unsigned int, unsigned int>(int, char*, char*, long, long, char*, unsigned int, unsigned int, unsigned int, unsigned int, at::native::index_kernel_impl_maca<at::native::OpaqueType<4> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>, bool)::{lambda(char*, char*, long)#1})",
+        "count": 2,
+        "summed_kernel_us": 6.4
+      },
+      {
+        "device": 3,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::vectorized_elementwise_kernel<2, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#4}::operator()() const::{lambda(long)#1}, at::detail::Array<char*, 2> >(int, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#4}::operator()() const::{lambda(long)#1}, at::detail::Array<char*, 2>)",
+        "count": 2,
+        "summed_kernel_us": 6.144
+      },
+      {
+        "device": 3,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::unrolled_elementwise_kernel<at::native::CUDAFunctorOnSelf_add<int>, std::array<char*, 2ul>, 4, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithoutCast, at::native::memory::StoreWithoutCast>(int, at::native::CUDAFunctorOnSelf_add<int>, std::array<char*, 2ul>, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithoutCast, at::native::memory::StoreWithoutCast)",
+        "count": 2,
+        "summed_kernel_us": 6.144
+      },
+      {
+        "device": 3,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<int>, at::detail::Array<char*, 1> >(int, at::native::FillFunctor<int>, at::detail::Array<char*, 1>)",
+        "count": 2,
+        "summed_kernel_us": 5.632
+      },
+      {
+        "device": 3,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::elementwise_kernel_2_2_broadcast_arity1_dim0<128, 8, c10::BFloat16, c10::BFloat16, bool, at::native::(anonymous namespace)::masked_fill_kernel(at::TensorIterator&, c10::Scalar const&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(c10::BFloat16, bool)#1}, unsigned int, unsigned int>(long, char*, char*, char*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, at::native::(anonymous namespace)::masked_fill_kernel(at::TensorIterator&, c10::Scalar const&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(c10::BFloat16, bool)#1})",
+        "count": 1,
+        "summed_kernel_us": 5.632
+      },
+      {
+        "device": 3,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::vectorized_elementwise_kernel<4, at::native::AUnaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> >, at::detail::Array<char*, 2> >(int, at::native::AUnaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> >, at::detail::Array<char*, 2>)",
+        "count": 2,
+        "summed_kernel_us": 5.632
+      },
+      {
+        "device": 3,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "at::native::semaphores_reset_impl(int*, int)",
+        "count": 2,
+        "summed_kernel_us": 5.632
+      },
+      {
+        "device": 3,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "void at::native::unrolled_elementwise_kernel<at::native::FillFunctor<int>, at::detail::Array<char*, 1>, 4, TrivialOffsetCalculator<0, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithoutCast, at::native::memory::StoreWithoutCast>(int, at::native::FillFunctor<int>, at::detail::Array<char*, 1>, TrivialOffsetCalculator<0, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithoutCast, at::native::memory::StoreWithoutCast)",
+        "count": 2,
+        "summed_kernel_us": 5.12
+      },
+      {
+        "device": 3,
+        "stage": "unattributed",
+        "evidence": "none",
+        "name": "triton_poi_fused_add_bitwise_and_bitwise_not_bitwise_or_ge_lt_mul_sub_0",
+        "count": 1,
+        "summed_kernel_us": 2.816
+      }
+    ],
+    "source_sha256": "ca0a776492e02038096eb56fc739ba2495a9df91d1dcd5a0dd9f80b61219674b"
+  }
+}

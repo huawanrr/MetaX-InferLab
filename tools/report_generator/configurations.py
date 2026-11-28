@@ -8,7 +8,9 @@ FLAGS = ("--tensor-parallel-size", "--pipeline-parallel-size", "--data-parallel-
          "--data-parallel-size-local", "--enable-expert-parallel", "--all2all-backend",
          "--dtype", "--max-model-len", "--max-num-seqs","--gpu-memory-utilization",
          "--attention-backend","--enforce-eager","--kv-transfer-config",
-         "--enable-prefix-caching","--no-enable-prefix-caching","--max-num-batched-tokens")
+         "--enable-prefix-caching","--no-enable-prefix-caching","--max-num-batched-tokens",
+         "--distributed-executor-backend", "--api-server-count", "--kv-cache-memory-bytes",
+         "--kv-cache-dtype", "--profiler-config", "--block-size")
 BOOL_FLAGS = {"--enable-expert-parallel","--enforce-eager","--enable-prefix-caching","--no-enable-prefix-caching"}
 
 
@@ -21,7 +23,7 @@ def parse(path):
     for key in FLAGS:
         if key in command:
             value=True if key in BOOL_FLAGS else command[command.index(key)+1]
-            params[key.lstrip("-")] = json.loads(value) if key=="--kv-transfer-config" else value
+            params[key.lstrip("-")] = json.loads(value) if key in {"--kv-transfer-config", "--profiler-config"} else value
     return {"command":path.relative_to(ROOT).as_posix(),"model":Path(command[2]).name,
             "devices":env[0].partition("=")[2].split(",") if env else None,"explicit_options":params}
 

@@ -1,0 +1,83 @@
+[
+  {
+    "workload": "i512_o128_c4_r1",
+    "before_sha256": "ffebc24cbd59aad0e443a41ed13d09a1c162d20583164e4c0de0c23474d9f5eb",
+    "after_sha256": "12d854bc030341a9591163e77d98eaa7486504cd533f745a3aa96e0bb06797c8",
+    "engines": {
+      "0": {
+        "prefix_cache_queries": 3584.0,
+        "prefix_cache_hits": 0.0,
+        "prompt_tokens": 3584.0,
+        "prompt_tokens_by_source/local_compute": 3584.0,
+        "prompt_tokens_by_source/local_cache_hit": 0.0,
+        "prompt_tokens_by_source/external_kv_transfer": 0.0,
+        "generation_tokens": 896.0,
+        "request_success": 7.0
+      },
+      "1": {
+        "prefix_cache_queries": 3584.0,
+        "prefix_cache_hits": 480.0,
+        "prompt_tokens": 3584.0,
+        "prompt_tokens_by_source/local_compute": 3104.0,
+        "prompt_tokens_by_source/local_cache_hit": 480.0,
+        "prompt_tokens_by_source/external_kv_transfer": 0.0,
+        "generation_tokens": 896.0,
+        "request_success": 7.0
+      }
+    }
+  },
+  {
+    "workload": "i512_o128_c4_r2",
+    "before_sha256": "5df5fafdb4a997eedf5be97867da9f03d2eed9b2fb046ee4416066065f24a5d6",
+    "after_sha256": "4e7eb3784a963a33783be58499170f78e6af2ddbed9f9b4d2546ef0fe14d5de2",
+    "engines": {
+      "0": {
+        "prefix_cache_queries": 3584.0,
+        "prefix_cache_hits": 480.0,
+        "prompt_tokens": 3584.0,
+        "prompt_tokens_by_source/local_compute": 3104.0,
+        "prompt_tokens_by_source/local_cache_hit": 480.0,
+        "prompt_tokens_by_source/external_kv_transfer": 0.0,
+        "generation_tokens": 896.0,
+        "request_success": 7.0
+      },
+      "1": {
+        "prefix_cache_queries": 3584.0,
+        "prefix_cache_hits": 0.0,
+        "prompt_tokens": 3584.0,
+        "prompt_tokens_by_source/local_compute": 3584.0,
+        "prompt_tokens_by_source/local_cache_hit": 0.0,
+        "prompt_tokens_by_source/external_kv_transfer": 0.0,
+        "generation_tokens": 896.0,
+        "request_success": 7.0
+      }
+    }
+  },
+  {
+    "workload": "i512_o128_c4_r3",
+    "before_sha256": "319b7b6c2980a09b1d1102cc35f009b8ea2a129f04c852ae0988a29e61fae275",
+    "after_sha256": "68a7c0e2fd44a2ca19e8104d900a2d12a87b5459eaa565edfeae2bf4681cf0d0",
+    "engines": {
+      "0": {
+        "prefix_cache_queries": 3584.0,
+        "prefix_cache_hits": 480.0,
+        "prompt_tokens": 3584.0,
+        "prompt_tokens_by_source/local_compute": 3104.0,
+        "prompt_tokens_by_source/local_cache_hit": 480.0,
+        "prompt_tokens_by_source/external_kv_transfer": 0.0,
+        "generation_tokens": 896.0,
+        "request_success": 7.0
+      },
+      "1": {
+        "prefix_cache_queries": 3584.0,
+        "prefix_cache_hits": 0.0,
+        "prompt_tokens": 3584.0,
+        "prompt_tokens_by_source/local_compute": 3584.0,
+        "prompt_tokens_by_source/local_cache_hit": 0.0,
+        "prompt_tokens_by_source/external_kv_transfer": 0.0,
+        "generation_tokens": 896.0,
+        "request_success": 7.0
+      }
+    }
+  }
+]

@@ -287,7 +287,46 @@
       "max-num-seqs": "4",
       "gpu-memory-utilization": "0.85",
       "attention-backend": "TRITON_ATTN",
-      "enforce-eager": true
+      "enforce-eager": true,
+      "api-server-count": "1",
+      "profiler-config": {
+        "profiler": "torch",
+        "torch_profiler_dir": "/data/MetaX-InferLab/runs/26b-ep2-eghN9v/trace",
+        "torch_profiler_with_stack": false,
+        "torch_profiler_record_shapes": true,
+        "ignore_frontend": true
+      }
+    }
+  },
+  {
+    "command": "results/raw/parallel/26b-tp2-dp2-ep4/command.sh",
+    "model": "gemma-4-26B-A4B-it",
+    "devices": [
+      "0",
+      "1",
+      "2",
+      "3"
+    ],
+    "explicit_options": {
+      "tensor-parallel-size": "2",
+      "data-parallel-size": "2",
+      "data-parallel-size-local": "2",
+      "enable-expert-parallel": true,
+      "all2all-backend": "deepep_high_throughput",
+      "dtype": "bfloat16",
+      "max-model-len": "4096",
+      "max-num-seqs": "4",
+      "gpu-memory-utilization": "0.85",
+      "attention-backend": "TRITON_ATTN",
+      "enforce-eager": true,
+      "api-server-count": "1",
+      "profiler-config": {
+        "profiler": "torch",
+        "torch_profiler_dir": "/data/MetaX-InferLab/runs/26b-moe-hybrid-7x5kDw/trace",
+        "torch_profiler_with_stack": false,
+        "torch_profiler_record_shapes": true,
+        "ignore_frontend": true
+      }
     }
   },
   {
@@ -322,7 +361,53 @@
       "max-num-seqs": "4",
       "gpu-memory-utilization": "0.97",
       "attention-backend": "TRITON_ATTN",
-      "enforce-eager": true
+      "enforce-eager": true,
+      "api-server-count": "1"
+    }
+  },
+  {
+    "command": "results/raw/parallel/31b-dp4-mp-load-failure/command.sh",
+    "model": "gemma-4-31B-it",
+    "devices": [
+      "0",
+      "1",
+      "2",
+      "3"
+    ],
+    "explicit_options": {
+      "tensor-parallel-size": "1",
+      "data-parallel-size": "4",
+      "data-parallel-size-local": "4",
+      "dtype": "bfloat16",
+      "max-model-len": "4096",
+      "max-num-seqs": "4",
+      "gpu-memory-utilization": "0.97",
+      "attention-backend": "TRITON_ATTN",
+      "enforce-eager": true,
+      "api-server-count": "1"
+    }
+  },
+  {
+    "command": "results/raw/parallel/31b-dp4-uni-load-failure/command.sh",
+    "model": "gemma-4-31B-it",
+    "devices": [
+      "0",
+      "1",
+      "2",
+      "3"
+    ],
+    "explicit_options": {
+      "tensor-parallel-size": "1",
+      "data-parallel-size": "4",
+      "data-parallel-size-local": "4",
+      "dtype": "bfloat16",
+      "max-model-len": "4096",
+      "max-num-seqs": "4",
+      "gpu-memory-utilization": "0.97",
+      "attention-backend": "TRITON_ATTN",
+      "enforce-eager": true,
+      "distributed-executor-backend": "uni",
+      "api-server-count": "1"
     }
   },
   {
@@ -341,6 +426,60 @@
       "gpu-memory-utilization": "0.85",
       "attention-backend": "TRITON_ATTN",
       "enforce-eager": true
+    }
+  },
+  {
+    "command": "results/raw/parallel/31b-pp4/command.sh",
+    "model": "gemma-4-31B-it",
+    "devices": [
+      "0",
+      "1",
+      "2",
+      "3"
+    ],
+    "explicit_options": {
+      "tensor-parallel-size": "1",
+      "pipeline-parallel-size": "4",
+      "dtype": "bfloat16",
+      "max-model-len": "4096",
+      "max-num-seqs": "4",
+      "gpu-memory-utilization": "0.85",
+      "attention-backend": "TRITON_ATTN",
+      "enforce-eager": true,
+      "profiler-config": {
+        "profiler": "torch",
+        "torch_profiler_dir": "/data/MetaX-InferLab/runs/31b-pp4-IO5Yab/trace",
+        "ignore_frontend": true,
+        "torch_profiler_with_stack": false,
+        "torch_profiler_dump_cuda_time_total": false
+      }
+    }
+  },
+  {
+    "command": "results/raw/parallel/31b-tp2-pp2/command.sh",
+    "model": "gemma-4-31B-it",
+    "devices": [
+      "0",
+      "1",
+      "2",
+      "3"
+    ],
+    "explicit_options": {
+      "tensor-parallel-size": "2",
+      "pipeline-parallel-size": "2",
+      "dtype": "bfloat16",
+      "max-model-len": "4096",
+      "max-num-seqs": "4",
+      "gpu-memory-utilization": "0.85",
+      "attention-backend": "TRITON_ATTN",
+      "enforce-eager": true,
+      "profiler-config": {
+        "profiler": "torch",
+        "torch_profiler_dir": "/data/MetaX-InferLab/runs/31b-tp2-pp2-X3GOIt/trace",
+        "ignore_frontend": true,
+        "torch_profiler_with_stack": false,
+        "torch_profiler_dump_cuda_time_total": false
+      }
     }
   }
 ]

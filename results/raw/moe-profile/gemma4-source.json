@@ -1,0 +1,10 @@
+{
+  "file": "vllm/model_executor/models/gemma4.py",
+  "installed_file_sha256": "6074e4a2f0c40a5bb28d101060fb4fe64f11ac6ee0cb6f524a9bb3deaceab797",
+  "lines": {
+    "716": "hidden_states = self.mlp(hidden_states)",
+    "723": "hidden_states_2 = self.moe(hidden_states_2, router_logits)",
+    "727": "hidden_states = hidden_states_1 + hidden_states_2",
+    "1580": "self.num_shared_experts = 0"
+  }
+}

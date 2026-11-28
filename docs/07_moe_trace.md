@@ -22,6 +22,30 @@
 
 把范围缩到 EP0 的一条实际前向，可看到 15-token prefill 的 30 层共调用 60 个专家 GEMM，设备工作量合计 4.97 ms；同一 rank 一步单 token decode 中有 60 个，合计 2.30 ms。EP1 对应为 4.99 和 2.27 ms。只统计被同一设备、同一 stream 的 `execute_context_…_generation_…` 范围完整包含的 kernel。EP1 的 82.94 ms 派发通知中有 77.81 ms 落在这些明确步骤之外，因此不能把整段通知时间分摊为每个真实 token 的网络延迟。[按 GPU 执行范围的分类](../results/raw/moe-profile/ep2/summary.json)
 
+实机实现中，所有 token 都经过第 716 行的 `self.mlp`。启用 MoE 的层另在第 723 行调用 `self.moe`，随后把两条分支相加。第 1580 行的 `num_shared_experts = 0` 对应 FusedMoE 侧的元数据。通用 GEMM 也可能服务于 Attention 投影等模块，此次 trace 缺少常开 MLP 到设备事件的唯一关联，无法从通用矩阵乘中分离其耗时。[镜像源码位置与校验值](../results/raw/moe-profile/gemma4-source.json)
+
+两卡中，dispatch 和 combine 数据搬运的并集分别是 10.09、15.05 ms，与各自已识别的专家 GEMM 时间区间交集均为 0 µs。将通知 kernel 一并计入，交集仍为 0 µs。这一观察限于当前 eager 运行、两条短请求和可以定位的 kernel。全局调度重叠还涉及其他请求以及其他 rank，不能跨卡直接相加。[通信与专家矩阵乘的区间交集](../results/raw/moe-profile/ep2/summary.json)
+
+## 四张卡的 TP2 × DP2 × EP4
+
+两组 attention TP2 对应 DP0 和 DP1，四个 rank 共同组成 EP4 专家组。和 EP2 一样，端到端压测另行完成。独立 profiler 窗口里顺序发送两条 15-token 提问，各返回 2 token 并达到长度上限。四份 worker 记录捕获了 8,949–8,958 条设备 kernel，每张卡均有 180 个有符号的 router、dispatch、combine。各阶段在同一卡上的区间并集如下。[四个 worker 的可重放记录](../results/raw/moe-profile/ep4) · [分 rank 统计和符号](../results/raw/moe-profile/ep4/summary.json)
+
+| 设备工作区间并集，ms | DP0·TP0·EP0 | DP0·TP1·EP1 | DP1·TP0·EP2 | DP1·TP1·EP3 |
+| --- | ---: | ---: | ---: | ---: |
+| Router 选择与权重 | 1.23 | 1.21 | 1.20 | 1.22 |
+| 计算派发布局 | 2.11 | 2.10 | 2.09 | 2.11 |
+| 派发通知 | 99.26 | 118.64 | 108.67 | 73.28 |
+| 派发数据 | 26.70 | 25.33 | 29.50 | 27.22 |
+| 专家 GEMM | 12.90 | 12.88 | 12.68 | 12.32 |
+| 回收通知 | 26.08 | 29.26 | 34.77 | 13.43 |
+| 回收结果 | 17.86 | 17.47 | 17.90 | 17.37 |
+| 专家 token 排序 / 结果加权求和 | 1.43 / 1.09 | 1.44 / 1.30 | 1.42 / 1.08 | 1.43 / 1.09 |
+| 其余 kernel | 66.53 | 103.19 | 128.57 | 76.23 |
+
+在设备标出的 15-token prefill 内，每个 rank 出现 60 个专家 GEMM，各自合计 2.85–3.06 ms。单 token decode 中各有 58–60 个，合计 1.69–1.73 ms。整段 profiler 窗口里的 DeepEP 搬运与专家 GEMM 在四张本地设备上均没有可见时间交集。派发通知的等待散布在不同执行步骤，比如 EP0 有 62.80 ms 落在标记的 decode 内，而 EP2 有 103.51 ms 落在可唯一对齐的执行区间以外。两组独立采集的协同前向数不同，整窗时长不能直接用作 EP4 对 EP2 的单请求加速比。[逐执行范围和交集](../results/raw/moe-profile/ep4/summary.json)
+
+四个 worker 各有 366 个 BF16 和 6 个 INT32 的显式 MCCL AllReduce，已保留在“其余 kernel”的符号细项中。仅凭内核名无法确定每次 AllReduce 属于哪个进程组。共享 FFN 与通用 BLAS 的归因限制也同样适用于这里。[原始符号与分类依据](../results/raw/moe-profile/ep4/summary.json)
+
 ## 如何复算
 
 `tools/trace_analyzer/moe.py` 流式读取原始或紧凑版 Chrome trace。设备 kernel 优先按真实符号分类，只有能通过同一 external ID 唯一关联到已识别 host op 的事件才从 host 继承类别。CPU 事件独立汇总，GPU 拷贝和 memset 单独计数。同一张卡跨 stream 的区间并集反映被 kernel 占用的时间；各阶段可能重叠，不宜把并集跨 rank 相加作为请求时长。[归类器与规则](../tools/trace_analyzer/moe.py)

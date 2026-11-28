@@ -85,6 +85,18 @@
             "union_us": 70108.7587890625,
             "fraction_of_kernel_active_union": 0.5443210972551932
           }
+        },
+        "communication_expert_overlap": {
+          "data": {
+            "comm_union_us": 10089.251953125,
+            "overlap_us": 0.0,
+            "fraction_of_communication_overlapped": 0.0
+          },
+          "data_and_notifications": {
+            "comm_union_us": 31456.0078125,
+            "overlap_us": 0.0,
+            "fraction_of_communication_overlapped": 0.0
+          }
         }
       }
     ],
@@ -949,6 +961,18 @@
             "summed_kernel_us": 68810.5126953125,
             "union_us": 68810.5126953125,
             "fraction_of_kernel_active_union": 0.3135481066100581
+          }
+        },
+        "communication_expert_overlap": {
+          "data": {
+            "comm_union_us": 15051.275390625,
+            "overlap_us": 0.0,
+            "fraction_of_communication_overlapped": 0.0
+          },
+          "data_and_notifications": {
+            "comm_union_us": 124253.453125,
+            "overlap_us": 0.0,
+            "fraction_of_communication_overlapped": 0.0
           }
         }
       }

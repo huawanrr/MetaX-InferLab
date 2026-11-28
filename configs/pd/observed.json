@@ -92,5 +92,93 @@
         }
       }
     }
+  },
+  {
+    "command": "results/raw/pd/31b-nixl-device/decode/command.sh",
+    "model": "gemma-4-31B-it",
+    "devices": [
+      "2",
+      "3"
+    ],
+    "explicit_options": {
+      "tensor-parallel-size": "2",
+      "dtype": "bfloat16",
+      "max-model-len": "4096",
+      "max-num-seqs": "4",
+      "gpu-memory-utilization": "0.85",
+      "attention-backend": "TRITON_ATTN",
+      "enforce-eager": true,
+      "kv-transfer-config": {
+        "kv_connector": "NixlConnector",
+        "kv_role": "kv_consumer"
+      }
+    }
+  },
+  {
+    "command": "results/raw/pd/31b-nixl-device/prefill/command.sh",
+    "model": "gemma-4-31B-it",
+    "devices": [
+      "0",
+      "1"
+    ],
+    "explicit_options": {
+      "tensor-parallel-size": "2",
+      "dtype": "bfloat16",
+      "max-model-len": "4096",
+      "max-num-seqs": "4",
+      "gpu-memory-utilization": "0.85",
+      "attention-backend": "TRITON_ATTN",
+      "enforce-eager": true,
+      "kv-transfer-config": {
+        "kv_connector": "NixlConnector",
+        "kv_role": "kv_producer"
+      }
+    }
+  },
+  {
+    "command": "results/raw/pd/31b-nixl-host/decode/command.sh",
+    "model": "gemma-4-31B-it",
+    "devices": [
+      "2",
+      "3"
+    ],
+    "explicit_options": {
+      "tensor-parallel-size": "2",
+      "dtype": "bfloat16",
+      "max-model-len": "4096",
+      "max-num-seqs": "4",
+      "gpu-memory-utilization": "0.85",
+      "attention-backend": "TRITON_ATTN",
+      "enforce-eager": true,
+      "kv-transfer-config": {
+        "kv_connector": "NixlConnector",
+        "kv_role": "kv_consumer",
+        "kv_buffer_device": "cpu"
+      },
+      "kv-cache-memory-bytes": "2684354560"
+    }
+  },
+  {
+    "command": "results/raw/pd/31b-nixl-host/prefill/command.sh",
+    "model": "gemma-4-31B-it",
+    "devices": [
+      "0",
+      "1"
+    ],
+    "explicit_options": {
+      "tensor-parallel-size": "2",
+      "dtype": "bfloat16",
+      "max-model-len": "4096",
+      "max-num-seqs": "4",
+      "gpu-memory-utilization": "0.85",
+      "attention-backend": "TRITON_ATTN",
+      "enforce-eager": true,
+      "kv-transfer-config": {
+        "kv_connector": "NixlConnector",
+        "kv_role": "kv_producer",
+        "kv_buffer_device": "cpu"
+      },
+      "kv-cache-memory-bytes": "2684354560"
+    }
   }
 ]

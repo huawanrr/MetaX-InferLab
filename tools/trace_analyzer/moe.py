@@ -162,6 +162,15 @@ def describe(path, compact_stream=None):
                                         "summed_kernel_us": sum(e - s for s, e in intervals),
                                         "union_us": covered,
                                         "fraction_of_kernel_active_union": covered / active if active else None}
+        expert = groups.get("expert_gemm", [])
+        overlap = result["communication_expert_overlap"] = {}
+        for label, stages in (("data", ("dispatch", "combine")),
+                              ("data_and_notifications", ("dispatch", "combine", "dispatch_notify", "combine_notify"))):
+            comm = [interval for stage in stages for interval in groups.get(stage, [])]
+            comm_us = union_us(comm)
+            overlap_us = max(0.0, comm_us + union_us(expert) - union_us(comm + expert))
+            overlap[label] = {"comm_union_us": comm_us, "overlap_us": overlap_us,
+                              "fraction_of_communication_overlapped": overlap_us / comm_us if comm_us else None}
         rows.append(result)
     return {"complete_events_by_category": dict(categories), "device_copy_events": dict(transfers),
             "devices": rows, "kernel_work_by_gpu_annotation": [

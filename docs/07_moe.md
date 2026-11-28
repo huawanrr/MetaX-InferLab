@@ -23,4 +23,10 @@ TP4 + EP4 eager 服务返回了算术、编程、地理和翻译四条请求的�
 
 在 4 张卡上保持 TP4、DP1，只加入 EP4，专家参数分片已生效。该布局在本版本的 `use_all2all` 判定为假。切到 TP1、DP4、EP4 后，启动命令显式选择 `deepep_high_throughput`。四个 Attention 副本各占一卡，模型日志选择 `MacaDeepEPHTAll2AllManager`、`DeepEPHTPrepareAndFinalize`，专家计算使用 `TritonExperts`。两条语义请求及三轮固定负载完成。512 输入、128 输出、并发 4 时，三种部署分别为 215.16、210.11、45.14 输出 token/s。[TP4](../results/raw/baselines/26b-tp4/metrics.json) · [TP4 + EP4](../results/raw/baselines/26b-tp4-ep4/metrics.json) · [DP4 + EP4](../results/raw/baselines/26b-dp4-ep4/metrics.json)
 
-更换部署同时改变 Attention 宽度、请求落点和缓存命中率。端到端吞吐差值不能直接归给一个通信调用。服务内逐层 router / dispatch / expert GEMM / combine 的时长仍需与同批请求的设备追踪对齐。
+更换部署同时改变 Attention 宽度、请求落点和缓存命中率。端到端吞吐差值不能直接归给一个通信调用。另两次独立采集在真实 EP2 和 TP2 × DP2 × EP4 请求中对齐了 router、dispatch、专家 GEMM 和 combine，给出了每张卡在 prefill、decode 及协同步骤中的耗时。采集区间与吞吐压测分别记录。[模型内设备追踪与逐步归因](07_moe_trace.md)
+
+## 两个两卡 Attention 副本怎样共用四个专家分片
+
+本轮将四卡排成 TP2 × DP2。每个请求先交给一个两卡 Attention 副本，在专家层，四个 rank 一起完成 EP4。实机日志选择了 `MacaDeepEPHTAll2AllManager` 与 `DeepEPHTPrepareAndFinalize`。算术与地理请求依次返回 42、Paris。[实际命令](../results/raw/parallel/26b-tp2-dp2-ep4/command.sh) · [后端日志](../results/raw/parallel/26b-tp2-dp2-ep4/stdout.excerpt.txt)
+
+固定 BF16、eager、512 输入、128 输出、并发 4，每轮 12 个正式请求，三轮共完成 36 个。输出吞吐、首 token P50、TPOT P50 的三轮中位数分别是 **39.44 token/s、1744.48 ms、87.86 ms**。每轮两个引擎分别完成 7 个请求，合计包含 12 个正式请求与 2 个预热请求。上节的 TP1 + DP4 + EP4 采用另一种执行模式和副本布局，两行数字不宜单独换算 TP 或 Graph 的收益。四个 worker 的模型内 trace 来自正式计时结束后的两条短请求。[三轮工作负载](../results/raw/parallel/26b-tp2-dp2-ep4/bench/) · [副本计数](../results/raw/parallel/26b-tp2-dp2-ep4/replica-counters.json) · [设备追踪](07_moe_trace.md)
