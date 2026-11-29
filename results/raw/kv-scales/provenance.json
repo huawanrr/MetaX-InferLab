@@ -1,0 +1,21 @@
+{
+  "run": "26b-kv-scales-5nl5cwi9",
+  "device_ordinals": [
+    2,
+    3
+  ],
+  "installed_source_sha256": {
+    "vllm/config/cache.py": "8790351601be188ed1cc7ad9de2af1978b238269da4724873af1185c91165ef6",
+    "vllm/engine/arg_utils.py": "75636c2a7903738f0e8954394fcedfced318d30a41598a8aca533be2ea2c38c4",
+    "vllm_metax/v1/attention/backends/triton_attn.py": "5be22fc90e847b81526c0179daca68fe7b06a664b98a7aae57615c417d72817b",
+    "vllm/v1/attention/ops/triton_reshape_and_cache_flash.py": "6cac51475b8c656992a21b2d150acd3a16a95a7ab7d49aab151a3ef13c24b80d",
+    "vllm/v1/core/kv_cache_utils.py": "088f2201bee86fade694e78141b6e99a5cd0cdd23c5c7ab3526dd119f76e4aec"
+  },
+  "scripts_sha256": {
+    "benchmarks/kv_cache/scales/run.sh": "fbfacd3d1a94e099fe43b0583c7ebe5ac9e6289c1fa315099beea87c6ce811be",
+    "benchmarks/kv_cache/scales/calibrate.py": "413ef614918ceb0c7a68a275a1a797cf9f3f87f9ce13746c649be3cf717ea5da",
+    "benchmarks/kv_cache/scales/scale_worker.py": "726523f3f0be38c96098029ff3c579576e61c8cdd7557d1e845086317203e853",
+    "benchmarks/kv_cache/corpus/score.py": "372af79453086800fbad37fa4539929513e76b0c694b2cbb6b079a354bdd6e6c",
+    "benchmarks/kv_cache/corpus/corpus_scheduler.py": "397aab9d92656109e0c89a313590b02c91d6b73b255ba8a9809c6338f0ddf049"
+  }
+}

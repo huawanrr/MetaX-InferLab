@@ -1,0 +1,186 @@
+{
+  "rank": 1,
+  "pool_blocks": 3276,
+  "layers": {
+    "language_model.model.layers.0.self_attn.attn": {
+      "dtype": "fp8_e4m3",
+      "k_scale": 0.0037318638060241938,
+      "v_scale": 0.0340401791036129,
+      "impl": "TritonAttentionImpl"
+    },
+    "language_model.model.layers.6.self_attn.attn": {
+      "dtype": "fp8_e4m3",
+      "k_scale": 0.0035051617305725813,
+      "v_scale": 0.0357142873108387,
+      "impl": "TritonAttentionImpl"
+    },
+    "language_model.model.layers.12.self_attn.attn": {
+      "dtype": "fp8_e4m3",
+      "k_scale": 0.00341796875,
+      "v_scale": 0.0354352667927742,
+      "impl": "TritonAttentionImpl"
+    },
+    "language_model.model.layers.18.self_attn.attn": {
+      "dtype": "fp8_e4m3",
+      "k_scale": 0.00341796875,
+      "v_scale": 0.0355747751891613,
+      "impl": "TritonAttentionImpl"
+    },
+    "language_model.model.layers.24.self_attn.attn": {
+      "dtype": "fp8_e4m3",
+      "k_scale": 0.0034877231810241938,
+      "v_scale": 0.0357142873108387,
+      "impl": "TritonAttentionImpl"
+    },
+    "language_model.model.layers.1.self_attn.attn": {
+      "dtype": "fp8_e4m3",
+      "k_scale": 0.003993443213403225,
+      "v_scale": 0.03515625,
+      "impl": "TritonAttentionImpl"
+    },
+    "language_model.model.layers.7.self_attn.attn": {
+      "dtype": "fp8_e4m3",
+      "k_scale": 0.0038190570194274187,
+      "v_scale": 0.0357142873108387,
+      "impl": "TritonAttentionImpl"
+    },
+    "language_model.model.layers.13.self_attn.attn": {
+      "dtype": "fp8_e4m3",
+      "k_scale": 0.0033133369870483875,
+      "v_scale": 0.0354352667927742,
+      "impl": "TritonAttentionImpl"
+    },
+    "language_model.model.layers.19.self_attn.attn": {
+      "dtype": "fp8_e4m3",
+      "k_scale": 0.0038016182370483875,
+      "v_scale": 0.0355747751891613,
+      "impl": "TritonAttentionImpl"
+    },
+    "language_model.model.layers.25.self_attn.attn": {
+      "dtype": "fp8_e4m3",
+      "k_scale": 0.0035226005129516125,
+      "v_scale": 0.0357142873108387,
+      "impl": "TritonAttentionImpl"
+    },
+    "language_model.model.layers.2.self_attn.attn": {
+      "dtype": "fp8_e4m3",
+      "k_scale": 0.0032958984375,
+      "v_scale": 0.0354352667927742,
+      "impl": "TritonAttentionImpl"
+    },
+    "language_model.model.layers.8.self_attn.attn": {
+      "dtype": "fp8_e4m3",
+      "k_scale": 0.0034005302004516125,
+      "v_scale": 0.0357142873108387,
+      "impl": "TritonAttentionImpl"
+    },
+    "language_model.model.layers.14.self_attn.attn": {
+      "dtype": "fp8_e4m3",
+      "k_scale": 0.0033656528685241938,
+      "v_scale": 0.0354352667927742,
+      "impl": "TritonAttentionImpl"
+    },
+    "language_model.model.layers.20.self_attn.attn": {
+      "dtype": "fp8_e4m3",
+      "k_scale": 0.0036795479245483875,
+      "v_scale": 0.0354352667927742,
+      "impl": "TritonAttentionImpl"
+    },
+    "language_model.model.layers.26.self_attn.attn": {
+      "dtype": "fp8_e4m3",
+      "k_scale": 0.0032261440064758062,
+      "v_scale": 0.0357142873108387,
+      "impl": "TritonAttentionImpl"
+    },
+    "language_model.model.layers.3.self_attn.attn": {
+      "dtype": "fp8_e4m3",
+      "k_scale": 0.0034005302004516125,
+      "v_scale": 0.0354352667927742,
+      "impl": "TritonAttentionImpl"
+    },
+    "language_model.model.layers.9.self_attn.attn": {
+      "dtype": "fp8_e4m3",
+      "k_scale": 0.0035574776120483875,
+      "v_scale": 0.0357142873108387,
+      "impl": "TritonAttentionImpl"
+    },
+    "language_model.model.layers.15.self_attn.attn": {
+      "dtype": "fp8_e4m3",
+      "k_scale": 0.0035400390625,
+      "v_scale": 0.0354352667927742,
+      "impl": "TritonAttentionImpl"
+    },
+    "language_model.model.layers.21.self_attn.attn": {
+      "dtype": "fp8_e4m3",
+      "k_scale": 0.0037667411379516125,
+      "v_scale": 0.0357142873108387,
+      "impl": "TritonAttentionImpl"
+    },
+    "language_model.model.layers.27.self_attn.attn": {
+      "dtype": "fp8_e4m3",
+      "k_scale": 0.0035749163944274187,
+      "v_scale": 0.0357142873108387,
+      "impl": "TritonAttentionImpl"
+    },
+    "language_model.model.layers.4.self_attn.attn": {
+      "dtype": "fp8_e4m3",
+      "k_scale": 0.00390625,
+      "v_scale": 0.0355747751891613,
+      "impl": "TritonAttentionImpl"
+    },
+    "language_model.model.layers.10.self_attn.attn": {
+      "dtype": "fp8_e4m3",
+      "k_scale": 0.0033830914180725813,
+      "v_scale": 0.0355747751891613,
+      "impl": "TritonAttentionImpl"
+    },
+    "language_model.model.layers.16.self_attn.attn": {
+      "dtype": "fp8_e4m3",
+      "k_scale": 0.0031389507930725813,
+      "v_scale": 0.0355747751891613,
+      "impl": "TritonAttentionImpl"
+    },
+    "language_model.model.layers.22.self_attn.attn": {
+      "dtype": "fp8_e4m3",
+      "k_scale": 0.0036446708254516125,
+      "v_scale": 0.0357142873108387,
+      "impl": "TritonAttentionImpl"
+    },
+    "language_model.model.layers.28.self_attn.attn": {
+      "dtype": "fp8_e4m3",
+      "k_scale": 0.0028076171875,
+      "v_scale": 0.0357142873108387,
+      "impl": "TritonAttentionImpl"
+    },
+    "language_model.model.layers.5.self_attn.attn": {
+      "dtype": "fp8_e4m3",
+      "k_scale": 0.0025809151120483875,
+      "v_scale": 0.0415736623108387,
+      "impl": "TritonAttentionImpl"
+    },
+    "language_model.model.layers.11.self_attn.attn": {
+      "dtype": "fp8_e4m3",
+      "k_scale": 0.0022059848997741938,
+      "v_scale": 0.0368303582072258,
+      "impl": "TritonAttentionImpl"
+    },
+    "language_model.model.layers.17.self_attn.attn": {
+      "dtype": "fp8_e4m3",
+      "k_scale": 0.0028599330689758062,
+      "v_scale": 0.044921875,
+      "impl": "TritonAttentionImpl"
+    },
+    "language_model.model.layers.23.self_attn.attn": {
+      "dtype": "fp8_e4m3",
+      "k_scale": 0.0029296875,
+      "v_scale": 0.0460379458963871,
+      "impl": "TritonAttentionImpl"
+    },
+    "language_model.model.layers.29.self_attn.attn": {
+      "dtype": "fp8_e4m3",
+      "k_scale": 0.0013689313782379031,
+      "v_scale": 0.02218191884458065,
+      "impl": "TritonAttentionImpl"
+    }
+  }
+}

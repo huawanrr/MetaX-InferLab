@@ -1,0 +1,104 @@
+{
+  "captured_utc": "2026-11-29T04:18:03+00:00",
+  "run": "pp-partition-PWko7k",
+  "observations": {
+    "30-30": {
+      "file_mtimes_utc": {
+        "server/start.txt": "2026-11-29T04:01:43.483+00:00",
+        "ready.utc": "2026-11-29T04:03:47.824+00:00",
+        "semantic.json": "2026-11-29T04:03:49.552+00:00",
+        "gpu-memory.txt": "2026-11-29T04:03:49.632+00:00",
+        "probe/summary.json": "2026-11-29T04:04:04.952+00:00",
+        "bursts/prompts.json": "2026-11-29T04:04:05.152+00:00",
+        "bursts/requests.jsonl": "2026-11-29T04:09:32.699+00:00",
+        "bursts/summary.json": "2026-11-29T04:09:32.699+00:00",
+        "completed.utc": "2026-11-29T04:09:32.739+00:00"
+      },
+      "service_log_capacity": [
+        "GPU KV cache size: 9,496 tokens",
+        "Maximum concurrency for 4,096 tokens per request: 2.32x"
+      ],
+      "mx_smi_vram_snapshot": {
+        "0": {
+          "total_KB": 67108864,
+          "used_KB": 38796704
+        },
+        "1": {
+          "total_KB": 67108864,
+          "used_KB": 39130528
+        }
+      }
+    },
+    "36-24": {
+      "file_mtimes_utc": {
+        "server/start.txt": "2026-11-29T04:09:45.928+00:00",
+        "ready.utc": "2026-11-29T04:11:50.189+00:00",
+        "semantic.json": "2026-11-29T04:11:51.949+00:00",
+        "gpu-memory.txt": "2026-11-29T04:11:52.025+00:00",
+        "probe/summary.json": "2026-11-29T04:12:06.801+00:00",
+        "bursts/prompts.json": "2026-11-29T04:12:06.993+00:00",
+        "bursts/requests.jsonl": "2026-11-29T04:17:35.282+00:00",
+        "bursts/summary.json": "2026-11-29T04:17:35.282+00:00",
+        "completed.utc": "2026-11-29T04:17:35.318+00:00"
+      },
+      "service_log_capacity": [
+        "GPU KV cache size: 7,913 tokens",
+        "Maximum concurrency for 4,096 tokens per request: 1.93x"
+      ],
+      "mx_smi_vram_snapshot": {
+        "0": {
+          "total_KB": 67108864,
+          "used_KB": 44557112
+        },
+        "1": {
+          "total_KB": 67108864,
+          "used_KB": 31976248
+        }
+      }
+    }
+  },
+  "cohost_scale_run": "26b-kv-scales-5nl5cwi9",
+  "cohost_scale_markers": {
+    "bf16/ready.utc": "2026-11-29T04:02:14Z",
+    "bf16/start.utc": "2026-11-29T04:00:14Z",
+    "bf16/stopped.utc": "2026-11-29T04:02:34Z",
+    "calibrated/ready.utc": "2026-11-29T04:06:54Z",
+    "calibrated/start.utc": "2026-11-29T04:04:54Z",
+    "calibrated/stopped.utc": "2026-11-29T04:07:15Z",
+    "tokenhead/ready.utc": "2026-11-29T04:09:17Z",
+    "tokenhead/start.utc": "2026-11-29T04:07:15Z",
+    "tokenhead/stopped.utc": "2026-11-29T04:09:45Z",
+    "unit/ready.utc": "2026-11-29T04:04:35Z",
+    "unit/start.utc": "2026-11-29T04:02:34Z",
+    "unit/stopped.utc": "2026-11-29T04:04:54Z"
+  },
+  "initial_attempt": {
+    "run": "pp-partition-GiGyaH",
+    "files": {
+      "results/30-30/server/command.sh": {
+        "bytes": 60,
+        "mtime_utc": "2026-11-29T03:59:36.070+00:00",
+        "sha256": "9b12b7c1b509ca16fdb2d4cd5e64e14d465ae828286fd7803e65907e9547aee4"
+      },
+      "results/30-30/server/environment.txt": {
+        "bytes": 3926,
+        "mtime_utc": "2026-11-29T03:59:36.054+00:00",
+        "sha256": "c2b076f0b00235a0301a9dbe68716c809857ab768444b15f9ca0408719a695b1"
+      },
+      "run.log": {
+        "bytes": 0,
+        "mtime_utc": "2026-11-29T03:59:35.602+00:00",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "missing_server_markers": [
+      "server.pid",
+      "start.txt"
+    ]
+  },
+  "source_sha256": {
+    "run_partition.sh": "f3eabbc7f7562b6272de5cd5ef47324065cfc4009d77d013d92c24406f54f94e",
+    "pp_partition_worker.py": "8743452cfa4f192468e8bf36c80088439fa4e8f53dabadb6f356092de427fd34",
+    "partition_client.py": "3c1f9586e8eedf0067212db5a4cb805243eb8b670c37f6ab6332ba81a48caa48"
+  }
+}

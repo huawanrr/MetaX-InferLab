@@ -1,0 +1,12 @@
+# Installed vLLM 0.28.0 EngineArgs.add_cli_args and CacheConfig dataclass
+# The parser received only --calculate-kv-scales.
+cache_fields_contain_calculate_kv_scales: False
+parser_contains_calculate_kv_scales: False
+supported_cache_choices: ['auto', 'bfloat16', 'float16', 'fp8', 'fp8_ds_mla', 'fp8_e4m3', 'fp8_e5m2', 'fp8_inc', 'fp8_per_token_head', 'int4_per_token_head', 'int8_per_token_head', 'nvfp4', 'nvfp4_4over6', 'turboquant_3bit_nc', 'turboquant_4bit_nc', 'turboquant_k3v4_nc', 'turboquant_k8v4']
+-: error: unrecognized arguments: --calculate-kv-scales
+parser_status=2
+
+# Same flag on the installed vllm serve executable, GPU 2,3 visible.
+# vllm serve /data/models/gemma-4-26B-A4B-it --calculate-kv-scales --host 127.0.0.1 --port 18418
+vllm: error: unrecognized arguments: --calculate-kv-scales
+cli_status=2

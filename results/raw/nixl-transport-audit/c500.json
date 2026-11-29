@@ -1,0 +1,314 @@
+{
+  "versions": {
+    "nixl": "1.0.0+maca3.8.2.401",
+    "vllm": "0.28.0",
+    "vllm-metax": "0.28.0+g666b8f.d20260929.maca3.8.2.401.torch2.10.0"
+  },
+  "probe_gpu_visibility": "",
+  "distribution": "packaged UCX from site-packages/nixl.libs",
+  "components": {
+    "ucp_version": "1.14.0",
+    "query_rc": 0,
+    "components": [
+      {
+        "name": "self",
+        "rc": 0
+      },
+      {
+        "name": "tcp",
+        "rc": 0
+      },
+      {
+        "name": "sysv",
+        "rc": 0
+      },
+      {
+        "name": "posix",
+        "rc": 0
+      },
+      {
+        "name": "ib",
+        "rc": 0
+      },
+      {
+        "name": "cma",
+        "rc": 0
+      },
+      {
+        "name": "maca_cpy",
+        "rc": 0
+      },
+      {
+        "name": "maca_ipc",
+        "rc": 0
+      }
+    ],
+    "loaded_uct_modules": [
+      "libuct_cma.so.0.0.0",
+      "libuct_ib.so.0.0.0",
+      "libuct_maca.so.0.0.0"
+    ]
+  },
+  "device_nodes_directory": false,
+  "sysfs_hca_names": [
+    "mlx5_0",
+    "mlx5_1",
+    "mlx5_2"
+  ],
+  "ibv_devinfo_l": {
+    "rc": 0,
+    "output": "0 HCAs found:"
+  },
+  "sdk_ucx_version_output": [
+    "# Library version: 1.14.0",
+    "# Library path: /opt/maca/ucx/lib/libucs.so.0",
+    "# API headers version: 1.14.0",
+    "# Git branch '', revision 68eff23",
+    "# Configured with: --with-maca=/workspace/out/Release/mxc500-3.8.2.6/linux/x86_64 --prefix=/opt/maca/ucx --with-fuse3=no --with-go=no --with-java=no --with-cuda=no --with-rocm=no --with-gdrcopy=no --with-knem=no --with-xpmem=no --with-mlx5-dv=no --with-rdmacm=no --enable-mt --enable-debug"
+  ],
+  "source_sha256": {
+    "distributed/kv_transfer/kv_connector/v1/nixl/base_worker.py": "4860f51b6ac3301c243794b7626b5536f6b0ec41204e426ee6b61bc0e1d0bdb7",
+    "distributed/kv_transfer/kv_connector/v1/nixl/pull_worker.py": "507fe6bfd994b4b75a624397ffe198adbec18a6a8295f03612fb47bb55a7bf23",
+    "distributed/kv_transfer/kv_connector/v1/nixl/pull_scheduler.py": "b258f9f544ebbb7bacfe7d7c2a5053d3b833ee2f58068be42fdff5e597f1802f",
+    "config/kv_transfer.py": "64bde41204a5eea02cf2bb886e3479de90d5aab238e0d8a50de488d27edae4be",
+    "v1/core/sched/scheduler.py": "4b79ab760c3864af6838d555c01335deea3aac97c9be2be415fa0e5dab32f07e"
+  },
+  "binaries": {
+    "libplugin_UCX.so": {
+      "sha256": "7625e8e466bf0ee682f9a334821aba4f63f16b23c4dca511405e4a69234375aa",
+      "needed": [
+        "libnixl_common.so",
+        "libserdes.so",
+        "libmcruntime.so",
+        "libucp-4087c85a.so.0.0.0",
+        "libucs-1e546160.so.0.0.0",
+        "libpthread.so.0",
+        "libstdc++.so.6",
+        "libm.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6",
+        "ld-linux-x86-64.so.2"
+      ],
+      "missing_dependencies": []
+    },
+    "libucp-4087c85a.so.0.0.0": {
+      "sha256": "1c3523c2c018f383c5471f42a52f634f6f2b0bc222cf07a67c3b3377af50005a",
+      "needed": [
+        "libdl.so.2",
+        "libucs-1e546160.so.0.0.0",
+        "libuct-d6a9d201.so.0.0.0",
+        "libpthread.so.0",
+        "libc.so.6"
+      ],
+      "missing_dependencies": []
+    },
+    "libuct-d6a9d201.so.0.0.0": {
+      "sha256": "5b046bc3031faed0077b6029c0bb0b37823e3cc4c7dae6cde3861ddf046342de",
+      "needed": [
+        "libucs-1e546160.so.0.0.0",
+        "libpthread.so.0",
+        "librt.so.1",
+        "libc.so.6"
+      ],
+      "missing_dependencies": []
+    },
+    "libuct_maca.so": {
+      "sha256": "4ab92f41435a7755977eda1d02badab59240b38e7bc6dd1436353508d476a467",
+      "needed": [
+        "libucs-1e546160.so.0.0.0",
+        "libuct-d6a9d201.so.0.0.0",
+        "libmcruntime.so",
+        "libpthread.so.0",
+        "libc.so.6"
+      ],
+      "missing_dependencies": []
+    },
+    "libuct_ib.so": {
+      "sha256": "f1663d0c3cf32e004a3109562c4432cb111d8a9e065b3dab16e564566d127977",
+      "needed": [
+        "libibverbs.so.1",
+        "libnuma.so.1",
+        "libucs-1e546160.so.0.0.0",
+        "libuct-d6a9d201.so.0.0.0",
+        "libpthread.so.0",
+        "libc.so.6"
+      ],
+      "missing_dependencies": []
+    }
+  },
+  "historical_logs": {
+    "prefill_stderr_sha256": "718ddb55655146476af3dbec8ff1d8da1c00429268cb1882856c2a55c3295e69",
+    "prefill_stdout_sha256": "fce70f17847fd7d32e8f4436a7bfa1c3105d9607b893321933dd151cb12318df",
+    "decode_stdout_sha256": "66737a1505c9a3e13d06fe4c103ab46e56d19f07cbe31f40097c1beeb2fddb1e",
+    "signal_11_invalid_permissions": 2,
+    "ucx_frames": [
+      {
+        "path": "src/ucs/arch/x86_64/cpu.h",
+        "line": 112,
+        "function": "ucs_memcpy_relaxed",
+        "appearances": 2
+      },
+      {
+        "path": "src/ucp/dt/dt.h",
+        "line": 111,
+        "function": "ucp_memcpy_pack_unpack",
+        "appearances": 2
+      },
+      {
+        "path": "src/ucp/dt/dt_contig.c",
+        "line": 29,
+        "function": "ucp_dt_contig_pack",
+        "appearances": 2
+      },
+      {
+        "path": "src/ucp/rma/rma_sw.c",
+        "line": 196,
+        "function": "ucp_rma_sw_pack_get_reply",
+        "appearances": 2
+      },
+      {
+        "path": "src/uct/tcp/tcp_ep.c",
+        "line": 1863,
+        "function": "uct_tcp_ep_am_bcopy",
+        "appearances": 2
+      },
+      {
+        "path": "src/uct/api/uct.h",
+        "line": 2912,
+        "function": "uct_ep_am_bcopy",
+        "appearances": 2
+      },
+      {
+        "path": "src/ucp/rma/rma_sw.c",
+        "line": 210,
+        "function": "ucp_progress_get_reply",
+        "appearances": 2
+      },
+      {
+        "path": "src/ucp/core/ucp_request.inl",
+        "line": 334,
+        "function": "ucp_request_try_send",
+        "appearances": 2
+      },
+      {
+        "path": "src/ucp/core/ucp_request.inl",
+        "line": 357,
+        "function": "ucp_request_send",
+        "appearances": 2
+      },
+      {
+        "path": "src/ucp/rma/rma_sw.c",
+        "line": 265,
+        "function": "ucp_get_req_handler",
+        "appearances": 2
+      },
+      {
+        "path": "src/uct/base/uct_iface.h",
+        "line": 883,
+        "function": "uct_iface_invoke_am",
+        "appearances": 2
+      },
+      {
+        "path": "src/uct/tcp/tcp_ep.c",
+        "line": 1287,
+        "function": "uct_tcp_ep_comp_recv_am",
+        "appearances": 2
+      },
+      {
+        "path": "src/uct/tcp/tcp_ep.c",
+        "line": 1419,
+        "function": "uct_tcp_ep_progress_am_rx",
+        "appearances": 2
+      },
+      {
+        "path": "src/uct/tcp/tcp_ep.c",
+        "line": 1515,
+        "function": "uct_tcp_ep_progress_data_rx",
+        "appearances": 2
+      },
+      {
+        "path": "src/uct/tcp/tcp_iface.c",
+        "line": 310,
+        "function": "uct_tcp_iface_handle_events",
+        "appearances": 2
+      },
+      {
+        "path": "src/ucs/sys/event_set.c",
+        "line": 215,
+        "function": "ucs_event_set_wait",
+        "appearances": 2
+      },
+      {
+        "path": "src/uct/tcp/tcp_iface.c",
+        "line": 327,
+        "function": "uct_tcp_iface_progress",
+        "appearances": 2
+      },
+      {
+        "path": "src/ucs/datastruct/callbackq.h",
+        "line": 211,
+        "function": "ucs_callbackq_dispatch",
+        "appearances": 2
+      },
+      {
+        "path": "src/uct/api/uct.h",
+        "line": 2660,
+        "function": "uct_worker_progress",
+        "appearances": 2
+      },
+      {
+        "path": "src/ucp/core/ucp_worker.c",
+        "line": 2805,
+        "function": "ucp_worker_progress",
+        "appearances": 2
+      }
+    ],
+    "prefill_registration_ranks": [
+      "0",
+      "1"
+    ],
+    "decode_logged_failure_policy": [
+      "fail"
+    ],
+    "consumer_peer_disconnect_ranks": [
+      "1",
+      "0"
+    ]
+  },
+  "isolated_error_path": {
+    "method_lines": [
+      2271,
+      2287
+    ],
+    "mock_dependencies": true,
+    "cases": [
+      {
+        "hybrid": false,
+        "invalid_groups": [
+          [
+            10,
+            11
+          ]
+        ],
+        "failed_request": [
+          "probe"
+        ],
+        "release_calls": [
+          7
+        ],
+        "failed_counter_calls": 1
+      },
+      {
+        "hybrid": true,
+        "invalid_groups": [],
+        "failed_request": [
+          "probe"
+        ],
+        "release_calls": [
+          7
+        ],
+        "failed_counter_calls": 1
+      }
+    ]
+  }
+}

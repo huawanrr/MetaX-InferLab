@@ -1,0 +1,15 @@
+{
+  "rank": 0,
+  "partition": "30,30",
+  "modules": [
+    {
+      "module": "language_model.model",
+      "start": 0,
+      "end": 30
+    }
+  ],
+  "allocated_bytes": 37089951232,
+  "reserved_bytes": 37650169856,
+  "kv_blocks": 3276,
+  "kv_tensor_bytes": 4293918720
+}

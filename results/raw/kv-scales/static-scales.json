@@ -1,0 +1,248 @@
+{
+  "method": "max(abs(x)) over calibration tokens, local KV heads and both TP ranks; divide by E4M3FN max 448; minimum 1e-6",
+  "source": "bf16",
+  "absmax": {
+    "language_model.model.layers.0.self_attn.attn": {
+      "k": 1.671875,
+      "v": 15.25
+    },
+    "language_model.model.layers.1.self_attn.attn": {
+      "k": 1.7890625,
+      "v": 15.75
+    },
+    "language_model.model.layers.2.self_attn.attn": {
+      "k": 1.4765625,
+      "v": 15.875
+    },
+    "language_model.model.layers.3.self_attn.attn": {
+      "k": 1.5234375,
+      "v": 15.875
+    },
+    "language_model.model.layers.4.self_attn.attn": {
+      "k": 1.75,
+      "v": 15.9375
+    },
+    "language_model.model.layers.5.self_attn.attn": {
+      "k": 1.15625,
+      "v": 18.625
+    },
+    "language_model.model.layers.6.self_attn.attn": {
+      "k": 1.5703125,
+      "v": 16.0
+    },
+    "language_model.model.layers.7.self_attn.attn": {
+      "k": 1.7109375,
+      "v": 16.0
+    },
+    "language_model.model.layers.8.self_attn.attn": {
+      "k": 1.5234375,
+      "v": 16.0
+    },
+    "language_model.model.layers.9.self_attn.attn": {
+      "k": 1.59375,
+      "v": 16.0
+    },
+    "language_model.model.layers.10.self_attn.attn": {
+      "k": 1.515625,
+      "v": 15.9375
+    },
+    "language_model.model.layers.11.self_attn.attn": {
+      "k": 0.98828125,
+      "v": 16.5
+    },
+    "language_model.model.layers.12.self_attn.attn": {
+      "k": 1.53125,
+      "v": 15.875
+    },
+    "language_model.model.layers.13.self_attn.attn": {
+      "k": 1.484375,
+      "v": 15.875
+    },
+    "language_model.model.layers.14.self_attn.attn": {
+      "k": 1.5078125,
+      "v": 15.875
+    },
+    "language_model.model.layers.15.self_attn.attn": {
+      "k": 1.5859375,
+      "v": 15.875
+    },
+    "language_model.model.layers.16.self_attn.attn": {
+      "k": 1.40625,
+      "v": 15.9375
+    },
+    "language_model.model.layers.17.self_attn.attn": {
+      "k": 1.28125,
+      "v": 20.125
+    },
+    "language_model.model.layers.18.self_attn.attn": {
+      "k": 1.53125,
+      "v": 15.9375
+    },
+    "language_model.model.layers.19.self_attn.attn": {
+      "k": 1.703125,
+      "v": 15.9375
+    },
+    "language_model.model.layers.20.self_attn.attn": {
+      "k": 1.6484375,
+      "v": 15.875
+    },
+    "language_model.model.layers.21.self_attn.attn": {
+      "k": 1.6875,
+      "v": 16.0
+    },
+    "language_model.model.layers.22.self_attn.attn": {
+      "k": 1.6328125,
+      "v": 16.0
+    },
+    "language_model.model.layers.23.self_attn.attn": {
+      "k": 1.3125,
+      "v": 20.625
+    },
+    "language_model.model.layers.24.self_attn.attn": {
+      "k": 1.5625,
+      "v": 16.0
+    },
+    "language_model.model.layers.25.self_attn.attn": {
+      "k": 1.578125,
+      "v": 16.0
+    },
+    "language_model.model.layers.26.self_attn.attn": {
+      "k": 1.4453125,
+      "v": 16.0
+    },
+    "language_model.model.layers.27.self_attn.attn": {
+      "k": 1.6015625,
+      "v": 16.0
+    },
+    "language_model.model.layers.28.self_attn.attn": {
+      "k": 1.2578125,
+      "v": 16.0
+    },
+    "language_model.model.layers.29.self_attn.attn": {
+      "k": 0.61328125,
+      "v": 9.9375
+    }
+  },
+  "scales": {
+    "language_model.model.layers.0.self_attn.attn": {
+      "k": 0.0037318638392857145,
+      "v": 0.03404017857142857
+    },
+    "language_model.model.layers.1.self_attn.attn": {
+      "k": 0.003993443080357143,
+      "v": 0.03515625
+    },
+    "language_model.model.layers.2.self_attn.attn": {
+      "k": 0.0032958984375,
+      "v": 0.035435267857142856
+    },
+    "language_model.model.layers.3.self_attn.attn": {
+      "k": 0.0034005301339285715,
+      "v": 0.035435267857142856
+    },
+    "language_model.model.layers.4.self_attn.attn": {
+      "k": 0.00390625,
+      "v": 0.03557477678571429
+    },
+    "language_model.model.layers.5.self_attn.attn": {
+      "k": 0.0025809151785714285,
+      "v": 0.04157366071428571
+    },
+    "language_model.model.layers.6.self_attn.attn": {
+      "k": 0.003505161830357143,
+      "v": 0.03571428571428571
+    },
+    "language_model.model.layers.7.self_attn.attn": {
+      "k": 0.003819056919642857,
+      "v": 0.03571428571428571
+    },
+    "language_model.model.layers.8.self_attn.attn": {
+      "k": 0.0034005301339285715,
+      "v": 0.03571428571428571
+    },
+    "language_model.model.layers.9.self_attn.attn": {
+      "k": 0.0035574776785714285,
+      "v": 0.03571428571428571
+    },
+    "language_model.model.layers.10.self_attn.attn": {
+      "k": 0.003383091517857143,
+      "v": 0.03557477678571429
+    },
+    "language_model.model.layers.11.self_attn.attn": {
+      "k": 0.0022059849330357145,
+      "v": 0.036830357142857144
+    },
+    "language_model.model.layers.12.self_attn.attn": {
+      "k": 0.00341796875,
+      "v": 0.035435267857142856
+    },
+    "language_model.model.layers.13.self_attn.attn": {
+      "k": 0.0033133370535714285,
+      "v": 0.035435267857142856
+    },
+    "language_model.model.layers.14.self_attn.attn": {
+      "k": 0.0033656529017857145,
+      "v": 0.035435267857142856
+    },
+    "language_model.model.layers.15.self_attn.attn": {
+      "k": 0.0035400390625,
+      "v": 0.035435267857142856
+    },
+    "language_model.model.layers.16.self_attn.attn": {
+      "k": 0.003138950892857143,
+      "v": 0.03557477678571429
+    },
+    "language_model.model.layers.17.self_attn.attn": {
+      "k": 0.0028599330357142855,
+      "v": 0.044921875
+    },
+    "language_model.model.layers.18.self_attn.attn": {
+      "k": 0.00341796875,
+      "v": 0.03557477678571429
+    },
+    "language_model.model.layers.19.self_attn.attn": {
+      "k": 0.0038016183035714285,
+      "v": 0.03557477678571429
+    },
+    "language_model.model.layers.20.self_attn.attn": {
+      "k": 0.0036795479910714285,
+      "v": 0.035435267857142856
+    },
+    "language_model.model.layers.21.self_attn.attn": {
+      "k": 0.0037667410714285715,
+      "v": 0.03571428571428571
+    },
+    "language_model.model.layers.22.self_attn.attn": {
+      "k": 0.0036446707589285715,
+      "v": 0.03571428571428571
+    },
+    "language_model.model.layers.23.self_attn.attn": {
+      "k": 0.0029296875,
+      "v": 0.04603794642857143
+    },
+    "language_model.model.layers.24.self_attn.attn": {
+      "k": 0.0034877232142857145,
+      "v": 0.03571428571428571
+    },
+    "language_model.model.layers.25.self_attn.attn": {
+      "k": 0.0035226004464285715,
+      "v": 0.03571428571428571
+    },
+    "language_model.model.layers.26.self_attn.attn": {
+      "k": 0.0032261439732142855,
+      "v": 0.03571428571428571
+    },
+    "language_model.model.layers.27.self_attn.attn": {
+      "k": 0.003574916294642857,
+      "v": 0.03571428571428571
+    },
+    "language_model.model.layers.28.self_attn.attn": {
+      "k": 0.0028076171875,
+      "v": 0.03571428571428571
+    },
+    "language_model.model.layers.29.self_attn.attn": {
+      "k": 0.0013689313616071428,
+      "v": 0.022181919642857144
+    }
+  }
+}

@@ -19,6 +19,8 @@
 | 11 · 官方基线与优化 | 保留原版失败，使用相同输入/精度核对兼容调整。8192×2816 RMSNorm 的 mcoplib / TileLang 中位数为 167.44 / 92.92 µs。接回 26B 后固定 512 输入、8 输出，逐 token 核对通过，整请求中位数为 540.64 / 542.66 ms。[官方清单](baseline-inventory.md) · [设备测量](../raw/kernels-20261128/rms8192/measurement.json) · [整请求 A/B](../raw/kernels-20261128/gemma/request_ab.json) | 该形状的算子更快，整请求未观察到可确认的提速。原版 Triton 在 31B 服务上无法产生正确的比较基准，不计算端到端适配加速比。 |
 | 12 · 架构与实验文档 | 请求执行、缓存、Attention、芯片算子、分布式部署、PD、A/F 均有专题。标准服务主表覆盖 17 组配置与负载，共 612 条正式请求。单条 31B PP4 请求有 8 输入、3 输出的真实设备时间线。[请求与设备事件](../../docs/02_vllm_architecture.md) · [性能分析](../../docs/10_performance_analysis.md) · [服务原始数据汇总](../processed/serving.csv) | HTTP 服务、离线推理、通信微基准和插桩 trace 各有不同的计时边界。正式请求时延取自关闭 profiler 的运行。用设备事件解释执行路径。 |
 
+FP8 的后续测试已加入四组缩放对照。固定独立校准样本得到的逐层 scale，在 2,048 个相同参考位置上的 NLL 为 5.6152；原生逐 token/head 为 5.6626，BF16 为 5.5004。NIXL 的设备缓冲失败也已补查实际动态库、可见设备和 Hybrid KV 错误上报路径。更细的未测变量按原计划条目继续追踪。[缩放报告](kv-scales.md) · [NIXL 审计](nixl-transport-audit.md) · [具体实验余项](remaining-tests.md)
+
 ## 按阶段回查
 
 下表沿用计划第 15 节的阶段编号和建议周次。实测日期、配置与样本保存在各专题所链接的运行记录中。[16 周执行路线](../../docs/project-plan.md#15-16-周详细执行路线)

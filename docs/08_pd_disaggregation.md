@@ -48,6 +48,8 @@
 
 在与清单匹配的四卡 Linux 环境及仓库根目录可复现主机缓冲配置。
 
+后续只读审计将两个 Prefill worker 的故障定位到 UCX/TCP 响应远端 GET 的 CPU 复制路径。镜像可加载 MACA IPC 和复制组件，当前容器的 verbs 枚举为 0 HCA。另以已安装源码的 CPU 对照核实了 Hybrid KV 分支跳过无效块 ID 上报的行为。该报告保留现场事实、源码条件和仍需运行时验证的关联。[NIXL 传输故障与回收覆盖](../results/reports/nixl-transport-audit.md)
+
 ```bash
 python -P scripts/c500_triton_attention/prepare.py
 run=$(mktemp -d)

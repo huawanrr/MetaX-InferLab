@@ -1,0 +1,6 @@
+# stdout.log SHA256 0ef7084a367b19cf84c5d5dbe67a4ef2cad8aea146a2f8b224e6078ae46f09dd
+(Worker_TP0 pid=34914) INFO 11-29 12:06:42 [gpu_model_runner.py:5515] Model loading took 23.92 GiB memory and 16.842872 seconds
+(EngineCore pid=34436) INFO 11-29 12:06:46 [kv_cache_utils.py:1869] GPU KV cache size: 9,266 tokens, Maximum concurrency for 512 tokens per request: 18.10x
+# stderr.log SHA256 1cfa248db197c277cbf24ac15250a6263493868ab8a991b0e507bda994f592b0
+# calibrated.log SHA256 2ec6d67e10f8a9694f9120cfbe84520a9b370b4cbbe2121b541f6059efdf36e3
+Validated window 16/16

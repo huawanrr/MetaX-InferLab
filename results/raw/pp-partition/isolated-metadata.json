@@ -1,0 +1,38 @@
+{
+  "captured_utc": "2026-11-29T04:26:06+00:00",
+  "run": "pp-isolated-cDI32v",
+  "observations": {
+    "30-30": {
+      "file_mtimes_utc": {
+        "server/start.txt": "2026-11-29T04:17:46.490+00:00",
+        "ready.utc": "2026-11-29T04:19:47.788+00:00",
+        "semantic.json": "2026-11-29T04:19:49.524+00:00",
+        "gpu-memory.txt": "2026-11-29T04:19:49.596+00:00",
+        "probe/summary.json": "2026-11-29T04:20:05.376+00:00",
+        "bursts/prompts.json": "2026-11-29T04:20:05.576+00:00",
+        "bursts/requests.jsonl": "2026-11-29T04:25:38.033+00:00",
+        "bursts/summary.json": "2026-11-29T04:25:38.037+00:00",
+        "completed.utc": "2026-11-29T04:25:38.073+00:00"
+      },
+      "service_log_capacity": [
+        "GPU KV cache size: 9,496 tokens",
+        "Maximum concurrency for 4,096 tokens per request: 2.32x"
+      ],
+      "mx_smi_vram_snapshot": {
+        "0": {
+          "total_KB": 67108864,
+          "used_KB": 38796096
+        },
+        "1": {
+          "total_KB": 67108864,
+          "used_KB": 39129924
+        }
+      }
+    }
+  },
+  "source_sha256": {
+    "run_partition.sh": "7bd6be170bb8cf7fc9a13656971b2914ffc71169f6409512506818e33d7d2b48",
+    "pp_partition_worker.py": "f5845d1b7b4e0619ab6ffa2287180c2aa22439ed7ebb4de11ce8a15ffbc729f4",
+    "partition_client.py": "57a8ef582a068c1073c5f38e633d600c31935f0e33e48b1fe8a2d13a5e76a18d"
+  }
+}

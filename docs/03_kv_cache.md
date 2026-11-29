@@ -73,3 +73,5 @@ CUDA_VISIBLE_DEVICES=0 PYTHONPATH="$PWD/scripts/c500_triton_attention${PYTHONPAT
 同流时间取 10 批、每批 24 次的每次平均值，再取中位数。设备 kernel 时间来自另一次 Kineto 采样，每组 24 个 `kernel_unified_attention` 的算术平均。每组均通过上文的 FP32 数值对照。FP8 把 K/V 存储减半，但这两个形状的时间变化方向相反。表中不包含块表、输出、分配器保留空间或生成 KV 的代价。探针单列了 K/V 缩放张量，滑窗一对共 16 字节，全局一对共 8 字节。26B TP2 整模型的两次实测中，单卡 KV 池均约 28.62 GiB，FP8 容纳的 token 数约为 BF16 的两倍。[服务容量、精度与吞吐](../results/reports/kv-dtype-serving.md)
 
 复现时沿用上面的 `PYTHONPATH` 与设备选择，给同一个探针添加 `--measure-block16` 并用新的输出文件名。
+
+后续整模型测试比较了单位比例、独立提示校准的逐层固定比例，以及原生逐 token/head 动态比例。在同一批 2,048 个参考位置上，三种 FP8 方案的 NLL 分别为 5.6894、5.6152、5.6626，BF16 为 5.5004。原生动态路径的比例值已从真实缓存页读回验证。相同的每卡 512 MiB 预算下，两种固定比例 FP8 分配 3,276 块，动态比例因额外元数据分配 3,226 块。[实际缩放路径与四组对照](../results/reports/kv-scales.md)

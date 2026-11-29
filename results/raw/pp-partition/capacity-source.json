@@ -1,0 +1,21 @@
+{
+  "source": "vllm/v1/core/kv_cache_utils.py",
+  "sha256": "088f2201bee86fade694e78141b6e99a5cd0cdd23c5c7ab3526dd119f76e4aec",
+  "excerpts": [
+    {
+      "first_line": 917,
+      "last_line": 939,
+      "text": "def get_max_concurrency_for_kv_cache_config(\n    vllm_config: VllmConfig, kv_cache_config: KVCacheConfig\n) -> float:\n    \"\"\"\n    Get the maximum concurrency for the given KV cache configuration.\n\n    A request at max_model_len consumes whole blocks from each group's block\n    table \u2014 cdiv(per-request bytes, page bytes) of the group's spec \u2014 and all\n    groups draw those block ids from one shared pool, so the per-request\n    total is the sum over groups. The memory/page ratio is identical whether\n    a group carries an aggregated UniformTypeKVCacheSpecs (worker config) or\n    a representative per-layer spec (scheduler config), so both capacity\n    call sites agree.\n    \"\"\"\n    num_blocks_per_request = sum(\n        cdiv(\n            group.kv_cache_spec.max_memory_usage_bytes(vllm_config),\n            group.kv_cache_spec.page_size_bytes,\n        )\n        for group in kv_cache_config.kv_cache_groups\n    )\n    max_concurrency = kv_cache_config.num_blocks / num_blocks_per_request\n    return max_concurrency"
+    },
+    {
+      "first_line": 1826,
+      "last_line": 1845,
+      "text": "def generate_scheduler_kv_cache_config(\n    kv_cache_configs: list[KVCacheConfig],\n) -> KVCacheConfig:\n    \"\"\"\n    Generate the KV cache configuration for the scheduler.\n    \"\"\"\n    assert all(\n        [cfg.num_blocks == kv_cache_configs[0].num_blocks for cfg in kv_cache_configs]\n    )\n    # All workers have the same kv_cache_config except layer names, so use\n    # an arbitrary one to initialize the scheduler.\n    cfg = copy.deepcopy(kv_cache_configs[0])\n    for group in cfg.kv_cache_groups:\n        if isinstance(group.kv_cache_spec, UniformTypeKVCacheSpecs):\n            # All layers in the UniformTypeKVCacheSpecs have the same type,\n            # so use an arbitrary one to initialize the scheduler.\n            group.kv_cache_spec = next(\n                iter(group.kv_cache_spec.kv_cache_specs.values())\n            )\n    return cfg"
+    },
+    {
+      "first_line": 1848,
+      "last_line": 1875,
+      "text": "def get_kv_cache_capacity(\n    vllm_config: VllmConfig, kv_cache_config: KVCacheConfig\n) -> tuple[int, float]:\n    \"\"\"\n    Get the group-aware KV cache token capacity and max concurrency.\n    \"\"\"\n    max_model_len = vllm_config.model_config.max_model_len\n    max_concurrency = get_max_concurrency_for_kv_cache_config(\n        vllm_config, kv_cache_config\n    )\n    return int(max_concurrency * max_model_len), max_concurrency\n\n\ndef update_kv_cache_capacity(\n    vllm_config: VllmConfig, kv_cache_config: KVCacheConfig\n) -> None:\n    \"\"\"Store and log the resolved KV cache capacity.\"\"\"\n    num_tokens, max_concurrency = get_kv_cache_capacity(vllm_config, kv_cache_config)\n    vllm_config.cache_config.kv_cache_size_tokens = num_tokens\n    vllm_config.cache_config.kv_cache_max_concurrency = max_concurrency\n    max_model_len = vllm_config.model_config.max_model_len\n    logger.info_once(\n        \"GPU KV cache size: %s tokens, \"\n        \"Maximum concurrency for %s tokens per request: %.2fx\",\n        f\"{num_tokens:,}\",\n        f\"{max_model_len:,}\",\n        max_concurrency,\n    )"
+    }
+  ]
+}
