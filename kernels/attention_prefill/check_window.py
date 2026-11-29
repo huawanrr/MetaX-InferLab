@@ -8,7 +8,7 @@ import sys
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from check_warps import FIXTURES, arithmetic_ast
-from window_prepare import CANDIDATE, MODULE, verify
+from window_prepare import CANDIDATE, MODULE, VARIANTS, verify
 
 
 def cases(helpers):
@@ -50,10 +50,11 @@ def cases(helpers):
     yield "window/per-seq-causal",window([2048],[4096],causal=tensor((1,))),False
 
 
-def audit(directory):
-    manifest=verify(directory)
+def audit(directory, variant_name=CANDIDATE):
+    manifest=verify(directory, variant_name)
+    variant = VARIANTS[variant_name]
     control=directory/"baseline"/MODULE
-    trial=directory/CANDIDATE/MODULE
+    trial=directory/variant_name/MODULE
     left,kernels=arithmetic_ast(control)
     if left!=arithmetic_ast(trial)[0]:
         raise ValueError("A module declaration outside the launch wrapper changed")
@@ -70,10 +71,10 @@ def audit(directory):
             if (op,grid)!=(new_op,new_grid):
                 raise ValueError(f"{name}: kernel or grid changed")
             if expected:
-                if (op!="kernel_unified_attention" or args.get("num_warps") is not None or
+                if (op!="kernel_unified_attention" or "num_warps" in args or "num_stages" in args or
                         (args["HEAD_SIZE"],args["BLOCK_M"],args["BLOCK_Q"],args["TILE_SIZE"],args["SLIDING_WINDOW"])!=(256,16,8,32,1024)):
                     raise ValueError(f"{name}: incorrect full-window control launch")
-                args["num_warps"]=8
+                args[variant.parameter] = variant.value
             if new.keys()!=args.keys():
                 raise ValueError(f"{name}: keyword set changed unexpectedly")
             for key,value in args.items():
@@ -82,6 +83,9 @@ def audit(directory):
                     raise ValueError(f"{name}: unexpected terminal change in {key}")
         rows.append({"case":name,"window_target":expected,"launches":len(a),"grid":a[0][1],
                      "control_warps_kwarg":a[0][2].get("num_warps"),"candidate_warps_kwarg":b[0][2].get("num_warps")})
+        if variant_name != CANDIDATE:
+            rows[-1].update(control_stages_kwarg=a[0][2].get("num_stages"),
+                            candidate_stages_kwarg=b[0][2].get("num_stages"))
     if not any(not r["window_target"] and r["control_warps_kwarg"]==r["candidate_warps_kwarg"]==8 for r in rows):
         raise ValueError("Historical full H512 W8 control was not exercised")
     return {"source_sha256":manifest["modules"],"unchanged_function_ast_sha256":kernels,
@@ -93,8 +97,9 @@ if __name__ == "__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--modules",required=True,type=Path)
     parser.add_argument("--output",required=True,type=Path)
+    parser.add_argument("--candidate", choices=VARIANTS, default=CANDIDATE)
     args=parser.parse_args()
-    result=audit(args.modules)
+    result=audit(args.modules, args.candidate)
     with args.output.open("x",encoding="utf-8",newline="\n") as output:
         json.dump(result,output,indent=2)
         output.write("\n")

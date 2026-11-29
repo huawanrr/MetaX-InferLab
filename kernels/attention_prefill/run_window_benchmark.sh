@@ -3,7 +3,15 @@
 set -Eeuo pipefail
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 repo=$(cd "$here/../.." && pwd)
-[[ $# == 1 ]] || { echo "Usage: CUDA_VISIBLE_DEVICES=0 bash $0 NEW_DIRECTORY" >&2; exit 2; }
+[[ $# == 1 || $# == 2 ]] || { echo "Usage: CUDA_VISIBLE_DEVICES=0 bash $0 NEW_DIRECTORY [CANDIDATE]" >&2; exit 2; }
+candidate_args=()
+if [[ $# == 2 ]]; then
+    case "$2" in
+        window_warps8_q2048|window_warps2_q2048|window_stage1_q2048|window_stage2_q2048)
+            candidate_args=(--candidate "$2") ;;
+        *) echo "Unknown H256 window candidate: $2" >&2; exit 2 ;;
+    esac
+fi
 export CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES:-0}
 [[ $CUDA_VISIBLE_DEVICES =~ ^[0-9]+$ ]] || { echo 'Select one physical GPU index' >&2; exit 2; }
 export VLLM_KV_CACHE_LAYOUT=NHD PYTHONDONTWRITEBYTECODE=1
@@ -16,7 +24,11 @@ mkdir -- "$1"
 run=$(cd "$1" && pwd)
 mkdir -p "$run/steps" "$run/source"
 date -u +%FT%TZ > "$run/start.utc"
-printf 'CUDA_VISIBLE_DEVICES=%q bash %q %q\n' "$CUDA_VISIBLE_DEVICES" "$here/run_window_benchmark.sh" "$run" > "$run/command.sh"
+{
+    printf 'CUDA_VISIBLE_DEVICES=%q bash %q %q' "$CUDA_VISIBLE_DEVICES" "$here/run_window_benchmark.sh" "$run"
+    if [[ $# == 2 ]]; then printf ' %q' "$2"; fi
+    printf '\n'
+} > "$run/command.sh"
 for key in MACA_PATH MACA_CLANG_PATH PATH LD_LIBRARY_PATH LIBRARY_PATH CUDA_VISIBLE_DEVICES VLLM_KV_CACHE_LAYOUT TRITON_CACHE_DIR; do
     printf '%s=%q\n' "$key" "${!key-}" >> "$run/environment.txt"
 done
@@ -73,7 +85,7 @@ files=(kernels/attention_prefill/{run_window_benchmark.sh,window_prepare.py,wind
 (cd "$run/source" && sha256sum "${files[@]}") > "$run/source.sha256"
 git -C "$repo" rev-parse HEAD > "$run/checkout-head.txt" 2> "$run/checkout-head.stderr" || true
 code="$run/source/kernels/attention_prefill"
-stage prepare python -B -P "$code/window_prepare.py" --output "$run/modules"
-stage cpu python -B -P "$code/check_window.py" --modules "$run/modules" --output "$run/cpu-launches.json"
+stage prepare python -B -P "$code/window_prepare.py" --output "$run/modules" "${candidate_args[@]}"
+stage cpu python -B -P "$code/check_window.py" --modules "$run/modules" --output "$run/cpu-launches.json" "${candidate_args[@]}"
 stage before gpu_idle before
-stage benchmark python -B -P "$code/window_benchmark.py" --modules "$run/modules" --output "$run/measurements" --warmup 3 --calls 3 --cpu-threads 8
+stage benchmark python -B -P "$code/window_benchmark.py" --modules "$run/modules" --output "$run/measurements" --warmup 3 --calls 3 --cpu-threads 8 "${candidate_args[@]}"

@@ -20,9 +20,8 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from benchmark import inspect_launch, profile_once
 from fixtures import make_inputs
-from window_prepare import CANDIDATE, MODULE, verify
+from window_prepare import CANDIDATE, MODULE, VARIANTS, verify
 
-ARMS = ("baseline", CANDIDATE)
 SERVING_WINDOW_HASH = "0f5c289a5bbc89c17231815cc51846f191d2c6201349da6536b189bd4629bca0"
 CASES = [
     (f"window-q2048-k{k}", [k], [2048], 256, 4, 1024, 16, True)
@@ -35,10 +34,10 @@ CASES = [
 ]
 
 
-def load_modules(directory):
-    manifest = verify(directory)
+def load_modules(directory, candidate=CANDIDATE):
+    manifest = verify(directory, candidate)
     modules = {}
-    for arm in ARMS:
+    for arm in ("baseline", candidate):
         spec = util.spec_from_file_location("inferlab_window_" + arm, directory / arm / MODULE)
         module = util.module_from_spec(spec)
         sys.modules[spec.name] = module
@@ -47,7 +46,7 @@ def load_modules(directory):
     return manifest, modules
 
 
-def make_case(case, backend):
+def make_case(case, backend, candidate=CANDIDATE):
     _, lengths, queries, dim, heads, window, page, _ = case
     common, expected = make_inputs(lengths, queries, dim, heads, window, page, backend)
     common.update(softcap=0, mm_prefix_clamp_sliding_window=True, seq_threshold_3D=32,
@@ -61,38 +60,40 @@ def make_case(case, backend):
     if (any(common[k].stride() != stride for k in ("k", "v")) or
             common["v"].storage_offset() - common["k"].storage_offset() != dim):
         raise ValueError("KV cache differs from the profiled interleaved layout")
-    calls = {arm: dict(common, out=torch.full_like(common["q"], float("nan"))) for arm in ARMS}
+    calls = {arm: dict(common, out=torch.full_like(common["q"], float("nan"))) for arm in ("baseline", candidate)}
     return calls, expected
 
 
-def compare_launches(variants, target):
-    a, b = (variants[arm]["launches"] for arm in ARMS)
+def compare_launches(variants, target, candidate=CANDIDATE):
+    a, b = (variants[arm]["launches"] for arm in ("baseline", candidate))
     if len(a) != 1 or len(b) != 1:
         raise ValueError("Expected one unified prefill launch per arm")
     old, new = a[0], b[0]
     expected = dict(old["full_launch"])
+    setting = VARIANTS[candidate]
+    launch_keys = ("num_warps", "num_stages", "num_ctas")
+    expected_compiler = {k: old["compiler"][k] for k in launch_keys}
     if target:
         keys = ("HEAD_SIZE", "SLIDING_WINDOW", "BLOCK_M", "BLOCK_Q", "TILE_SIZE", "BLOCK_SIZE")
         if (tuple(expected[k] for k in keys) != (256, 1024, 16, 8, 32, 16)
-                or "num_warps" in expected or old["grid"] != [257, 4]
-                or old["compiler"]["num_warps"] != 4
-                or old["compiler"]["num_stages"] != 3):
+                or "num_warps" in expected or "num_stages" in expected or old["grid"] != [257, 4]
+                or expected_compiler != {"num_warps": 4, "num_stages": 3, "num_ctas": 1}):
             raise ValueError("Target control launch differs from the measured H256 window baseline")
-        expected["num_warps"] = 8
+        expected[setting.parameter] = setting.value
+        expected_compiler[setting.parameter] = setting.value
     if (new["kernel"] != old["kernel"] or old["kernel"] != "kernel_unified_attention"
             or new["grid"] != old["grid"] or expected != new["full_launch"]
-            or new["compiler"]["num_warps"] != (8 if target else old["compiler"]["num_warps"])
-            or any(new["compiler"][k] != old["compiler"][k] for k in ("num_stages", "num_ctas"))
+            or any(new["compiler"][k] != expected_compiler[k] for k in launch_keys)
             or not all(isinstance(e["compiled_hash"], str) and len(e["compiled_hash"]) == 64 for e in (old, new))
             or (old["compiled_hash"] != new["compiled_hash"]) != target):
         raise ValueError("Observed launch or compilation differs from the single-variable design")
 
 
-def compare_outputs(calls, expected, row):
+def compare_outputs(calls, expected, row, candidate=CANDIDATE):
     outputs = {arm: kw["out"].cpu().contiguous() for arm, kw in calls.items()}
     if any(t.dtype != torch.bfloat16 for t in outputs.values()):
         raise ValueError("Expected native BF16 results")
-    first, second = (outputs[arm].view(torch.int16).flatten() for arm in ARMS)
+    first, second = (outputs[arm].view(torch.int16).flatten() for arm in ("baseline", candidate))
     mismatch = first != second
     count = int(mismatch.sum())
     row["bf16_bits"] = {"elements": first.numel(), "mismatches": count}
@@ -138,29 +139,30 @@ def timed(module, kwargs, calls, start, end):
     return {"event_us": event_us, "host_us": wall_us}
 
 
-def time_cases(modules, calls, row, args, index):
+def time_cases(modules, calls, row, args, index, candidate=CANDIDATE):
+    arms = ("baseline", candidate)
     start = torch.cuda.Event(enable_timing=True)
     end = torch.cuda.Event(enable_timing=True)
     start.record()
     end.record()
     end.synchronize()
     for _ in range(args.warmup):
-        for arm in ARMS:
+        for arm in arms:
             modules[arm].unified_attention(**calls[arm])
     torch.cuda.synchronize()
     row["timing"] = []
     for r in range(3):
-        order = ARMS if (r + index) % 2 == 0 else ARMS[::-1]
+        order = arms if (r + index) % 2 == 0 else arms[::-1]
         steps = []
         for arm in (*order, *reversed(order)):
             steps.append({"arm": arm, **timed(modules[arm], calls[arm], args.calls, start, end)})
         paired = {arm: {key: median(s[key] for s in steps if s["arm"] == arm)
-                        for key in ("event_us", "host_us")} for arm in ARMS}
+                        for key in ("event_us", "host_us")} for arm in arms}
         row["timing"].append({"round": r + 1, "steps": steps, "per_arm": paired})
     medians = {arm: {key: median(r["per_arm"][arm][key] for r in row["timing"])
-                     for key in ("event_us", "host_us")} for arm in ARMS}
+                     for key in ("event_us", "host_us")} for arm in arms}
     row["median_us"] = medians
-    row["control_over_candidate"] = {key: medians["baseline"][key] / medians[CANDIDATE][key]
+    row["control_over_candidate"] = {key: medians["baseline"][key] / medians[candidate][key]
                                      for key in ("event_us", "host_us")}
 
 
@@ -189,6 +191,7 @@ def cache_artifacts(launch, output):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--modules", type=Path, required=True)
+    parser.add_argument("--candidate", choices=VARIANTS, default=CANDIDATE)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--warmup", type=int, default=3)
     parser.add_argument("--calls", type=int, default=3)
@@ -196,7 +199,7 @@ def main():
     args = parser.parse_args()
     if min(args.warmup, args.calls, args.cpu_threads) < 1 or torch.cuda.device_count() != 1:
         parser.error("Use positive counts and exactly one visible C500")
-    manifest, modules = load_modules(args.modules)
+    manifest, modules = load_modules(args.modules, args.candidate)
     backend = import_module("vllm_metax.v1.attention.backends.triton_attn").MacaTritonAttentionBackend
     props = torch.cuda.get_device_properties(0)
     torch.set_num_threads(args.cpu_threads)
@@ -231,7 +234,7 @@ def main():
         report["cases"].append(row)
         save()
         try:
-            calls, expected = make_case(case, backend)
+            calls, expected = make_case(case, backend, args.candidate)
             for arm, module in modules.items():
                 row["stage"] = "inspect_" + arm
                 data = row["variants"][arm] = {"launches": []}
@@ -241,11 +244,11 @@ def main():
                     if arm == "baseline":
                         row["control_matches_prior_serving_hash"] = data["launches"][0]["compiled_hash"] == SERVING_WINDOW_HASH
             row["stage"] = "launch_validation"
-            compare_launches(row["variants"], target)
+            compare_launches(row["variants"], target, args.candidate)
             row["stage"] = "numerical_validation"
-            compare_outputs(calls, expected, row)
+            compare_outputs(calls, expected, row, args.candidate)
             row["stage"] = "interleaved_timing"
-            time_cases(modules, calls, row, args, index)
+            time_cases(modules, calls, row, args, index, args.candidate)
             row["stage"] = "separate_device_trace"
             for arm, module in modules.items():
                 dest = args.output / "traces" / name / (arm + ".json.gz")
@@ -265,9 +268,9 @@ def main():
             row.update(status="failed", error=f"{type(exc).__name__}: {exc}", traceback=traceback.format_exc())
             failed.append(name)
             report["failed_cases"] = failed
-            # The numerical and launch checks are host-side. A rejected case still leaves
-            # other shapes and fallbacks independently testable on a healthy device.
-            if not isinstance(exc, (ValueError, AssertionError)):
+            # Retain independent fallback checks for the original W8 run. Each new
+            # candidate is a separate run and stops at the first failed gate.
+            if args.candidate != CANDIDATE or not isinstance(exc, (ValueError, AssertionError)):
                 report["status"] = "failed"
                 raise
         finally:
