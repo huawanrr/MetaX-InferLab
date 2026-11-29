@@ -1,0 +1,3343 @@
+{
+  "source_commit": "db186f0d07fa6db96b7ce9aa83bbb1a2affbbaef",
+  "attention_sha256": "940912ee3e65cdd6efd72b327e8be7ffc397eb6bf0db3e8bb78d82d8703d0fb6",
+  "backend_sha256": "5be22fc90e847b81526c0179daca68fe7b06a664b98a7aae57615c417d72817b",
+  "frozen_sources": {
+    "kernels/attention_prefill/prepare.py": "2cf2891bebf02f63f5c6a5f4f491bbc8511723d5d296b75d845e341352fcb882",
+    "kernels/attention_prefill/serving_compare.py": "fc098d41a48d8f2ea978b9b6830171a9b876c972c966e2907e6729d9d4671d7d",
+    "kernels/attention_prefill/serving_worker.py": "6c352898df3faf61b0ee8f0e0fd1c38e445868caddb27f62953dd433025356a6",
+    "kernels/attention_prefill/serving_release.py": "0756fd791f21a10b6b1bd2b837119ca5b0f2021420ab550b4003b45eb91b701e",
+    "tools/topology/verify_models.py": "fee95ae7624253b1e46e4b051443c704d27379c1835df592cc0323a1f2e57412",
+    "configs/models/verified-files.json": "7c64bbf0e492e74d9288dd2c98035bed7e854ad439a54384df893782c42d9fda",
+    "scripts/c500_triton_attention/sitecustomize.py": "199917f7a68ffc56c217de54efda877ef42329951766d64704d4f41eac8546d9",
+    "scripts/stop_vllm.sh": "a70a5e7b7a2349c0e377e8975ab0a6eac14e46105bb1776be573585747f2552a",
+    "scripts/start_vllm.sh": "3499d4bc8b26a19505a159c7edd15178759b02c161fb744c9545f30cbe48d2f5",
+    "scripts/vllm_process.py": "c04b1b86edd679b84e1164497e02634d2c5704d8fe5374a1007ba85ccb2b4f26",
+    "benchmarks/topology/tp2_observe.py": "f8e622922fc54741da1cf4ddeb9b30c2f39eeeedb3a108abcffeee7690c4f068",
+    "benchmarks/topology/run_tp2_pairs.sh": "33afcee6c0f71195ad0bd19b2c8a95982ce76d8123b526698d6fb2e65a83cd98",
+    "benchmarks/topology/tp2_client.py": "da5dc4ec8713091f6edd49fad83831fb1559451f3869a6794900a12d8c1fb264",
+    "benchmarks/communication/collective_probe.py": "4c546b421a46daa21470532620d0227644208e7cfb7db33e292a50919f320b39",
+    "benchmarks/kv_cache/quality-cases.json": "05a06f7395dca5667c59db4a1755d0c3209190166b3d94d67d96d57425c532d9",
+    "benchmarks/kv_cache/quality.py": "8e2f1609a8076c6bfce4abf58e0ca6e549037cdfdadca42a582525ddf7884272",
+    "benchmarks/serving/scheduler_probe.py": "3c6026e98b4a5aa0815e66273d5cfb5737301a3df0705f44b2ac94c2fd31a2d6"
+  },
+  "identical_commands_except_devices": true,
+  "eight_distinct_worker_pids": true,
+  "run_id": "tp2-topology-47oKJg",
+  "host_cpuset": {
+    "cpuset.cpus.effective": "0-127\n",
+    "cpuset.mems.effective": "0-1\n"
+  },
+  "driver_cpu_count": 128,
+  "pairs": {
+    "01": {
+      "command": {
+        "sha256": "1a6dd44715ff5301f80c106ade5ecc61033740ec6635135ed234f9a16c45f998",
+        "sha256_masking_only_device_line": "357671459de11579a457d5f74306996f8cb06422de2f2ff99d0715b38a1dce01",
+        "argv": [
+          "exec",
+          "vllm",
+          "serve",
+          "/data/models/gemma-4-31B-it",
+          "--served-model-name",
+          "gemma-4-31B-it",
+          "--tensor-parallel-size",
+          "2",
+          "--dtype",
+          "bfloat16",
+          "--max-model-len",
+          "8448",
+          "--max-num-seqs",
+          "4",
+          "--gpu-memory-utilization",
+          "0.85",
+          "--host",
+          "127.0.0.1",
+          "--port",
+          "18425",
+          "--compilation-config",
+          "{\"mode\":3,\"cudagraph_mode\":\"FULL_AND_PIECEWISE\",\"cudagraph_capture_sizes\":[1,2,4],\"max_cudagraph_capture_size\":4}",
+          "--attention-backend",
+          "TRITON_ATTN",
+          "--max-num-batched-tokens",
+          "2048",
+          "--enable-chunked-prefill",
+          "--enable-prefix-caching",
+          "--worker-cls",
+          "serving_worker.ServingWorker",
+          "--language-model-only"
+        ]
+      },
+      "before": {
+        "file_sha256": "b1020ca1b73b3dd851f7205ec7bd00a32c6b1ecacb025216ddaa03c26fdcb787",
+        "started_utc": "2026-11-29T10:44:46.925+00:00",
+        "finished_utc": "2026-11-29T10:44:47.932+00:00",
+        "selected_links": {
+          "0->1": "NODE",
+          "1->0": "NODE"
+        },
+        "server_pid": 172351,
+        "workers": [
+          {
+            "rank": 0,
+            "pid": 173265,
+            "gpu": 0,
+            "bdf": "0000:45:00.0",
+            "numa_node": 0,
+            "gpu_memory_mib": 54924,
+            "start_ticks": 416281940,
+            "layers": 60,
+            "attention_sha256": "940912ee3e65cdd6efd72b327e8be7ffc397eb6bf0db3e8bb78d82d8703d0fb6",
+            "backend_sha256": "5be22fc90e847b81526c0179daca68fe7b06a664b98a7aae57615c417d72817b",
+            "leader_allowed_cpu_list": "0-127",
+            "leader_allowed_mem_list": "0-1",
+            "startup_sha256": "73c117ebd29d9222e05af7a7a244364083a8de690cb678ac74b01d8c97d48c6c",
+            "thread_count": 250,
+            "thread_affinity_counts": {
+              "cpu=0-127;mem=0-1": 244,
+              "cpu=0-31,64-95;mem=0-1": 6
+            },
+            "tid_last_cpu_counts": {
+              "125": 2,
+              "122": 4,
+              "123": 6,
+              "124": 1,
+              "126": 4,
+              "116": 5,
+              "117": 4,
+              "58": 4,
+              "59": 2,
+              "60": 2,
+              "61": 6,
+              "62": 6,
+              "115": 3,
+              "55": 5,
+              "56": 6,
+              "57": 5,
+              "46": 4,
+              "47": 4,
+              "48": 4,
+              "49": 5,
+              "50": 3,
+              "43": 8,
+              "44": 4,
+              "96": 2,
+              "33": 3,
+              "98": 7,
+              "100": 5,
+              "37": 3,
+              "102": 3,
+              "103": 4,
+              "40": 5,
+              "105": 5,
+              "106": 7,
+              "45": 7,
+              "110": 3,
+              "111": 2,
+              "112": 5,
+              "51": 2,
+              "52": 5,
+              "118": 4,
+              "119": 5,
+              "32": 3,
+              "36": 2,
+              "38": 5,
+              "39": 5,
+              "41": 2,
+              "53": 2,
+              "34": 4,
+              "104": 3,
+              "54": 3,
+              "108": 2,
+              "26": 1,
+              "101": 8,
+              "68": 1,
+              "23": 1,
+              "6": 2,
+              "114": 2,
+              "99": 1,
+              "97": 3,
+              "63": 6,
+              "78": 1,
+              "127": 2,
+              "120": 4,
+              "113": 2,
+              "67": 1,
+              "71": 1,
+              "24": 1,
+              "17": 1,
+              "109": 1,
+              "42": 2,
+              "84": 1,
+              "107": 3
+            },
+            "vanished_tids": [],
+            "numa_maps": {
+              "raw_sha256": "066f1ccf381135300fe3c3268388c3f555f2abf1ff6dff9fc5acaf0333f02ec4",
+              "mapping_count": 4274,
+              "pages_by_node": {
+                "1": 2523054,
+                "0": 275955
+              },
+              "resident_kib_by_node_where_kernelpagesize_reported": {
+                "1": 10092216,
+                "0": 1103820
+              },
+              "pages_without_reported_page_size": {},
+              "policy_vma_counts": {
+                "default": 4274
+              }
+            }
+          },
+          {
+            "rank": 1,
+            "pid": 173266,
+            "gpu": 1,
+            "bdf": "0000:58:00.0",
+            "numa_node": 0,
+            "gpu_memory_mib": 54924,
+            "start_ticks": 416281940,
+            "layers": 60,
+            "attention_sha256": "940912ee3e65cdd6efd72b327e8be7ffc397eb6bf0db3e8bb78d82d8703d0fb6",
+            "backend_sha256": "5be22fc90e847b81526c0179daca68fe7b06a664b98a7aae57615c417d72817b",
+            "leader_allowed_cpu_list": "0-127",
+            "leader_allowed_mem_list": "0-1",
+            "startup_sha256": "ac33f8a72338c1eb52b82b2251188acbc741bbb31b45c0388bd92b185a94ce66",
+            "thread_count": 249,
+            "thread_affinity_counts": {
+              "cpu=0-127;mem=0-1": 243,
+              "cpu=0-31,64-95;mem=0-1": 6
+            },
+            "tid_last_cpu_counts": {
+              "3": 1,
+              "33": 3,
+              "97": 2,
+              "98": 2,
+              "99": 2,
+              "100": 5,
+              "101": 2,
+              "102": 2,
+              "103": 2,
+              "104": 1,
+              "41": 2,
+              "106": 2,
+              "107": 2,
+              "108": 3,
+              "109": 2,
+              "110": 1,
+              "111": 3,
+              "112": 1,
+              "113": 2,
+              "114": 3,
+              "51": 1,
+              "119": 2,
+              "120": 3,
+              "121": 7,
+              "57": 2,
+              "122": 2,
+              "123": 3,
+              "124": 2,
+              "125": 3,
+              "62": 3,
+              "53": 3,
+              "58": 3,
+              "59": 3,
+              "60": 3,
+              "61": 2,
+              "126": 5,
+              "117": 3,
+              "115": 2,
+              "116": 2,
+              "54": 2,
+              "55": 2,
+              "56": 2,
+              "35": 1,
+              "105": 1,
+              "96": 5,
+              "37": 2,
+              "50": 2,
+              "39": 2,
+              "46": 3,
+              "47": 2,
+              "32": 2,
+              "67": 1,
+              "85": 1,
+              "2": 1,
+              "15": 5,
+              "52": 1,
+              "127": 2,
+              "49": 2,
+              "63": 2,
+              "36": 2,
+              "14": 2,
+              "34": 2,
+              "38": 1,
+              "40": 1,
+              "42": 1,
+              "43": 1,
+              "44": 1,
+              "45": 1,
+              "13": 2,
+              "48": 1,
+              "79": 2,
+              "16": 1,
+              "65": 3,
+              "71": 2,
+              "6": 1,
+              "77": 3,
+              "66": 6,
+              "76": 4,
+              "30": 3,
+              "74": 5,
+              "25": 4,
+              "20": 3,
+              "91": 1,
+              "12": 3,
+              "24": 1,
+              "26": 2,
+              "18": 2,
+              "73": 3,
+              "22": 2,
+              "78": 1,
+              "7": 3,
+              "17": 1,
+              "19": 2,
+              "75": 2,
+              "86": 1,
+              "70": 1,
+              "28": 2,
+              "72": 2,
+              "81": 1,
+              "83": 2,
+              "88": 2,
+              "92": 1,
+              "21": 2,
+              "31": 2,
+              "69": 2,
+              "9": 2,
+              "5": 1,
+              "94": 2,
+              "80": 3,
+              "8": 1,
+              "82": 3,
+              "1": 1,
+              "27": 1,
+              "29": 1,
+              "89": 1,
+              "10": 1,
+              "90": 1
+            },
+            "vanished_tids": [],
+            "numa_maps": {
+              "raw_sha256": "466816b9c1c3b448649d134c6225d8dff7a6d55c5f4e0f6b6f6ca310fe5857c9",
+              "mapping_count": 4262,
+              "pages_by_node": {
+                "1": 2510767,
+                "0": 288137
+              },
+              "resident_kib_by_node_where_kernelpagesize_reported": {
+                "1": 10043068,
+                "0": 1152548
+              },
+              "pages_without_reported_page_size": {},
+              "policy_vma_counts": {
+                "default": 4262
+              }
+            }
+          }
+        ],
+        "observed_nondefault_affinity_count": 12
+      },
+      "after": {
+        "file_sha256": "77bc612e06eb36b97883c7658ffaf094be829d7cc48dc9a36a87ac2983a8ccd9",
+        "started_utc": "2026-11-29T10:47:26.698+00:00",
+        "finished_utc": "2026-11-29T10:47:27.749+00:00",
+        "selected_links": {
+          "0->1": "NODE",
+          "1->0": "NODE"
+        },
+        "server_pid": 172351,
+        "workers": [
+          {
+            "rank": 0,
+            "pid": 173265,
+            "gpu": 0,
+            "bdf": "0000:45:00.0",
+            "numa_node": 0,
+            "gpu_memory_mib": 55050,
+            "start_ticks": 416281940,
+            "layers": 60,
+            "attention_sha256": "940912ee3e65cdd6efd72b327e8be7ffc397eb6bf0db3e8bb78d82d8703d0fb6",
+            "backend_sha256": "5be22fc90e847b81526c0179daca68fe7b06a664b98a7aae57615c417d72817b",
+            "leader_allowed_cpu_list": "0-127",
+            "leader_allowed_mem_list": "0-1",
+            "startup_sha256": "73c117ebd29d9222e05af7a7a244364083a8de690cb678ac74b01d8c97d48c6c",
+            "thread_count": 250,
+            "thread_affinity_counts": {
+              "cpu=0-127;mem=0-1": 244,
+              "cpu=0-31,64-95;mem=0-1": 6
+            },
+            "tid_last_cpu_counts": {
+              "101": 2,
+              "122": 6,
+              "123": 6,
+              "124": 2,
+              "125": 2,
+              "126": 2,
+              "116": 3,
+              "117": 7,
+              "58": 4,
+              "59": 2,
+              "60": 3,
+              "61": 4,
+              "62": 2,
+              "115": 2,
+              "55": 5,
+              "56": 4,
+              "57": 3,
+              "46": 3,
+              "47": 3,
+              "48": 4,
+              "49": 7,
+              "50": 4,
+              "43": 3,
+              "44": 6,
+              "96": 4,
+              "33": 3,
+              "98": 7,
+              "100": 2,
+              "37": 4,
+              "102": 6,
+              "103": 3,
+              "40": 2,
+              "105": 6,
+              "106": 5,
+              "45": 6,
+              "110": 2,
+              "111": 5,
+              "112": 4,
+              "51": 4,
+              "52": 8,
+              "118": 5,
+              "119": 7,
+              "32": 6,
+              "36": 4,
+              "38": 2,
+              "39": 4,
+              "41": 5,
+              "53": 3,
+              "34": 7,
+              "108": 2,
+              "54": 3,
+              "104": 3,
+              "127": 5,
+              "70": 1,
+              "114": 2,
+              "68": 1,
+              "8": 1,
+              "6": 1,
+              "35": 1,
+              "121": 1,
+              "109": 4,
+              "63": 4,
+              "78": 1,
+              "120": 5,
+              "97": 2,
+              "67": 1,
+              "7": 1,
+              "71": 1,
+              "74": 1,
+              "10": 1,
+              "107": 2,
+              "0": 1,
+              "75": 1,
+              "83": 1
+            },
+            "vanished_tids": [],
+            "numa_maps": {
+              "raw_sha256": "7601d636214cab383d33516471e1fc676acde93b713586d6d3bbb34e080c25b6",
+              "mapping_count": 4282,
+              "pages_by_node": {
+                "1": 2525023,
+                "0": 276004
+              },
+              "resident_kib_by_node_where_kernelpagesize_reported": {
+                "1": 10100092,
+                "0": 1104016
+              },
+              "pages_without_reported_page_size": {},
+              "policy_vma_counts": {
+                "default": 4282
+              }
+            }
+          },
+          {
+            "rank": 1,
+            "pid": 173266,
+            "gpu": 1,
+            "bdf": "0000:58:00.0",
+            "numa_node": 0,
+            "gpu_memory_mib": 55050,
+            "start_ticks": 416281940,
+            "layers": 60,
+            "attention_sha256": "940912ee3e65cdd6efd72b327e8be7ffc397eb6bf0db3e8bb78d82d8703d0fb6",
+            "backend_sha256": "5be22fc90e847b81526c0179daca68fe7b06a664b98a7aae57615c417d72817b",
+            "leader_allowed_cpu_list": "0-127",
+            "leader_allowed_mem_list": "0-1",
+            "startup_sha256": "ac33f8a72338c1eb52b82b2251188acbc741bbb31b45c0388bd92b185a94ce66",
+            "thread_count": 249,
+            "thread_affinity_counts": {
+              "cpu=0-127;mem=0-1": 243,
+              "cpu=0-31,64-95;mem=0-1": 6
+            },
+            "tid_last_cpu_counts": {
+              "110": 2,
+              "33": 4,
+              "97": 2,
+              "98": 2,
+              "99": 2,
+              "100": 4,
+              "101": 2,
+              "102": 2,
+              "103": 3,
+              "104": 2,
+              "41": 1,
+              "106": 2,
+              "107": 1,
+              "108": 3,
+              "109": 2,
+              "111": 2,
+              "112": 1,
+              "113": 2,
+              "114": 4,
+              "51": 2,
+              "119": 2,
+              "120": 3,
+              "121": 7,
+              "57": 2,
+              "122": 2,
+              "123": 2,
+              "124": 3,
+              "125": 3,
+              "62": 4,
+              "53": 3,
+              "58": 4,
+              "59": 2,
+              "60": 4,
+              "61": 2,
+              "126": 5,
+              "117": 3,
+              "115": 2,
+              "116": 3,
+              "54": 1,
+              "55": 2,
+              "56": 3,
+              "35": 1,
+              "105": 2,
+              "96": 2,
+              "37": 2,
+              "39": 3,
+              "46": 3,
+              "47": 3,
+              "84": 1,
+              "88": 1,
+              "2": 1,
+              "38": 2,
+              "5": 1,
+              "127": 2,
+              "49": 2,
+              "63": 3,
+              "36": 1,
+              "14": 2,
+              "34": 2,
+              "40": 1,
+              "42": 2,
+              "43": 3,
+              "44": 1,
+              "45": 1,
+              "13": 4,
+              "48": 1,
+              "79": 1,
+              "50": 1,
+              "16": 4,
+              "32": 1,
+              "65": 2,
+              "7": 1,
+              "6": 1,
+              "71": 6,
+              "78": 2,
+              "83": 2,
+              "72": 3,
+              "8": 1,
+              "15": 3,
+              "10": 3,
+              "82": 2,
+              "24": 5,
+              "21": 1,
+              "29": 5,
+              "23": 1,
+              "64": 3,
+              "93": 3,
+              "28": 1,
+              "27": 1,
+              "25": 3,
+              "66": 3,
+              "30": 3,
+              "22": 2,
+              "74": 3,
+              "11": 4,
+              "94": 3,
+              "81": 2,
+              "77": 2,
+              "9": 1,
+              "76": 1,
+              "75": 1,
+              "18": 2,
+              "26": 1,
+              "92": 1,
+              "1": 1,
+              "31": 2,
+              "70": 1,
+              "95": 1,
+              "87": 1,
+              "85": 1,
+              "73": 2,
+              "86": 1
+            },
+            "vanished_tids": [],
+            "numa_maps": {
+              "raw_sha256": "983d4f89ae1de360e465e52a7d97c9dde9fc05c985c1e535622f1accf31fda91",
+              "mapping_count": 4270,
+              "pages_by_node": {
+                "1": 2516326,
+                "0": 284559
+              },
+              "resident_kib_by_node_where_kernelpagesize_reported": {
+                "1": 10065304,
+                "0": 1138236
+              },
+              "pages_without_reported_page_size": {},
+              "policy_vma_counts": {
+                "default": 4270
+              }
+            }
+          }
+        ],
+        "observed_nondefault_affinity_count": 12
+      },
+      "runtime_logs": {
+        "sha256": {
+          "stdout.log": "692e6e2d854fe78d02c7caf310e957e32c265a0fd29109a5524f771aa17a7bd5",
+          "stderr.log": "03b9ab0a85df190a6ecb5946d27642e1b6da14d9744e336e51ce1607837ceb45"
+        },
+        "disable_custom_all_reduce": true,
+        "observed_ranks": {
+          "actual_graph_pool": [
+            0,
+            1
+          ],
+          "graph_capture_finished": [
+            0
+          ],
+          "aot_load": [],
+          "aot_save": [
+            0
+          ],
+          "compiled_range_hit": [],
+          "compiled_range_build": [
+            0
+          ]
+        },
+        "evidence": {
+          "collective_vendor_library": [
+            {
+              "file": "stdout.log",
+              "line": 166,
+              "rank_from_provenance": 0,
+              "log": "(Worker pid=173265) INFO 11-29 18:42:50 [mccl.py:27] Found mccl from library libmccl.so"
+            }
+          ],
+          "collective_compatibility_version": [
+            {
+              "file": "stdout.log",
+              "line": 167,
+              "rank_from_provenance": 0,
+              "log": "(Worker pid=173265) INFO 11-29 18:42:50 [pynccl.py:113] vLLM is using nccl==2.16.5"
+            }
+          ],
+          "all_reduce_implementation_selection": [
+            {
+              "file": "stdout.log",
+              "line": 168,
+              "rank_from_provenance": 0,
+              "log": "(Worker pid=173265) INFO 11-29 18:42:50 [cuda_communicator.py:266] Using ['PYNCCL'] all-reduce backends (in dispatch order) for group 'tp:0' out of potential backends: ['NCCL_SYMM_MEM', 'QUICK_REDUCE', 'FLASHINFER', 'AITER_CUSTOM', 'CUSTOM', 'SYMM_MEM', 'PYNCCL']."
+            }
+          ],
+          "model_weight_allocation": [
+            {
+              "file": "stdout.log",
+              "line": 187,
+              "rank_from_provenance": 0,
+              "log": "(Worker_TP0 pid=173265) INFO 11-29 18:43:14 [gpu_model_runner.py:5515] Model loading took 29.08 GiB memory and 22.968519 seconds"
+            }
+          ],
+          "compile_cache_directory": [
+            {
+              "file": "stdout.log",
+              "line": 189,
+              "rank_from_provenance": 0,
+              "log": "(Worker_TP0 pid=173265) INFO 11-29 18:43:32 [backends.py:1094] Using cache directory: /root/.cache/vllm/torch_compile_cache/357d714920/rank_0_0/backbone for vLLM's torch.compile"
+            }
+          ],
+          "compiled_range_build": [
+            {
+              "file": "stdout.log",
+              "line": 192,
+              "rank_from_provenance": 0,
+              "log": "(Worker_TP0 pid=173265) INFO 11-29 18:44:09 [backends.py:393] Compiling a graph for compile range (1, 2048) takes 34.51 s"
+            }
+          ],
+          "aot_save": [
+            {
+              "file": "stdout.log",
+              "line": 193,
+              "rank_from_provenance": 0,
+              "log": "(Worker_TP0 pid=173265) INFO 11-29 18:44:13 [decorators.py:708] saved AOT compiled function to /root/.cache/vllm/torch_compile_cache/torch_aot_compile/70946e181dae346116d9d7d397f3796973edbb34012e13a9dab631386672b240/rank_0_0/model"
+            }
+          ],
+          "compile_time": [
+            {
+              "file": "stdout.log",
+              "line": 194,
+              "rank_from_provenance": 0,
+              "log": "(Worker_TP0 pid=173265) INFO 11-29 18:44:13 [monitor.py:53] torch.compile took 57.01 s in total"
+            }
+          ],
+          "available_kv_memory": [
+            {
+              "file": "stdout.log",
+              "line": 200,
+              "rank_from_provenance": 0,
+              "log": "(Worker_TP0 pid=173265) INFO 11-29 18:44:27 [gpu_worker.py:578] Available KV cache memory: 22.22 GiB"
+            }
+          ],
+          "engine_kv_capacity": [
+            {
+              "file": "stdout.log",
+              "line": 204,
+              "rank_from_provenance": null,
+              "log": "(EngineCore pid=172844) INFO 11-29 18:44:27 [kv_cache_utils.py:1869] GPU KV cache size: 125,111 tokens, Maximum concurrency for 8,448 tokens per request: 14.81x"
+            }
+          ],
+          "graph_capture_finished": [
+            {
+              "file": "stdout.log",
+              "line": 209,
+              "rank_from_provenance": 0,
+              "log": "(Worker_TP0 pid=173265) INFO 11-29 18:44:38 [gpu_model_runner.py:7048] Graph capturing finished in 9 secs, took 0.07 GiB"
+            }
+          ],
+          "actual_graph_pool": [
+            {
+              "file": "stdout.log",
+              "line": 210,
+              "rank_from_provenance": 0,
+              "log": "(Worker_TP0 pid=173265) INFO 11-29 18:44:38 [gpu_worker.py:741] CUDA graph pool memory: 0.07 GiB (actual), 0.08 GiB (estimated), difference: 0.01 GiB (8.1%)."
+            },
+            {
+              "file": "stdout.log",
+              "line": 212,
+              "rank_from_provenance": 1,
+              "log": "(Worker_TP1 pid=173266) INFO 11-29 18:44:38 [gpu_worker.py:741] CUDA graph pool memory: 0.07 GiB (actual), 0.08 GiB (estimated), difference: 0.01 GiB (8.1%)."
+            }
+          ],
+          "aot_load": [],
+          "compiled_range_hit": []
+        }
+      },
+      "release": {
+        "sha256": "f181969673f441eea5be7605da10bebd2808764a1de4b9913cd54ead796a0aa6",
+        "port": 18425,
+        "all_four_gpus_empty": true,
+        "finished_utc": "2026-11-29T10:48:55.424988+00:00",
+        "elapsed_s": 12.68448960967362
+      },
+      "metrics_snapshots": [
+        {
+          "path": "client/i512-r0/after.prom.gz",
+          "sha256": "0537b171ec192189fb1ddab484471c1b04b170adcaf5b90ff70df64c8c4d4bd6",
+          "num_gpu_blocks": 18201,
+          "manager_base_block_size": 16,
+          "explicit_kv_cache_memory_bytes": "None",
+          "preemptions_total": 0.0
+        },
+        {
+          "path": "client/i512-r0/before.prom.gz",
+          "sha256": "80e097ba112e72952fa749b8367d5bc6073efc3ccce32cfbbe59bb62b2b3a7b9",
+          "num_gpu_blocks": 18201,
+          "manager_base_block_size": 16,
+          "explicit_kv_cache_memory_bytes": "None",
+          "preemptions_total": 0.0
+        },
+        {
+          "path": "client/i512-r1/after.prom.gz",
+          "sha256": "4462c2b0d70090bb6e05aaa2b09308cedcf4eadf67ed849429f2c4397430c097",
+          "num_gpu_blocks": 18201,
+          "manager_base_block_size": 16,
+          "explicit_kv_cache_memory_bytes": "None",
+          "preemptions_total": 0.0
+        },
+        {
+          "path": "client/i512-r1/before.prom.gz",
+          "sha256": "d44705422251b8e92971b9b26a3e4a7b51e2dee115261f47ee9ba9451df8626e",
+          "num_gpu_blocks": 18201,
+          "manager_base_block_size": 16,
+          "explicit_kv_cache_memory_bytes": "None",
+          "preemptions_total": 0.0
+        },
+        {
+          "path": "client/i512-r2/after.prom.gz",
+          "sha256": "9b81e4cb1b982e24cf7201bcf46e9c576a39edc49dc176e3702725f8fc813669",
+          "num_gpu_blocks": 18201,
+          "manager_base_block_size": 16,
+          "explicit_kv_cache_memory_bytes": "None",
+          "preemptions_total": 0.0
+        },
+        {
+          "path": "client/i512-r2/before.prom.gz",
+          "sha256": "2e39f6b04f8a773434bf1bb063413803aabc4244f26d7eb4ea3fd234e651adf3",
+          "num_gpu_blocks": 18201,
+          "manager_base_block_size": 16,
+          "explicit_kv_cache_memory_bytes": "None",
+          "preemptions_total": 0.0
+        },
+        {
+          "path": "client/i512-r3/after.prom.gz",
+          "sha256": "0fbd09842ef5418e60117b57f8a5edac89ed06690d96cbc57bebbca40cae91eb",
+          "num_gpu_blocks": 18201,
+          "manager_base_block_size": 16,
+          "explicit_kv_cache_memory_bytes": "None",
+          "preemptions_total": 0.0
+        },
+        {
+          "path": "client/i512-r3/before.prom.gz",
+          "sha256": "50c17cbf504e91a5564fd6c2a2909c50b7d9e79874228453dc8963ca9489f9fe",
+          "num_gpu_blocks": 18201,
+          "manager_base_block_size": 16,
+          "explicit_kv_cache_memory_bytes": "None",
+          "preemptions_total": 0.0
+        },
+        {
+          "path": "client/i8192-r0/after.prom.gz",
+          "sha256": "eed6ff41c46887e6fe9b451b139c7afc711d91a8325d3fb4ec2cc9319cd520d0",
+          "num_gpu_blocks": 18201,
+          "manager_base_block_size": 16,
+          "explicit_kv_cache_memory_bytes": "None",
+          "preemptions_total": 0.0
+        },
+        {
+          "path": "client/i8192-r0/before.prom.gz",
+          "sha256": "ecf9a9fe59b111ad36e8d03ed2ba53db9dd02c59ac7356f8197efc78c7176d27",
+          "num_gpu_blocks": 18201,
+          "manager_base_block_size": 16,
+          "explicit_kv_cache_memory_bytes": "None",
+          "preemptions_total": 0.0
+        },
+        {
+          "path": "client/i8192-r1/after.prom.gz",
+          "sha256": "2c107020632aac5fd554297bd6dcc0bea516acb59fc36d9e7244324afd9f556f",
+          "num_gpu_blocks": 18201,
+          "manager_base_block_size": 16,
+          "explicit_kv_cache_memory_bytes": "None",
+          "preemptions_total": 0.0
+        },
+        {
+          "path": "client/i8192-r1/before.prom.gz",
+          "sha256": "0f912fe0eceff636159f02167343cf13bb8c38e6a5854e3c2820026e9688f80d",
+          "num_gpu_blocks": 18201,
+          "manager_base_block_size": 16,
+          "explicit_kv_cache_memory_bytes": "None",
+          "preemptions_total": 0.0
+        },
+        {
+          "path": "client/i8192-r2/after.prom.gz",
+          "sha256": "f5867dab6a8680051c65825641e869f57fce9079ae0add2e88ccf9adcaa9519c",
+          "num_gpu_blocks": 18201,
+          "manager_base_block_size": 16,
+          "explicit_kv_cache_memory_bytes": "None",
+          "preemptions_total": 0.0
+        },
+        {
+          "path": "client/i8192-r2/before.prom.gz",
+          "sha256": "f40276d7666cb3b3eab912982efedf97bb202e7e1c93a005bc806cf393099bf1",
+          "num_gpu_blocks": 18201,
+          "manager_base_block_size": 16,
+          "explicit_kv_cache_memory_bytes": "None",
+          "preemptions_total": 0.0
+        },
+        {
+          "path": "client/i8192-r3/after.prom.gz",
+          "sha256": "d9edea16de237bff5786aca8c2a0cc3f4739c94a721dbb62f5c05140d3601cee",
+          "num_gpu_blocks": 18201,
+          "manager_base_block_size": 16,
+          "explicit_kv_cache_memory_bytes": "None",
+          "preemptions_total": 0.0
+        },
+        {
+          "path": "client/i8192-r3/before.prom.gz",
+          "sha256": "5065e82498290e7a3b46b41548518250fcef16121429215c69d4ec3900dc9684",
+          "num_gpu_blocks": 18201,
+          "manager_base_block_size": 16,
+          "explicit_kv_cache_memory_bytes": "None",
+          "preemptions_total": 0.0
+        }
+      ]
+    },
+    "03": {
+      "command": {
+        "sha256": "5e9b3c95005b866610d973f90847381555c195188cade47f23a07498846ef5e2",
+        "sha256_masking_only_device_line": "357671459de11579a457d5f74306996f8cb06422de2f2ff99d0715b38a1dce01",
+        "argv": [
+          "exec",
+          "vllm",
+          "serve",
+          "/data/models/gemma-4-31B-it",
+          "--served-model-name",
+          "gemma-4-31B-it",
+          "--tensor-parallel-size",
+          "2",
+          "--dtype",
+          "bfloat16",
+          "--max-model-len",
+          "8448",
+          "--max-num-seqs",
+          "4",
+          "--gpu-memory-utilization",
+          "0.85",
+          "--host",
+          "127.0.0.1",
+          "--port",
+          "18425",
+          "--compilation-config",
+          "{\"mode\":3,\"cudagraph_mode\":\"FULL_AND_PIECEWISE\",\"cudagraph_capture_sizes\":[1,2,4],\"max_cudagraph_capture_size\":4}",
+          "--attention-backend",
+          "TRITON_ATTN",
+          "--max-num-batched-tokens",
+          "2048",
+          "--enable-chunked-prefill",
+          "--enable-prefix-caching",
+          "--worker-cls",
+          "serving_worker.ServingWorker",
+          "--language-model-only"
+        ]
+      },
+      "before": {
+        "file_sha256": "8f62157f2fc2061054901b9ef9baed285713a020b5131e8d0e428fd9d6687369",
+        "started_utc": "2026-11-29T10:51:16.138+00:00",
+        "finished_utc": "2026-11-29T10:51:17.160+00:00",
+        "selected_links": {
+          "0->3": "SYS",
+          "3->0": "SYS"
+        },
+        "server_pid": 185307,
+        "workers": [
+          {
+            "rank": 0,
+            "pid": 186201,
+            "gpu": 0,
+            "bdf": "0000:45:00.0",
+            "numa_node": 0,
+            "gpu_memory_mib": 56040,
+            "start_ticks": 416327367,
+            "layers": 60,
+            "attention_sha256": "940912ee3e65cdd6efd72b327e8be7ffc397eb6bf0db3e8bb78d82d8703d0fb6",
+            "backend_sha256": "5be22fc90e847b81526c0179daca68fe7b06a664b98a7aae57615c417d72817b",
+            "leader_allowed_cpu_list": "0-127",
+            "leader_allowed_mem_list": "0-1",
+            "startup_sha256": "74fd8c2dbf2beea2132d0900985229b3b7ee4e61a8e3f686491ddf598a6fca78",
+            "thread_count": 250,
+            "thread_affinity_counts": {
+              "cpu=0-127;mem=0-1": 244,
+              "cpu=0-31,64-95;mem=0-1": 6
+            },
+            "tid_last_cpu_counts": {
+              "38": 2,
+              "96": 3,
+              "97": 3,
+              "30": 1,
+              "74": 5,
+              "18": 2,
+              "95": 1,
+              "64": 5,
+              "65": 2,
+              "66": 1,
+              "67": 7,
+              "68": 7,
+              "98": 1,
+              "99": 1,
+              "100": 3,
+              "101": 2,
+              "102": 2,
+              "103": 1,
+              "104": 2,
+              "105": 2,
+              "106": 2,
+              "107": 1,
+              "108": 1,
+              "109": 1,
+              "57": 3,
+              "122": 6,
+              "60": 5,
+              "61": 3,
+              "62": 2,
+              "52": 2,
+              "48": 3,
+              "113": 2,
+              "114": 3,
+              "115": 4,
+              "117": 6,
+              "118": 3,
+              "119": 5,
+              "120": 4,
+              "121": 2,
+              "58": 3,
+              "124": 1,
+              "125": 4,
+              "126": 3,
+              "34": 2,
+              "35": 3,
+              "116": 2,
+              "56": 2,
+              "59": 1,
+              "112": 4,
+              "50": 3,
+              "51": 2,
+              "123": 2,
+              "49": 3,
+              "127": 2,
+              "55": 2,
+              "12": 2,
+              "47": 2,
+              "36": 3,
+              "69": 2,
+              "3": 1,
+              "33": 2,
+              "45": 1,
+              "42": 2,
+              "32": 1,
+              "44": 1,
+              "19": 1,
+              "37": 1,
+              "39": 1,
+              "43": 1,
+              "40": 1,
+              "111": 1,
+              "26": 1,
+              "4": 3,
+              "13": 2,
+              "7": 2,
+              "76": 3,
+              "17": 1,
+              "77": 6,
+              "21": 3,
+              "15": 3,
+              "24": 3,
+              "5": 1,
+              "29": 2,
+              "80": 1,
+              "31": 3,
+              "11": 3,
+              "10": 3,
+              "8": 1,
+              "6": 2,
+              "79": 2,
+              "71": 5,
+              "75": 3,
+              "20": 1,
+              "23": 5,
+              "85": 2,
+              "88": 1,
+              "73": 1,
+              "78": 2,
+              "28": 1,
+              "25": 1,
+              "72": 4,
+              "9": 1,
+              "81": 1,
+              "16": 1,
+              "27": 2,
+              "22": 1
+            },
+            "vanished_tids": [],
+            "numa_maps": {
+              "raw_sha256": "55eadcf22147b6cb654e3f10e235216fd90547bf3ecd577307df47d21c97fa58",
+              "mapping_count": 4247,
+              "pages_by_node": {
+                "1": 2484543,
+                "0": 291482
+              },
+              "resident_kib_by_node_where_kernelpagesize_reported": {
+                "1": 9938172,
+                "0": 1165928
+              },
+              "pages_without_reported_page_size": {},
+              "policy_vma_counts": {
+                "default": 4247
+              }
+            }
+          },
+          {
+            "rank": 1,
+            "pid": 186202,
+            "gpu": 3,
+            "bdf": "0000:ac:00.0",
+            "numa_node": 1,
+            "gpu_memory_mib": 56040,
+            "start_ticks": 416327367,
+            "layers": 60,
+            "attention_sha256": "940912ee3e65cdd6efd72b327e8be7ffc397eb6bf0db3e8bb78d82d8703d0fb6",
+            "backend_sha256": "5be22fc90e847b81526c0179daca68fe7b06a664b98a7aae57615c417d72817b",
+            "leader_allowed_cpu_list": "0-127",
+            "leader_allowed_mem_list": "0-1",
+            "startup_sha256": "69db4bf4f4a3273f6518f4abb6c4f814e6f01eae42fc5752982e90d261e2b415",
+            "thread_count": 249,
+            "thread_affinity_counts": {
+              "cpu=0-127;mem=0-1": 243,
+              "cpu=32-63,96-127;mem=0-1": 6
+            },
+            "tid_last_cpu_counts": {
+              "41": 1,
+              "110": 4,
+              "111": 5,
+              "112": 6,
+              "113": 4,
+              "114": 8,
+              "115": 5,
+              "116": 4,
+              "117": 3,
+              "118": 6,
+              "119": 2,
+              "120": 6,
+              "121": 6,
+              "122": 2,
+              "123": 5,
+              "124": 4,
+              "125": 1,
+              "126": 3,
+              "46": 8,
+              "47": 1,
+              "48": 4,
+              "49": 2,
+              "50": 6,
+              "51": 8,
+              "32": 2,
+              "33": 3,
+              "98": 3,
+              "99": 6,
+              "36": 2,
+              "101": 7,
+              "38": 4,
+              "103": 7,
+              "104": 6,
+              "105": 3,
+              "42": 5,
+              "43": 5,
+              "44": 3,
+              "45": 2,
+              "53": 4,
+              "54": 7,
+              "55": 4,
+              "56": 3,
+              "34": 1,
+              "100": 3,
+              "102": 5,
+              "39": 2,
+              "107": 6,
+              "108": 7,
+              "109": 7,
+              "106": 3,
+              "96": 3,
+              "57": 2,
+              "63": 2,
+              "62": 2,
+              "66": 1,
+              "127": 2,
+              "35": 1,
+              "65": 1,
+              "59": 5,
+              "61": 4,
+              "97": 2,
+              "58": 1,
+              "40": 3,
+              "37": 3,
+              "52": 3
+            },
+            "vanished_tids": [],
+            "numa_maps": {
+              "raw_sha256": "09b3e36e8589fac466f6df315eed09776bd3ddd4a869c3bf784d34d41edb968c",
+              "mapping_count": 4239,
+              "pages_by_node": {
+                "1": 2502212,
+                "0": 273339
+              },
+              "resident_kib_by_node_where_kernelpagesize_reported": {
+                "1": 10008848,
+                "0": 1093356
+              },
+              "pages_without_reported_page_size": {},
+              "policy_vma_counts": {
+                "default": 4239
+              }
+            }
+          }
+        ],
+        "observed_nondefault_affinity_count": 12
+      },
+      "after": {
+        "file_sha256": "33a71aad19c7f0509788771a4a105f686efa040d0b3551273c7d0707c0257d02",
+        "started_utc": "2026-11-29T10:53:48.897+00:00",
+        "finished_utc": "2026-11-29T10:53:49.914+00:00",
+        "selected_links": {
+          "0->3": "SYS",
+          "3->0": "SYS"
+        },
+        "server_pid": 185307,
+        "workers": [
+          {
+            "rank": 0,
+            "pid": 186201,
+            "gpu": 0,
+            "bdf": "0000:45:00.0",
+            "numa_node": 0,
+            "gpu_memory_mib": 56240,
+            "start_ticks": 416327367,
+            "layers": 60,
+            "attention_sha256": "940912ee3e65cdd6efd72b327e8be7ffc397eb6bf0db3e8bb78d82d8703d0fb6",
+            "backend_sha256": "5be22fc90e847b81526c0179daca68fe7b06a664b98a7aae57615c417d72817b",
+            "leader_allowed_cpu_list": "0-127",
+            "leader_allowed_mem_list": "0-1",
+            "startup_sha256": "74fd8c2dbf2beea2132d0900985229b3b7ee4e61a8e3f686491ddf598a6fca78",
+            "thread_count": 250,
+            "thread_affinity_counts": {
+              "cpu=0-127;mem=0-1": 244,
+              "cpu=0-31,64-95;mem=0-1": 6
+            },
+            "tid_last_cpu_counts": {
+              "102": 3,
+              "96": 3,
+              "97": 3,
+              "30": 4,
+              "74": 1,
+              "18": 3,
+              "95": 2,
+              "64": 3,
+              "65": 2,
+              "66": 4,
+              "67": 4,
+              "68": 2,
+              "98": 1,
+              "99": 2,
+              "100": 2,
+              "101": 2,
+              "103": 3,
+              "104": 2,
+              "105": 2,
+              "106": 2,
+              "107": 1,
+              "108": 1,
+              "109": 1,
+              "57": 4,
+              "122": 4,
+              "60": 4,
+              "61": 3,
+              "62": 2,
+              "52": 3,
+              "48": 1,
+              "113": 2,
+              "114": 2,
+              "115": 4,
+              "117": 5,
+              "118": 3,
+              "119": 5,
+              "120": 4,
+              "121": 3,
+              "58": 5,
+              "124": 4,
+              "125": 2,
+              "126": 4,
+              "34": 1,
+              "35": 2,
+              "116": 2,
+              "56": 2,
+              "59": 1,
+              "112": 4,
+              "50": 2,
+              "51": 5,
+              "123": 2,
+              "55": 1,
+              "47": 2,
+              "87": 3,
+              "36": 2,
+              "80": 1,
+              "3": 3,
+              "110": 1,
+              "33": 2,
+              "43": 2,
+              "32": 1,
+              "44": 1,
+              "45": 1,
+              "38": 1,
+              "127": 1,
+              "42": 1,
+              "19": 1,
+              "37": 1,
+              "39": 1,
+              "49": 1,
+              "40": 1,
+              "53": 1,
+              "111": 1,
+              "54": 1,
+              "26": 1,
+              "4": 1,
+              "86": 2,
+              "16": 2,
+              "1": 3,
+              "28": 3,
+              "17": 2,
+              "22": 1,
+              "5": 3,
+              "29": 3,
+              "85": 5,
+              "72": 2,
+              "84": 2,
+              "69": 4,
+              "78": 1,
+              "20": 3,
+              "81": 1,
+              "2": 2,
+              "23": 1,
+              "94": 2,
+              "79": 4,
+              "92": 3,
+              "71": 2,
+              "90": 2,
+              "83": 4,
+              "82": 4,
+              "91": 2,
+              "89": 2,
+              "70": 4,
+              "93": 3,
+              "15": 2,
+              "31": 2,
+              "6": 1,
+              "14": 1,
+              "0": 1
+            },
+            "vanished_tids": [],
+            "numa_maps": {
+              "raw_sha256": "76b44af095bed6a6ca2166adba55113f1c4a539a71f52ead2ab23f1f672bdd66",
+              "mapping_count": 4257,
+              "pages_by_node": {
+                "1": 2485930,
+                "0": 291327
+              },
+              "resident_kib_by_node_where_kernelpagesize_reported": {
+                "1": 9943720,
+                "0": 1165308
+              },
+              "pages_without_reported_page_size": {},
+              "policy_vma_counts": {
+                "default": 4257
+              }
+            }
+          },
+          {
+            "rank": 1,
+            "pid": 186202,
+            "gpu": 3,
+            "bdf": "0000:ac:00.0",
+            "numa_node": 1,
+            "gpu_memory_mib": 56240,
+            "start_ticks": 416327367,
+            "layers": 60,
+            "attention_sha256": "940912ee3e65cdd6efd72b327e8be7ffc397eb6bf0db3e8bb78d82d8703d0fb6",
+            "backend_sha256": "5be22fc90e847b81526c0179daca68fe7b06a664b98a7aae57615c417d72817b",
+            "leader_allowed_cpu_list": "0-127",
+            "leader_allowed_mem_list": "0-1",
+            "startup_sha256": "69db4bf4f4a3273f6518f4abb6c4f814e6f01eae42fc5752982e90d261e2b415",
+            "thread_count": 249,
+            "thread_affinity_counts": {
+              "cpu=0-127;mem=0-1": 243,
+              "cpu=32-63,96-127;mem=0-1": 6
+            },
+            "tid_last_cpu_counts": {
+              "48": 3,
+              "110": 2,
+              "111": 4,
+              "112": 2,
+              "113": 4,
+              "114": 7,
+              "115": 6,
+              "116": 7,
+              "117": 2,
+              "118": 5,
+              "119": 1,
+              "120": 6,
+              "121": 4,
+              "122": 2,
+              "123": 3,
+              "124": 3,
+              "125": 3,
+              "126": 5,
+              "46": 4,
+              "47": 3,
+              "49": 4,
+              "50": 7,
+              "51": 5,
+              "32": 3,
+              "33": 3,
+              "98": 5,
+              "99": 4,
+              "36": 2,
+              "101": 7,
+              "38": 5,
+              "103": 7,
+              "104": 5,
+              "105": 6,
+              "42": 4,
+              "43": 4,
+              "44": 4,
+              "45": 3,
+              "53": 3,
+              "54": 4,
+              "55": 3,
+              "56": 4,
+              "34": 2,
+              "100": 5,
+              "102": 2,
+              "39": 7,
+              "107": 7,
+              "108": 4,
+              "109": 4,
+              "96": 3,
+              "35": 4,
+              "97": 6,
+              "40": 3,
+              "12": 1,
+              "127": 2,
+              "63": 4,
+              "65": 1,
+              "59": 6,
+              "61": 2,
+              "62": 2,
+              "58": 2,
+              "106": 3,
+              "52": 3,
+              "66": 1,
+              "57": 2,
+              "60": 3,
+              "41": 2
+            },
+            "vanished_tids": [],
+            "numa_maps": {
+              "raw_sha256": "cdf4917e60e19bec2b6c92a69caf48b0dc0a7bcbc0d51e6d02df2e9c82a28d25",
+              "mapping_count": 4249,
+              "pages_by_node": {
+                "1": 2503331,
+                "0": 273409
+              },
+              "resident_kib_by_node_where_kernelpagesize_reported": {
+                "1": 10013324,
+                "0": 1093636
+              },
+              "pages_without_reported_page_size": {},
+              "policy_vma_counts": {
+                "default": 4249
+              }
+            }
+          }
+        ],
+        "observed_nondefault_affinity_count": 12
+      },
+      "runtime_logs": {
+        "sha256": {
+          "stdout.log": "a63e65aaf81a37840e5180857ed3b1594142d024abb3be304592c9d1f112034b",
+          "stderr.log": "787825773c7eeb22d4cedfc01a7e495b7404ea3d3e0c196e9659b130fd42e26e"
+        },
+        "disable_custom_all_reduce": true,
+        "observed_ranks": {
+          "actual_graph_pool": [
+            0,
+            1
+          ],
+          "graph_capture_finished": [
+            0
+          ],
+          "aot_load": [
+            0,
+            1
+          ],
+          "aot_save": [],
+          "compiled_range_hit": [
+            0
+          ],
+          "compiled_range_build": []
+        },
+        "evidence": {
+          "collective_vendor_library": [
+            {
+              "file": "stdout.log",
+              "line": 166,
+              "rank_from_provenance": 0,
+              "log": "(Worker pid=186201) INFO 11-29 18:50:24 [mccl.py:27] Found mccl from library libmccl.so"
+            }
+          ],
+          "collective_compatibility_version": [
+            {
+              "file": "stdout.log",
+              "line": 167,
+              "rank_from_provenance": 0,
+              "log": "(Worker pid=186201) INFO 11-29 18:50:24 [pynccl.py:113] vLLM is using nccl==2.16.5"
+            }
+          ],
+          "all_reduce_implementation_selection": [
+            {
+              "file": "stdout.log",
+              "line": 168,
+              "rank_from_provenance": 0,
+              "log": "(Worker pid=186201) INFO 11-29 18:50:24 [cuda_communicator.py:266] Using ['PYNCCL'] all-reduce backends (in dispatch order) for group 'tp:0' out of potential backends: ['NCCL_SYMM_MEM', 'QUICK_REDUCE', 'FLASHINFER', 'AITER_CUSTOM', 'CUSTOM', 'SYMM_MEM', 'PYNCCL']."
+            }
+          ],
+          "model_weight_allocation": [
+            {
+              "file": "stdout.log",
+              "line": 187,
+              "rank_from_provenance": 0,
+              "log": "(Worker_TP0 pid=186201) INFO 11-29 18:50:48 [gpu_model_runner.py:5515] Model loading took 29.08 GiB memory and 22.495038 seconds"
+            }
+          ],
+          "compile_cache_directory": [
+            {
+              "file": "stdout.log",
+              "line": 189,
+              "rank_from_provenance": 0,
+              "log": "(Worker_TP0 pid=186201) INFO 11-29 18:50:55 [backends.py:1094] Using cache directory: /root/.cache/vllm/torch_compile_cache/357d714920/rank_0_0/backbone for vLLM's torch.compile"
+            }
+          ],
+          "aot_load": [
+            {
+              "file": "stdout.log",
+              "line": 191,
+              "rank_from_provenance": 1,
+              "log": "(Worker_TP1 pid=186202) INFO 11-29 18:51:00 [decorators.py:311] Directly load AOT compilation from path /root/.cache/vllm/torch_compile_cache/torch_aot_compile/70946e181dae346116d9d7d397f3796973edbb34012e13a9dab631386672b240/rank_1_0/model"
+            },
+            {
+              "file": "stdout.log",
+              "line": 193,
+              "rank_from_provenance": 0,
+              "log": "(Worker_TP0 pid=186201) INFO 11-29 18:51:00 [decorators.py:311] Directly load AOT compilation from path /root/.cache/vllm/torch_compile_cache/torch_aot_compile/70946e181dae346116d9d7d397f3796973edbb34012e13a9dab631386672b240/rank_0_0/model"
+            }
+          ],
+          "compiled_range_hit": [
+            {
+              "file": "stdout.log",
+              "line": 192,
+              "rank_from_provenance": 0,
+              "log": "(Worker_TP0 pid=186201) INFO 11-29 18:51:00 [backends.py:292] Directly load the compiled graph(s) for compile range (1, 2048) from the cache, took 2.948 s"
+            }
+          ],
+          "compile_time": [
+            {
+              "file": "stdout.log",
+              "line": 194,
+              "rank_from_provenance": 0,
+              "log": "(Worker_TP0 pid=186201) INFO 11-29 18:51:00 [monitor.py:53] torch.compile took 11.60 s in total"
+            }
+          ],
+          "available_kv_memory": [
+            {
+              "file": "stdout.log",
+              "line": 201,
+              "rank_from_provenance": 0,
+              "log": "(Worker_TP0 pid=186201) INFO 11-29 18:51:05 [gpu_worker.py:578] Available KV cache memory: 23.37 GiB"
+            }
+          ],
+          "engine_kv_capacity": [
+            {
+              "file": "stdout.log",
+              "line": 203,
+              "rank_from_provenance": null,
+              "log": "(EngineCore pid=185774) INFO 11-29 18:51:05 [kv_cache_utils.py:1869] GPU KV cache size: 131,572 tokens, Maximum concurrency for 8,448 tokens per request: 15.57x"
+            }
+          ],
+          "graph_capture_finished": [
+            {
+              "file": "stdout.log",
+              "line": 208,
+              "rank_from_provenance": 0,
+              "log": "(Worker_TP0 pid=186201) INFO 11-29 18:51:07 [gpu_model_runner.py:7048] Graph capturing finished in 2 secs, took 0.07 GiB"
+            }
+          ],
+          "actual_graph_pool": [
+            {
+              "file": "stdout.log",
+              "line": 209,
+              "rank_from_provenance": 0,
+              "log": "(Worker_TP0 pid=186201) INFO 11-29 18:51:07 [gpu_worker.py:741] CUDA graph pool memory: 0.07 GiB (actual), 0.08 GiB (estimated), difference: 0.01 GiB (7.8%)."
+            },
+            {
+              "file": "stdout.log",
+              "line": 211,
+              "rank_from_provenance": 1,
+              "log": "(Worker_TP1 pid=186202) INFO 11-29 18:51:07 [gpu_worker.py:741] CUDA graph pool memory: 0.07 GiB (actual), 0.08 GiB (estimated), difference: 0.01 GiB (8.1%)."
+            }
+          ],
+          "aot_save": [],
+          "compiled_range_build": []
+        }
+      },
+      "release": {
+        "sha256": "1aa1ad2fa1b4a3bc16d6cf1cb26f51d50ed0559a1bfc8d72d1e6a34fcbd2888f",
+        "port": 18425,
+        "all_four_gpus_empty": true,
+        "finished_utc": "2026-11-29T10:55:14.931893+00:00",
+        "elapsed_s": 12.588781326077878
+      },
+      "metrics_snapshots": [
+        {
+          "path": "client/i512-r0/after.prom.gz",
+          "sha256": "a94777f6712c8724f9245e435f9c66c47ae8409bf9fcc24cf865040c6683a554",
+          "num_gpu_blocks": 19141,
+          "manager_base_block_size": 16,
+          "explicit_kv_cache_memory_bytes": "None",
+          "preemptions_total": 0.0
+        },
+        {
+          "path": "client/i512-r0/before.prom.gz",
+          "sha256": "2535b538a1fcf02895ec58a9015160e9858b58be1789868646452fd22645447d",
+          "num_gpu_blocks": 19141,
+          "manager_base_block_size": 16,
+          "explicit_kv_cache_memory_bytes": "None",
+          "preemptions_total": 0.0
+        },
+        {
+          "path": "client/i512-r1/after.prom.gz",
+          "sha256": "16211d4cf49c42c2f0b252c81098fc5f3dac487c7ef31f8f5ce8096eb36d396c",
+          "num_gpu_blocks": 19141,
+          "manager_base_block_size": 16,
+          "explicit_kv_cache_memory_bytes": "None",
+          "preemptions_total": 0.0
+        },
+        {
+          "path": "client/i512-r1/before.prom.gz",
+          "sha256": "30d9c550596537094c58e38b029f51ffa5ad77704b4435682ac20eb43738ade2",
+          "num_gpu_blocks": 19141,
+          "manager_base_block_size": 16,
+          "explicit_kv_cache_memory_bytes": "None",
+          "preemptions_total": 0.0
+        },
+        {
+          "path": "client/i512-r2/after.prom.gz",
+          "sha256": "fb402bbb070cc67fc5fa7cad156fc43acc290622a5eadbeeca2ce8369f84fd7f",
+          "num_gpu_blocks": 19141,
+          "manager_base_block_size": 16,
+          "explicit_kv_cache_memory_bytes": "None",
+          "preemptions_total": 0.0
+        },
+        {
+          "path": "client/i512-r2/before.prom.gz",
+          "sha256": "247f6265d0f29f1d603812404cfefd4b8a8d727936fda61a25fb499642a2226d",
+          "num_gpu_blocks": 19141,
+          "manager_base_block_size": 16,
+          "explicit_kv_cache_memory_bytes": "None",
+          "preemptions_total": 0.0
+        },
+        {
+          "path": "client/i512-r3/after.prom.gz",
+          "sha256": "571f70f9d092890f50480c1b84eb7cbb227ffc5d59b98f29cca94395554af88a",
+          "num_gpu_blocks": 19141,
+          "manager_base_block_size": 16,
+          "explicit_kv_cache_memory_bytes": "None",
+          "preemptions_total": 0.0
+        },
+        {
+          "path": "client/i512-r3/before.prom.gz",
+          "sha256": "1ca84fcabfe7715a0d06527db93fa12f8406a8f458107c9c10b7edf62053e8ec",
+          "num_gpu_blocks": 19141,
+          "manager_base_block_size": 16,
+          "explicit_kv_cache_memory_bytes": "None",
+          "preemptions_total": 0.0
+        },
+        {
+          "path": "client/i8192-r0/after.prom.gz",
+          "sha256": "7e452a854bf9511caf2939d7191d3b2f4808e4cb4ea72abf89350479b1e8d7ba",
+          "num_gpu_blocks": 19141,
+          "manager_base_block_size": 16,
+          "explicit_kv_cache_memory_bytes": "None",
+          "preemptions_total": 0.0
+        },
+        {
+          "path": "client/i8192-r0/before.prom.gz",
+          "sha256": "f17839331ae05a68f1ccde934bed838915ba1cc3192fdce0f3c8b892f3eadd34",
+          "num_gpu_blocks": 19141,
+          "manager_base_block_size": 16,
+          "explicit_kv_cache_memory_bytes": "None",
+          "preemptions_total": 0.0
+        },
+        {
+          "path": "client/i8192-r1/after.prom.gz",
+          "sha256": "f7d9c32f90a5fe9692ee85ba5bdfea2224cc50af715154c50270a360eb9cfc63",
+          "num_gpu_blocks": 19141,
+          "manager_base_block_size": 16,
+          "explicit_kv_cache_memory_bytes": "None",
+          "preemptions_total": 0.0
+        },
+        {
+          "path": "client/i8192-r1/before.prom.gz",
+          "sha256": "2fe3fa124b5206eec784abb6860e237960250dd9d13143a06a16ca67509e99dd",
+          "num_gpu_blocks": 19141,
+          "manager_base_block_size": 16,
+          "explicit_kv_cache_memory_bytes": "None",
+          "preemptions_total": 0.0
+        },
+        {
+          "path": "client/i8192-r2/after.prom.gz",
+          "sha256": "6c118a1d029494d2b4c0369790d2447274c1e539920bb211d977638a5203192a",
+          "num_gpu_blocks": 19141,
+          "manager_base_block_size": 16,
+          "explicit_kv_cache_memory_bytes": "None",
+          "preemptions_total": 0.0
+        },
+        {
+          "path": "client/i8192-r2/before.prom.gz",
+          "sha256": "4a7bf38e232b85e60c1dfa6bcd574b77d082f22dc63904a7234d51ea3900c4a3",
+          "num_gpu_blocks": 19141,
+          "manager_base_block_size": 16,
+          "explicit_kv_cache_memory_bytes": "None",
+          "preemptions_total": 0.0
+        },
+        {
+          "path": "client/i8192-r3/after.prom.gz",
+          "sha256": "3e00ad91a513c97f18a22e553b523605839c906cc20f9ac15dbb4e9d3badc223",
+          "num_gpu_blocks": 19141,
+          "manager_base_block_size": 16,
+          "explicit_kv_cache_memory_bytes": "None",
+          "preemptions_total": 0.0
+        },
+        {
+          "path": "client/i8192-r3/before.prom.gz",
+          "sha256": "97d3b772e7e792ffbba711e5bd2356efa44e7fdf09a83d5a454e24c3b5330a97",
+          "num_gpu_blocks": 19141,
+          "manager_base_block_size": 16,
+          "explicit_kv_cache_memory_bytes": "None",
+          "preemptions_total": 0.0
+        }
+      ]
+    },
+    "21": {
+      "command": {
+        "sha256": "b384350f962ced380e10da65f24dfca6981cc8af14289afb0a5992a89fbd4e99",
+        "sha256_masking_only_device_line": "357671459de11579a457d5f74306996f8cb06422de2f2ff99d0715b38a1dce01",
+        "argv": [
+          "exec",
+          "vllm",
+          "serve",
+          "/data/models/gemma-4-31B-it",
+          "--served-model-name",
+          "gemma-4-31B-it",
+          "--tensor-parallel-size",
+          "2",
+          "--dtype",
+          "bfloat16",
+          "--max-model-len",
+          "8448",
+          "--max-num-seqs",
+          "4",
+          "--gpu-memory-utilization",
+          "0.85",
+          "--host",
+          "127.0.0.1",
+          "--port",
+          "18425",
+          "--compilation-config",
+          "{\"mode\":3,\"cudagraph_mode\":\"FULL_AND_PIECEWISE\",\"cudagraph_capture_sizes\":[1,2,4],\"max_cudagraph_capture_size\":4}",
+          "--attention-backend",
+          "TRITON_ATTN",
+          "--max-num-batched-tokens",
+          "2048",
+          "--enable-chunked-prefill",
+          "--enable-prefix-caching",
+          "--worker-cls",
+          "serving_worker.ServingWorker",
+          "--language-model-only"
+        ]
+      },
+      "before": {
+        "file_sha256": "788763d092d0d6445d38c754f905d2a4339384fe0a624b1114be8258d138b693",
+        "started_utc": "2026-11-29T10:57:33.622+00:00",
+        "finished_utc": "2026-11-29T10:57:34.675+00:00",
+        "selected_links": {
+          "2->1": "SYS",
+          "1->2": "SYS"
+        },
+        "server_pid": 190510,
+        "workers": [
+          {
+            "rank": 0,
+            "pid": 191436,
+            "gpu": 2,
+            "bdf": "0000:84:00.0",
+            "numa_node": 1,
+            "gpu_memory_mib": 56040,
+            "start_ticks": 416365330,
+            "layers": 60,
+            "attention_sha256": "940912ee3e65cdd6efd72b327e8be7ffc397eb6bf0db3e8bb78d82d8703d0fb6",
+            "backend_sha256": "5be22fc90e847b81526c0179daca68fe7b06a664b98a7aae57615c417d72817b",
+            "leader_allowed_cpu_list": "0-127",
+            "leader_allowed_mem_list": "0-1",
+            "startup_sha256": "b60fdf489dbb55af7702469de674de058d2c4d2f5bbf8ff7270ae896527168af",
+            "thread_count": 250,
+            "thread_affinity_counts": {
+              "cpu=0-127;mem=0-1": 244,
+              "cpu=32-63,96-127;mem=0-1": 6
+            },
+            "tid_last_cpu_counts": {
+              "38": 3,
+              "119": 9,
+              "120": 2,
+              "121": 3,
+              "122": 4,
+              "123": 1,
+              "124": 1,
+              "125": 2,
+              "126": 3,
+              "54": 6,
+              "55": 7,
+              "56": 3,
+              "57": 2,
+              "58": 2,
+              "59": 2,
+              "61": 3,
+              "62": 3,
+              "60": 1,
+              "53": 4,
+              "108": 4,
+              "39": 6,
+              "41": 4,
+              "106": 5,
+              "48": 3,
+              "49": 5,
+              "114": 4,
+              "115": 3,
+              "52": 4,
+              "63": 3,
+              "97": 3,
+              "34": 5,
+              "101": 4,
+              "102": 2,
+              "107": 8,
+              "109": 4,
+              "110": 3,
+              "111": 5,
+              "113": 3,
+              "50": 4,
+              "51": 4,
+              "116": 5,
+              "117": 6,
+              "118": 8,
+              "127": 2,
+              "40": 2,
+              "42": 4,
+              "32": 3,
+              "33": 1,
+              "35": 2,
+              "36": 4,
+              "98": 9,
+              "96": 3,
+              "112": 7,
+              "99": 6,
+              "37": 6,
+              "105": 5,
+              "46": 4,
+              "47": 3,
+              "100": 2,
+              "43": 4,
+              "103": 3,
+              "25": 1,
+              "45": 3,
+              "44": 5,
+              "104": 5
+            },
+            "vanished_tids": [],
+            "numa_maps": {
+              "raw_sha256": "5241c53e33542dd5d62e0d49c92558e0d18c77f64d6753cf7bb3b67f3ed82d87",
+              "mapping_count": 4251,
+              "pages_by_node": {
+                "1": 2501908,
+                "0": 272920
+              },
+              "resident_kib_by_node_where_kernelpagesize_reported": {
+                "1": 10007632,
+                "0": 1091680
+              },
+              "pages_without_reported_page_size": {},
+              "policy_vma_counts": {
+                "default": 4251
+              }
+            }
+          },
+          {
+            "rank": 1,
+            "pid": 191437,
+            "gpu": 1,
+            "bdf": "0000:58:00.0",
+            "numa_node": 0,
+            "gpu_memory_mib": 56040,
+            "start_ticks": 416365330,
+            "layers": 60,
+            "attention_sha256": "940912ee3e65cdd6efd72b327e8be7ffc397eb6bf0db3e8bb78d82d8703d0fb6",
+            "backend_sha256": "5be22fc90e847b81526c0179daca68fe7b06a664b98a7aae57615c417d72817b",
+            "leader_allowed_cpu_list": "0-127",
+            "leader_allowed_mem_list": "0-1",
+            "startup_sha256": "3ea3173f59698b51b438347d07c047e33d8b62a91101acf3c801b90951593f48",
+            "thread_count": 249,
+            "thread_affinity_counts": {
+              "cpu=0-127;mem=0-1": 243,
+              "cpu=0-31,64-95;mem=0-1": 6
+            },
+            "tid_last_cpu_counts": {
+              "3": 4,
+              "96": 3,
+              "33": 3,
+              "98": 4,
+              "99": 4,
+              "100": 6,
+              "101": 3,
+              "38": 3,
+              "103": 5,
+              "104": 5,
+              "105": 6,
+              "42": 5,
+              "107": 2,
+              "44": 3,
+              "109": 3,
+              "110": 3,
+              "111": 2,
+              "112": 2,
+              "113": 2,
+              "114": 1,
+              "115": 1,
+              "116": 1,
+              "117": 2,
+              "118": 3,
+              "57": 5,
+              "58": 4,
+              "59": 3,
+              "124": 3,
+              "125": 2,
+              "126": 1,
+              "32": 2,
+              "35": 1,
+              "37": 2,
+              "40": 1,
+              "41": 1,
+              "43": 2,
+              "45": 2,
+              "46": 2,
+              "47": 2,
+              "48": 4,
+              "122": 3,
+              "62": 4,
+              "97": 1,
+              "102": 2,
+              "106": 3,
+              "60": 2,
+              "36": 2,
+              "50": 3,
+              "108": 2,
+              "120": 1,
+              "71": 2,
+              "4": 4,
+              "2": 3,
+              "5": 3,
+              "63": 3,
+              "51": 2,
+              "49": 1,
+              "53": 1,
+              "52": 2,
+              "55": 1,
+              "121": 1,
+              "1": 3,
+              "11": 4,
+              "6": 3,
+              "13": 4,
+              "31": 2,
+              "78": 2,
+              "75": 1,
+              "14": 2,
+              "10": 1,
+              "16": 1,
+              "19": 3,
+              "23": 2,
+              "21": 3,
+              "28": 2,
+              "90": 1,
+              "29": 4,
+              "64": 3,
+              "7": 1,
+              "0": 1,
+              "15": 3,
+              "8": 3,
+              "73": 1,
+              "9": 3,
+              "77": 1,
+              "80": 4,
+              "22": 2,
+              "26": 3,
+              "12": 3,
+              "66": 5,
+              "72": 2,
+              "27": 1,
+              "65": 3,
+              "30": 1,
+              "70": 3,
+              "69": 2,
+              "68": 2,
+              "67": 2,
+              "20": 1,
+              "74": 1,
+              "25": 1
+            },
+            "vanished_tids": [],
+            "numa_maps": {
+              "raw_sha256": "56177bc9d54fc734e10091c5f2ffb15bdadd038caf1d9b20c090dc980f759180",
+              "mapping_count": 4247,
+              "pages_by_node": {
+                "1": 2304964,
+                "0": 469475
+              },
+              "resident_kib_by_node_where_kernelpagesize_reported": {
+                "1": 9219856,
+                "0": 1877900
+              },
+              "pages_without_reported_page_size": {},
+              "policy_vma_counts": {
+                "default": 4247
+              }
+            }
+          }
+        ],
+        "observed_nondefault_affinity_count": 12
+      },
+      "after": {
+        "file_sha256": "6eb0abe01f0a03417e86238998c2ec68b676f68603d13551e1a562bc8042c86a",
+        "started_utc": "2026-11-29T11:00:08.088+00:00",
+        "finished_utc": "2026-11-29T11:00:09.108+00:00",
+        "selected_links": {
+          "2->1": "SYS",
+          "1->2": "SYS"
+        },
+        "server_pid": 190510,
+        "workers": [
+          {
+            "rank": 0,
+            "pid": 191436,
+            "gpu": 2,
+            "bdf": "0000:84:00.0",
+            "numa_node": 1,
+            "gpu_memory_mib": 56240,
+            "start_ticks": 416365330,
+            "layers": 60,
+            "attention_sha256": "940912ee3e65cdd6efd72b327e8be7ffc397eb6bf0db3e8bb78d82d8703d0fb6",
+            "backend_sha256": "5be22fc90e847b81526c0179daca68fe7b06a664b98a7aae57615c417d72817b",
+            "leader_allowed_cpu_list": "0-127",
+            "leader_allowed_mem_list": "0-1",
+            "startup_sha256": "b60fdf489dbb55af7702469de674de058d2c4d2f5bbf8ff7270ae896527168af",
+            "thread_count": 250,
+            "thread_affinity_counts": {
+              "cpu=0-127;mem=0-1": 244,
+              "cpu=32-63,96-127;mem=0-1": 6
+            },
+            "tid_last_cpu_counts": {
+              "98": 4,
+              "119": 4,
+              "120": 2,
+              "121": 2,
+              "122": 2,
+              "123": 3,
+              "124": 2,
+              "125": 5,
+              "126": 4,
+              "54": 5,
+              "55": 6,
+              "56": 3,
+              "57": 2,
+              "58": 2,
+              "59": 3,
+              "61": 2,
+              "62": 3,
+              "60": 3,
+              "53": 6,
+              "108": 7,
+              "39": 8,
+              "41": 4,
+              "106": 5,
+              "48": 1,
+              "49": 5,
+              "114": 2,
+              "115": 3,
+              "52": 3,
+              "63": 1,
+              "97": 6,
+              "34": 4,
+              "101": 5,
+              "102": 5,
+              "107": 3,
+              "109": 3,
+              "110": 5,
+              "111": 5,
+              "113": 5,
+              "50": 4,
+              "51": 3,
+              "116": 4,
+              "117": 4,
+              "118": 4,
+              "127": 2,
+              "40": 4,
+              "42": 7,
+              "32": 1,
+              "33": 4,
+              "35": 5,
+              "36": 5,
+              "96": 1,
+              "100": 5,
+              "99": 1,
+              "37": 6,
+              "38": 4,
+              "103": 5,
+              "105": 3,
+              "46": 6,
+              "47": 4,
+              "112": 3,
+              "2": 1,
+              "25": 1,
+              "45": 3,
+              "44": 5,
+              "104": 7,
+              "43": 4,
+              "94": 1
+            },
+            "vanished_tids": [],
+            "numa_maps": {
+              "raw_sha256": "7c037b2d453b74f1754f44f9c69f8d1fbb0bddff4d4f22a661d098222f75eb67",
+              "mapping_count": 4261,
+              "pages_by_node": {
+                "1": 2503047,
+                "0": 273012
+              },
+              "resident_kib_by_node_where_kernelpagesize_reported": {
+                "1": 10012188,
+                "0": 1092048
+              },
+              "pages_without_reported_page_size": {},
+              "policy_vma_counts": {
+                "default": 4261
+              }
+            }
+          },
+          {
+            "rank": 1,
+            "pid": 191437,
+            "gpu": 1,
+            "bdf": "0000:58:00.0",
+            "numa_node": 0,
+            "gpu_memory_mib": 56240,
+            "start_ticks": 416365330,
+            "layers": 60,
+            "attention_sha256": "940912ee3e65cdd6efd72b327e8be7ffc397eb6bf0db3e8bb78d82d8703d0fb6",
+            "backend_sha256": "5be22fc90e847b81526c0179daca68fe7b06a664b98a7aae57615c417d72817b",
+            "leader_allowed_cpu_list": "0-127",
+            "leader_allowed_mem_list": "0-1",
+            "startup_sha256": "3ea3173f59698b51b438347d07c047e33d8b62a91101acf3c801b90951593f48",
+            "thread_count": 249,
+            "thread_affinity_counts": {
+              "cpu=0-127;mem=0-1": 243,
+              "cpu=0-31,64-95;mem=0-1": 6
+            },
+            "tid_last_cpu_counts": {
+              "4": 2,
+              "96": 4,
+              "33": 3,
+              "98": 4,
+              "99": 3,
+              "100": 5,
+              "101": 3,
+              "38": 4,
+              "103": 3,
+              "104": 5,
+              "105": 4,
+              "42": 4,
+              "107": 3,
+              "44": 3,
+              "109": 4,
+              "110": 3,
+              "111": 2,
+              "112": 2,
+              "113": 3,
+              "114": 2,
+              "115": 1,
+              "116": 1,
+              "117": 2,
+              "118": 2,
+              "57": 5,
+              "58": 2,
+              "59": 3,
+              "124": 2,
+              "125": 2,
+              "126": 1,
+              "32": 1,
+              "35": 2,
+              "37": 1,
+              "40": 2,
+              "41": 1,
+              "43": 2,
+              "45": 3,
+              "46": 2,
+              "47": 2,
+              "48": 3,
+              "122": 2,
+              "62": 4,
+              "97": 1,
+              "102": 2,
+              "106": 1,
+              "6": 4,
+              "60": 4,
+              "1": 6,
+              "63": 3,
+              "2": 4,
+              "123": 1,
+              "50": 3,
+              "56": 1,
+              "5": 5,
+              "0": 5,
+              "66": 1,
+              "81": 1,
+              "61": 1,
+              "108": 1,
+              "49": 1,
+              "52": 2,
+              "51": 1,
+              "55": 1,
+              "36": 1,
+              "76": 1,
+              "3": 7,
+              "26": 2,
+              "89": 4,
+              "83": 1,
+              "69": 1,
+              "70": 2,
+              "27": 1,
+              "16": 3,
+              "88": 5,
+              "85": 5,
+              "93": 4,
+              "24": 2,
+              "73": 2,
+              "91": 4,
+              "95": 4,
+              "94": 1,
+              "90": 3,
+              "92": 4,
+              "23": 2,
+              "82": 3,
+              "71": 5,
+              "72": 1,
+              "12": 4,
+              "87": 3,
+              "25": 1,
+              "86": 1,
+              "77": 3,
+              "75": 2,
+              "8": 1,
+              "74": 1,
+              "15": 1,
+              "13": 2,
+              "7": 1
+            },
+            "vanished_tids": [],
+            "numa_maps": {
+              "raw_sha256": "170d2c938e6daf2d1ad2569a7bbd63ad96c869989118416393bb83d3293cfaa6",
+              "mapping_count": 4257,
+              "pages_by_node": {
+                "1": 2303824,
+                "0": 471806
+              },
+              "resident_kib_by_node_where_kernelpagesize_reported": {
+                "1": 9215296,
+                "0": 1887224
+              },
+              "pages_without_reported_page_size": {},
+              "policy_vma_counts": {
+                "default": 4257
+              }
+            }
+          }
+        ],
+        "observed_nondefault_affinity_count": 12
+      },
+      "runtime_logs": {
+        "sha256": {
+          "stdout.log": "4c843902283ca33c7078331a182aae4a3471b078630a571ae43c936bbf4300b3",
+          "stderr.log": "eac3492f2d6be250d9bf6b9721421ed1a3738ff6fb650fa034ec33e840a458ee"
+        },
+        "disable_custom_all_reduce": true,
+        "observed_ranks": {
+          "actual_graph_pool": [
+            0,
+            1
+          ],
+          "graph_capture_finished": [
+            0
+          ],
+          "aot_load": [
+            0,
+            1
+          ],
+          "aot_save": [],
+          "compiled_range_hit": [
+            0
+          ],
+          "compiled_range_build": []
+        },
+        "evidence": {
+          "collective_vendor_library": [
+            {
+              "file": "stdout.log",
+              "line": 166,
+              "rank_from_provenance": 0,
+              "log": "(Worker pid=191436) INFO 11-29 18:56:44 [mccl.py:27] Found mccl from library libmccl.so"
+            }
+          ],
+          "collective_compatibility_version": [
+            {
+              "file": "stdout.log",
+              "line": 167,
+              "rank_from_provenance": 0,
+              "log": "(Worker pid=191436) INFO 11-29 18:56:44 [pynccl.py:113] vLLM is using nccl==2.16.5"
+            }
+          ],
+          "all_reduce_implementation_selection": [
+            {
+              "file": "stdout.log",
+              "line": 168,
+              "rank_from_provenance": 0,
+              "log": "(Worker pid=191436) INFO 11-29 18:56:44 [cuda_communicator.py:266] Using ['PYNCCL'] all-reduce backends (in dispatch order) for group 'tp:0' out of potential backends: ['NCCL_SYMM_MEM', 'QUICK_REDUCE', 'FLASHINFER', 'AITER_CUSTOM', 'CUSTOM', 'SYMM_MEM', 'PYNCCL']."
+            }
+          ],
+          "model_weight_allocation": [
+            {
+              "file": "stdout.log",
+              "line": 187,
+              "rank_from_provenance": 0,
+              "log": "(Worker_TP0 pid=191436) INFO 11-29 18:57:07 [gpu_model_runner.py:5515] Model loading took 29.08 GiB memory and 21.792127 seconds"
+            }
+          ],
+          "compile_cache_directory": [
+            {
+              "file": "stdout.log",
+              "line": 189,
+              "rank_from_provenance": 0,
+              "log": "(Worker_TP0 pid=191436) INFO 11-29 18:57:14 [backends.py:1094] Using cache directory: /root/.cache/vllm/torch_compile_cache/357d714920/rank_0_0/backbone for vLLM's torch.compile"
+            }
+          ],
+          "compiled_range_hit": [
+            {
+              "file": "stdout.log",
+              "line": 191,
+              "rank_from_provenance": 0,
+              "log": "(Worker_TP0 pid=191436) INFO 11-29 18:57:19 [backends.py:292] Directly load the compiled graph(s) for compile range (1, 2048) from the cache, took 2.889 s"
+            }
+          ],
+          "aot_load": [
+            {
+              "file": "stdout.log",
+              "line": 192,
+              "rank_from_provenance": 0,
+              "log": "(Worker_TP0 pid=191436) INFO 11-29 18:57:19 [decorators.py:311] Directly load AOT compilation from path /root/.cache/vllm/torch_compile_cache/torch_aot_compile/70946e181dae346116d9d7d397f3796973edbb34012e13a9dab631386672b240/rank_0_0/model"
+            },
+            {
+              "file": "stdout.log",
+              "line": 194,
+              "rank_from_provenance": 1,
+              "log": "(Worker_TP1 pid=191437) INFO 11-29 18:57:19 [decorators.py:311] Directly load AOT compilation from path /root/.cache/vllm/torch_compile_cache/torch_aot_compile/70946e181dae346116d9d7d397f3796973edbb34012e13a9dab631386672b240/rank_1_0/model"
+            }
+          ],
+          "compile_time": [
+            {
+              "file": "stdout.log",
+              "line": 193,
+              "rank_from_provenance": 0,
+              "log": "(Worker_TP0 pid=191436) INFO 11-29 18:57:19 [monitor.py:53] torch.compile took 11.41 s in total"
+            }
+          ],
+          "available_kv_memory": [
+            {
+              "file": "stdout.log",
+              "line": 199,
+              "rank_from_provenance": 0,
+              "log": "(Worker_TP0 pid=191436) INFO 11-29 18:57:24 [gpu_worker.py:578] Available KV cache memory: 23.37 GiB"
+            }
+          ],
+          "engine_kv_capacity": [
+            {
+              "file": "stdout.log",
+              "line": 203,
+              "rank_from_provenance": null,
+              "log": "(EngineCore pid=191007) INFO 11-29 18:57:24 [kv_cache_utils.py:1869] GPU KV cache size: 131,572 tokens, Maximum concurrency for 8,448 tokens per request: 15.57x"
+            }
+          ],
+          "graph_capture_finished": [
+            {
+              "file": "stdout.log",
+              "line": 208,
+              "rank_from_provenance": 0,
+              "log": "(Worker_TP0 pid=191436) INFO 11-29 18:57:26 [gpu_model_runner.py:7048] Graph capturing finished in 2 secs, took 0.07 GiB"
+            }
+          ],
+          "actual_graph_pool": [
+            {
+              "file": "stdout.log",
+              "line": 209,
+              "rank_from_provenance": 0,
+              "log": "(Worker_TP0 pid=191436) INFO 11-29 18:57:26 [gpu_worker.py:741] CUDA graph pool memory: 0.07 GiB (actual), 0.08 GiB (estimated), difference: 0.01 GiB (8.1%)."
+            },
+            {
+              "file": "stdout.log",
+              "line": 211,
+              "rank_from_provenance": 1,
+              "log": "(Worker_TP1 pid=191437) INFO 11-29 18:57:26 [gpu_worker.py:741] CUDA graph pool memory: 0.07 GiB (actual), 0.08 GiB (estimated), difference: 0.01 GiB (7.8%)."
+            }
+          ],
+          "aot_save": [],
+          "compiled_range_build": []
+        }
+      },
+      "release": {
+        "sha256": "0ba653f457d9eae629a971ef47e839363bec16329d440fede9f56d5d4ab27c23",
+        "port": 18425,
+        "all_four_gpus_empty": true,
+        "finished_utc": "2026-11-29T11:01:35.271644+00:00",
+        "elapsed_s": 12.502574043814093
+      },
+      "metrics_snapshots": [
+        {
+          "path": "client/i512-r0/after.prom.gz",
+          "sha256": "2aeb36d33da5e46ef39a4dd6d44456d940e457a855d2225d7f2e12f628483027",
+          "num_gpu_blocks": 19141,
+          "manager_base_block_size": 16,
+          "explicit_kv_cache_memory_bytes": "None",
+          "preemptions_total": 0.0
+        },
+        {
+          "path": "client/i512-r0/before.prom.gz",
+          "sha256": "1c81c67118fae29d4ca3d13b7a17161ce64573b19062125f1ada63755142ced7",
+          "num_gpu_blocks": 19141,
+          "manager_base_block_size": 16,
+          "explicit_kv_cache_memory_bytes": "None",
+          "preemptions_total": 0.0
+        },
+        {
+          "path": "client/i512-r1/after.prom.gz",
+          "sha256": "0e9942b9154bcba389a21b05e47adab0eb9641b80049ad6cc68e17f9b2ac0c6d",
+          "num_gpu_blocks": 19141,
+          "manager_base_block_size": 16,
+          "explicit_kv_cache_memory_bytes": "None",
+          "preemptions_total": 0.0
+        },
+        {
+          "path": "client/i512-r1/before.prom.gz",
+          "sha256": "41b4471f912c86a9ed63ecc596f3f401f7ac29075cf9de8e7898cde0c8c8c9cb",
+          "num_gpu_blocks": 19141,
+          "manager_base_block_size": 16,
+          "explicit_kv_cache_memory_bytes": "None",
+          "preemptions_total": 0.0
+        },
+        {
+          "path": "client/i512-r2/after.prom.gz",
+          "sha256": "9bfd8cbdd8c312bf4fe5e88985d6df9abd5eea71201652c1a989661da65723aa",
+          "num_gpu_blocks": 19141,
+          "manager_base_block_size": 16,
+          "explicit_kv_cache_memory_bytes": "None",
+          "preemptions_total": 0.0
+        },
+        {
+          "path": "client/i512-r2/before.prom.gz",
+          "sha256": "67275547efbd675801591a6c7e5274d18e46df9bb79a44c53f8f2f14bf51e08d",
+          "num_gpu_blocks": 19141,
+          "manager_base_block_size": 16,
+          "explicit_kv_cache_memory_bytes": "None",
+          "preemptions_total": 0.0
+        },
+        {
+          "path": "client/i512-r3/after.prom.gz",
+          "sha256": "3b743e0c016db41ef86de0facdcc0acacf1e77639ddc76f3b686c08559cee097",
+          "num_gpu_blocks": 19141,
+          "manager_base_block_size": 16,
+          "explicit_kv_cache_memory_bytes": "None",
+          "preemptions_total": 0.0
+        },
+        {
+          "path": "client/i512-r3/before.prom.gz",
+          "sha256": "0a3650f12f7ae7687b68b2d014ca72d0341dead8b94c0698af9883d57ca5b014",
+          "num_gpu_blocks": 19141,
+          "manager_base_block_size": 16,
+          "explicit_kv_cache_memory_bytes": "None",
+          "preemptions_total": 0.0
+        },
+        {
+          "path": "client/i8192-r0/after.prom.gz",
+          "sha256": "f7cca35e766d90170a143697b83e7e8a8613d916f8529c5c304e97351f4780db",
+          "num_gpu_blocks": 19141,
+          "manager_base_block_size": 16,
+          "explicit_kv_cache_memory_bytes": "None",
+          "preemptions_total": 0.0
+        },
+        {
+          "path": "client/i8192-r0/before.prom.gz",
+          "sha256": "0264e56362862c16b9505e24b8135d8d0f45958b04e763de749bd5115c628496",
+          "num_gpu_blocks": 19141,
+          "manager_base_block_size": 16,
+          "explicit_kv_cache_memory_bytes": "None",
+          "preemptions_total": 0.0
+        },
+        {
+          "path": "client/i8192-r1/after.prom.gz",
+          "sha256": "35d54592161b2b30360f21a0aac9a793cfcded6b18e5603defcd8fec1d2b5765",
+          "num_gpu_blocks": 19141,
+          "manager_base_block_size": 16,
+          "explicit_kv_cache_memory_bytes": "None",
+          "preemptions_total": 0.0
+        },
+        {
+          "path": "client/i8192-r1/before.prom.gz",
+          "sha256": "0f477140a54f1d00eb3f0da99f2509857c0e3a3c2adf1bc0257822aafd31e67d",
+          "num_gpu_blocks": 19141,
+          "manager_base_block_size": 16,
+          "explicit_kv_cache_memory_bytes": "None",
+          "preemptions_total": 0.0
+        },
+        {
+          "path": "client/i8192-r2/after.prom.gz",
+          "sha256": "44cf4bd01a815a2e3b88c8485949344ebb4935f05b700d5e3d4caa06bf11f3bd",
+          "num_gpu_blocks": 19141,
+          "manager_base_block_size": 16,
+          "explicit_kv_cache_memory_bytes": "None",
+          "preemptions_total": 0.0
+        },
+        {
+          "path": "client/i8192-r2/before.prom.gz",
+          "sha256": "a18e304594c6047f93fcf6342c6d7910fba3eb2fbd94b945e01cf148b12de872",
+          "num_gpu_blocks": 19141,
+          "manager_base_block_size": 16,
+          "explicit_kv_cache_memory_bytes": "None",
+          "preemptions_total": 0.0
+        },
+        {
+          "path": "client/i8192-r3/after.prom.gz",
+          "sha256": "2d7e899a87635e411173979048aabd67621ebaae8de4369e092893f970f1eb31",
+          "num_gpu_blocks": 19141,
+          "manager_base_block_size": 16,
+          "explicit_kv_cache_memory_bytes": "None",
+          "preemptions_total": 0.0
+        },
+        {
+          "path": "client/i8192-r3/before.prom.gz",
+          "sha256": "50a672e4898f951d69911bf2c0b246a2ea770143dfa659a1b6b220b1ad37b59a",
+          "num_gpu_blocks": 19141,
+          "manager_base_block_size": 16,
+          "explicit_kv_cache_memory_bytes": "None",
+          "preemptions_total": 0.0
+        }
+      ]
+    },
+    "23": {
+      "command": {
+        "sha256": "67d5c2f0345db325f566145b7a597e6339c47ea117fba73f06e1fc4f9adaa307",
+        "sha256_masking_only_device_line": "357671459de11579a457d5f74306996f8cb06422de2f2ff99d0715b38a1dce01",
+        "argv": [
+          "exec",
+          "vllm",
+          "serve",
+          "/data/models/gemma-4-31B-it",
+          "--served-model-name",
+          "gemma-4-31B-it",
+          "--tensor-parallel-size",
+          "2",
+          "--dtype",
+          "bfloat16",
+          "--max-model-len",
+          "8448",
+          "--max-num-seqs",
+          "4",
+          "--gpu-memory-utilization",
+          "0.85",
+          "--host",
+          "127.0.0.1",
+          "--port",
+          "18425",
+          "--compilation-config",
+          "{\"mode\":3,\"cudagraph_mode\":\"FULL_AND_PIECEWISE\",\"cudagraph_capture_sizes\":[1,2,4],\"max_cudagraph_capture_size\":4}",
+          "--attention-backend",
+          "TRITON_ATTN",
+          "--max-num-batched-tokens",
+          "2048",
+          "--enable-chunked-prefill",
+          "--enable-prefix-caching",
+          "--worker-cls",
+          "serving_worker.ServingWorker",
+          "--language-model-only"
+        ]
+      },
+      "before": {
+        "file_sha256": "dc9226b3ca25e5fadcbd091f8f60dbdcc7dabedd96376eeabcb5b2c25828d7d9",
+        "started_utc": "2026-11-29T11:03:53.907+00:00",
+        "finished_utc": "2026-11-29T11:03:54.902+00:00",
+        "selected_links": {
+          "2->3": "NODE",
+          "3->2": "NODE"
+        },
+        "server_pid": 195737,
+        "workers": [
+          {
+            "rank": 0,
+            "pid": 196637,
+            "gpu": 2,
+            "bdf": "0000:84:00.0",
+            "numa_node": 1,
+            "gpu_memory_mib": 56040,
+            "start_ticks": 416403360,
+            "layers": 60,
+            "attention_sha256": "940912ee3e65cdd6efd72b327e8be7ffc397eb6bf0db3e8bb78d82d8703d0fb6",
+            "backend_sha256": "5be22fc90e847b81526c0179daca68fe7b06a664b98a7aae57615c417d72817b",
+            "leader_allowed_cpu_list": "0-127",
+            "leader_allowed_mem_list": "0-1",
+            "startup_sha256": "5e8b566fa09ac7aee18e338dc8034cf58f0eb1d9a8646ce9fde9a9cec7bc40e5",
+            "thread_count": 250,
+            "thread_affinity_counts": {
+              "cpu=0-127;mem=0-1": 244,
+              "cpu=32-63,96-127;mem=0-1": 6
+            },
+            "tid_last_cpu_counts": {
+              "50": 1,
+              "97": 4,
+              "99": 6,
+              "101": 5,
+              "103": 8,
+              "105": 8,
+              "107": 8,
+              "71": 1,
+              "110": 7,
+              "112": 8,
+              "114": 9,
+              "116": 3,
+              "118": 3,
+              "120": 5,
+              "122": 4,
+              "60": 6,
+              "126": 4,
+              "63": 3,
+              "19": 1,
+              "34": 5,
+              "35": 4,
+              "36": 4,
+              "102": 5,
+              "39": 2,
+              "67": 1,
+              "6": 1,
+              "100": 4,
+              "38": 4,
+              "41": 5,
+              "106": 3,
+              "44": 6,
+              "47": 5,
+              "48": 3,
+              "52": 3,
+              "54": 4,
+              "56": 3,
+              "58": 3,
+              "124": 5,
+              "68": 1,
+              "32": 2,
+              "98": 4,
+              "104": 3,
+              "108": 9,
+              "109": 2,
+              "111": 7,
+              "113": 2,
+              "115": 3,
+              "53": 2,
+              "119": 4,
+              "96": 3,
+              "42": 4,
+              "127": 5,
+              "57": 5,
+              "45": 1,
+              "43": 4,
+              "117": 3,
+              "59": 2,
+              "125": 4,
+              "33": 2,
+              "121": 1,
+              "46": 4,
+              "62": 2,
+              "37": 2,
+              "61": 1,
+              "55": 1,
+              "40": 1,
+              "51": 1,
+              "49": 1
+            },
+            "vanished_tids": [],
+            "numa_maps": {
+              "raw_sha256": "c9c3d0540b633acd3b3e14d97dbf33a75b8a796cb7e68e2906b6f0e9f6d238eb",
+              "mapping_count": 4250,
+              "pages_by_node": {
+                "1": 2502235,
+                "0": 272747
+              },
+              "resident_kib_by_node_where_kernelpagesize_reported": {
+                "1": 10008940,
+                "0": 1090988
+              },
+              "pages_without_reported_page_size": {},
+              "policy_vma_counts": {
+                "default": 4250
+              }
+            }
+          },
+          {
+            "rank": 1,
+            "pid": 196638,
+            "gpu": 3,
+            "bdf": "0000:ac:00.0",
+            "numa_node": 1,
+            "gpu_memory_mib": 56040,
+            "start_ticks": 416403360,
+            "layers": 60,
+            "attention_sha256": "940912ee3e65cdd6efd72b327e8be7ffc397eb6bf0db3e8bb78d82d8703d0fb6",
+            "backend_sha256": "5be22fc90e847b81526c0179daca68fe7b06a664b98a7aae57615c417d72817b",
+            "leader_allowed_cpu_list": "0-127",
+            "leader_allowed_mem_list": "0-1",
+            "startup_sha256": "7c8c82bdd16ad4884576bb5c3aa80cfbac7baa4ec7f9b6be30e493638c1ba20a",
+            "thread_count": 249,
+            "thread_affinity_counts": {
+              "cpu=0-127;mem=0-1": 243,
+              "cpu=32-63,96-127;mem=0-1": 6
+            },
+            "tid_last_cpu_counts": {
+              "62": 5,
+              "98": 3,
+              "100": 2,
+              "38": 3,
+              "104": 3,
+              "106": 3,
+              "108": 4,
+              "109": 2,
+              "111": 5,
+              "113": 4,
+              "115": 5,
+              "117": 3,
+              "119": 3,
+              "121": 6,
+              "123": 7,
+              "125": 4,
+              "96": 3,
+              "33": 1,
+              "5": 1,
+              "41": 5,
+              "42": 7,
+              "37": 5,
+              "43": 6,
+              "40": 3,
+              "66": 1,
+              "34": 6,
+              "35": 3,
+              "101": 4,
+              "39": 3,
+              "45": 5,
+              "46": 7,
+              "112": 3,
+              "49": 3,
+              "51": 4,
+              "53": 2,
+              "55": 5,
+              "57": 5,
+              "59": 5,
+              "61": 4,
+              "32": 3,
+              "120": 4,
+              "58": 3,
+              "60": 4,
+              "97": 6,
+              "56": 3,
+              "122": 3,
+              "124": 1,
+              "126": 2,
+              "116": 4,
+              "44": 4,
+              "36": 7,
+              "110": 6,
+              "118": 5,
+              "114": 4,
+              "47": 4,
+              "103": 3,
+              "31": 1,
+              "107": 4,
+              "105": 2,
+              "99": 1,
+              "52": 5,
+              "63": 2,
+              "102": 2,
+              "48": 2,
+              "50": 6,
+              "23": 1,
+              "54": 1,
+              "6": 1,
+              "127": 1,
+              "16": 1
+            },
+            "vanished_tids": [],
+            "numa_maps": {
+              "raw_sha256": "e61190722b9ef82cf1e91a86e2da6bd535905d2d0ba8b3e8f7cf21940bc1716a",
+              "mapping_count": 4253,
+              "pages_by_node": {
+                "1": 2501544,
+                "0": 272984
+              },
+              "resident_kib_by_node_where_kernelpagesize_reported": {
+                "1": 10006176,
+                "0": 1091936
+              },
+              "pages_without_reported_page_size": {},
+              "policy_vma_counts": {
+                "default": 4253
+              }
+            }
+          }
+        ],
+        "observed_nondefault_affinity_count": 12
+      },
+      "after": {
+        "file_sha256": "9eea59231daa015e854b2ffd64371e3bc38e9e7d16ad35023cfe4cf21519e173",
+        "started_utc": "2026-11-29T11:06:26.142+00:00",
+        "finished_utc": "2026-11-29T11:06:27.153+00:00",
+        "selected_links": {
+          "2->3": "NODE",
+          "3->2": "NODE"
+        },
+        "server_pid": 195737,
+        "workers": [
+          {
+            "rank": 0,
+            "pid": 196637,
+            "gpu": 2,
+            "bdf": "0000:84:00.0",
+            "numa_node": 1,
+            "gpu_memory_mib": 56240,
+            "start_ticks": 416403360,
+            "layers": 60,
+            "attention_sha256": "940912ee3e65cdd6efd72b327e8be7ffc397eb6bf0db3e8bb78d82d8703d0fb6",
+            "backend_sha256": "5be22fc90e847b81526c0179daca68fe7b06a664b98a7aae57615c417d72817b",
+            "leader_allowed_cpu_list": "0-127",
+            "leader_allowed_mem_list": "0-1",
+            "startup_sha256": "5e8b566fa09ac7aee18e338dc8034cf58f0eb1d9a8646ce9fde9a9cec7bc40e5",
+            "thread_count": 250,
+            "thread_affinity_counts": {
+              "cpu=0-127;mem=0-1": 244,
+              "cpu=32-63,96-127;mem=0-1": 6
+            },
+            "tid_last_cpu_counts": {
+              "41": 3,
+              "97": 5,
+              "99": 7,
+              "101": 5,
+              "103": 6,
+              "105": 8,
+              "107": 5,
+              "71": 1,
+              "110": 4,
+              "112": 5,
+              "114": 7,
+              "116": 3,
+              "118": 5,
+              "120": 4,
+              "122": 6,
+              "60": 6,
+              "126": 6,
+              "63": 5,
+              "19": 1,
+              "34": 2,
+              "35": 3,
+              "36": 3,
+              "102": 6,
+              "39": 1,
+              "67": 1,
+              "6": 1,
+              "100": 2,
+              "38": 5,
+              "106": 4,
+              "44": 3,
+              "47": 1,
+              "48": 3,
+              "52": 6,
+              "54": 6,
+              "56": 4,
+              "58": 4,
+              "124": 4,
+              "68": 1,
+              "32": 3,
+              "98": 6,
+              "104": 3,
+              "108": 4,
+              "109": 1,
+              "111": 7,
+              "113": 1,
+              "115": 7,
+              "53": 5,
+              "119": 5,
+              "96": 2,
+              "50": 3,
+              "49": 1,
+              "46": 3,
+              "43": 3,
+              "127": 7,
+              "117": 3,
+              "42": 3,
+              "37": 4,
+              "59": 3,
+              "125": 3,
+              "33": 3,
+              "121": 2,
+              "62": 3,
+              "40": 2,
+              "15": 1,
+              "57": 2,
+              "8": 1,
+              "51": 2,
+              "55": 2,
+              "92": 1,
+              "61": 2
+            },
+            "vanished_tids": [],
+            "numa_maps": {
+              "raw_sha256": "aaa44300f58775fbd8147e1d613b0e57248e999775dfb34a38d5759b8b5138c4",
+              "mapping_count": 4260,
+              "pages_by_node": {
+                "1": 2503367,
+                "0": 272851
+              },
+              "resident_kib_by_node_where_kernelpagesize_reported": {
+                "1": 10013468,
+                "0": 1091404
+              },
+              "pages_without_reported_page_size": {},
+              "policy_vma_counts": {
+                "default": 4260
+              }
+            }
+          },
+          {
+            "rank": 1,
+            "pid": 196638,
+            "gpu": 3,
+            "bdf": "0000:ac:00.0",
+            "numa_node": 1,
+            "gpu_memory_mib": 56240,
+            "start_ticks": 416403360,
+            "layers": 60,
+            "attention_sha256": "940912ee3e65cdd6efd72b327e8be7ffc397eb6bf0db3e8bb78d82d8703d0fb6",
+            "backend_sha256": "5be22fc90e847b81526c0179daca68fe7b06a664b98a7aae57615c417d72817b",
+            "leader_allowed_cpu_list": "0-127",
+            "leader_allowed_mem_list": "0-1",
+            "startup_sha256": "7c8c82bdd16ad4884576bb5c3aa80cfbac7baa4ec7f9b6be30e493638c1ba20a",
+            "thread_count": 249,
+            "thread_affinity_counts": {
+              "cpu=0-127;mem=0-1": 243,
+              "cpu=32-63,96-127;mem=0-1": 6
+            },
+            "tid_last_cpu_counts": {
+              "34": 5,
+              "98": 3,
+              "100": 5,
+              "38": 7,
+              "104": 3,
+              "106": 3,
+              "108": 5,
+              "109": 3,
+              "111": 3,
+              "113": 5,
+              "115": 3,
+              "117": 3,
+              "119": 2,
+              "121": 4,
+              "123": 4,
+              "125": 3,
+              "96": 5,
+              "33": 3,
+              "5": 1,
+              "41": 3,
+              "42": 9,
+              "37": 6,
+              "43": 3,
+              "40": 4,
+              "66": 1,
+              "35": 4,
+              "101": 3,
+              "39": 5,
+              "45": 4,
+              "46": 2,
+              "112": 2,
+              "49": 5,
+              "51": 5,
+              "53": 4,
+              "55": 4,
+              "57": 4,
+              "59": 5,
+              "61": 5,
+              "62": 5,
+              "32": 6,
+              "120": 2,
+              "58": 2,
+              "60": 5,
+              "97": 6,
+              "56": 3,
+              "122": 2,
+              "124": 4,
+              "126": 4,
+              "116": 4,
+              "44": 2,
+              "36": 4,
+              "114": 5,
+              "103": 4,
+              "47": 5,
+              "72": 1,
+              "110": 2,
+              "52": 5,
+              "107": 1,
+              "105": 1,
+              "63": 3,
+              "102": 7,
+              "48": 3,
+              "50": 1,
+              "23": 1,
+              "54": 2,
+              "99": 4,
+              "118": 1,
+              "127": 3,
+              "86": 1,
+              "14": 1,
+              "80": 1
+            },
+            "vanished_tids": [],
+            "numa_maps": {
+              "raw_sha256": "c8b019ec593f767d8763d91e6b949df2ec64cd72774d9aa5b06831846b9e3c09",
+              "mapping_count": 4263,
+              "pages_by_node": {
+                "1": 2502684,
+                "0": 273050
+              },
+              "resident_kib_by_node_where_kernelpagesize_reported": {
+                "1": 10010736,
+                "0": 1092200
+              },
+              "pages_without_reported_page_size": {},
+              "policy_vma_counts": {
+                "default": 4263
+              }
+            }
+          }
+        ],
+        "observed_nondefault_affinity_count": 12
+      },
+      "runtime_logs": {
+        "sha256": {
+          "stdout.log": "fe0a228191a95ccbf83da378dc8be678d3c582bafc06f9446e0738a2d515d9c9",
+          "stderr.log": "eb526c6dc2b03840c87d4adac87417efeebfec9267c5013644b62a2a23eb42d1"
+        },
+        "disable_custom_all_reduce": true,
+        "observed_ranks": {
+          "actual_graph_pool": [
+            0,
+            1
+          ],
+          "graph_capture_finished": [
+            0
+          ],
+          "aot_load": [
+            0,
+            1
+          ],
+          "aot_save": [],
+          "compiled_range_hit": [
+            0
+          ],
+          "compiled_range_build": []
+        },
+        "evidence": {
+          "collective_vendor_library": [
+            {
+              "file": "stdout.log",
+              "line": 166,
+              "rank_from_provenance": 0,
+              "log": "(Worker pid=196637) INFO 11-29 19:03:04 [mccl.py:27] Found mccl from library libmccl.so"
+            }
+          ],
+          "collective_compatibility_version": [
+            {
+              "file": "stdout.log",
+              "line": 167,
+              "rank_from_provenance": 0,
+              "log": "(Worker pid=196637) INFO 11-29 19:03:04 [pynccl.py:113] vLLM is using nccl==2.16.5"
+            }
+          ],
+          "all_reduce_implementation_selection": [
+            {
+              "file": "stdout.log",
+              "line": 168,
+              "rank_from_provenance": 0,
+              "log": "(Worker pid=196637) INFO 11-29 19:03:04 [cuda_communicator.py:266] Using ['PYNCCL'] all-reduce backends (in dispatch order) for group 'tp:0' out of potential backends: ['NCCL_SYMM_MEM', 'QUICK_REDUCE', 'FLASHINFER', 'AITER_CUSTOM', 'CUSTOM', 'SYMM_MEM', 'PYNCCL']."
+            }
+          ],
+          "model_weight_allocation": [
+            {
+              "file": "stdout.log",
+              "line": 187,
+              "rank_from_provenance": 0,
+              "log": "(Worker_TP0 pid=196637) INFO 11-29 19:03:27 [gpu_model_runner.py:5515] Model loading took 29.08 GiB memory and 21.741243 seconds"
+            }
+          ],
+          "compile_cache_directory": [
+            {
+              "file": "stdout.log",
+              "line": 189,
+              "rank_from_provenance": 0,
+              "log": "(Worker_TP0 pid=196637) INFO 11-29 19:03:34 [backends.py:1094] Using cache directory: /root/.cache/vllm/torch_compile_cache/357d714920/rank_0_0/backbone for vLLM's torch.compile"
+            }
+          ],
+          "compiled_range_hit": [
+            {
+              "file": "stdout.log",
+              "line": 191,
+              "rank_from_provenance": 0,
+              "log": "(Worker_TP0 pid=196637) INFO 11-29 19:03:39 [backends.py:292] Directly load the compiled graph(s) for compile range (1, 2048) from the cache, took 2.946 s"
+            }
+          ],
+          "aot_load": [
+            {
+              "file": "stdout.log",
+              "line": 192,
+              "rank_from_provenance": 0,
+              "log": "(Worker_TP0 pid=196637) INFO 11-29 19:03:39 [decorators.py:311] Directly load AOT compilation from path /root/.cache/vllm/torch_compile_cache/torch_aot_compile/70946e181dae346116d9d7d397f3796973edbb34012e13a9dab631386672b240/rank_0_0/model"
+            },
+            {
+              "file": "stdout.log",
+              "line": 194,
+              "rank_from_provenance": 1,
+              "log": "(Worker_TP1 pid=196638) INFO 11-29 19:03:39 [decorators.py:311] Directly load AOT compilation from path /root/.cache/vllm/torch_compile_cache/torch_aot_compile/70946e181dae346116d9d7d397f3796973edbb34012e13a9dab631386672b240/rank_1_0/model"
+            }
+          ],
+          "compile_time": [
+            {
+              "file": "stdout.log",
+              "line": 193,
+              "rank_from_provenance": 0,
+              "log": "(Worker_TP0 pid=196637) INFO 11-29 19:03:39 [monitor.py:53] torch.compile took 11.58 s in total"
+            }
+          ],
+          "available_kv_memory": [
+            {
+              "file": "stdout.log",
+              "line": 201,
+              "rank_from_provenance": 0,
+              "log": "(Worker_TP0 pid=196637) INFO 11-29 19:03:44 [gpu_worker.py:578] Available KV cache memory: 23.37 GiB"
+            }
+          ],
+          "engine_kv_capacity": [
+            {
+              "file": "stdout.log",
+              "line": 203,
+              "rank_from_provenance": null,
+              "log": "(EngineCore pid=196207) INFO 11-29 19:03:44 [kv_cache_utils.py:1869] GPU KV cache size: 131,572 tokens, Maximum concurrency for 8,448 tokens per request: 15.57x"
+            }
+          ],
+          "graph_capture_finished": [
+            {
+              "file": "stdout.log",
+              "line": 208,
+              "rank_from_provenance": 0,
+              "log": "(Worker_TP0 pid=196637) INFO 11-29 19:03:46 [gpu_model_runner.py:7048] Graph capturing finished in 2 secs, took 0.07 GiB"
+            }
+          ],
+          "actual_graph_pool": [
+            {
+              "file": "stdout.log",
+              "line": 209,
+              "rank_from_provenance": 0,
+              "log": "(Worker_TP0 pid=196637) INFO 11-29 19:03:46 [gpu_worker.py:741] CUDA graph pool memory: 0.07 GiB (actual), 0.08 GiB (estimated), difference: 0.01 GiB (7.8%)."
+            },
+            {
+              "file": "stdout.log",
+              "line": 211,
+              "rank_from_provenance": 1,
+              "log": "(Worker_TP1 pid=196638) INFO 11-29 19:03:46 [gpu_worker.py:741] CUDA graph pool memory: 0.07 GiB (actual), 0.08 GiB (estimated), difference: 0.01 GiB (8.4%)."
+            }
+          ],
+          "aot_save": [],
+          "compiled_range_build": []
+        }
+      },
+      "release": {
+        "sha256": "2172a58a3a02d4b4cab11a21e257eb46b12c6e1be0df874455e322f3dd25b658",
+        "port": 18425,
+        "all_four_gpus_empty": true,
+        "finished_utc": "2026-11-29T11:07:52.245073+00:00",
+        "elapsed_s": 13.091323959641159
+      },
+      "metrics_snapshots": [
+        {
+          "path": "client/i512-r0/after.prom.gz",
+          "sha256": "67bf76c552a11fb311d554fac549dcd0eb67c21d525c4f3477e16657361eb5f1",
+          "num_gpu_blocks": 19141,
+          "manager_base_block_size": 16,
+          "explicit_kv_cache_memory_bytes": "None",
+          "preemptions_total": 0.0
+        },
+        {
+          "path": "client/i512-r0/before.prom.gz",
+          "sha256": "72e376927a1eae3c0a28c199fc916bec1b9f66a85e2091b6477e7e279528a219",
+          "num_gpu_blocks": 19141,
+          "manager_base_block_size": 16,
+          "explicit_kv_cache_memory_bytes": "None",
+          "preemptions_total": 0.0
+        },
+        {
+          "path": "client/i512-r1/after.prom.gz",
+          "sha256": "d7bc2199c67fd7201e20451f4d6d0540dbde430e6ac4d06164c64bdd6a2a57f8",
+          "num_gpu_blocks": 19141,
+          "manager_base_block_size": 16,
+          "explicit_kv_cache_memory_bytes": "None",
+          "preemptions_total": 0.0
+        },
+        {
+          "path": "client/i512-r1/before.prom.gz",
+          "sha256": "6069703a38badbfd98f60ed6d42ef7fe3eafc3a2823ca4fb293c1ff75d1e388f",
+          "num_gpu_blocks": 19141,
+          "manager_base_block_size": 16,
+          "explicit_kv_cache_memory_bytes": "None",
+          "preemptions_total": 0.0
+        },
+        {
+          "path": "client/i512-r2/after.prom.gz",
+          "sha256": "b0b63792edd76283e4148413a747fe2a89eed245f8ef83be84b76fc1d5280e3b",
+          "num_gpu_blocks": 19141,
+          "manager_base_block_size": 16,
+          "explicit_kv_cache_memory_bytes": "None",
+          "preemptions_total": 0.0
+        },
+        {
+          "path": "client/i512-r2/before.prom.gz",
+          "sha256": "9f699343636d03cc5ac4327fc7df820c037ab01a518277b019b15ad8c543e201",
+          "num_gpu_blocks": 19141,
+          "manager_base_block_size": 16,
+          "explicit_kv_cache_memory_bytes": "None",
+          "preemptions_total": 0.0
+        },
+        {
+          "path": "client/i512-r3/after.prom.gz",
+          "sha256": "2931545bdbdddf76097843883ed060a5f3e62badf916893f44c3685c67856589",
+          "num_gpu_blocks": 19141,
+          "manager_base_block_size": 16,
+          "explicit_kv_cache_memory_bytes": "None",
+          "preemptions_total": 0.0
+        },
+        {
+          "path": "client/i512-r3/before.prom.gz",
+          "sha256": "edef8e792165108d1f603450a53eceb7038a45bcc6fa1367c8a7360b15d8c409",
+          "num_gpu_blocks": 19141,
+          "manager_base_block_size": 16,
+          "explicit_kv_cache_memory_bytes": "None",
+          "preemptions_total": 0.0
+        },
+        {
+          "path": "client/i8192-r0/after.prom.gz",
+          "sha256": "beb71286bbc92ecc253d93c4a529aed0a9345f70a3c68f0c24acca64fa458526",
+          "num_gpu_blocks": 19141,
+          "manager_base_block_size": 16,
+          "explicit_kv_cache_memory_bytes": "None",
+          "preemptions_total": 0.0
+        },
+        {
+          "path": "client/i8192-r0/before.prom.gz",
+          "sha256": "acdd1e15664a49016badc221d19477ec6a8e6b3acd4a4ca6ad5376a3119c990d",
+          "num_gpu_blocks": 19141,
+          "manager_base_block_size": 16,
+          "explicit_kv_cache_memory_bytes": "None",
+          "preemptions_total": 0.0
+        },
+        {
+          "path": "client/i8192-r1/after.prom.gz",
+          "sha256": "e6d25687a254028a4fdc22c0a6863058a516d2c4c4cde1d04b61981cf249674a",
+          "num_gpu_blocks": 19141,
+          "manager_base_block_size": 16,
+          "explicit_kv_cache_memory_bytes": "None",
+          "preemptions_total": 0.0
+        },
+        {
+          "path": "client/i8192-r1/before.prom.gz",
+          "sha256": "2ebacaa29984dbc4e08ff5bf32cce781ad014ad688f338b1c5549f6b91f16738",
+          "num_gpu_blocks": 19141,
+          "manager_base_block_size": 16,
+          "explicit_kv_cache_memory_bytes": "None",
+          "preemptions_total": 0.0
+        },
+        {
+          "path": "client/i8192-r2/after.prom.gz",
+          "sha256": "75a2cad4b8050e2a3ae7658c4d2d5f6e8e3b1b0336e679e4679b2e7b100b4e87",
+          "num_gpu_blocks": 19141,
+          "manager_base_block_size": 16,
+          "explicit_kv_cache_memory_bytes": "None",
+          "preemptions_total": 0.0
+        },
+        {
+          "path": "client/i8192-r2/before.prom.gz",
+          "sha256": "05f1e7bdd4c836febc7b6f8c094dc4d6dc03935ad5a71dd20526601382a4403b",
+          "num_gpu_blocks": 19141,
+          "manager_base_block_size": 16,
+          "explicit_kv_cache_memory_bytes": "None",
+          "preemptions_total": 0.0
+        },
+        {
+          "path": "client/i8192-r3/after.prom.gz",
+          "sha256": "6baeee459733690409b66a9b26cee4012b35d1d0f3469d9bc47e4cf6204b3967",
+          "num_gpu_blocks": 19141,
+          "manager_base_block_size": 16,
+          "explicit_kv_cache_memory_bytes": "None",
+          "preemptions_total": 0.0
+        },
+        {
+          "path": "client/i8192-r3/before.prom.gz",
+          "sha256": "066f26966d3185ae9621de2168ababe40ff372ad19f723d163a6e00e1d8d6356",
+          "num_gpu_blocks": 19141,
+          "manager_base_block_size": 16,
+          "explicit_kv_cache_memory_bytes": "None",
+          "preemptions_total": 0.0
+        }
+      ]
+    }
+  },
+  "after_node1_fraction_range_across_individual_workers": [
+    0.8300184102347935,
+    0.9017184529456981
+  ],
+  "scope": "NUMA page counts belong to individual PID snapshots; shared pages are not aggregated across ranks. Runtime all-reduce logs identify initialization or selection, not measured wire traffic."
+}

@@ -1,0 +1,1556 @@
+{
+  "original_archive_sha256": "6a1c51dc6b8453d1900770cd3a03134f5e9387be4f886a75f7fdf755470d1bc8",
+  "run_path_prefix_in_tar": "tp2-topology-47oKJg/run/",
+  "members": {
+    "tp2-topology-47oKJg/run/completed.utc": {
+      "bytes": 21,
+      "sha256": "b20e879cf1f2663c34cb2feac63acdd3f29548695ea5dd53423a7858506705fe"
+    },
+    "tp2-topology-47oKJg/run/01/quality.log": {
+      "bytes": 2037,
+      "sha256": "daa000ae52465863381773d844e279f1f3540a30c29b43143a1c245ddb0f35ee"
+    },
+    "tp2-topology-47oKJg/run/01/release.json": {
+      "bytes": 1416,
+      "sha256": "f181969673f441eea5be7605da10bebd2808764a1de4b9913cd54ead796a0aa6"
+    },
+    "tp2-topology-47oKJg/run/01/server/server-identity.json": {
+      "bytes": 93,
+      "sha256": "4c3739c1bd2fdf8a7eeff4ac0699fe0a27c3a6c9e02f327af8543f2cb7c68ea8"
+    },
+    "tp2-topology-47oKJg/run/01/server/command.sh": {
+      "bytes": 773,
+      "sha256": "1a6dd44715ff5301f80c106ade5ecc61033740ec6635135ed234f9a16c45f998"
+    },
+    "tp2-topology-47oKJg/run/01/server/stdout.log": {
+      "bytes": 48502,
+      "sha256": "692e6e2d854fe78d02c7caf310e957e32c265a0fd29109a5524f771aa17a7bd5"
+    },
+    "tp2-topology-47oKJg/run/01/server/server.pid": {
+      "bytes": 7,
+      "sha256": "3c34a31bed63d4f6f671a9dd96e5ea67778eb97548ab12e0f2462c797cfa413c"
+    },
+    "tp2-topology-47oKJg/run/01/server/stderr.log": {
+      "bytes": 3780,
+      "sha256": "03b9ab0a85df190a6ecb5946d27642e1b6da14d9744e336e51ce1607837ceb45"
+    },
+    "tp2-topology-47oKJg/run/01/server/start.txt": {
+      "bytes": 26,
+      "sha256": "f5767e45f9a2ab6ebc3ddfd09650bc3dc1524c2d6b8a7c12124f846e8a845800"
+    },
+    "tp2-topology-47oKJg/run/01/server/environment.txt": {
+      "bytes": 3926,
+      "sha256": "23014cb6e4a46f6484c225ec3844e0dec714035595f1824c3155b6a74e934908"
+    },
+    "tp2-topology-47oKJg/run/01/observation-before.json": {
+      "bytes": 256134,
+      "sha256": "b1020ca1b73b3dd851f7205ec7bd00a32c6b1ecacb025216ddaa03c26fdcb787"
+    },
+    "tp2-topology-47oKJg/run/01/provenance/rank-0.json": {
+      "bytes": 3330,
+      "sha256": "73c117ebd29d9222e05af7a7a244364083a8de690cb678ac74b01d8c97d48c6c"
+    },
+    "tp2-topology-47oKJg/run/01/provenance/rank-1.json": {
+      "bytes": 3330,
+      "sha256": "ac33f8a72338c1eb52b82b2251188acbc741bbb31b45c0388bd92b185a94ce66"
+    },
+    "tp2-topology-47oKJg/run/01/performance-finished.utc": {
+      "bytes": 21,
+      "sha256": "fc7a3f926438e262d05c5e6131663d16ca8b02a77bac42a23715647e3398a70a"
+    },
+    "tp2-topology-47oKJg/run/01/quality/follow.json": {
+      "bytes": 37327,
+      "sha256": "8e6d3cb021cbd89caf259e34cb2ad9a52b4ac9a05babe8600fe82231b07fa576"
+    },
+    "tp2-topology-47oKJg/run/01/quality/late.json": {
+      "bytes": 37139,
+      "sha256": "e95cecfa62425a18e92f1305500a05773c6b4a81345970a58d85a758b0a42883"
+    },
+    "tp2-topology-47oKJg/run/01/quality/arithmetic.json": {
+      "bytes": 1585,
+      "sha256": "365bad13f08ee6ec0377d6ac458378585a672c43fe04c6d18a1ff39c3e9486cd"
+    },
+    "tp2-topology-47oKJg/run/01/quality/ordered_16.json": {
+      "bytes": 55918,
+      "sha256": "5d95bffe909367c9352f66c516826a0ab809482748863c783febebffb4da7b5e"
+    },
+    "tp2-topology-47oKJg/run/01/quality/early.json": {
+      "bytes": 37124,
+      "sha256": "d913611e5ef772833661a1688b2d162cf3623a81bfe6cb0f3fd4426ac5624796"
+    },
+    "tp2-topology-47oKJg/run/01/quality/ordered_8.json": {
+      "bytes": 45581,
+      "sha256": "71b0c08b2cb0736c1c93917f0e0c2f0477a1b101154e531e90dcc4c495f9ef3c"
+    },
+    "tp2-topology-47oKJg/run/01/quality/manifest.json": {
+      "bytes": 533,
+      "sha256": "2f397b0ed8c5cc22d7f60ba47996c198eef2b0954b7f0a615d6edab9d0128ae4"
+    },
+    "tp2-topology-47oKJg/run/01/quality/short_order.json": {
+      "bytes": 2233,
+      "sha256": "8c47ebc2ade0c21e06ea9357c29eeb8a2ca50dcf4ac2eafbcad0a691eda08c58"
+    },
+    "tp2-topology-47oKJg/run/01/quality/middle.json": {
+      "bytes": 37164,
+      "sha256": "661c0d286a8f05621a17e60f65c12ba03935db371046032ddce7478f476fc2d2"
+    },
+    "tp2-topology-47oKJg/run/01/ready.utc": {
+      "bytes": 21,
+      "sha256": "64bd656d9331ec1e11a969ba44ab52db22b9f1f85ec4899e771ab50dd046469c"
+    },
+    "tp2-topology-47oKJg/run/01/start.utc": {
+      "bytes": 21,
+      "sha256": "d75d4db4bad37349ab66104290467d100ebc17590fa6dbd6c5c46123b62e4c6b"
+    },
+    "tp2-topology-47oKJg/run/01/observation-after.json": {
+      "bytes": 256496,
+      "sha256": "77bc612e06eb36b97883c7658ffaf094be829d7cc48dc9a36a87ac2983a8ccd9"
+    },
+    "tp2-topology-47oKJg/run/01/client/i512-r2/response.sse.gz": {
+      "bytes": 1284,
+      "sha256": "4240ffd78bf855388651d6f9fec527f3430e2d6c5ce1081e342c4106667cdaca"
+    },
+    "tp2-topology-47oKJg/run/01/client/i512-r2/request.json.gz": {
+      "bytes": 996,
+      "sha256": "6f02ab82a268de9163f977240bab694d1574820de8e5a4521ef827f336162a73"
+    },
+    "tp2-topology-47oKJg/run/01/client/i512-r2/after.prom.gz": {
+      "bytes": 5238,
+      "sha256": "9b81e4cb1b982e24cf7201bcf46e9c576a39edc49dc176e3702725f8fc813669"
+    },
+    "tp2-topology-47oKJg/run/01/client/i512-r2/line-arrivals-ms.json": {
+      "bytes": 3828,
+      "sha256": "1bd991ba445003623e2e19b0def471919c905f4d559fa02d36afcd9d6eb7019b"
+    },
+    "tp2-topology-47oKJg/run/01/client/i512-r2/before.prom.gz": {
+      "bytes": 5236,
+      "sha256": "2e39f6b04f8a773434bf1bb063413803aabc4244f26d7eb4ea3fd234e651adf3"
+    },
+    "tp2-topology-47oKJg/run/01/client/i512-r2/result.json": {
+      "bytes": 7570,
+      "sha256": "9889b8125c9ae28146e151a674967d7964a3cc2803bd074d1a8a71ae153bd092"
+    },
+    "tp2-topology-47oKJg/run/01/client/i8192-r1/response.sse.gz": {
+      "bytes": 10703,
+      "sha256": "96a1ac4e95dfeb6cda250ee90827dadca420907cc54c29dbdeb83acdba661883"
+    },
+    "tp2-topology-47oKJg/run/01/client/i8192-r1/request.json.gz": {
+      "bytes": 9855,
+      "sha256": "48241d0878b418dce683dddcc03e2fa2548007021696259ceb1ef184b0934abb"
+    },
+    "tp2-topology-47oKJg/run/01/client/i8192-r1/after.prom.gz": {
+      "bytes": 5274,
+      "sha256": "2c107020632aac5fd554297bd6dcc0bea516acb59fc36d9e7244324afd9f556f"
+    },
+    "tp2-topology-47oKJg/run/01/client/i8192-r1/line-arrivals-ms.json": {
+      "bytes": 4124,
+      "sha256": "e202b0ce4e3f7ad55b4618a8b594cb9620ce491880b9e83a4a81fc89fe9ff1af"
+    },
+    "tp2-topology-47oKJg/run/01/client/i8192-r1/before.prom.gz": {
+      "bytes": 5270,
+      "sha256": "0f912fe0eceff636159f02167343cf13bb8c38e6a5854e3c2820026e9688f80d"
+    },
+    "tp2-topology-47oKJg/run/01/client/i8192-r1/result.json": {
+      "bytes": 8297,
+      "sha256": "4e1a5d3b8bba0f78ac9eaa479ca87639fc0933e641e37df091a9cfeaf920321c"
+    },
+    "tp2-topology-47oKJg/run/01/client/i512-r0/response.sse.gz": {
+      "bytes": 1640,
+      "sha256": "8c1d27d45498a4637a2a3c9fe74af3f70701cc708a37f849e23145ddaf4d0b39"
+    },
+    "tp2-topology-47oKJg/run/01/client/i512-r0/request.json.gz": {
+      "bytes": 1014,
+      "sha256": "54473f1e0f9fb8640f4c79599a60b9742ad8915703b1237cd019acf53ad53fc1"
+    },
+    "tp2-topology-47oKJg/run/01/client/i512-r0/after.prom.gz": {
+      "bytes": 5204,
+      "sha256": "0537b171ec192189fb1ddab484471c1b04b170adcaf5b90ff70df64c8c4d4bd6"
+    },
+    "tp2-topology-47oKJg/run/01/client/i512-r0/line-arrivals-ms.json": {
+      "bytes": 3880,
+      "sha256": "9e9d658ec494ce8080e393747ebcbbf2bdeb706e5c59fb33872ed061abdcdec4"
+    },
+    "tp2-topology-47oKJg/run/01/client/i512-r0/before.prom.gz": {
+      "bytes": 4905,
+      "sha256": "80e097ba112e72952fa749b8367d5bc6073efc3ccce32cfbbe59bb62b2b3a7b9"
+    },
+    "tp2-topology-47oKJg/run/01/client/i512-r0/result.json": {
+      "bytes": 8217,
+      "sha256": "94cb3ed3fb7d3659d442a7a8a61b511c32d1805246585d3ed21bf6d648cc1d62"
+    },
+    "tp2-topology-47oKJg/run/01/client/workload.json": {
+      "bytes": 903,
+      "sha256": "78aa9bab5c8f1259cbd526fd6e33805edf63e0146a1a38e0d95644b42156bc58"
+    },
+    "tp2-topology-47oKJg/run/01/client/i512-r1/response.sse.gz": {
+      "bytes": 1308,
+      "sha256": "c083f403198f6aa211449c7b3ac0bebcf8065005bd0ad90362001f421564133a"
+    },
+    "tp2-topology-47oKJg/run/01/client/i512-r1/request.json.gz": {
+      "bytes": 1013,
+      "sha256": "e29b52b6c5ad41820b611dc5ac4c44f459f83ed212c79521cad964227d6e7e6e"
+    },
+    "tp2-topology-47oKJg/run/01/client/i512-r1/after.prom.gz": {
+      "bytes": 5236,
+      "sha256": "4462c2b0d70090bb6e05aaa2b09308cedcf4eadf67ed849429f2c4397430c097"
+    },
+    "tp2-topology-47oKJg/run/01/client/i512-r1/line-arrivals-ms.json": {
+      "bytes": 3814,
+      "sha256": "a3edb290b54e3dc5dd1d40c5a6071328e72b38385e906ece4b2189c215091976"
+    },
+    "tp2-topology-47oKJg/run/01/client/i512-r1/before.prom.gz": {
+      "bytes": 5203,
+      "sha256": "d44705422251b8e92971b9b26a3e4a7b51e2dee115261f47ee9ba9451df8626e"
+    },
+    "tp2-topology-47oKJg/run/01/client/i512-r1/result.json": {
+      "bytes": 8325,
+      "sha256": "5a85f9af830b9b46d4adeee42034672a715a9d934c2c829bd9ccfffbd6362781"
+    },
+    "tp2-topology-47oKJg/run/01/client/i8192-r2/response.sse.gz": {
+      "bytes": 10899,
+      "sha256": "b88adac3e7ecdda25becfcf42ff0222ace2b50c9ce5a663f944dcce6306a3421"
+    },
+    "tp2-topology-47oKJg/run/01/client/i8192-r2/request.json.gz": {
+      "bytes": 9884,
+      "sha256": "f7301b0fbe778b5e72a3f4f01572c23d60f35e408922ccce73efbdf38ba3c550"
+    },
+    "tp2-topology-47oKJg/run/01/client/i8192-r2/after.prom.gz": {
+      "bytes": 5272,
+      "sha256": "f5867dab6a8680051c65825641e869f57fce9079ae0add2e88ccf9adcaa9519c"
+    },
+    "tp2-topology-47oKJg/run/01/client/i8192-r2/line-arrivals-ms.json": {
+      "bytes": 4126,
+      "sha256": "8a8179b1553b6adf7f84cdae0e33e2ce3944513985874589b3d210ef884fbb65"
+    },
+    "tp2-topology-47oKJg/run/01/client/i8192-r2/before.prom.gz": {
+      "bytes": 5270,
+      "sha256": "f40276d7666cb3b3eab912982efedf97bb202e7e1c93a005bc806cf393099bf1"
+    },
+    "tp2-topology-47oKJg/run/01/client/i8192-r2/result.json": {
+      "bytes": 8335,
+      "sha256": "f069a10936a9e0f3f2427d0747365edfed25dafbbe714b8dad289a25741e4df0"
+    },
+    "tp2-topology-47oKJg/run/01/client/completed.json": {
+      "bytes": 75,
+      "sha256": "4e43aa174667b5ecdd90457998d0bd84fdac735ab9c18df4cb2c4198993e2fe8"
+    },
+    "tp2-topology-47oKJg/run/01/client/i8192-r3/response.sse.gz": {
+      "bytes": 10411,
+      "sha256": "2d70264e4b4144494f5ca4f15df519aec384663edb14ac5d52807863d8475aeb"
+    },
+    "tp2-topology-47oKJg/run/01/client/i8192-r3/request.json.gz": {
+      "bytes": 9808,
+      "sha256": "a0422ba86a54ac133c339087c6da46d1b30817fe8c97c0de13a55ae9083e60e1"
+    },
+    "tp2-topology-47oKJg/run/01/client/i8192-r3/after.prom.gz": {
+      "bytes": 5277,
+      "sha256": "d9edea16de237bff5786aca8c2a0cc3f4739c94a721dbb62f5c05140d3601cee"
+    },
+    "tp2-topology-47oKJg/run/01/client/i8192-r3/line-arrivals-ms.json": {
+      "bytes": 4122,
+      "sha256": "bb833051859b3d91cb5df01b9be11ff4d21bc5cc8dbfc218b7ea8ddfa01be858"
+    },
+    "tp2-topology-47oKJg/run/01/client/i8192-r3/before.prom.gz": {
+      "bytes": 5273,
+      "sha256": "5065e82498290e7a3b46b41548518250fcef16121429215c69d4ec3900dc9684"
+    },
+    "tp2-topology-47oKJg/run/01/client/i8192-r3/result.json": {
+      "bytes": 7718,
+      "sha256": "4781afccc4f79d382f320295960c4046e9e3249f511ba12ad8da0fc2cd8a469d"
+    },
+    "tp2-topology-47oKJg/run/01/client/models.json": {
+      "bytes": 731,
+      "sha256": "5cacde61980709b9f425eeaff73175a8476efa2dd90c02f495525276a28a04e1"
+    },
+    "tp2-topology-47oKJg/run/01/client/i8192-r0/response.sse.gz": {
+      "bytes": 10834,
+      "sha256": "1a2e9f62e3d18f4cd1f396842a101d268decf7e374e6a0cbd3e6606598d1956d"
+    },
+    "tp2-topology-47oKJg/run/01/client/i8192-r0/request.json.gz": {
+      "bytes": 9843,
+      "sha256": "c554f3efc78950fc875b8f84bc9cb7ae9823a7b8bd727250764994df6b5bbfac"
+    },
+    "tp2-topology-47oKJg/run/01/client/i8192-r0/after.prom.gz": {
+      "bytes": 5268,
+      "sha256": "eed6ff41c46887e6fe9b451b139c7afc711d91a8325d3fb4ec2cc9319cd520d0"
+    },
+    "tp2-topology-47oKJg/run/01/client/i8192-r0/line-arrivals-ms.json": {
+      "bytes": 4116,
+      "sha256": "2c2bb4c4e7e50c92cd765e890f962de637941b9ed93713216d0e51279213897c"
+    },
+    "tp2-topology-47oKJg/run/01/client/i8192-r0/before.prom.gz": {
+      "bytes": 5237,
+      "sha256": "ecf9a9fe59b111ad36e8d03ed2ba53db9dd02c59ac7356f8197efc78c7176d27"
+    },
+    "tp2-topology-47oKJg/run/01/client/i8192-r0/result.json": {
+      "bytes": 8331,
+      "sha256": "31175383cfc027bfce23e1cfaf9e0946c88b5d91ab0c7eafdffc6a98e7748a5a"
+    },
+    "tp2-topology-47oKJg/run/01/client/i512-r3/response.sse.gz": {
+      "bytes": 1729,
+      "sha256": "94c1d7ca8ef750c258530982e6a7df47a514cbad444603f431c37917c2537a24"
+    },
+    "tp2-topology-47oKJg/run/01/client/i512-r3/request.json.gz": {
+      "bytes": 986,
+      "sha256": "d5564057f6444c326c4937912d8345bbee5c2fff026017532097607d5904d89e"
+    },
+    "tp2-topology-47oKJg/run/01/client/i512-r3/after.prom.gz": {
+      "bytes": 5232,
+      "sha256": "0fbd09842ef5418e60117b57f8a5edac89ed06690d96cbc57bebbca40cae91eb"
+    },
+    "tp2-topology-47oKJg/run/01/client/i512-r3/line-arrivals-ms.json": {
+      "bytes": 3822,
+      "sha256": "b22c259f651191aa4fe978f49d2301038768d2557783821caf1a5d64cb96b89a"
+    },
+    "tp2-topology-47oKJg/run/01/client/i512-r3/before.prom.gz": {
+      "bytes": 5234,
+      "sha256": "50c17cbf504e91a5564fd6c2a2909c50b7d9e79874228453dc8963ca9489f9fe"
+    },
+    "tp2-topology-47oKJg/run/01/client/i512-r3/result.json": {
+      "bytes": 8120,
+      "sha256": "04c88e943240434a2b6679e8799c0c469ca6ebe2468fb692861898792e57eafb"
+    },
+    "tp2-topology-47oKJg/run/01/performance.log": {
+      "bytes": 346,
+      "sha256": "454995241ac16732d3c358012de954268d60be3415e6ca8b38f379daa248a9a3"
+    },
+    "tp2-topology-47oKJg/run/01/before-process.txt": {
+      "bytes": 835,
+      "sha256": "1da10607491950bdebf9d320f282775dc8785f0d54515f0c435b68f2fe80ffac"
+    },
+    "tp2-topology-47oKJg/run/01/stopped.utc": {
+      "bytes": 21,
+      "sha256": "632829034f7028d998e1b32665719281f2ebe446f525a0b6e02496d4a3a9334b"
+    },
+    "tp2-topology-47oKJg/run/comparison.json": {
+      "bytes": 39879,
+      "sha256": "319ec126f0985f32be143a3fb99eb3e3b2b8d65490aaca7ac4f2234c422f1f66"
+    },
+    "tp2-topology-47oKJg/run/quality-01-21.json": {
+      "bytes": 6686,
+      "sha256": "a87c042823103f933b765363f7dcc67c9083743e3b31b3576f26af56ecd4ea14"
+    },
+    "tp2-topology-47oKJg/run/quality-01-23.json": {
+      "bytes": 6686,
+      "sha256": "a87c042823103f933b765363f7dcc67c9083743e3b31b3576f26af56ecd4ea14"
+    },
+    "tp2-topology-47oKJg/run/21/quality.log": {
+      "bytes": 2037,
+      "sha256": "daa000ae52465863381773d844e279f1f3540a30c29b43143a1c245ddb0f35ee"
+    },
+    "tp2-topology-47oKJg/run/21/release.json": {
+      "bytes": 1417,
+      "sha256": "0ba653f457d9eae629a971ef47e839363bec16329d440fede9f56d5d4ab27c23"
+    },
+    "tp2-topology-47oKJg/run/21/server/server-identity.json": {
+      "bytes": 93,
+      "sha256": "b670afcfe7340a45cb3281bea7520c667c777f532d1c56910862603a4698f2df"
+    },
+    "tp2-topology-47oKJg/run/21/server/command.sh": {
+      "bytes": 773,
+      "sha256": "b384350f962ced380e10da65f24dfca6981cc8af14289afb0a5992a89fbd4e99"
+    },
+    "tp2-topology-47oKJg/run/21/server/stdout.log": {
+      "bytes": 48390,
+      "sha256": "4c843902283ca33c7078331a182aae4a3471b078630a571ae43c936bbf4300b3"
+    },
+    "tp2-topology-47oKJg/run/21/server/server.pid": {
+      "bytes": 7,
+      "sha256": "a6d526bf0a3a70bccbbff3eaa3a42fbcfc897dc176b749c79a668b8ec4f36387"
+    },
+    "tp2-topology-47oKJg/run/21/server/stderr.log": {
+      "bytes": 3780,
+      "sha256": "eac3492f2d6be250d9bf6b9721421ed1a3738ff6fb650fa034ec33e840a458ee"
+    },
+    "tp2-topology-47oKJg/run/21/server/start.txt": {
+      "bytes": 26,
+      "sha256": "982bbc5c866ed8a1603deb566126fba6a23229b5d51484bfb53578cc2755df3e"
+    },
+    "tp2-topology-47oKJg/run/21/server/environment.txt": {
+      "bytes": 3926,
+      "sha256": "ff971c0e2affa6363fd3301f399178e58b346390d0153729e09358583582aee7"
+    },
+    "tp2-topology-47oKJg/run/21/observation-before.json": {
+      "bytes": 257263,
+      "sha256": "788763d092d0d6445d38c754f905d2a4339384fe0a624b1114be8258d138b693"
+    },
+    "tp2-topology-47oKJg/run/21/provenance/rank-0.json": {
+      "bytes": 3330,
+      "sha256": "b60fdf489dbb55af7702469de674de058d2c4d2f5bbf8ff7270ae896527168af"
+    },
+    "tp2-topology-47oKJg/run/21/provenance/rank-1.json": {
+      "bytes": 3330,
+      "sha256": "3ea3173f59698b51b438347d07c047e33d8b62a91101acf3c801b90951593f48"
+    },
+    "tp2-topology-47oKJg/run/21/performance-finished.utc": {
+      "bytes": 21,
+      "sha256": "fec1e71550217df7a5756da1c8dcb7e12fe0a610ae8cdebd0c52656c94a6f8c2"
+    },
+    "tp2-topology-47oKJg/run/21/quality/follow.json": {
+      "bytes": 37327,
+      "sha256": "8e6d3cb021cbd89caf259e34cb2ad9a52b4ac9a05babe8600fe82231b07fa576"
+    },
+    "tp2-topology-47oKJg/run/21/quality/late.json": {
+      "bytes": 37139,
+      "sha256": "e95cecfa62425a18e92f1305500a05773c6b4a81345970a58d85a758b0a42883"
+    },
+    "tp2-topology-47oKJg/run/21/quality/arithmetic.json": {
+      "bytes": 1585,
+      "sha256": "365bad13f08ee6ec0377d6ac458378585a672c43fe04c6d18a1ff39c3e9486cd"
+    },
+    "tp2-topology-47oKJg/run/21/quality/ordered_16.json": {
+      "bytes": 55918,
+      "sha256": "5d95bffe909367c9352f66c516826a0ab809482748863c783febebffb4da7b5e"
+    },
+    "tp2-topology-47oKJg/run/21/quality/early.json": {
+      "bytes": 37124,
+      "sha256": "d913611e5ef772833661a1688b2d162cf3623a81bfe6cb0f3fd4426ac5624796"
+    },
+    "tp2-topology-47oKJg/run/21/quality/ordered_8.json": {
+      "bytes": 45581,
+      "sha256": "71b0c08b2cb0736c1c93917f0e0c2f0477a1b101154e531e90dcc4c495f9ef3c"
+    },
+    "tp2-topology-47oKJg/run/21/quality/manifest.json": {
+      "bytes": 533,
+      "sha256": "2f397b0ed8c5cc22d7f60ba47996c198eef2b0954b7f0a615d6edab9d0128ae4"
+    },
+    "tp2-topology-47oKJg/run/21/quality/short_order.json": {
+      "bytes": 2233,
+      "sha256": "8c47ebc2ade0c21e06ea9357c29eeb8a2ca50dcf4ac2eafbcad0a691eda08c58"
+    },
+    "tp2-topology-47oKJg/run/21/quality/middle.json": {
+      "bytes": 37164,
+      "sha256": "661c0d286a8f05621a17e60f65c12ba03935db371046032ddce7478f476fc2d2"
+    },
+    "tp2-topology-47oKJg/run/21/ready.utc": {
+      "bytes": 21,
+      "sha256": "bf6f3987ea6aed40fe559cb9c9a195c35d42ddbea837b818b3e154fb9c9cce74"
+    },
+    "tp2-topology-47oKJg/run/21/start.utc": {
+      "bytes": 21,
+      "sha256": "8d2367e679ad91b8722134d467ada491bdeab085eed5e9fdb7af7d1d65c35f0a"
+    },
+    "tp2-topology-47oKJg/run/21/observation-after.json": {
+      "bytes": 257628,
+      "sha256": "6eb0abe01f0a03417e86238998c2ec68b676f68603d13551e1a562bc8042c86a"
+    },
+    "tp2-topology-47oKJg/run/21/client/i512-r2/response.sse.gz": {
+      "bytes": 1286,
+      "sha256": "43bb9429a94374a549ef9003a9f3728e7d30eb56c790020e1de08ae0d774f4da"
+    },
+    "tp2-topology-47oKJg/run/21/client/i512-r2/request.json.gz": {
+      "bytes": 996,
+      "sha256": "d8a400ce4539b01496ad0d86b37e4599ade8f5663dd65faf0b8f9e19b10fa08c"
+    },
+    "tp2-topology-47oKJg/run/21/client/i512-r2/after.prom.gz": {
+      "bytes": 5224,
+      "sha256": "9bfd8cbdd8c312bf4fe5e88985d6df9abd5eea71201652c1a989661da65723aa"
+    },
+    "tp2-topology-47oKJg/run/21/client/i512-r2/line-arrivals-ms.json": {
+      "bytes": 3825,
+      "sha256": "4d630c768f7e64cbc07f3452e82b2bb28bf48467cd9ecf329f8e6a4f9244aa63"
+    },
+    "tp2-topology-47oKJg/run/21/client/i512-r2/before.prom.gz": {
+      "bytes": 5220,
+      "sha256": "67275547efbd675801591a6c7e5274d18e46df9bb79a44c53f8f2f14bf51e08d"
+    },
+    "tp2-topology-47oKJg/run/21/client/i512-r2/result.json": {
+      "bytes": 7562,
+      "sha256": "c94bb10420389b8120f380f791198c5d17f318854cbe0ce35cd51db872eddfc6"
+    },
+    "tp2-topology-47oKJg/run/21/client/i8192-r1/response.sse.gz": {
+      "bytes": 10697,
+      "sha256": "829c290b1c10f00155c73b430f00cd5b5972152dcc448dc085853a960032729e"
+    },
+    "tp2-topology-47oKJg/run/21/client/i8192-r1/request.json.gz": {
+      "bytes": 9855,
+      "sha256": "2c92a471ce7fcae5ad449cc273fcad12f9363486a1cc3339e6e91309dbe0de74"
+    },
+    "tp2-topology-47oKJg/run/21/client/i8192-r1/after.prom.gz": {
+      "bytes": 5257,
+      "sha256": "35d54592161b2b30360f21a0aac9a793cfcded6b18e5603defcd8fec1d2b5765"
+    },
+    "tp2-topology-47oKJg/run/21/client/i8192-r1/line-arrivals-ms.json": {
+      "bytes": 4124,
+      "sha256": "a69bf68ffa3236c216a29ad53d8d7f0c455e628dfd0eb5e08ce6ad234d1f0cdd"
+    },
+    "tp2-topology-47oKJg/run/21/client/i8192-r1/before.prom.gz": {
+      "bytes": 5254,
+      "sha256": "0f477140a54f1d00eb3f0da99f2509857c0e3a3c2adf1bc0257822aafd31e67d"
+    },
+    "tp2-topology-47oKJg/run/21/client/i8192-r1/result.json": {
+      "bytes": 8294,
+      "sha256": "9e0491176aae75d232a262be910d4f7fcb4d82f42ec0cadf2687cc25fd645384"
+    },
+    "tp2-topology-47oKJg/run/21/client/i512-r0/response.sse.gz": {
+      "bytes": 1640,
+      "sha256": "aa28f71d796da616eaeeba87301c67b87cd7fd05571d54ee782ee0434a8b8964"
+    },
+    "tp2-topology-47oKJg/run/21/client/i512-r0/request.json.gz": {
+      "bytes": 1014,
+      "sha256": "5b6fa502ab91109ad80940d7c0faf015d661e9523ce11b37615cd1ee537addf3"
+    },
+    "tp2-topology-47oKJg/run/21/client/i512-r0/after.prom.gz": {
+      "bytes": 5208,
+      "sha256": "2aeb36d33da5e46ef39a4dd6d44456d940e457a855d2225d7f2e12f628483027"
+    },
+    "tp2-topology-47oKJg/run/21/client/i512-r0/line-arrivals-ms.json": {
+      "bytes": 3835,
+      "sha256": "c38cf0b85a9cfccca9bebd3c6f8aa33f0c758063d2da0b9d1a00f193d9a9c36e"
+    },
+    "tp2-topology-47oKJg/run/21/client/i512-r0/before.prom.gz": {
+      "bytes": 4908,
+      "sha256": "1c81c67118fae29d4ca3d13b7a17161ce64573b19062125f1ada63755142ced7"
+    },
+    "tp2-topology-47oKJg/run/21/client/i512-r0/result.json": {
+      "bytes": 8189,
+      "sha256": "be0e771e6e9cc462e48ab2c8d5428376d5aa46e3ef24d2efe6729aeafc019c3d"
+    },
+    "tp2-topology-47oKJg/run/21/client/workload.json": {
+      "bytes": 903,
+      "sha256": "1a15f86d5e70dcc7933add7b6062c53ca4b21320edb9ab30e862fae27dddb242"
+    },
+    "tp2-topology-47oKJg/run/21/client/i512-r1/response.sse.gz": {
+      "bytes": 1309,
+      "sha256": "31f61c2d4316a0fdd7202caa212b877573b8df917d15b598d583f41f686019e4"
+    },
+    "tp2-topology-47oKJg/run/21/client/i512-r1/request.json.gz": {
+      "bytes": 1012,
+      "sha256": "fc1649d3c0b67eb31e8cf0a039158cbbeab4d3794ffe8c8f8d3d8280434cb396"
+    },
+    "tp2-topology-47oKJg/run/21/client/i512-r1/after.prom.gz": {
+      "bytes": 5219,
+      "sha256": "0e9942b9154bcba389a21b05e47adab0eb9641b80049ad6cc68e17f9b2ac0c6d"
+    },
+    "tp2-topology-47oKJg/run/21/client/i512-r1/line-arrivals-ms.json": {
+      "bytes": 3815,
+      "sha256": "ad4cf20722cf3703015bddd69bcd45196c575ad8e0c8b677027f64a2791f8096"
+    },
+    "tp2-topology-47oKJg/run/21/client/i512-r1/before.prom.gz": {
+      "bytes": 5209,
+      "sha256": "41b4471f912c86a9ed63ecc596f3f401f7ac29075cf9de8e7898cde0c8c8c9cb"
+    },
+    "tp2-topology-47oKJg/run/21/client/i512-r1/result.json": {
+      "bytes": 8326,
+      "sha256": "724882036baf65472e8707e668812a80dbe0812cffbd274c0a77e963963ecacd"
+    },
+    "tp2-topology-47oKJg/run/21/client/i8192-r2/response.sse.gz": {
+      "bytes": 10898,
+      "sha256": "be540a31be278afe080dc2c4216d54b7020c7f1da916d5cc606a81def6bfb4bc"
+    },
+    "tp2-topology-47oKJg/run/21/client/i8192-r2/request.json.gz": {
+      "bytes": 9886,
+      "sha256": "ae11247b8bd326c985cdb8783c2e03f56f9050e55c063eada733dcd651c28e83"
+    },
+    "tp2-topology-47oKJg/run/21/client/i8192-r2/after.prom.gz": {
+      "bytes": 5260,
+      "sha256": "44cf4bd01a815a2e3b88c8485949344ebb4935f05b700d5e3d4caa06bf11f3bd"
+    },
+    "tp2-topology-47oKJg/run/21/client/i8192-r2/line-arrivals-ms.json": {
+      "bytes": 4116,
+      "sha256": "4db85178b4ae63ec372c70bde6fca83216448c63c8a34a8b0eec1f34312e7d3d"
+    },
+    "tp2-topology-47oKJg/run/21/client/i8192-r2/before.prom.gz": {
+      "bytes": 5252,
+      "sha256": "a18e304594c6047f93fcf6342c6d7910fba3eb2fbd94b945e01cf148b12de872"
+    },
+    "tp2-topology-47oKJg/run/21/client/i8192-r2/result.json": {
+      "bytes": 8332,
+      "sha256": "9b7974193a894155d0b2859b88646b8d3beda613646f8e7345d72ae58a796426"
+    },
+    "tp2-topology-47oKJg/run/21/client/completed.json": {
+      "bytes": 75,
+      "sha256": "0d670b396562a64afda4895585387aa368b45addad4d531602f6b3356a6e32aa"
+    },
+    "tp2-topology-47oKJg/run/21/client/i8192-r3/response.sse.gz": {
+      "bytes": 10411,
+      "sha256": "4a099518cde51bbdb4e78c33ae627b91f9f0feb9d95dcff49d74681451fd20b0"
+    },
+    "tp2-topology-47oKJg/run/21/client/i8192-r3/request.json.gz": {
+      "bytes": 9805,
+      "sha256": "b982e1a93780015926eb249f908b6e3b49573d5bf4c1d559d0091ae9c5dda003"
+    },
+    "tp2-topology-47oKJg/run/21/client/i8192-r3/after.prom.gz": {
+      "bytes": 5265,
+      "sha256": "2d7e899a87635e411173979048aabd67621ebaae8de4369e092893f970f1eb31"
+    },
+    "tp2-topology-47oKJg/run/21/client/i8192-r3/line-arrivals-ms.json": {
+      "bytes": 4120,
+      "sha256": "33729a52921fa894cb77accadd3d570416fb6a083b118410523ee6db1258476e"
+    },
+    "tp2-topology-47oKJg/run/21/client/i8192-r3/before.prom.gz": {
+      "bytes": 5255,
+      "sha256": "50a672e4898f951d69911bf2c0b246a2ea770143dfa659a1b6b220b1ad37b59a"
+    },
+    "tp2-topology-47oKJg/run/21/client/i8192-r3/result.json": {
+      "bytes": 7720,
+      "sha256": "963f4398c2ed66fcd2d53cc4d95a757b0cfbbdae95d5789285a4eac45a97143f"
+    },
+    "tp2-topology-47oKJg/run/21/client/models.json": {
+      "bytes": 731,
+      "sha256": "e70167acab62d7040f6170cf689041a794116d5f32f6e834ea391ee741739650"
+    },
+    "tp2-topology-47oKJg/run/21/client/i8192-r0/response.sse.gz": {
+      "bytes": 10835,
+      "sha256": "305ba505b7de81a7ee8e10686f121c7894677584f14fd50e6499dacbcfc9392c"
+    },
+    "tp2-topology-47oKJg/run/21/client/i8192-r0/request.json.gz": {
+      "bytes": 9844,
+      "sha256": "b632eabce1747f4892172f4947a476ec0f390cb3d4a2b352cd0b86cd384c8a6e"
+    },
+    "tp2-topology-47oKJg/run/21/client/i8192-r0/after.prom.gz": {
+      "bytes": 5252,
+      "sha256": "f7cca35e766d90170a143697b83e7e8a8613d916f8529c5c304e97351f4780db"
+    },
+    "tp2-topology-47oKJg/run/21/client/i8192-r0/line-arrivals-ms.json": {
+      "bytes": 4110,
+      "sha256": "23b77d62998214f704818d6ca596706d20ec45a73230c460412aa209c39cd8ea"
+    },
+    "tp2-topology-47oKJg/run/21/client/i8192-r0/before.prom.gz": {
+      "bytes": 5221,
+      "sha256": "0264e56362862c16b9505e24b8135d8d0f45958b04e763de749bd5115c628496"
+    },
+    "tp2-topology-47oKJg/run/21/client/i8192-r0/result.json": {
+      "bytes": 8321,
+      "sha256": "10a5c17d3af62f46e35ffb6319a3bcf2adfa938f37f7636be68f509cb80f16ae"
+    },
+    "tp2-topology-47oKJg/run/21/client/i512-r3/response.sse.gz": {
+      "bytes": 1729,
+      "sha256": "e074ac29dd13c82f9511936d55760f1a93df1f03d92553faa5a12f4dd47491cb"
+    },
+    "tp2-topology-47oKJg/run/21/client/i512-r3/request.json.gz": {
+      "bytes": 986,
+      "sha256": "20c8de44ab8fca4ddf971aefada499d2aed4a5a6405ac3a6ddff7e83dd47835e"
+    },
+    "tp2-topology-47oKJg/run/21/client/i512-r3/after.prom.gz": {
+      "bytes": 5221,
+      "sha256": "3b743e0c016db41ef86de0facdcc0acacf1e77639ddc76f3b686c08559cee097"
+    },
+    "tp2-topology-47oKJg/run/21/client/i512-r3/line-arrivals-ms.json": {
+      "bytes": 3809,
+      "sha256": "70915665f0d3c0ccc15e8bb0e0b30479c1877c8ab2e4a10c4ee27b20e090c127"
+    },
+    "tp2-topology-47oKJg/run/21/client/i512-r3/before.prom.gz": {
+      "bytes": 5222,
+      "sha256": "0a3650f12f7ae7687b68b2d014ca72d0341dead8b94c0698af9883d57ca5b014"
+    },
+    "tp2-topology-47oKJg/run/21/client/i512-r3/result.json": {
+      "bytes": 8110,
+      "sha256": "593efa7b2a73744888b571115fd1cc87b99b7c5b7a68ebd8d7be4ceaad294ff0"
+    },
+    "tp2-topology-47oKJg/run/21/performance.log": {
+      "bytes": 344,
+      "sha256": "cc1d0158b5e1eeb13b958b87c1a379b2bdb66284c053d03adeefbd94d465f4e4"
+    },
+    "tp2-topology-47oKJg/run/21/before-process.txt": {
+      "bytes": 835,
+      "sha256": "7bdb2c43ffb96475a3db5be5ffcf14848a711c007204b67700927e616214a327"
+    },
+    "tp2-topology-47oKJg/run/21/stopped.utc": {
+      "bytes": 21,
+      "sha256": "649e575e89eb52ed31dfd1f13507d9925a7ea64073917d96427b63e01cc66120"
+    },
+    "tp2-topology-47oKJg/run/source/kernels/attention_prefill/prepare.py": {
+      "bytes": 8275,
+      "sha256": "2cf2891bebf02f63f5c6a5f4f491bbc8511723d5d296b75d845e341352fcb882"
+    },
+    "tp2-topology-47oKJg/run/source/kernels/attention_prefill/serving_compare.py": {
+      "bytes": 14805,
+      "sha256": "fc098d41a48d8f2ea978b9b6830171a9b876c972c966e2907e6729d9d4671d7d"
+    },
+    "tp2-topology-47oKJg/run/source/kernels/attention_prefill/serving_worker.py": {
+      "bytes": 2354,
+      "sha256": "6c352898df3faf61b0ee8f0e0fd1c38e445868caddb27f62953dd433025356a6"
+    },
+    "tp2-topology-47oKJg/run/source/kernels/attention_prefill/serving_release.py": {
+      "bytes": 3529,
+      "sha256": "0756fd791f21a10b6b1bd2b837119ca5b0f2021420ab550b4003b45eb91b701e"
+    },
+    "tp2-topology-47oKJg/run/source/tools/topology/verify_models.py": {
+      "bytes": 1665,
+      "sha256": "fee95ae7624253b1e46e4b051443c704d27379c1835df592cc0323a1f2e57412"
+    },
+    "tp2-topology-47oKJg/run/source/configs/models/verified-files.json": {
+      "bytes": 3336,
+      "sha256": "7c64bbf0e492e74d9288dd2c98035bed7e854ad439a54384df893782c42d9fda"
+    },
+    "tp2-topology-47oKJg/run/source/scripts/c500_triton_attention/sitecustomize.py": {
+      "bytes": 694,
+      "sha256": "199917f7a68ffc56c217de54efda877ef42329951766d64704d4f41eac8546d9"
+    },
+    "tp2-topology-47oKJg/run/source/scripts/stop_vllm.sh": {
+      "bytes": 166,
+      "sha256": "a70a5e7b7a2349c0e377e8975ab0a6eac14e46105bb1776be573585747f2552a"
+    },
+    "tp2-topology-47oKJg/run/source/scripts/start_vllm.sh": {
+      "bytes": 2318,
+      "sha256": "3499d4bc8b26a19505a159c7edd15178759b02c161fb744c9545f30cbe48d2f5"
+    },
+    "tp2-topology-47oKJg/run/source/scripts/vllm_process.py": {
+      "bytes": 4161,
+      "sha256": "c04b1b86edd679b84e1164497e02634d2c5704d8fe5374a1007ba85ccb2b4f26"
+    },
+    "tp2-topology-47oKJg/run/source/benchmarks/topology/tp2_observe.py": {
+      "bytes": 11637,
+      "sha256": "f8e622922fc54741da1cf4ddeb9b30c2f39eeeedb3a108abcffeee7690c4f068"
+    },
+    "tp2-topology-47oKJg/run/source/benchmarks/topology/run_tp2_pairs.sh": {
+      "bytes": 7483,
+      "sha256": "33afcee6c0f71195ad0bd19b2c8a95982ce76d8123b526698d6fb2e65a83cd98"
+    },
+    "tp2-topology-47oKJg/run/source/benchmarks/topology/tp2_client.py": {
+      "bytes": 10657,
+      "sha256": "da5dc4ec8713091f6edd49fad83831fb1559451f3869a6794900a12d8c1fb264"
+    },
+    "tp2-topology-47oKJg/run/source/benchmarks/communication/collective_probe.py": {
+      "bytes": 8480,
+      "sha256": "4c546b421a46daa21470532620d0227644208e7cfb7db33e292a50919f320b39"
+    },
+    "tp2-topology-47oKJg/run/source/benchmarks/kv_cache/quality-cases.json": {
+      "bytes": 1273,
+      "sha256": "05a06f7395dca5667c59db4a1755d0c3209190166b3d94d67d96d57425c532d9"
+    },
+    "tp2-topology-47oKJg/run/source/benchmarks/kv_cache/quality.py": {
+      "bytes": 11246,
+      "sha256": "8e2f1609a8076c6bfce4abf58e0ca6e549037cdfdadca42a582525ddf7884272"
+    },
+    "tp2-topology-47oKJg/run/source/benchmarks/serving/scheduler_probe.py": {
+      "bytes": 11640,
+      "sha256": "3c6026e98b4a5aa0815e66273d5cfb5737301a3df0705f44b2ac94c2fd31a2d6"
+    },
+    "tp2-topology-47oKJg/run/topology.txt": {
+      "bytes": 1183,
+      "sha256": "7a7b64c81ec5ab74ba17eef585b7d5196ff287d21d912039c29a4ef27b0f8294"
+    },
+    "tp2-topology-47oKJg/run/pair-order.txt": {
+      "bytes": 12,
+      "sha256": "a37544508598bb305fa19fc680a2f305390c17e270ee5ae48941b6393654536c"
+    },
+    "tp2-topology-47oKJg/run/collectives/01.status": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "tp2-topology-47oKJg/run/collectives/01.log": {
+      "bytes": 825,
+      "sha256": "4741729e3709403b817b216465345e46d4d232678a5dbf373187835a8a348f54"
+    },
+    "tp2-topology-47oKJg/run/collectives/21-after-process.txt": {
+      "bytes": 835,
+      "sha256": "ca875dcfd8fa985f22383522c7694dc6f3bcb0b83a6f0c3c544fe98a06dde4ba"
+    },
+    "tp2-topology-47oKJg/run/collectives/03.log": {
+      "bytes": 825,
+      "sha256": "695c83e304a4c36d4d620a472cf70cc108740415a243e6ccbf0a273d49370e6e"
+    },
+    "tp2-topology-47oKJg/run/collectives/03-before-process.txt": {
+      "bytes": 835,
+      "sha256": "bf4d32fd77c169f8c02fe695daffa9ecc31680cd67ef499746899d0b073a996d"
+    },
+    "tp2-topology-47oKJg/run/collectives/21-before-process.txt": {
+      "bytes": 835,
+      "sha256": "7d1b413e481ad0582e1d5715e7ad2df3c22a9fd8d9381dc1d80bc15ca7fbe572"
+    },
+    "tp2-topology-47oKJg/run/collectives/03.json": {
+      "bytes": 11289,
+      "sha256": "971ec4cc751a17a6ebf908ad8c654e2a0a6b37e5b4f89f5c837a24f79f9c0e40"
+    },
+    "tp2-topology-47oKJg/run/collectives/21.log": {
+      "bytes": 825,
+      "sha256": "36b6e8a5dc606def25de244e70ae5ee948df5d5b6ef5332bf82615e400a051ad"
+    },
+    "tp2-topology-47oKJg/run/collectives/21.json": {
+      "bytes": 11264,
+      "sha256": "74861000478d790c28981ce8394073a95c642f0accabbc4d5811440c1fc81119"
+    },
+    "tp2-topology-47oKJg/run/collectives/01-after-process.txt": {
+      "bytes": 835,
+      "sha256": "bf4d32fd77c169f8c02fe695daffa9ecc31680cd67ef499746899d0b073a996d"
+    },
+    "tp2-topology-47oKJg/run/collectives/01.json": {
+      "bytes": 11313,
+      "sha256": "8d422d60cc335cac26f09de020da74202796fa763385ea9dfaf94ef3e219c7a8"
+    },
+    "tp2-topology-47oKJg/run/collectives/23-after-process.txt": {
+      "bytes": 835,
+      "sha256": "1da10607491950bdebf9d320f282775dc8785f0d54515f0c435b68f2fe80ffac"
+    },
+    "tp2-topology-47oKJg/run/collectives/21.status": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "tp2-topology-47oKJg/run/collectives/23.log": {
+      "bytes": 825,
+      "sha256": "6b7894d926bb3537873155b819e0659e706ba624dc6ca5710ea9b9945659061b"
+    },
+    "tp2-topology-47oKJg/run/collectives/03-after-process.txt": {
+      "bytes": 835,
+      "sha256": "7d1b413e481ad0582e1d5715e7ad2df3c22a9fd8d9381dc1d80bc15ca7fbe572"
+    },
+    "tp2-topology-47oKJg/run/collectives/23.status": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "tp2-topology-47oKJg/run/collectives/23.json": {
+      "bytes": 11292,
+      "sha256": "c2f4db7b800f4bb826a9989330b1c21cf0b822b2c119ddd1d42f24e07632c5d5"
+    },
+    "tp2-topology-47oKJg/run/collectives/01-before-process.txt": {
+      "bytes": 835,
+      "sha256": "ed79abd355d6149f33ca7c7b2b89f53b38491243ec737ce56ca3bf9260bb4e30"
+    },
+    "tp2-topology-47oKJg/run/collectives/03.status": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "tp2-topology-47oKJg/run/collectives/23-before-process.txt": {
+      "bytes": 835,
+      "sha256": "ca875dcfd8fa985f22383522c7694dc6f3bcb0b83a6f0c3c544fe98a06dde4ba"
+    },
+    "tp2-topology-47oKJg/run/source-status.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "tp2-topology-47oKJg/run/source.sha256": {
+      "bytes": 2702,
+      "sha256": "136fd96667c230789ed8ed16766c726bcd155f0f78293db15130d5c3e13d36a8"
+    },
+    "tp2-topology-47oKJg/run/23/quality.log": {
+      "bytes": 2037,
+      "sha256": "daa000ae52465863381773d844e279f1f3540a30c29b43143a1c245ddb0f35ee"
+    },
+    "tp2-topology-47oKJg/run/23/release.json": {
+      "bytes": 1417,
+      "sha256": "2172a58a3a02d4b4cab11a21e257eb46b12c6e1be0df874455e322f3dd25b658"
+    },
+    "tp2-topology-47oKJg/run/23/server/server-identity.json": {
+      "bytes": 93,
+      "sha256": "f48df50d065028daed621afffb4a9c85eea0de2389f9a765af0950779e980f5f"
+    },
+    "tp2-topology-47oKJg/run/23/server/command.sh": {
+      "bytes": 773,
+      "sha256": "67d5c2f0345db325f566145b7a597e6339c47ea117fba73f06e1fc4f9adaa307"
+    },
+    "tp2-topology-47oKJg/run/23/server/stdout.log": {
+      "bytes": 48393,
+      "sha256": "fe0a228191a95ccbf83da378dc8be678d3c582bafc06f9446e0738a2d515d9c9"
+    },
+    "tp2-topology-47oKJg/run/23/server/server.pid": {
+      "bytes": 7,
+      "sha256": "117dd34877760259677d9d08514f3c4a1e001ce42db9f9ba7ec28e681faca56f"
+    },
+    "tp2-topology-47oKJg/run/23/server/stderr.log": {
+      "bytes": 3780,
+      "sha256": "eb526c6dc2b03840c87d4adac87417efeebfec9267c5013644b62a2a23eb42d1"
+    },
+    "tp2-topology-47oKJg/run/23/server/start.txt": {
+      "bytes": 26,
+      "sha256": "69fe63f9a298b5272474eafc6ce3907a557672c3d720f9510ec32c0066e888d7"
+    },
+    "tp2-topology-47oKJg/run/23/server/environment.txt": {
+      "bytes": 3926,
+      "sha256": "fef821ffc2c9dfe636ba4cf3d2caaacb0a892aa4cbe9bb14ce751199399c8ede"
+    },
+    "tp2-topology-47oKJg/run/23/observation-before.json": {
+      "bytes": 255465,
+      "sha256": "dc9226b3ca25e5fadcbd091f8f60dbdcc7dabedd96376eeabcb5b2c25828d7d9"
+    },
+    "tp2-topology-47oKJg/run/23/provenance/rank-0.json": {
+      "bytes": 3330,
+      "sha256": "5e8b566fa09ac7aee18e338dc8034cf58f0eb1d9a8646ce9fde9a9cec7bc40e5"
+    },
+    "tp2-topology-47oKJg/run/23/provenance/rank-1.json": {
+      "bytes": 3330,
+      "sha256": "7c8c82bdd16ad4884576bb5c3aa80cfbac7baa4ec7f9b6be30e493638c1ba20a"
+    },
+    "tp2-topology-47oKJg/run/23/performance-finished.utc": {
+      "bytes": 21,
+      "sha256": "ad4558c117ef640df310908454eb2d12a51880285293e36a0291a74713402f42"
+    },
+    "tp2-topology-47oKJg/run/23/quality/follow.json": {
+      "bytes": 37327,
+      "sha256": "8e6d3cb021cbd89caf259e34cb2ad9a52b4ac9a05babe8600fe82231b07fa576"
+    },
+    "tp2-topology-47oKJg/run/23/quality/late.json": {
+      "bytes": 37139,
+      "sha256": "e95cecfa62425a18e92f1305500a05773c6b4a81345970a58d85a758b0a42883"
+    },
+    "tp2-topology-47oKJg/run/23/quality/arithmetic.json": {
+      "bytes": 1585,
+      "sha256": "365bad13f08ee6ec0377d6ac458378585a672c43fe04c6d18a1ff39c3e9486cd"
+    },
+    "tp2-topology-47oKJg/run/23/quality/ordered_16.json": {
+      "bytes": 55918,
+      "sha256": "5d95bffe909367c9352f66c516826a0ab809482748863c783febebffb4da7b5e"
+    },
+    "tp2-topology-47oKJg/run/23/quality/early.json": {
+      "bytes": 37124,
+      "sha256": "d913611e5ef772833661a1688b2d162cf3623a81bfe6cb0f3fd4426ac5624796"
+    },
+    "tp2-topology-47oKJg/run/23/quality/ordered_8.json": {
+      "bytes": 45581,
+      "sha256": "71b0c08b2cb0736c1c93917f0e0c2f0477a1b101154e531e90dcc4c495f9ef3c"
+    },
+    "tp2-topology-47oKJg/run/23/quality/manifest.json": {
+      "bytes": 533,
+      "sha256": "2f397b0ed8c5cc22d7f60ba47996c198eef2b0954b7f0a615d6edab9d0128ae4"
+    },
+    "tp2-topology-47oKJg/run/23/quality/short_order.json": {
+      "bytes": 2233,
+      "sha256": "8c47ebc2ade0c21e06ea9357c29eeb8a2ca50dcf4ac2eafbcad0a691eda08c58"
+    },
+    "tp2-topology-47oKJg/run/23/quality/middle.json": {
+      "bytes": 37164,
+      "sha256": "661c0d286a8f05621a17e60f65c12ba03935db371046032ddce7478f476fc2d2"
+    },
+    "tp2-topology-47oKJg/run/23/ready.utc": {
+      "bytes": 21,
+      "sha256": "fd3bf74e9eaad745d362a3d03d9e883505a512cc60f09ee6fc12d6517bb2927b"
+    },
+    "tp2-topology-47oKJg/run/23/start.utc": {
+      "bytes": 21,
+      "sha256": "649e575e89eb52ed31dfd1f13507d9925a7ea64073917d96427b63e01cc66120"
+    },
+    "tp2-topology-47oKJg/run/23/observation-after.json": {
+      "bytes": 255846,
+      "sha256": "9eea59231daa015e854b2ffd64371e3bc38e9e7d16ad35023cfe4cf21519e173"
+    },
+    "tp2-topology-47oKJg/run/23/client/i512-r2/response.sse.gz": {
+      "bytes": 1285,
+      "sha256": "fc648433da22ab54e351ede177fb179fb4a8a1ebedc3343863cbdfdee71f85b3"
+    },
+    "tp2-topology-47oKJg/run/23/client/i512-r2/request.json.gz": {
+      "bytes": 995,
+      "sha256": "0bdbc37a5ba22c4f37fb2e50c43c89468bbf84d3fe12244d4fa9d1966fc20725"
+    },
+    "tp2-topology-47oKJg/run/23/client/i512-r2/after.prom.gz": {
+      "bytes": 5213,
+      "sha256": "b0b63792edd76283e4148413a747fe2a89eed245f8ef83be84b76fc1d5280e3b"
+    },
+    "tp2-topology-47oKJg/run/23/client/i512-r2/line-arrivals-ms.json": {
+      "bytes": 3827,
+      "sha256": "e0fd8758e79b35a5bbffbb6de91e817242b0d38bd9928c7ec9afe03aa4101eb0"
+    },
+    "tp2-topology-47oKJg/run/23/client/i512-r2/before.prom.gz": {
+      "bytes": 5208,
+      "sha256": "9f699343636d03cc5ac4327fc7df820c037ab01a518277b019b15ad8c543e201"
+    },
+    "tp2-topology-47oKJg/run/23/client/i512-r2/result.json": {
+      "bytes": 7571,
+      "sha256": "55d6ff2bf09617394be85277f4578f8f3b94cd983880b909c2a05ee2d90eaeba"
+    },
+    "tp2-topology-47oKJg/run/23/client/i8192-r1/response.sse.gz": {
+      "bytes": 10700,
+      "sha256": "a9c6268dbcf42073c06da23c0bff69d75125cb5486eec64057966ce63237eba9"
+    },
+    "tp2-topology-47oKJg/run/23/client/i8192-r1/request.json.gz": {
+      "bytes": 9852,
+      "sha256": "30b16b3e5482abf6cf49e575bcca9eadf5258b8a7832c85a36499954db242f0e"
+    },
+    "tp2-topology-47oKJg/run/23/client/i8192-r1/after.prom.gz": {
+      "bytes": 5248,
+      "sha256": "e6d25687a254028a4fdc22c0a6863058a516d2c4c4cde1d04b61981cf249674a"
+    },
+    "tp2-topology-47oKJg/run/23/client/i8192-r1/line-arrivals-ms.json": {
+      "bytes": 4117,
+      "sha256": "fea2ed6ff3bd6beb8bc6f8c1dc8487971361e7b18ccd631d838ce59a90deb2ab"
+    },
+    "tp2-topology-47oKJg/run/23/client/i8192-r1/before.prom.gz": {
+      "bytes": 5249,
+      "sha256": "2ebacaa29984dbc4e08ff5bf32cce781ad014ad688f338b1c5549f6b91f16738"
+    },
+    "tp2-topology-47oKJg/run/23/client/i8192-r1/result.json": {
+      "bytes": 8282,
+      "sha256": "74f1039fce768017510a086cf6b8f034e170b668ecb6b4107f472d59b8298ea9"
+    },
+    "tp2-topology-47oKJg/run/23/client/i512-r0/response.sse.gz": {
+      "bytes": 1641,
+      "sha256": "6f812d9a3293d9561f09bac03615dbf8b57eefcb49267c9acd327c3856bd9e7a"
+    },
+    "tp2-topology-47oKJg/run/23/client/i512-r0/request.json.gz": {
+      "bytes": 1016,
+      "sha256": "c4db815e787107a92c23344a2a2f37206c228dd4692f2a528a3b77d3e1862426"
+    },
+    "tp2-topology-47oKJg/run/23/client/i512-r0/after.prom.gz": {
+      "bytes": 5209,
+      "sha256": "67bf76c552a11fb311d554fac549dcd0eb67c21d525c4f3477e16657361eb5f1"
+    },
+    "tp2-topology-47oKJg/run/23/client/i512-r0/line-arrivals-ms.json": {
+      "bytes": 3833,
+      "sha256": "a20c5d9c4b58f7537ff12bbd74a8a0cec3d289df130f8a2b5c728044f2d3dd84"
+    },
+    "tp2-topology-47oKJg/run/23/client/i512-r0/before.prom.gz": {
+      "bytes": 4902,
+      "sha256": "72e376927a1eae3c0a28c199fc916bec1b9f66a85e2091b6477e7e279528a219"
+    },
+    "tp2-topology-47oKJg/run/23/client/i512-r0/result.json": {
+      "bytes": 8185,
+      "sha256": "17d33599cfe87ea4f65c1a007711ddddf5ec9efbcbb7c80ae11d7882133d7bf7"
+    },
+    "tp2-topology-47oKJg/run/23/client/workload.json": {
+      "bytes": 903,
+      "sha256": "54f11102168cf9f655d6c3eb8527e5b7238c5ad58e0fb43b7ef86765cba8c2c7"
+    },
+    "tp2-topology-47oKJg/run/23/client/i512-r1/response.sse.gz": {
+      "bytes": 1309,
+      "sha256": "cc91626af59a0e19a5bf0c069bcae60cb007b517a6d3f08ae22016b57845711c"
+    },
+    "tp2-topology-47oKJg/run/23/client/i512-r1/request.json.gz": {
+      "bytes": 1011,
+      "sha256": "385c98c1d801df8af36851f4f449b7717d4d4082f20948b60c226303834ee5d8"
+    },
+    "tp2-topology-47oKJg/run/23/client/i512-r1/after.prom.gz": {
+      "bytes": 5212,
+      "sha256": "d7bc2199c67fd7201e20451f4d6d0540dbde430e6ac4d06164c64bdd6a2a57f8"
+    },
+    "tp2-topology-47oKJg/run/23/client/i512-r1/line-arrivals-ms.json": {
+      "bytes": 3818,
+      "sha256": "e85ff60a002885234e88c3110e1236e1fc509acdf23a3f9ebc3af15d8116765a"
+    },
+    "tp2-topology-47oKJg/run/23/client/i512-r1/before.prom.gz": {
+      "bytes": 5205,
+      "sha256": "6069703a38badbfd98f60ed6d42ef7fe3eafc3a2823ca4fb293c1ff75d1e388f"
+    },
+    "tp2-topology-47oKJg/run/23/client/i512-r1/result.json": {
+      "bytes": 8331,
+      "sha256": "e8e6845036f593fd081ab98516c7c48209829051ad62e3c906753eaaa8326e28"
+    },
+    "tp2-topology-47oKJg/run/23/client/i8192-r2/response.sse.gz": {
+      "bytes": 10899,
+      "sha256": "54344d62db13bf63d62c432578ebde779651037bb03fc7f8b8aabe5b663b8f3a"
+    },
+    "tp2-topology-47oKJg/run/23/client/i8192-r2/request.json.gz": {
+      "bytes": 9885,
+      "sha256": "168099d8ce8d286d4f46e1ca27df2c5080c77d3f19613ee256c9a0069df67eed"
+    },
+    "tp2-topology-47oKJg/run/23/client/i8192-r2/after.prom.gz": {
+      "bytes": 5254,
+      "sha256": "75a2cad4b8050e2a3ae7658c4d2d5f6e8e3b1b0336e679e4679b2e7b100b4e87"
+    },
+    "tp2-topology-47oKJg/run/23/client/i8192-r2/line-arrivals-ms.json": {
+      "bytes": 4118,
+      "sha256": "b853b3355859f815e8e445a9112a9ad6f44f2206fc847d4fdc9691302dd1f542"
+    },
+    "tp2-topology-47oKJg/run/23/client/i8192-r2/before.prom.gz": {
+      "bytes": 5248,
+      "sha256": "05f1e7bdd4c836febc7b6f8c094dc4d6dc03935ad5a71dd20526601382a4403b"
+    },
+    "tp2-topology-47oKJg/run/23/client/i8192-r2/result.json": {
+      "bytes": 8340,
+      "sha256": "f975e75fcc58c9702fad7846acef7b7759bc0baf1cd1bb9960b8881a96f4df88"
+    },
+    "tp2-topology-47oKJg/run/23/client/completed.json": {
+      "bytes": 75,
+      "sha256": "c8318f6e90e04cd363f8a52e2cbba70b6d1b1c6055c9b73d146b2380dcb18141"
+    },
+    "tp2-topology-47oKJg/run/23/client/i8192-r3/response.sse.gz": {
+      "bytes": 10414,
+      "sha256": "bc16c593ca0e7feb55eefa03388b09ad2e0a9f4d46255545efbae9792d0ff2a1"
+    },
+    "tp2-topology-47oKJg/run/23/client/i8192-r3/request.json.gz": {
+      "bytes": 9808,
+      "sha256": "b36b1b6d23aa0a3533de063a198dd642738f50d6ada736ccbc71c5b21bbcbfcb"
+    },
+    "tp2-topology-47oKJg/run/23/client/i8192-r3/after.prom.gz": {
+      "bytes": 5255,
+      "sha256": "6baeee459733690409b66a9b26cee4012b35d1d0f3469d9bc47e4cf6204b3967"
+    },
+    "tp2-topology-47oKJg/run/23/client/i8192-r3/line-arrivals-ms.json": {
+      "bytes": 4114,
+      "sha256": "874af01a38b2e7d3cd80505497c0f9b1781ce4912f0dd20f1844682184da7ec1"
+    },
+    "tp2-topology-47oKJg/run/23/client/i8192-r3/before.prom.gz": {
+      "bytes": 5253,
+      "sha256": "066f26966d3185ae9621de2168ababe40ff372ad19f723d163a6e00e1d8d6356"
+    },
+    "tp2-topology-47oKJg/run/23/client/i8192-r3/result.json": {
+      "bytes": 7718,
+      "sha256": "ccccbc0175915d17f722dc3849a63d17406279659a1b7a23fc3f99a759072582"
+    },
+    "tp2-topology-47oKJg/run/23/client/models.json": {
+      "bytes": 731,
+      "sha256": "817d065dc7deba322acf5418c6866283580db707cb5198cb2f5e8c2495921372"
+    },
+    "tp2-topology-47oKJg/run/23/client/i8192-r0/response.sse.gz": {
+      "bytes": 10835,
+      "sha256": "710945c4ecdb3167874ef4a65829f284b94279b15de85320beb27c2c86b62079"
+    },
+    "tp2-topology-47oKJg/run/23/client/i8192-r0/request.json.gz": {
+      "bytes": 9845,
+      "sha256": "5ddd3869d8473d394e36a710e7bce8f45e7f3c08596e6141a7f9895f4c18ac2a"
+    },
+    "tp2-topology-47oKJg/run/23/client/i8192-r0/after.prom.gz": {
+      "bytes": 5245,
+      "sha256": "beb71286bbc92ecc253d93c4a529aed0a9345f70a3c68f0c24acca64fa458526"
+    },
+    "tp2-topology-47oKJg/run/23/client/i8192-r0/line-arrivals-ms.json": {
+      "bytes": 4121,
+      "sha256": "1026e2853d9497318ae6f9012cb3c4ad88a96c9be7d2d5d9e249006f028e817c"
+    },
+    "tp2-topology-47oKJg/run/23/client/i8192-r0/before.prom.gz": {
+      "bytes": 5216,
+      "sha256": "acdd1e15664a49016badc221d19477ec6a8e6b3acd4a4ca6ad5376a3119c990d"
+    },
+    "tp2-topology-47oKJg/run/23/client/i8192-r0/result.json": {
+      "bytes": 8337,
+      "sha256": "a155bb0c8d245cbefa2b5d3567f38df5dad055873177d5dd88b15d2b41a87d83"
+    },
+    "tp2-topology-47oKJg/run/23/client/i512-r3/response.sse.gz": {
+      "bytes": 1729,
+      "sha256": "b72e31b7365f0f88e218fdd2b0206a2f788817b5796a370162ff9f4db0f86cb6"
+    },
+    "tp2-topology-47oKJg/run/23/client/i512-r3/request.json.gz": {
+      "bytes": 987,
+      "sha256": "10f8ffa965506e310d8ffc2ac62a3b0c6af96d0b299df20f1b1b59e3f005a45d"
+    },
+    "tp2-topology-47oKJg/run/23/client/i512-r3/after.prom.gz": {
+      "bytes": 5222,
+      "sha256": "2931545bdbdddf76097843883ed060a5f3e62badf916893f44c3685c67856589"
+    },
+    "tp2-topology-47oKJg/run/23/client/i512-r3/line-arrivals-ms.json": {
+      "bytes": 3817,
+      "sha256": "8760091f30039bf25c2b55a9192d7fda7640fca3c7a3827bd531ce946e6450df"
+    },
+    "tp2-topology-47oKJg/run/23/client/i512-r3/before.prom.gz": {
+      "bytes": 5217,
+      "sha256": "edef8e792165108d1f603450a53eceb7038a45bcc6fa1367c8a7360b15d8c409"
+    },
+    "tp2-topology-47oKJg/run/23/client/i512-r3/result.json": {
+      "bytes": 8124,
+      "sha256": "57a19a4a406a35cdebecbbad0604cb7adf04ee42e8cb89e5bf0cac94e1f86bf6"
+    },
+    "tp2-topology-47oKJg/run/23/performance.log": {
+      "bytes": 344,
+      "sha256": "800754bfdffa4eb8f3ad53c708414ce0418d70cc9f07494f041c56623cac8796"
+    },
+    "tp2-topology-47oKJg/run/23/before-process.txt": {
+      "bytes": 835,
+      "sha256": "06fdece5add235c5d9e61d7a79122a44bbae930a1b71979066f124fea9c7ed6a"
+    },
+    "tp2-topology-47oKJg/run/23/stopped.utc": {
+      "bytes": 21,
+      "sha256": "b20e879cf1f2663c34cb2feac63acdd3f29548695ea5dd53423a7858506705fe"
+    },
+    "tp2-topology-47oKJg/run/host-policy.json": {
+      "bytes": 2818,
+      "sha256": "bf331d8f71cde09e46efec5f69175d175330072a82bf0852980d467435ea81a4"
+    },
+    "tp2-topology-47oKJg/run/03/quality.log": {
+      "bytes": 2037,
+      "sha256": "daa000ae52465863381773d844e279f1f3540a30c29b43143a1c245ddb0f35ee"
+    },
+    "tp2-topology-47oKJg/run/03/release.json": {
+      "bytes": 1417,
+      "sha256": "1aa1ad2fa1b4a3bc16d6cf1cb26f51d50ed0559a1bfc8d72d1e6a34fcbd2888f"
+    },
+    "tp2-topology-47oKJg/run/03/server/server-identity.json": {
+      "bytes": 93,
+      "sha256": "5f71e3383c5e61434b346dfa4a9309a26b26cd33cf81e660caaa4b6742304edb"
+    },
+    "tp2-topology-47oKJg/run/03/server/command.sh": {
+      "bytes": 773,
+      "sha256": "5e9b3c95005b866610d973f90847381555c195188cade47f23a07498846ef5e2"
+    },
+    "tp2-topology-47oKJg/run/03/server/stdout.log": {
+      "bytes": 48390,
+      "sha256": "a63e65aaf81a37840e5180857ed3b1594142d024abb3be304592c9d1f112034b"
+    },
+    "tp2-topology-47oKJg/run/03/server/server.pid": {
+      "bytes": 7,
+      "sha256": "fe90ec3467df2fd9b658f61fc2c6162d5333ea1074fb06de14ebef319501fb02"
+    },
+    "tp2-topology-47oKJg/run/03/server/stderr.log": {
+      "bytes": 3780,
+      "sha256": "787825773c7eeb22d4cedfc01a7e495b7404ea3d3e0c196e9659b130fd42e26e"
+    },
+    "tp2-topology-47oKJg/run/03/server/start.txt": {
+      "bytes": 26,
+      "sha256": "be088cec46242bf51adddbe9ab18f0f876b8c0635c9f60facf227ce68b775181"
+    },
+    "tp2-topology-47oKJg/run/03/server/environment.txt": {
+      "bytes": 3926,
+      "sha256": "fc268f0c5d56541f77a828fd4cbbaa85f9f8bee9b67c566ed44e46adf5b18202"
+    },
+    "tp2-topology-47oKJg/run/03/observation-before.json": {
+      "bytes": 255755,
+      "sha256": "8f62157f2fc2061054901b9ef9baed285713a020b5131e8d0e428fd9d6687369"
+    },
+    "tp2-topology-47oKJg/run/03/provenance/rank-0.json": {
+      "bytes": 3330,
+      "sha256": "74fd8c2dbf2beea2132d0900985229b3b7ee4e61a8e3f686491ddf598a6fca78"
+    },
+    "tp2-topology-47oKJg/run/03/provenance/rank-1.json": {
+      "bytes": 3330,
+      "sha256": "69db4bf4f4a3273f6518f4abb6c4f814e6f01eae42fc5752982e90d261e2b415"
+    },
+    "tp2-topology-47oKJg/run/03/performance-finished.utc": {
+      "bytes": 21,
+      "sha256": "6543bbd5629a7b6b7a5969de3aaa0a4843583a4512d8e519afe794a7801443b8"
+    },
+    "tp2-topology-47oKJg/run/03/quality/follow.json": {
+      "bytes": 37327,
+      "sha256": "8e6d3cb021cbd89caf259e34cb2ad9a52b4ac9a05babe8600fe82231b07fa576"
+    },
+    "tp2-topology-47oKJg/run/03/quality/late.json": {
+      "bytes": 37139,
+      "sha256": "e95cecfa62425a18e92f1305500a05773c6b4a81345970a58d85a758b0a42883"
+    },
+    "tp2-topology-47oKJg/run/03/quality/arithmetic.json": {
+      "bytes": 1585,
+      "sha256": "365bad13f08ee6ec0377d6ac458378585a672c43fe04c6d18a1ff39c3e9486cd"
+    },
+    "tp2-topology-47oKJg/run/03/quality/ordered_16.json": {
+      "bytes": 55918,
+      "sha256": "5d95bffe909367c9352f66c516826a0ab809482748863c783febebffb4da7b5e"
+    },
+    "tp2-topology-47oKJg/run/03/quality/early.json": {
+      "bytes": 37124,
+      "sha256": "d913611e5ef772833661a1688b2d162cf3623a81bfe6cb0f3fd4426ac5624796"
+    },
+    "tp2-topology-47oKJg/run/03/quality/ordered_8.json": {
+      "bytes": 45581,
+      "sha256": "71b0c08b2cb0736c1c93917f0e0c2f0477a1b101154e531e90dcc4c495f9ef3c"
+    },
+    "tp2-topology-47oKJg/run/03/quality/manifest.json": {
+      "bytes": 533,
+      "sha256": "2f397b0ed8c5cc22d7f60ba47996c198eef2b0954b7f0a615d6edab9d0128ae4"
+    },
+    "tp2-topology-47oKJg/run/03/quality/short_order.json": {
+      "bytes": 2233,
+      "sha256": "8c47ebc2ade0c21e06ea9357c29eeb8a2ca50dcf4ac2eafbcad0a691eda08c58"
+    },
+    "tp2-topology-47oKJg/run/03/quality/middle.json": {
+      "bytes": 37164,
+      "sha256": "661c0d286a8f05621a17e60f65c12ba03935db371046032ddce7478f476fc2d2"
+    },
+    "tp2-topology-47oKJg/run/03/ready.utc": {
+      "bytes": 21,
+      "sha256": "4bccfa5aab8ecaffb237b72dda82c912a1847cbfec7bff8ebb195ad684385381"
+    },
+    "tp2-topology-47oKJg/run/03/start.utc": {
+      "bytes": 21,
+      "sha256": "632829034f7028d998e1b32665719281f2ebe446f525a0b6e02496d4a3a9334b"
+    },
+    "tp2-topology-47oKJg/run/03/observation-after.json": {
+      "bytes": 256096,
+      "sha256": "33a71aad19c7f0509788771a4a105f686efa040d0b3551273c7d0707c0257d02"
+    },
+    "tp2-topology-47oKJg/run/03/client/i512-r2/response.sse.gz": {
+      "bytes": 1286,
+      "sha256": "990adf1c8e7b2fc78e0baebb9a4cf773c60af7cff10ca869aaba95ad942617f7"
+    },
+    "tp2-topology-47oKJg/run/03/client/i512-r2/request.json.gz": {
+      "bytes": 996,
+      "sha256": "506b87cdd82fa9e57df9fff9552c6de90e80ed54aa9309840239dd1cec33d386"
+    },
+    "tp2-topology-47oKJg/run/03/client/i512-r2/after.prom.gz": {
+      "bytes": 5216,
+      "sha256": "fb402bbb070cc67fc5fa7cad156fc43acc290622a5eadbeeca2ce8369f84fd7f"
+    },
+    "tp2-topology-47oKJg/run/03/client/i512-r2/line-arrivals-ms.json": {
+      "bytes": 3820,
+      "sha256": "69d9764941d8dd89d0420718f6ea8299bf08feada0a516a27486fcd832238c9c"
+    },
+    "tp2-topology-47oKJg/run/03/client/i512-r2/before.prom.gz": {
+      "bytes": 5218,
+      "sha256": "247f6265d0f29f1d603812404cfefd4b8a8d727936fda61a25fb499642a2226d"
+    },
+    "tp2-topology-47oKJg/run/03/client/i512-r2/result.json": {
+      "bytes": 7563,
+      "sha256": "035708e253be8d4acf79cfb975477e2eea84537df08156dcf5d6a6550b73e825"
+    },
+    "tp2-topology-47oKJg/run/03/client/i8192-r1/response.sse.gz": {
+      "bytes": 10699,
+      "sha256": "aab0a9b78dc8f9ca8a13bf73bc62ca93dfa2d73e576e5c1b7b760aa1bd8f2569"
+    },
+    "tp2-topology-47oKJg/run/03/client/i8192-r1/request.json.gz": {
+      "bytes": 9853,
+      "sha256": "e160869560c8f0ac2c93c24a77bacf0ebc80b857d5fe38fc220dde7a28a8c803"
+    },
+    "tp2-topology-47oKJg/run/03/client/i8192-r1/after.prom.gz": {
+      "bytes": 5258,
+      "sha256": "f7d9c32f90a5fe9692ee85ba5bdfea2224cc50af715154c50270a360eb9cfc63"
+    },
+    "tp2-topology-47oKJg/run/03/client/i8192-r1/line-arrivals-ms.json": {
+      "bytes": 4122,
+      "sha256": "ef4e7825d98b8bcbe82859f9597b4f875543d7ab9849dd9b2f3f60e67c3b0c67"
+    },
+    "tp2-topology-47oKJg/run/03/client/i8192-r1/before.prom.gz": {
+      "bytes": 5250,
+      "sha256": "2fe3fa124b5206eec784abb6860e237960250dd9d13143a06a16ca67509e99dd"
+    },
+    "tp2-topology-47oKJg/run/03/client/i8192-r1/result.json": {
+      "bytes": 8294,
+      "sha256": "3b26ae0fc2815639b84d7b2d18f1244169356af5ff93dd1dfb256ed77742b7b0"
+    },
+    "tp2-topology-47oKJg/run/03/client/i512-r0/response.sse.gz": {
+      "bytes": 1641,
+      "sha256": "22dd316edf56a9c94337ddafb60abd5d8b3fba087e206a2ff3ea31c6748fe313"
+    },
+    "tp2-topology-47oKJg/run/03/client/i512-r0/request.json.gz": {
+      "bytes": 1015,
+      "sha256": "d2623e4a6b0bb844c21975a6516657dec5a5328042e7e64805de565c27ccd007"
+    },
+    "tp2-topology-47oKJg/run/03/client/i512-r0/after.prom.gz": {
+      "bytes": 5206,
+      "sha256": "a94777f6712c8724f9245e435f9c66c47ae8409bf9fcc24cf865040c6683a554"
+    },
+    "tp2-topology-47oKJg/run/03/client/i512-r0/line-arrivals-ms.json": {
+      "bytes": 3833,
+      "sha256": "45920629291930fd42b9474f77fbb0d89a4977063e195ffcb052dad52dbca1d5"
+    },
+    "tp2-topology-47oKJg/run/03/client/i512-r0/before.prom.gz": {
+      "bytes": 4903,
+      "sha256": "2535b538a1fcf02895ec58a9015160e9858b58be1789868646452fd22645447d"
+    },
+    "tp2-topology-47oKJg/run/03/client/i512-r0/result.json": {
+      "bytes": 8183,
+      "sha256": "c2ed724cd68534ae250a9c25bcc90e91450d6d053e6340036ad6692226767df0"
+    },
+    "tp2-topology-47oKJg/run/03/client/workload.json": {
+      "bytes": 903,
+      "sha256": "14034c75de2674f88de43c7b0af785c9edf17bff41c5a1695b9385db34f14281"
+    },
+    "tp2-topology-47oKJg/run/03/client/i512-r1/response.sse.gz": {
+      "bytes": 1308,
+      "sha256": "49077413d9cdba850db9659064c539c9c44e39e5600fe2c2d87e9dd480a7dc50"
+    },
+    "tp2-topology-47oKJg/run/03/client/i512-r1/request.json.gz": {
+      "bytes": 1012,
+      "sha256": "b9134ffb9bf12bda9b16013fa118b62fef4a0ad3d09bd5a58beb794dcba9bffb"
+    },
+    "tp2-topology-47oKJg/run/03/client/i512-r1/after.prom.gz": {
+      "bytes": 5215,
+      "sha256": "16211d4cf49c42c2f0b252c81098fc5f3dac487c7ef31f8f5ce8096eb36d396c"
+    },
+    "tp2-topology-47oKJg/run/03/client/i512-r1/line-arrivals-ms.json": {
+      "bytes": 3830,
+      "sha256": "64a081ff2c94f787acef237c4fb90d3262b656c46f527fe090734e762ab1eb5b"
+    },
+    "tp2-topology-47oKJg/run/03/client/i512-r1/before.prom.gz": {
+      "bytes": 5206,
+      "sha256": "30d9c550596537094c58e38b029f51ffa5ad77704b4435682ac20eb43738ade2"
+    },
+    "tp2-topology-47oKJg/run/03/client/i512-r1/result.json": {
+      "bytes": 8331,
+      "sha256": "9fc3f134269b17b7d9068d97770fa278d436915a1423b70905c56044c1dec3c6"
+    },
+    "tp2-topology-47oKJg/run/03/client/i8192-r2/response.sse.gz": {
+      "bytes": 10901,
+      "sha256": "202bdf958dc53b41c2b62d07df8fa43ee4459a4999b422b8e8048d9d452de1ed"
+    },
+    "tp2-topology-47oKJg/run/03/client/i8192-r2/request.json.gz": {
+      "bytes": 9884,
+      "sha256": "78227842147e7071397a8eb1cec724f22016a92aeff96bd96feef50be50c32c3"
+    },
+    "tp2-topology-47oKJg/run/03/client/i8192-r2/after.prom.gz": {
+      "bytes": 5258,
+      "sha256": "6c118a1d029494d2b4c0369790d2447274c1e539920bb211d977638a5203192a"
+    },
+    "tp2-topology-47oKJg/run/03/client/i8192-r2/line-arrivals-ms.json": {
+      "bytes": 4126,
+      "sha256": "15dc6041b0b7d8ead2df0f6431b4eefb7c6e6090e6f04883213225028836033a"
+    },
+    "tp2-topology-47oKJg/run/03/client/i8192-r2/before.prom.gz": {
+      "bytes": 5259,
+      "sha256": "4a7bf38e232b85e60c1dfa6bcd574b77d082f22dc63904a7234d51ea3900c4a3"
+    },
+    "tp2-topology-47oKJg/run/03/client/i8192-r2/result.json": {
+      "bytes": 8344,
+      "sha256": "db9c68715dc8d1f0d3b6c0b811a7cbcaad17b11930dce3f44d375249c5838466"
+    },
+    "tp2-topology-47oKJg/run/03/client/completed.json": {
+      "bytes": 75,
+      "sha256": "1dfe8749cc8c7a7702a86ce8143451c92ad2dcd06e494ffcec9d00b5249943a4"
+    },
+    "tp2-topology-47oKJg/run/03/client/i8192-r3/response.sse.gz": {
+      "bytes": 10412,
+      "sha256": "1877f4ed75d47fe10c2d577537ac549a07e8aadd51d3fee079016d5bb6586100"
+    },
+    "tp2-topology-47oKJg/run/03/client/i8192-r3/request.json.gz": {
+      "bytes": 9808,
+      "sha256": "35b57f28a9cbb43713378c0096b96e048cbcf2fc5ac86ae8d0614ef93ac843ba"
+    },
+    "tp2-topology-47oKJg/run/03/client/i8192-r3/after.prom.gz": {
+      "bytes": 5260,
+      "sha256": "3e00ad91a513c97f18a22e553b523605839c906cc20f9ac15dbb4e9d3badc223"
+    },
+    "tp2-topology-47oKJg/run/03/client/i8192-r3/line-arrivals-ms.json": {
+      "bytes": 4118,
+      "sha256": "ff7088a5e21bb389e0eb0418230fa5d0aa4b553a265b47053f7f9d31e2c30743"
+    },
+    "tp2-topology-47oKJg/run/03/client/i8192-r3/before.prom.gz": {
+      "bytes": 5258,
+      "sha256": "97d3b772e7e792ffbba711e5bd2356efa44e7fdf09a83d5a454e24c3b5330a97"
+    },
+    "tp2-topology-47oKJg/run/03/client/i8192-r3/result.json": {
+      "bytes": 7720,
+      "sha256": "6125d84bf96fa94c88cf3e8fa5e2240f998d7ba76c197c1f037018d3a5191531"
+    },
+    "tp2-topology-47oKJg/run/03/client/models.json": {
+      "bytes": 731,
+      "sha256": "6fc5ebd67d95452f53c7ca3aff95fa095aaa06ab8f8cea6e6c4fb01708d84bc7"
+    },
+    "tp2-topology-47oKJg/run/03/client/i8192-r0/response.sse.gz": {
+      "bytes": 10834,
+      "sha256": "313a56f1d2655c658533c24ea32bbec1b28e82be53c21681a5e241ce8f6c0ec9"
+    },
+    "tp2-topology-47oKJg/run/03/client/i8192-r0/request.json.gz": {
+      "bytes": 9844,
+      "sha256": "7c1b785814abfcaad7add29667ed1860126e6ae57d4f586b2bce866a32250238"
+    },
+    "tp2-topology-47oKJg/run/03/client/i8192-r0/after.prom.gz": {
+      "bytes": 5253,
+      "sha256": "7e452a854bf9511caf2939d7191d3b2f4808e4cb4ea72abf89350479b1e8d7ba"
+    },
+    "tp2-topology-47oKJg/run/03/client/i8192-r0/line-arrivals-ms.json": {
+      "bytes": 4110,
+      "sha256": "54d4e4a86964b9646e6ad444ed0561a6aea938521ba361523026551f84ad5f71"
+    },
+    "tp2-topology-47oKJg/run/03/client/i8192-r0/before.prom.gz": {
+      "bytes": 5222,
+      "sha256": "f17839331ae05a68f1ccde934bed838915ba1cc3192fdce0f3c8b892f3eadd34"
+    },
+    "tp2-topology-47oKJg/run/03/client/i8192-r0/result.json": {
+      "bytes": 8328,
+      "sha256": "ef7211c2d4c1b8740482bc1ff45882bd886d989ee8a7c6b38a2cda4fe6ffe8b9"
+    },
+    "tp2-topology-47oKJg/run/03/client/i512-r3/response.sse.gz": {
+      "bytes": 1730,
+      "sha256": "217690289a11da58c628ba4d5a47c47ebabf56b0990117492f73a4430578d69a"
+    },
+    "tp2-topology-47oKJg/run/03/client/i512-r3/request.json.gz": {
+      "bytes": 985,
+      "sha256": "fe0232cd839062622bc3ddd4cbae9b4d08514c91e0100750c9541b3f7f2519af"
+    },
+    "tp2-topology-47oKJg/run/03/client/i512-r3/after.prom.gz": {
+      "bytes": 5223,
+      "sha256": "571f70f9d092890f50480c1b84eb7cbb227ffc5d59b98f29cca94395554af88a"
+    },
+    "tp2-topology-47oKJg/run/03/client/i512-r3/line-arrivals-ms.json": {
+      "bytes": 3823,
+      "sha256": "cbb8745f824cf1ebc771c76355afd0fc27ad977a90ec4425c20627adc0dcee58"
+    },
+    "tp2-topology-47oKJg/run/03/client/i512-r3/before.prom.gz": {
+      "bytes": 5217,
+      "sha256": "1ca84fcabfe7715a0d06527db93fa12f8406a8f458107c9c10b7edf62053e8ec"
+    },
+    "tp2-topology-47oKJg/run/03/client/i512-r3/result.json": {
+      "bytes": 8123,
+      "sha256": "e471c62d2b33a87dc69942f876d25ca8cda3bc2d0598187958649bc0e358f250"
+    },
+    "tp2-topology-47oKJg/run/03/performance.log": {
+      "bytes": 344,
+      "sha256": "d840b616e5a0afcf074b4a9ea0aae108bef6696a44d44c8af3abf5d80e7b34f9"
+    },
+    "tp2-topology-47oKJg/run/03/before-process.txt": {
+      "bytes": 835,
+      "sha256": "0778f26f41937061a23d71940b0aca4e9ac48817456f1de0b18aea3d5bea0dd3"
+    },
+    "tp2-topology-47oKJg/run/03/stopped.utc": {
+      "bytes": 21,
+      "sha256": "99df5f6aa0d0918cde57f9b38dcc6952d12bba8a088151714c9e6a8810d41296"
+    },
+    "tp2-topology-47oKJg/run/status": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "tp2-topology-47oKJg/run/quality-01-03.json": {
+      "bytes": 6686,
+      "sha256": "a87c042823103f933b765363f7dcc67c9083743e3b31b3576f26af56ecd4ea14"
+    },
+    "tp2-topology-47oKJg/run/run-id.txt": {
+      "bytes": 20,
+      "sha256": "694a07ca2aa7279d8aafab31a2f7bf69867ba13cefa7ef35c9c62211afda7208"
+    },
+    "tp2-topology-47oKJg/run/source-commit.txt": {
+      "bytes": 41,
+      "sha256": "28aab07bb0c18fde7202e1ef2afe71c24b91d35686bead4cd00e3f469901044f"
+    },
+    "tp2-topology-47oKJg/run/modules/tile32/triton_unified_attention.py": {
+      "bytes": 45363,
+      "sha256": "adba04553c166f57b2750574070fdd4c1f47ce3e0a3a2ddc1499e3fd11890b01"
+    },
+    "tp2-topology-47oKJg/run/modules/tile32/sitecustomize.py": {
+      "bytes": 694,
+      "sha256": "199917f7a68ffc56c217de54efda877ef42329951766d64704d4f41eac8546d9"
+    },
+    "tp2-topology-47oKJg/run/modules/baseline/triton_unified_attention.py": {
+      "bytes": 44700,
+      "sha256": "940912ee3e65cdd6efd72b327e8be7ffc397eb6bf0db3e8bb78d82d8703d0fb6"
+    },
+    "tp2-topology-47oKJg/run/modules/baseline/sitecustomize.py": {
+      "bytes": 694,
+      "sha256": "199917f7a68ffc56c217de54efda877ef42329951766d64704d4f41eac8546d9"
+    },
+    "tp2-topology-47oKJg/run/modules/baseline/__pycache__/sitecustomize.cpython-312.pyc": {
+      "bytes": 1438,
+      "sha256": "2befcd3581156ab0e3d877dc55ee85ca699fd4e44b200e0938ef1dd64a8de1cd"
+    },
+    "tp2-topology-47oKJg/run/modules/baseline/__pycache__/triton_unified_attention.cpython-312.pyc": {
+      "bytes": 33111,
+      "sha256": "a50277a44b5ebcddd6c8956cb5d9a67d3445346a1a4be94a38d67f8ec818052b"
+    },
+    "tp2-topology-47oKJg/run/modules/manifest.json": {
+      "bytes": 418,
+      "sha256": "f55cc9445eb6a0329bd0b1113c3ca805eb8c46acadde8882e8126905e28c6efa"
+    },
+    "tp2-topology-47oKJg/run/model-quick-check.txt": {
+      "bytes": 926,
+      "sha256": "28ca1011005d26d0e14d8430cb3a3f71c6f8f87e8fa00abc91981eff50f55684"
+    },
+    "tp2-topology-47oKJg/run/prepare.log": {
+      "bytes": 394,
+      "sha256": "403cbd05f57eecf3411766bd0e4a64b76b1dfa68fd4fd0186e037d32438a3212"
+    },
+    "tp2-topology-47oKJg/driver.log": {
+      "bytes": 796,
+      "sha256": "f9031025eb16bbabacb09db39d5f07e71548e536b39d2ac12bd34ac55a67abfc"
+    },
+    "tp2-topology-47oKJg/driver.pid": {
+      "bytes": 7,
+      "sha256": "dbb3cd93a55b54b67ff7b4a2a50e05cda9b8b99a6e3ccc39bc643f4d837e4b75"
+    }
+  },
+  "byte_identical_views": [
+    "01/client/workload.json",
+    "01/observation-after.json",
+    "01/observation-before.json",
+    "01/release.json",
+    "01/server/command.sh",
+    "03/client/workload.json",
+    "03/observation-after.json",
+    "03/observation-before.json",
+    "03/release.json",
+    "03/server/command.sh",
+    "21/client/workload.json",
+    "21/observation-after.json",
+    "21/observation-before.json",
+    "21/release.json",
+    "21/server/command.sh",
+    "23/client/workload.json",
+    "23/observation-after.json",
+    "23/observation-before.json",
+    "23/release.json",
+    "23/server/command.sh",
+    "collectives/01.json",
+    "collectives/03.json",
+    "collectives/21.json",
+    "collectives/23.json",
+    "comparison.json",
+    "completed.utc",
+    "host-policy.json",
+    "model-quick-check.txt",
+    "modules/manifest.json",
+    "pair-order.txt",
+    "quality-01-03.json",
+    "quality-01-21.json",
+    "quality-01-23.json",
+    "run-id.txt",
+    "source-commit.txt",
+    "source-status.txt",
+    "source.sha256",
+    "status",
+    "topology.txt"
+  ],
+  "source_commit": "db186f0d07fa6db96b7ce9aa83bbb1a2affbbaef"
+}

@@ -47,3 +47,7 @@ BF16 的 64 MiB All-to-All 在默认 0,1,2,3 顺序和交错 0,2,1,3 顺序下�
 两卡时，每个 token 去两个目的地意味着均衡和偏向卡 0 两种模式的目标 rank 集合相同。切为单卡热点也会减少总搬运行数。上述差值同时受接收倾斜和搬运量影响。该探针用预定路由测 dispatch/combine，真实模型中的专家矩阵乘和通知等待另见设备追踪。[两卡全部负载](../raw/communication/deepep-2gpu.json) · [四卡全部负载](../raw/communication/deepep-4gpu.json) · [模型内 trace](../../docs/07_moe_trace.md)
 
 [原始实验入口](../../benchmarks/communication/run_matrix.sh)
+
+## TP2 卡对在真实请求中的复验
+
+后续使用两个独立 rank 的 WORLD，按 01/03/21/23 四组物理卡对重测 BF16 AllReduce，并在相同 31B 服务参数下测 512/8K 输入、128 输出、单并发三轮。大消息微基准的类间差异没有同幅度反映到模型 TPOT；整请求的 SYS 相对 NODE 变化为 −0.066% / +0.137%。首组编译与实际 KV 预算不同，部分辅助线程有本地 CPU 亲和，主机页也未全部本地化，均保留原件。[四对逐样本、实际映射和结论边界](tp2-topology.md)

@@ -13,6 +13,8 @@
 
 固定并发时，TP2 和 TP4 的前缀命中比例一致。多加两张卡的收益随并发而变，仍小于理想的 2 倍。独立的四卡 4 MiB AllReduce P50 为 410.8 μs，四卡 4 MiB All-to-All P50 为 326.7 μs。服务负载中的实际消息大小、调用次数和重叠程度决定了其中多少开销会落在关键路径上。[TP2 全部形状](../results/raw/baselines/31b-tp2/metrics.json) · [TP4 全部形状](../results/raw/baselines/31b-tp4/metrics.json) · [集合通信逐样本记录](../results/raw/baselines/collectives/metrics.json)
 
+另做的 TP2 卡对实验保持相同服务参数，比较两组同 NUMA 与两组跨 NUMA 映射。512/8K 输入、128 输出、并发 1 的三轮结果中，跨 NUMA 的整请求耗时相对变化为 −0.066% / +0.137%。这次部署观测没有形成换卡优化依据；实际线程亲和、首臂较小的自动 KV 预算及编译缓存差异见[完整卡对报告](../results/reports/tp2-topology.md)。
+
 ## 在层之间交接
 
 当前镜像的 `Gemma4Model` 调用 `make_layers`，由 `get_pp_indices` 决定每个 stage 的起止层。31B 共 60 层，默认 PP2 每段 30 层，PP4 每段 15 层。中间 stage 从 `IntermediateTensors["hidden_states"]` 取输入；这个 revision 的 `hidden_size_per_layer_input=0`，因此不携带可选的 per-layer inputs。每个活跃 token 的 hidden 宽度为 5,376，BF16 一行 10,752 字节。[模型原始配置](../configs/models/gemma-4-31B-it/config.json)
