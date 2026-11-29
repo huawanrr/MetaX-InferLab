@@ -9,8 +9,8 @@ from vllm.v1.worker.gpu_worker import Worker
 
 
 class ServingWorker(Worker):
-    def initialize_from_config(self, config):
-        super().initialize_from_config(config)
+    def initialize_from_config(self, kv_cache_config):
+        super().initialize_from_config(kv_cache_config)
         from vllm_metax.v1.attention.backends import triton_attn
 
         source = Path(inspect.getsourcefile(triton_attn.unified_attention)).resolve()

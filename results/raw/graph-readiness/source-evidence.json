@@ -1,0 +1,348 @@
+{
+  "status": "static_only_no_model_loaded_no_device_call",
+  "installed_source": {
+    "vllm/engine/arg_utils.py": {
+      "sha256": "75636c2a7903738f0e8954394fcedfced318d30a41598a8aca533be2ea2c38c4",
+      "lines": [
+        1639
+      ]
+    },
+    "vllm/config/compilation.py": {
+      "sha256": "6e57a553093753856baaf7987e37ff24a15b73c95730e397e74d22c539d440ec",
+      "lines": [
+        37,
+        41,
+        53,
+        62,
+        65,
+        68,
+        77,
+        625,
+        637,
+        844,
+        864,
+        1107,
+        1130,
+        1369,
+        1383
+      ]
+    },
+    "vllm/config/vllm.py": {
+      "sha256": "fb07f95658ae0ee6e6c16c0f36e90f9179e8761221a45d4bf1aebe8bcf63cdcb",
+      "lines": [
+        114,
+        874,
+        1284,
+        1407,
+        1417,
+        1478,
+        1532,
+        1924,
+        1926,
+        1927,
+        1953,
+        1994,
+        2045,
+        2047,
+        2048,
+        2051
+      ]
+    },
+    "vllm_metax/platform.py": {
+      "sha256": "9ff4203b3e9253ac6408eee8f3e4aa370ed057a2eddf9d31b62e8977f050ea35",
+      "lines": [
+        164,
+        299,
+        590,
+        598,
+        606,
+        678
+      ]
+    },
+    "vllm_metax/utils/msprobe_debug.py": {
+      "sha256": "e3fd6dcc8eebb6354f894c02de7c99de32c0456b36e6cafeb6fe5f02a60c4ccf",
+      "lines": [
+        35,
+        43
+      ]
+    },
+    "vllm_metax/v1/attention/backends/triton_attn.py": {
+      "sha256": "5be22fc90e847b81526c0179daca68fe7b06a664b98a7aae57615c417d72817b",
+      "lines": [
+        56,
+        57,
+        103,
+        116,
+        119,
+        123,
+        124,
+        127,
+        128,
+        130,
+        131,
+        132,
+        142,
+        145,
+        152,
+        157,
+        159,
+        188,
+        246,
+        712
+      ]
+    },
+    "vllm/transformers_utils/model_arch_config_convertor.py": {
+      "sha256": "0d7a8fac55bf1d5858e88022c48465f4f96613456d3e19ac6e82c62c25a57375",
+      "lines": [
+        423,
+        436,
+        694,
+        703,
+        719,
+        779
+      ]
+    },
+    "vllm/config/model.py": {
+      "sha256": "17c687232886184f0390f38fc1c2c8ae078eaf24ebd1960a6b0c6a0669a35a98",
+      "lines": [
+        1464,
+        1471,
+        1485
+      ]
+    },
+    "vllm/config/model_arch.py": {
+      "sha256": "2babe28329d7b60b4e205f6d72c687f0f66e6535aa2f20411469e5ec362f6b5f",
+      "lines": [
+        97,
+        103,
+        127
+      ]
+    },
+    "vllm/v1/worker/gpu_model_runner.py": {
+      "sha256": "7f2890eefca1efe25565bf1c7e5906a87948ae922610a7aaac620b28b46f26aa",
+      "lines": [
+        909,
+        3990,
+        4003,
+        4101,
+        4110,
+        5540,
+        5568,
+        6949,
+        7006,
+        7311,
+        7335
+      ]
+    },
+    "vllm/v1/worker/gpu_worker.py": {
+      "sha256": "5e8faf3e00649289c81c2917dd4557a80b0b351c33295d8e0c4b204a304e6552",
+      "lines": [
+        732
+      ]
+    },
+    "vllm/v1/cudagraph_dispatcher.py": {
+      "sha256": "51f632753af729aeee6ce4a802d9d74b64f22eef02a524f36e2a24b07ef0cf63",
+      "lines": [
+        72,
+        143,
+        189,
+        208,
+        218,
+        235,
+        272,
+        302,
+        307,
+        324
+      ]
+    },
+    "vllm/compilation/decorators.py": {
+      "sha256": "dd7167637a478aeaea3f2410a727ddefc702bda1d9bf632831c2a8b4811ebb1e",
+      "lines": [
+        390,
+        506
+      ]
+    },
+    "vllm/compilation/cuda_graph.py": {
+      "sha256": "cbc474f9098386d2eef2e3ff61364c611fbc1338d9c259ad5a24439aa7f06412",
+      "lines": [
+        242,
+        283,
+        315,
+        360
+      ]
+    },
+    "vllm/distributed/parallel_state.py": {
+      "sha256": "c6d65b96a260ea0d779da1073d1799392813eee74c9ed44753dfa56f4e7a9e4c",
+      "lines": [
+        619,
+        1451,
+        1474
+      ]
+    },
+    "vllm_metax/distributed/device_communicators/cuda_communicator.py": {
+      "sha256": "f1bfd1140cb5f68c0abc52cb60fd60bf5aac52a761be879e65098a84984b8252",
+      "lines": [
+        27,
+        39
+      ]
+    },
+    "vllm/distributed/device_communicators/cuda_communicator.py": {
+      "sha256": "a9a0242175c3d3e0d46d586a38cb76139e6e4e92d15032d5b1e33237af2f6757",
+      "lines": [
+        275,
+        330,
+        333
+      ]
+    },
+    "vllm_metax/distributed/device_communicators/pynccl_wrapper.py": {
+      "sha256": "8eba0f8c72260297c779d69d248d6901fa501b3403508b8f760bd8a3264a13a7",
+      "lines": [
+        44,
+        47,
+        348
+      ]
+    },
+    "vllm_metax/patch/enhancement/distributed/pynccl_wrapper.py": {
+      "sha256": "c134165f950330b42c4a425752b88c1e9b99ca0ce6c66ae484bd6778ac4d453b",
+      "lines": [
+        33,
+        35,
+        36
+      ]
+    }
+  },
+  "config": {
+    "mode": 0,
+    "cudagraph_mode": "FULL_DECODE_ONLY",
+    "cudagraph_capture_sizes": [
+      1,
+      2,
+      4
+    ],
+    "max_cudagraph_capture_size": 4
+  },
+  "cpu_ast": {
+    "decode": "FULL",
+    "mixed": "NONE",
+    "requires_piecewise_compilation": false,
+    "dispatch_shape_inputs": [
+      {
+        "scheduled_tokens_per_request": [
+          1
+        ],
+        "uniform_as_implemented": true,
+        "graph_size_if_key_available": 1
+      },
+      {
+        "scheduled_tokens_per_request": [
+          1,
+          1
+        ],
+        "uniform_as_implemented": true,
+        "graph_size_if_key_available": 2
+      },
+      {
+        "scheduled_tokens_per_request": [
+          1,
+          1,
+          1
+        ],
+        "uniform_as_implemented": true,
+        "graph_size_if_key_available": 4
+      },
+      {
+        "scheduled_tokens_per_request": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "uniform_as_implemented": true,
+        "graph_size_if_key_available": 4
+      },
+      {
+        "scheduled_tokens_per_request": [
+          2
+        ],
+        "uniform_as_implemented": false,
+        "graph_size_if_key_available": null
+      },
+      {
+        "scheduled_tokens_per_request": [
+          1,
+          2
+        ],
+        "uniform_as_implemented": false,
+        "graph_size_if_key_available": null
+      },
+      {
+        "scheduled_tokens_per_request": [
+          2048
+        ],
+        "uniform_as_implemented": false,
+        "graph_size_if_key_available": null
+      }
+    ],
+    "scope": "Enum, uniform predicate and padding method executed; dispatch outcomes conditional on enabled registered keys.",
+    "control_normalization": {
+      "scope": "Selected real VllmConfig eager override, set-default guard, piecewise compatibility, eager reset, entire _set_cudagraph_sizes and post_init_cudagraph_sizes, then real Triton builder scalar branches. CPU namespaces: model KV=4/rank, TP4, max_num_seqs=4, max_num_batched_tokens=2048, no SP or speculative decoding. No vLLM import, device allocation or engine startup.",
+      "cases": [
+        {
+          "arm": "historical_long_enforce_eager",
+          "enforce_eager": true,
+          "normalized_mode": 0,
+          "normalized_graph_mode": "NONE",
+          "normalized_capture_sizes": [],
+          "normalized_max_capture_size": 0,
+          "builder_decode_graph_enabled": false,
+          "builder_threshold_3D": 32,
+          "builder_segments": 16
+        },
+        {
+          "arm": "proposed_control_omit_enforce_eager",
+          "enforce_eager": false,
+          "normalized_mode": 0,
+          "normalized_graph_mode": "NONE",
+          "normalized_capture_sizes": [],
+          "normalized_max_capture_size": 0,
+          "builder_decode_graph_enabled": false,
+          "builder_threshold_3D": 32,
+          "builder_segments": 16
+        },
+        {
+          "arm": "proposed_decode_graph_omit_enforce_eager",
+          "enforce_eager": false,
+          "normalized_mode": 0,
+          "normalized_graph_mode": "FULL_DECODE_ONLY",
+          "normalized_capture_sizes": [
+            1,
+            2,
+            4
+          ],
+          "normalized_max_capture_size": 4,
+          "builder_decode_graph_enabled": true,
+          "builder_threshold_3D": 4,
+          "builder_segments": 16
+        }
+      ]
+    }
+  },
+  "derived_attention": {
+    "per_rank_q": 8,
+    "per_rank_kv_full": 1,
+    "per_rank_kv_sliding": 4,
+    "max_head_dimension": 512,
+    "builder_model_wide_per_rank_kv": 4,
+    "threshold_3D_eager": 32,
+    "threshold_3D_candidate": 4,
+    "segments": 16
+  },
+  "frozen_compat_kernel": {
+    "module": "triton_unified_attention.py",
+    "normalized_lf_sha256": "940912ee3e65cdd6efd72b327e8be7ffc397eb6bf0db3e8bb78d82d8703d0fb6",
+    "three_dimensional_selection_lines": [
+      1041,
+      1050
+    ]
+  }
+}

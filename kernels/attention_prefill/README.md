@@ -54,11 +54,14 @@ python -P kernels/attention_prefill/profile_report.py \
 
 ## 两次真实服务启动，逐轮比较同一条请求
 
-从仓库根目录运行。四卡均空闲、候选已通过单卡正确性和资源检查后，脚本依次启动 31B BF16 TP4 基线与 tile32 候选。服务参数相同，包括模型长度 33,280、chunked Prefill 每步最多 2,048 token、开启前缀缓存、eager。服务默认监听本机端口 18423，可通过 `C500_ATTN_SERVING_PORT` 指定空闲端口。[启动脚本](run_serving_compare.sh)
+从仓库根目录运行。四卡均空闲、候选已通过单卡正确性和资源检查后，脚本依次启动 31B BF16 TP4 基线与 tile32 候选。服务参数相同，包括模型长度 33,280、chunked Prefill 每步最多 2,048 token、开启前缀缓存。服务默认监听本机端口 18423，可通过 `C500_ATTN_SERVING_PORT` 指定空闲端口。[启动脚本](run_serving_compare.sh)
+
+第二个参数选共同的执行模式。`eager` 是本轮长 PD 对照和设备归因使用的模式；`compiled` 使用原短请求基线的 `VLLM_COMPILE` 与 `FULL_AND_PIECEWISE` 策略，按当前最多四条序列捕获 1、2、4 的形状。选择写入 `execution-mode.txt`，两臂实际参数须完全相同。原短基线的上下文为 4096、捕获上限为 8，不能直接把旧数字当作新长输入的对照。候选收益应在共同启用编译和图的配置下重新验证。[历史 TP4 实际配置](../../results/raw/baselines/31b-tp4/stdout.excerpt.txt)
 
 ```bash
 AB_PARENT=$(mktemp -d /data/MetaX-InferLab/runs/attention-serving-XXXXXX)
-bash kernels/attention_prefill/run_serving_compare.sh "$AB_PARENT/ab" > "$AB_PARENT/driver.log" 2>&1
+bash kernels/attention_prefill/run_serving_compare.sh "$AB_PARENT/ab" compiled > "$AB_PARENT/driver.log" 2>&1
+# 如需与本轮 eager 部署对照，另取新目录并将第二个参数改为 eager。
 ```
 
 每臂先后测 8,192 和 32,768 token 的输入。每个长度独立热身一次，再串行发三条请求，每条生成 128 token。两臂按输入长度和轮号配对，使用同样的输入 token ID、贪心采样和随机种子。每条请求使用唯一的 cache salt，并以该请求前后的 Prometheus 计数确认全部输入由本地计算。四个 worker 只在启动时登记内核源码指纹。计时服务不启用 profiler，客户端从发送请求计时到收到 SSE 的 `[DONE]`。TTFT 取首个含生成 token 的事件，只有每个事件都恰好交付一个 token 时才报告 TPOT。[测量与原始响应复核](serving_compare.py)

@@ -4,6 +4,12 @@ set -Eeuo pipefail
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 repo=$(cd "$here/../.." && pwd)
 run=${1:?provide a new A/B output directory}
+execution=${2:-eager}
+case "$execution" in
+    eager) execution_flags=(--enforce-eager) ;;
+    compiled) execution_flags=(--compilation-config '{"mode":3,"cudagraph_mode":"FULL_AND_PIECEWISE","cudagraph_capture_sizes":[1,2,4],"max_cudagraph_capture_size":4}') ;;
+    *) echo 'Expected execution mode: eager or compiled' >&2; exit 2 ;;
+esac
 port=${C500_ATTN_SERVING_PORT:-18423}
 base="http://127.0.0.1:$port"
 export MACA_PATH=${MACA_PATH:-/opt/maca}
@@ -16,13 +22,14 @@ export C500_ENABLE_MULTIMODAL=0 C500_PYTHON_DEPS="$here"
 unset INFERLAB_ATTN_PROFILE_DIR VLLM_TORCH_PROFILER_DIR
 mkdir "$run"
 run=$(cd "$run" && pwd)
+printf '%s\n' "$execution" > "$run/execution-mode.txt"
 mkdir "$run/source"
 cp "$here"/{serving_compare.py,serving_worker.py,serving_release.py,run_serving_compare.sh,prepare.py} "$run/source/"
 cp "$repo"/scripts/{start_vllm.sh,stop_vllm.sh,vllm_process.py,c500_triton_attention/sitecustomize.py} "$run/source/"
 cp "$repo/benchmarks/serving/scheduler_probe.py" "$repo"/benchmarks/kv_cache/{quality.py,quality-cases.json} "$run/source/"
 sha256sum "$run/source/"* > "$run/source.sha256"
 python3 -P "$here/prepare.py" --output "$run/modules" > "$run/prepare.log"
-flags=(--enforce-eager --attention-backend TRITON_ATTN --max-num-batched-tokens 2048
+flags=("${execution_flags[@]}" --attention-backend TRITON_ATTN --max-num-batched-tokens 2048
        --enable-chunked-prefill --enable-prefix-caching --worker-cls serving_worker.ServingWorker)
 arm_dir=
 stop_owned() {
