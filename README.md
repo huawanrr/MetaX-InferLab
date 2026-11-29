@@ -4,6 +4,8 @@
 
 [本轮阶段小结](results/reports/stage-summary.md) · [按计划核对 12 项验收结果](results/reports/acceptance.md) · [从拓扑、KV 到跨卡传输的十幅图](results/reports/figures.md) · [按工作负载查看性能对照](docs/10_performance_analysis.md)
 
+[持续优化记录](results/reports/optimization-log.md)按每轮保留基线、测试命令、现场报错、处理过程和性能结论。下一轮先检查 31B 长输入的真实设备耗时，再验证 Attention 分块候选；已准备的测量工具与尚未取得的 GPU 结果分别标明。
+
 复连后，给 26B-A4B 的每张卡同样的 **64 MiB KV 预算**，同时提交四条真实请求。三轮下来，BF16 共抢占 6 次，重新调度了 1,002 个已算过的位置；将缓存改为 FP8 E4M3 后，抢占和重算都降为零。两种配置都答对 12 个整数问题，完整 96-token 续写有 8 对一致。[逐请求时间线与三组对照](docs/03_scheduler_preemption.md) · [固定权重下的缓存容量与质量](results/reports/kv-dtype-serving.md)
 
 质量的变化也取决于怎样测。另测 8 道固定问答，BF16 和 FP8 的生成 token ID 全部一致。对 WikiText-2 的 2,048 个参考续文 token 逐位打分，BF16 的平均负对数似然为 5.5004，FP8 单位缩放为 5.6894，独立提示校准的逐层固定缩放为 5.6152，原生逐 token/head 缩放为 5.6626。[自然文本取样](results/reports/wikitext-kv.md) · [四组缩放实测](results/reports/kv-scales.md)
