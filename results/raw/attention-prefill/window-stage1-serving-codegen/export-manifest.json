@@ -1,0 +1,1257 @@
+{
+  "scope": "Full 2048-token Prefill only, both 4K chunks of four natural texts, separately per TP rank.",
+  "run": "/data/MetaX-InferLab/runs/window-stage1-serving-bFkpLH/run",
+  "driver_status": 0,
+  "arms": {
+    "baseline": {
+      "startup_log_sha256": "6e27cde6014a855c0897a219928b42627a90e7a3df781901696613b59ec981e8",
+      "release_sha256": "25366f146a91b9356dbfff53dafe06032eeda90d1c8628c31f734ad2b67aba9d",
+      "provenance_sha256": {
+        "0": "80a05aed02628df2b9f5526243fff55d5c202bf7c2cec0b95077243be2e3734e",
+        "1": "aeab042274f78daabb83c5b79539da2f4018bb259d155e0bac63d65293ca0908",
+        "2": "7dede5d4794cbb6ba5e29a1fe0e0f0db653ac64558aebc90c0d4580b36dff4c8",
+        "3": "9549172177dec77e6ff449205a43db6443eac10989dca4dfeadc46abe128c388"
+      },
+      "attention_source_sha256": "d3e60b5b8fdf9002e5ed6f9cdf08950b5253c5a0ae5083f7174af5a8a2e2063b",
+      "aot_log_lines": {
+        "2": [
+          {
+            "startup_operation": "Directly load AOT compilation from path",
+            "model_path": "/root/.cache/vllm/torch_compile_cache/torch_aot_compile/39b2d4830be25235f81196086cb23c1cf9bec0f64c276776b62b696785a4e6c8/rank_2_0/model",
+            "line": 285,
+            "log_text": "(Worker_TP2 pid=227774) INFO 11-29 20:34:10 [decorators.py:311] Directly load AOT compilation from path /root/.cache/vllm/torch_compile_cache/torch_aot_compile/39b2d4830be25235f81196086cb23c1cf9bec0f64c276776b62b696785a4e6c8/rank_2_0/model"
+          }
+        ],
+        "3": [
+          {
+            "startup_operation": "Directly load AOT compilation from path",
+            "model_path": "/root/.cache/vllm/torch_compile_cache/torch_aot_compile/39b2d4830be25235f81196086cb23c1cf9bec0f64c276776b62b696785a4e6c8/rank_3_0/model",
+            "line": 286,
+            "log_text": "(Worker_TP3 pid=227775) INFO 11-29 20:34:10 [decorators.py:311] Directly load AOT compilation from path /root/.cache/vllm/torch_compile_cache/torch_aot_compile/39b2d4830be25235f81196086cb23c1cf9bec0f64c276776b62b696785a4e6c8/rank_3_0/model"
+          }
+        ],
+        "1": [
+          {
+            "startup_operation": "Directly load AOT compilation from path",
+            "model_path": "/root/.cache/vllm/torch_compile_cache/torch_aot_compile/39b2d4830be25235f81196086cb23c1cf9bec0f64c276776b62b696785a4e6c8/rank_1_0/model",
+            "line": 288,
+            "log_text": "(Worker_TP1 pid=227773) INFO 11-29 20:34:10 [decorators.py:311] Directly load AOT compilation from path /root/.cache/vllm/torch_compile_cache/torch_aot_compile/39b2d4830be25235f81196086cb23c1cf9bec0f64c276776b62b696785a4e6c8/rank_1_0/model"
+          }
+        ],
+        "0": [
+          {
+            "startup_operation": "Directly load AOT compilation from path",
+            "model_path": "/root/.cache/vllm/torch_compile_cache/torch_aot_compile/39b2d4830be25235f81196086cb23c1cf9bec0f64c276776b62b696785a4e6c8/rank_0_0/model",
+            "line": 289,
+            "log_text": "(Worker_TP0 pid=227772) INFO 11-29 20:34:10 [decorators.py:311] Directly load AOT compilation from path /root/.cache/vllm/torch_compile_cache/torch_aot_compile/39b2d4830be25235f81196086cb23c1cf9bec0f64c276776b62b696785a4e6c8/rank_0_0/model"
+          }
+        ]
+      },
+      "quality_inputs": [
+        {
+          "rank": 0,
+          "doc": 0,
+          "tag": "windowq-83075353e4ef49f995f9003e5bb82eb0",
+          "file": "long-quality/doc-0/rank-0.jsonl.gz",
+          "gzip_sha256": "ff97709b63a72f6b16c1afc1815d647a0c8eecba3f2d97f51cda9176a7e09add",
+          "jsonl_sha256": "9ea9924cf249352310e780839bb4a6f96deab1664c6ea98b761f596edd0b6a3a"
+        },
+        {
+          "rank": 1,
+          "doc": 0,
+          "tag": "windowq-83075353e4ef49f995f9003e5bb82eb0",
+          "file": "long-quality/doc-0/rank-1.jsonl.gz",
+          "gzip_sha256": "c5116221f4f515091afc709a21da1aa04d57dddf1cdd973d2ce2971985c8341f",
+          "jsonl_sha256": "c0f16ce05c556a060703f7fc909c7e90cd54fd24993a8ca0008e0ceb880131e9"
+        },
+        {
+          "rank": 2,
+          "doc": 0,
+          "tag": "windowq-83075353e4ef49f995f9003e5bb82eb0",
+          "file": "long-quality/doc-0/rank-2.jsonl.gz",
+          "gzip_sha256": "dc30977a69ca28e54a4b209149d8e48a9cfaac21c3bee37e122b83403cbd4653",
+          "jsonl_sha256": "5e3f1bcc47ed7d0e28b8b9306e767ec05adf98f0ab74d0950d671ef79f7736af"
+        },
+        {
+          "rank": 3,
+          "doc": 0,
+          "tag": "windowq-83075353e4ef49f995f9003e5bb82eb0",
+          "file": "long-quality/doc-0/rank-3.jsonl.gz",
+          "gzip_sha256": "5e3529cbff28215d1a130dc2abed32976ec13f5d608282c711fb1cf1142f564d",
+          "jsonl_sha256": "1597460b2e730967addeb83df18a3d59fda48b91cbb63866212c8012a64402ae"
+        },
+        {
+          "rank": 0,
+          "doc": 5,
+          "tag": "windowq-059a9235900e44dcbdee3a624e60fffb",
+          "file": "long-quality/doc-5/rank-0.jsonl.gz",
+          "gzip_sha256": "fc188681ffb0b5fc5e03d62b30db03f27b50782fb4f46a987fa1e8b899f4fa7d",
+          "jsonl_sha256": "ca60e408bf3d308ef792c1e748201bfe0569b2f61cf98a8c91213cd98f54f93e"
+        },
+        {
+          "rank": 1,
+          "doc": 5,
+          "tag": "windowq-059a9235900e44dcbdee3a624e60fffb",
+          "file": "long-quality/doc-5/rank-1.jsonl.gz",
+          "gzip_sha256": "bbb505390a66a7539d3d282aec99c948279fcb9b610996da31ff3647035b7e59",
+          "jsonl_sha256": "de1f9bd24fa56741ff207baba9b2bd1faee53e7612a9326f36bb9e2530c6610f"
+        },
+        {
+          "rank": 2,
+          "doc": 5,
+          "tag": "windowq-059a9235900e44dcbdee3a624e60fffb",
+          "file": "long-quality/doc-5/rank-2.jsonl.gz",
+          "gzip_sha256": "ef464ff214ac37bfc6779f4b0162f4b4a7f9b48cc79ffcf7924193b2db52a8ca",
+          "jsonl_sha256": "e220da807ba78f813f18dc1c8e64841e336906e6bbf1298adb1e4bd3248b2c5b"
+        },
+        {
+          "rank": 3,
+          "doc": 5,
+          "tag": "windowq-059a9235900e44dcbdee3a624e60fffb",
+          "file": "long-quality/doc-5/rank-3.jsonl.gz",
+          "gzip_sha256": "e25abfb06870778a2c50b0af9c47e15db11e6e903e0174b3c912b3d21ccadcfd",
+          "jsonl_sha256": "fb1ee495460b32dfdba7635d2256170a83e543c4ed88a7a95ba1f4a8c7ea5ab9"
+        },
+        {
+          "rank": 0,
+          "doc": 9,
+          "tag": "windowq-6d9b6a82205e496da3d15cdc13c23474",
+          "file": "long-quality/doc-9/rank-0.jsonl.gz",
+          "gzip_sha256": "1d82dc161e304b445c8ff701446561d6a13d9fd385edc7a36cca183a73c8f4ec",
+          "jsonl_sha256": "1c72c86c1ae01f7060279e15a1d0d18559d73bb076732ed5a306193ae7f73639"
+        },
+        {
+          "rank": 1,
+          "doc": 9,
+          "tag": "windowq-6d9b6a82205e496da3d15cdc13c23474",
+          "file": "long-quality/doc-9/rank-1.jsonl.gz",
+          "gzip_sha256": "4178b42b0333a5088cea10841f31e901f4dd1bdf61ba9cc9567d1e33d5fce3dd",
+          "jsonl_sha256": "bb4da36b50e653bc9ad38ec4e874106b3717b9f0ef2fcb45634c23c52d00e7d3"
+        },
+        {
+          "rank": 2,
+          "doc": 9,
+          "tag": "windowq-6d9b6a82205e496da3d15cdc13c23474",
+          "file": "long-quality/doc-9/rank-2.jsonl.gz",
+          "gzip_sha256": "4247ea3a7a49ad0d52f9af0c52dc2dd329a62b7ce8687e3dfd1be42c932c4ca1",
+          "jsonl_sha256": "12b06bfa3db62870978d02041553c9685be9422e0f8c18c4b5ecfd99fae5e38d"
+        },
+        {
+          "rank": 3,
+          "doc": 9,
+          "tag": "windowq-6d9b6a82205e496da3d15cdc13c23474",
+          "file": "long-quality/doc-9/rank-3.jsonl.gz",
+          "gzip_sha256": "c919795fc364548c122b7ac3518d41b3a943bbab757e41a588996c3e283a6565",
+          "jsonl_sha256": "e27463484b20f66a9125c0fb1d4e66d5052a70eee5a9dab0ab2cbbe03862a0df"
+        },
+        {
+          "rank": 0,
+          "doc": 14,
+          "tag": "windowq-0c6af618267040a2b7bbfa35a88e5528",
+          "file": "long-quality/doc-14/rank-0.jsonl.gz",
+          "gzip_sha256": "27938a7a172889563af54b0eebaa06a1ed807dfae53733252e98d184020769ca",
+          "jsonl_sha256": "f631fc9acaaf929d37c2a349ade7b4ab686e5109e4e27a7e038028ec712e1430"
+        },
+        {
+          "rank": 1,
+          "doc": 14,
+          "tag": "windowq-0c6af618267040a2b7bbfa35a88e5528",
+          "file": "long-quality/doc-14/rank-1.jsonl.gz",
+          "gzip_sha256": "e1b7b0894006a3e0afd9287ec7a8b711578f2d7976a80dfb618624efe68e4acd",
+          "jsonl_sha256": "7807c6943fccecf93227ffa4d74ab8e9f3f5b1c9dab2ffae89a01eecfb1aec38"
+        },
+        {
+          "rank": 2,
+          "doc": 14,
+          "tag": "windowq-0c6af618267040a2b7bbfa35a88e5528",
+          "file": "long-quality/doc-14/rank-2.jsonl.gz",
+          "gzip_sha256": "c2bb568ca9649bd9983ec920d14977acf5a80170f4f489fbc390b82ea3849eca",
+          "jsonl_sha256": "5f70dfa5a4253f7d282565128bb5a8088bc719900f23ac117a1e8c36cb0a17eb"
+        },
+        {
+          "rank": 3,
+          "doc": 14,
+          "tag": "windowq-0c6af618267040a2b7bbfa35a88e5528",
+          "file": "long-quality/doc-14/rank-3.jsonl.gz",
+          "gzip_sha256": "ad2db282b341d2d4d1a5b9c4ac99de44a75ec678dde442d47a2312f7f6adfcd1",
+          "jsonl_sha256": "30e2a8a7c8270732f504e37221950830b4a6b1817dccee443284812851dc42e3"
+        }
+      ],
+      "kernels": [
+        {
+          "rank": 0,
+          "pid": 227772,
+          "head_dim": 256,
+          "compiled_hash": "0f5c289a5bbc89c17231815cc51846f191d2c6201349da6536b189bd4629bca0",
+          "scope": "full_prefill",
+          "other_observed_shapes": {},
+          "compiler": {
+            "num_warps": 4,
+            "num_stages": 3,
+            "num_ctas": 1,
+            "shared": 58368
+          },
+          "base32_key": "B5OCRGS3XSE4C4RRQFOMKGCG6GI5FRRACNE5UZJWWGE32RRJXSQA",
+          "source_directory": "/root/.cache/vllm/torch_compile_cache/torch_aot_compile/39b2d4830be25235f81196086cb23c1cf9bec0f64c276776b62b696785a4e6c8/inductor_cache/triton/0/B5OCRGS3XSE4C4RRQFOMKGCG6GI5FRRACNE5UZJWWGE32RRJXSQA",
+          "output_directory": "baseline/rank-0/h256-0f5c289a5bbc89c17231815cc51846f191d2c6201349da6536b189bd4629bca0",
+          "binary": "kernel_unified_attention.mcfatbin",
+          "members": {
+            "__grp__kernel_unified_attention.json": {
+              "sha256": "51c78bf3b26a909ac1fa4a8de5282db464de96c2bd583e771c6222e8f3b3962f",
+              "bytes": 1879
+            },
+            "kernel_unified_attention.json": {
+              "sha256": "2c3c1571e630ccd8fd1be443f46fbbd5a2fdadf3093b04bccd81801a23b7bcc6",
+              "bytes": 1216
+            },
+            "kernel_unified_attention.llir": {
+              "sha256": "845ae95a53343d6368f8b3fd9503e8168df3262e0b66126ccd2e97abc084e7c4",
+              "bytes": 357587
+            },
+            "kernel_unified_attention.mcfatbin": {
+              "sha256": "2e53714b57689455d111ae3a71bf4539e860bca958e08bca813b110fa96c185f",
+              "bytes": 133420
+            },
+            "kernel_unified_attention.mlir": {
+              "sha256": "fb665cfd99e1e630219bd9b784efb7d8d02129aa863f82c7e484582e666a09a5",
+              "bytes": 563685
+            },
+            "kernel_unified_attention.source": {
+              "sha256": "c8ed699164ec15f15d1a3c86e77744db6e030a51a9818b3daf97216356eb6d39",
+              "bytes": 113870
+            },
+            "kernel_unified_attention.ttgir": {
+              "sha256": "55396c78d4f881b541d40924f06e4d5a3f2a09d5d13117cd25c21bd037c04f9f",
+              "bytes": 75712
+            },
+            "kernel_unified_attention.ttir": {
+              "sha256": "acd1fa5abdd7e2a642090c15848207bab80e6fd8821832e9a79bd4d396991c57",
+              "bytes": 53528
+            }
+          },
+          "container_sha256": "2e53714b57689455d111ae3a71bf4539e860bca958e08bca813b110fa96c185f",
+          "elf_sha256": "7ba0dac0c0406de594f4ee7e8020e1bc349c8fff6bc85170518936543d318103",
+          "text_sha256": "0eff176e3c3a78cc954a2d58ce04eda9ce7dffc52b596826649ae5e5ee283f62",
+          "text_bytes": 73656
+        },
+        {
+          "rank": 0,
+          "pid": 227772,
+          "head_dim": 512,
+          "compiled_hash": "5f85404e348e4b0cb023a0db5871999302b2a54aac5a229b4169369eb0d54bb9",
+          "scope": "full_prefill",
+          "other_observed_shapes": {},
+          "compiler": {
+            "num_warps": 8,
+            "num_stages": 1,
+            "num_ctas": 1,
+            "shared": 65536
+          },
+          "base32_key": "L6CUATRURZFQZMBDUDNVQ4MZSMBLFJKKVRNCFG2BNE3J5MGVJO4Q",
+          "source_directory": "/root/.cache/vllm/torch_compile_cache/torch_aot_compile/39b2d4830be25235f81196086cb23c1cf9bec0f64c276776b62b696785a4e6c8/inductor_cache/triton/0/L6CUATRURZFQZMBDUDNVQ4MZSMBLFJKKVRNCFG2BNE3J5MGVJO4Q",
+          "output_directory": "baseline/rank-0/h512-5f85404e348e4b0cb023a0db5871999302b2a54aac5a229b4169369eb0d54bb9",
+          "binary": "kernel_unified_attention.mcfatbin",
+          "members": {
+            "__grp__kernel_unified_attention.json": {
+              "sha256": "f0ae1c00ddc8fc65bfcc84f239f5db4b58782ca9743c31a2bfb79dbcb84bd459",
+              "bytes": 1879
+            },
+            "kernel_unified_attention.json": {
+              "sha256": "51777510bc1651f664f2151257032d6375ec64a51647b29d8d72f530513bb70d",
+              "bytes": 1216
+            },
+            "kernel_unified_attention.llir": {
+              "sha256": "e329097769db4295c0c335f5444aa6f4fcce2a15ed1521506b642b6e84c90739",
+              "bytes": 630103
+            },
+            "kernel_unified_attention.mcfatbin": {
+              "sha256": "2dc5ab345402f6694e8886c8ef41bb7dfc5292cce1084d65273015c1edd9d75b",
+              "bytes": 83356
+            },
+            "kernel_unified_attention.mlir": {
+              "sha256": "35ea8aa72b5d4867811e16560bc677132ce593f1f53ce93b252cef374040218b",
+              "bytes": 839133
+            },
+            "kernel_unified_attention.source": {
+              "sha256": "6fa9d3fb5d0f0010820478697c2722ff6d4a3d3ce1043c28e7cad5b50e5d5f8e",
+              "bytes": 99534
+            },
+            "kernel_unified_attention.ttgir": {
+              "sha256": "f565bb9d586282334176e09fcc0d0650e2b6d6dbf17021589605a768eb27652d",
+              "bytes": 61951
+            },
+            "kernel_unified_attention.ttir": {
+              "sha256": "5d7ca8781c352993e5881bd56473db0fe02ce3426b5c9fa3905288a4fa73a2fa",
+              "bytes": 49191
+            }
+          },
+          "container_sha256": "2dc5ab345402f6694e8886c8ef41bb7dfc5292cce1084d65273015c1edd9d75b",
+          "elf_sha256": "457464dd9387ee8a30fc1ea15c7882cef6a6f74e5dc7cb8317d0e52256833ab0",
+          "text_sha256": "f8406472a95e7a8e610ae411783a21e099f220d8267493ee50c699f2028a581e",
+          "text_bytes": 42456
+        },
+        {
+          "rank": 1,
+          "pid": 227773,
+          "head_dim": 256,
+          "compiled_hash": "0f5c289a5bbc89c17231815cc51846f191d2c6201349da6536b189bd4629bca0",
+          "scope": "full_prefill",
+          "other_observed_shapes": {},
+          "compiler": {
+            "num_warps": 4,
+            "num_stages": 3,
+            "num_ctas": 1,
+            "shared": 58368
+          },
+          "base32_key": "B5OCRGS3XSE4C4RRQFOMKGCG6GI5FRRACNE5UZJWWGE32RRJXSQA",
+          "source_directory": "/root/.cache/vllm/torch_compile_cache/torch_aot_compile/39b2d4830be25235f81196086cb23c1cf9bec0f64c276776b62b696785a4e6c8/inductor_cache/triton/1/B5OCRGS3XSE4C4RRQFOMKGCG6GI5FRRACNE5UZJWWGE32RRJXSQA",
+          "output_directory": "baseline/rank-1/h256-0f5c289a5bbc89c17231815cc51846f191d2c6201349da6536b189bd4629bca0",
+          "binary": "kernel_unified_attention.mcfatbin",
+          "members": {
+            "__grp__kernel_unified_attention.json": {
+              "sha256": "48d0edf85dfd82ef2e13c88b63a02430e3b861c7e67fd1e842219cf2b441dee3",
+              "bytes": 1879
+            },
+            "kernel_unified_attention.json": {
+              "sha256": "2c3c1571e630ccd8fd1be443f46fbbd5a2fdadf3093b04bccd81801a23b7bcc6",
+              "bytes": 1216
+            },
+            "kernel_unified_attention.llir": {
+              "sha256": "829e0c1bbd1095952592add209b47cbabb9fb1ee8d2d61c3540f905fcebe75be",
+              "bytes": 357587
+            },
+            "kernel_unified_attention.mcfatbin": {
+              "sha256": "2e53714b57689455d111ae3a71bf4539e860bca958e08bca813b110fa96c185f",
+              "bytes": 133420
+            },
+            "kernel_unified_attention.mlir": {
+              "sha256": "fb665cfd99e1e630219bd9b784efb7d8d02129aa863f82c7e484582e666a09a5",
+              "bytes": 563685
+            },
+            "kernel_unified_attention.source": {
+              "sha256": "c8ed699164ec15f15d1a3c86e77744db6e030a51a9818b3daf97216356eb6d39",
+              "bytes": 113870
+            },
+            "kernel_unified_attention.ttgir": {
+              "sha256": "55396c78d4f881b541d40924f06e4d5a3f2a09d5d13117cd25c21bd037c04f9f",
+              "bytes": 75712
+            },
+            "kernel_unified_attention.ttir": {
+              "sha256": "acd1fa5abdd7e2a642090c15848207bab80e6fd8821832e9a79bd4d396991c57",
+              "bytes": 53528
+            }
+          },
+          "container_sha256": "2e53714b57689455d111ae3a71bf4539e860bca958e08bca813b110fa96c185f",
+          "elf_sha256": "7ba0dac0c0406de594f4ee7e8020e1bc349c8fff6bc85170518936543d318103",
+          "text_sha256": "0eff176e3c3a78cc954a2d58ce04eda9ce7dffc52b596826649ae5e5ee283f62",
+          "text_bytes": 73656
+        },
+        {
+          "rank": 1,
+          "pid": 227773,
+          "head_dim": 512,
+          "compiled_hash": "5f85404e348e4b0cb023a0db5871999302b2a54aac5a229b4169369eb0d54bb9",
+          "scope": "full_prefill",
+          "other_observed_shapes": {},
+          "compiler": {
+            "num_warps": 8,
+            "num_stages": 1,
+            "num_ctas": 1,
+            "shared": 65536
+          },
+          "base32_key": "L6CUATRURZFQZMBDUDNVQ4MZSMBLFJKKVRNCFG2BNE3J5MGVJO4Q",
+          "source_directory": "/root/.cache/vllm/torch_compile_cache/torch_aot_compile/39b2d4830be25235f81196086cb23c1cf9bec0f64c276776b62b696785a4e6c8/inductor_cache/triton/1/L6CUATRURZFQZMBDUDNVQ4MZSMBLFJKKVRNCFG2BNE3J5MGVJO4Q",
+          "output_directory": "baseline/rank-1/h512-5f85404e348e4b0cb023a0db5871999302b2a54aac5a229b4169369eb0d54bb9",
+          "binary": "kernel_unified_attention.mcfatbin",
+          "members": {
+            "__grp__kernel_unified_attention.json": {
+              "sha256": "1af81e7147a9092102a3d13bb99db1b6c5cf9358e7d2a3780656600e291c0a93",
+              "bytes": 1879
+            },
+            "kernel_unified_attention.json": {
+              "sha256": "51777510bc1651f664f2151257032d6375ec64a51647b29d8d72f530513bb70d",
+              "bytes": 1216
+            },
+            "kernel_unified_attention.llir": {
+              "sha256": "ae365c648029fa22c2c00a364ab107672a786a7c08f1215950e306fd212bfdbc",
+              "bytes": 630103
+            },
+            "kernel_unified_attention.mcfatbin": {
+              "sha256": "2dc5ab345402f6694e8886c8ef41bb7dfc5292cce1084d65273015c1edd9d75b",
+              "bytes": 83356
+            },
+            "kernel_unified_attention.mlir": {
+              "sha256": "35ea8aa72b5d4867811e16560bc677132ce593f1f53ce93b252cef374040218b",
+              "bytes": 839133
+            },
+            "kernel_unified_attention.source": {
+              "sha256": "6fa9d3fb5d0f0010820478697c2722ff6d4a3d3ce1043c28e7cad5b50e5d5f8e",
+              "bytes": 99534
+            },
+            "kernel_unified_attention.ttgir": {
+              "sha256": "f565bb9d586282334176e09fcc0d0650e2b6d6dbf17021589605a768eb27652d",
+              "bytes": 61951
+            },
+            "kernel_unified_attention.ttir": {
+              "sha256": "5d7ca8781c352993e5881bd56473db0fe02ce3426b5c9fa3905288a4fa73a2fa",
+              "bytes": 49191
+            }
+          },
+          "container_sha256": "2dc5ab345402f6694e8886c8ef41bb7dfc5292cce1084d65273015c1edd9d75b",
+          "elf_sha256": "457464dd9387ee8a30fc1ea15c7882cef6a6f74e5dc7cb8317d0e52256833ab0",
+          "text_sha256": "f8406472a95e7a8e610ae411783a21e099f220d8267493ee50c699f2028a581e",
+          "text_bytes": 42456
+        },
+        {
+          "rank": 2,
+          "pid": 227774,
+          "head_dim": 256,
+          "compiled_hash": "0f5c289a5bbc89c17231815cc51846f191d2c6201349da6536b189bd4629bca0",
+          "scope": "full_prefill",
+          "other_observed_shapes": {},
+          "compiler": {
+            "num_warps": 4,
+            "num_stages": 3,
+            "num_ctas": 1,
+            "shared": 58368
+          },
+          "base32_key": "B5OCRGS3XSE4C4RRQFOMKGCG6GI5FRRACNE5UZJWWGE32RRJXSQA",
+          "source_directory": "/root/.cache/vllm/torch_compile_cache/torch_aot_compile/39b2d4830be25235f81196086cb23c1cf9bec0f64c276776b62b696785a4e6c8/inductor_cache/triton/2/B5OCRGS3XSE4C4RRQFOMKGCG6GI5FRRACNE5UZJWWGE32RRJXSQA",
+          "output_directory": "baseline/rank-2/h256-0f5c289a5bbc89c17231815cc51846f191d2c6201349da6536b189bd4629bca0",
+          "binary": "kernel_unified_attention.mcfatbin",
+          "members": {
+            "__grp__kernel_unified_attention.json": {
+              "sha256": "d34225fbb3c7e8b89ba810dce44d84e8f30a224c4673de1deb243e1ce1120324",
+              "bytes": 1879
+            },
+            "kernel_unified_attention.json": {
+              "sha256": "2c3c1571e630ccd8fd1be443f46fbbd5a2fdadf3093b04bccd81801a23b7bcc6",
+              "bytes": 1216
+            },
+            "kernel_unified_attention.llir": {
+              "sha256": "090080cbba3bc9b82b7092607b9444fd624c0c9a3c895331665b3d49f91b85dd",
+              "bytes": 357587
+            },
+            "kernel_unified_attention.mcfatbin": {
+              "sha256": "2e53714b57689455d111ae3a71bf4539e860bca958e08bca813b110fa96c185f",
+              "bytes": 133420
+            },
+            "kernel_unified_attention.mlir": {
+              "sha256": "fb665cfd99e1e630219bd9b784efb7d8d02129aa863f82c7e484582e666a09a5",
+              "bytes": 563685
+            },
+            "kernel_unified_attention.source": {
+              "sha256": "c8ed699164ec15f15d1a3c86e77744db6e030a51a9818b3daf97216356eb6d39",
+              "bytes": 113870
+            },
+            "kernel_unified_attention.ttgir": {
+              "sha256": "55396c78d4f881b541d40924f06e4d5a3f2a09d5d13117cd25c21bd037c04f9f",
+              "bytes": 75712
+            },
+            "kernel_unified_attention.ttir": {
+              "sha256": "acd1fa5abdd7e2a642090c15848207bab80e6fd8821832e9a79bd4d396991c57",
+              "bytes": 53528
+            }
+          },
+          "container_sha256": "2e53714b57689455d111ae3a71bf4539e860bca958e08bca813b110fa96c185f",
+          "elf_sha256": "7ba0dac0c0406de594f4ee7e8020e1bc349c8fff6bc85170518936543d318103",
+          "text_sha256": "0eff176e3c3a78cc954a2d58ce04eda9ce7dffc52b596826649ae5e5ee283f62",
+          "text_bytes": 73656
+        },
+        {
+          "rank": 2,
+          "pid": 227774,
+          "head_dim": 512,
+          "compiled_hash": "5f85404e348e4b0cb023a0db5871999302b2a54aac5a229b4169369eb0d54bb9",
+          "scope": "full_prefill",
+          "other_observed_shapes": {},
+          "compiler": {
+            "num_warps": 8,
+            "num_stages": 1,
+            "num_ctas": 1,
+            "shared": 65536
+          },
+          "base32_key": "L6CUATRURZFQZMBDUDNVQ4MZSMBLFJKKVRNCFG2BNE3J5MGVJO4Q",
+          "source_directory": "/root/.cache/vllm/torch_compile_cache/torch_aot_compile/39b2d4830be25235f81196086cb23c1cf9bec0f64c276776b62b696785a4e6c8/inductor_cache/triton/2/L6CUATRURZFQZMBDUDNVQ4MZSMBLFJKKVRNCFG2BNE3J5MGVJO4Q",
+          "output_directory": "baseline/rank-2/h512-5f85404e348e4b0cb023a0db5871999302b2a54aac5a229b4169369eb0d54bb9",
+          "binary": "kernel_unified_attention.mcfatbin",
+          "members": {
+            "__grp__kernel_unified_attention.json": {
+              "sha256": "dbffafed68046424dea9f3f21865b03296d4ba07b8a4ba0cf15b93c889f1f4c4",
+              "bytes": 1879
+            },
+            "kernel_unified_attention.json": {
+              "sha256": "51777510bc1651f664f2151257032d6375ec64a51647b29d8d72f530513bb70d",
+              "bytes": 1216
+            },
+            "kernel_unified_attention.llir": {
+              "sha256": "f2426cd8d5029c12ceb2c8ed85ef918552e5aa9801470d4df05034b5f2026d29",
+              "bytes": 630103
+            },
+            "kernel_unified_attention.mcfatbin": {
+              "sha256": "2dc5ab345402f6694e8886c8ef41bb7dfc5292cce1084d65273015c1edd9d75b",
+              "bytes": 83356
+            },
+            "kernel_unified_attention.mlir": {
+              "sha256": "35ea8aa72b5d4867811e16560bc677132ce593f1f53ce93b252cef374040218b",
+              "bytes": 839133
+            },
+            "kernel_unified_attention.source": {
+              "sha256": "6fa9d3fb5d0f0010820478697c2722ff6d4a3d3ce1043c28e7cad5b50e5d5f8e",
+              "bytes": 99534
+            },
+            "kernel_unified_attention.ttgir": {
+              "sha256": "f565bb9d586282334176e09fcc0d0650e2b6d6dbf17021589605a768eb27652d",
+              "bytes": 61951
+            },
+            "kernel_unified_attention.ttir": {
+              "sha256": "5d7ca8781c352993e5881bd56473db0fe02ce3426b5c9fa3905288a4fa73a2fa",
+              "bytes": 49191
+            }
+          },
+          "container_sha256": "2dc5ab345402f6694e8886c8ef41bb7dfc5292cce1084d65273015c1edd9d75b",
+          "elf_sha256": "457464dd9387ee8a30fc1ea15c7882cef6a6f74e5dc7cb8317d0e52256833ab0",
+          "text_sha256": "f8406472a95e7a8e610ae411783a21e099f220d8267493ee50c699f2028a581e",
+          "text_bytes": 42456
+        },
+        {
+          "rank": 3,
+          "pid": 227775,
+          "head_dim": 256,
+          "compiled_hash": "0f5c289a5bbc89c17231815cc51846f191d2c6201349da6536b189bd4629bca0",
+          "scope": "full_prefill",
+          "other_observed_shapes": {},
+          "compiler": {
+            "num_warps": 4,
+            "num_stages": 3,
+            "num_ctas": 1,
+            "shared": 58368
+          },
+          "base32_key": "B5OCRGS3XSE4C4RRQFOMKGCG6GI5FRRACNE5UZJWWGE32RRJXSQA",
+          "source_directory": "/root/.cache/vllm/torch_compile_cache/torch_aot_compile/39b2d4830be25235f81196086cb23c1cf9bec0f64c276776b62b696785a4e6c8/inductor_cache/triton/3/B5OCRGS3XSE4C4RRQFOMKGCG6GI5FRRACNE5UZJWWGE32RRJXSQA",
+          "output_directory": "baseline/rank-3/h256-0f5c289a5bbc89c17231815cc51846f191d2c6201349da6536b189bd4629bca0",
+          "binary": "kernel_unified_attention.mcfatbin",
+          "members": {
+            "__grp__kernel_unified_attention.json": {
+              "sha256": "c99085dbfd6e7b74977f761ae51f5f477c6d41dac4f1feb51b393689dc4767a1",
+              "bytes": 1879
+            },
+            "kernel_unified_attention.json": {
+              "sha256": "2c3c1571e630ccd8fd1be443f46fbbd5a2fdadf3093b04bccd81801a23b7bcc6",
+              "bytes": 1216
+            },
+            "kernel_unified_attention.llir": {
+              "sha256": "fa5519e4a19f146075a0749e1d490cdd5f056a59635e80e7654ac0b23d341dec",
+              "bytes": 357587
+            },
+            "kernel_unified_attention.mcfatbin": {
+              "sha256": "2e53714b57689455d111ae3a71bf4539e860bca958e08bca813b110fa96c185f",
+              "bytes": 133420
+            },
+            "kernel_unified_attention.mlir": {
+              "sha256": "fb665cfd99e1e630219bd9b784efb7d8d02129aa863f82c7e484582e666a09a5",
+              "bytes": 563685
+            },
+            "kernel_unified_attention.source": {
+              "sha256": "c8ed699164ec15f15d1a3c86e77744db6e030a51a9818b3daf97216356eb6d39",
+              "bytes": 113870
+            },
+            "kernel_unified_attention.ttgir": {
+              "sha256": "55396c78d4f881b541d40924f06e4d5a3f2a09d5d13117cd25c21bd037c04f9f",
+              "bytes": 75712
+            },
+            "kernel_unified_attention.ttir": {
+              "sha256": "acd1fa5abdd7e2a642090c15848207bab80e6fd8821832e9a79bd4d396991c57",
+              "bytes": 53528
+            }
+          },
+          "container_sha256": "2e53714b57689455d111ae3a71bf4539e860bca958e08bca813b110fa96c185f",
+          "elf_sha256": "7ba0dac0c0406de594f4ee7e8020e1bc349c8fff6bc85170518936543d318103",
+          "text_sha256": "0eff176e3c3a78cc954a2d58ce04eda9ce7dffc52b596826649ae5e5ee283f62",
+          "text_bytes": 73656
+        },
+        {
+          "rank": 3,
+          "pid": 227775,
+          "head_dim": 512,
+          "compiled_hash": "5f85404e348e4b0cb023a0db5871999302b2a54aac5a229b4169369eb0d54bb9",
+          "scope": "full_prefill",
+          "other_observed_shapes": {},
+          "compiler": {
+            "num_warps": 8,
+            "num_stages": 1,
+            "num_ctas": 1,
+            "shared": 65536
+          },
+          "base32_key": "L6CUATRURZFQZMBDUDNVQ4MZSMBLFJKKVRNCFG2BNE3J5MGVJO4Q",
+          "source_directory": "/root/.cache/vllm/torch_compile_cache/torch_aot_compile/39b2d4830be25235f81196086cb23c1cf9bec0f64c276776b62b696785a4e6c8/inductor_cache/triton/3/L6CUATRURZFQZMBDUDNVQ4MZSMBLFJKKVRNCFG2BNE3J5MGVJO4Q",
+          "output_directory": "baseline/rank-3/h512-5f85404e348e4b0cb023a0db5871999302b2a54aac5a229b4169369eb0d54bb9",
+          "binary": "kernel_unified_attention.mcfatbin",
+          "members": {
+            "__grp__kernel_unified_attention.json": {
+              "sha256": "6969532a90453b72a0ceb82639aaed57430fd0f4c7f3b566d1b98f3fae2e086e",
+              "bytes": 1879
+            },
+            "kernel_unified_attention.json": {
+              "sha256": "51777510bc1651f664f2151257032d6375ec64a51647b29d8d72f530513bb70d",
+              "bytes": 1216
+            },
+            "kernel_unified_attention.llir": {
+              "sha256": "57d5cc8e1d115bcb3b616a490ec82807bb9146bae2f86cc30c28d3ac0728c128",
+              "bytes": 630103
+            },
+            "kernel_unified_attention.mcfatbin": {
+              "sha256": "2dc5ab345402f6694e8886c8ef41bb7dfc5292cce1084d65273015c1edd9d75b",
+              "bytes": 83356
+            },
+            "kernel_unified_attention.mlir": {
+              "sha256": "35ea8aa72b5d4867811e16560bc677132ce593f1f53ce93b252cef374040218b",
+              "bytes": 839133
+            },
+            "kernel_unified_attention.source": {
+              "sha256": "6fa9d3fb5d0f0010820478697c2722ff6d4a3d3ce1043c28e7cad5b50e5d5f8e",
+              "bytes": 99534
+            },
+            "kernel_unified_attention.ttgir": {
+              "sha256": "f565bb9d586282334176e09fcc0d0650e2b6d6dbf17021589605a768eb27652d",
+              "bytes": 61951
+            },
+            "kernel_unified_attention.ttir": {
+              "sha256": "5d7ca8781c352993e5881bd56473db0fe02ce3426b5c9fa3905288a4fa73a2fa",
+              "bytes": 49191
+            }
+          },
+          "container_sha256": "2dc5ab345402f6694e8886c8ef41bb7dfc5292cce1084d65273015c1edd9d75b",
+          "elf_sha256": "457464dd9387ee8a30fc1ea15c7882cef6a6f74e5dc7cb8317d0e52256833ab0",
+          "text_sha256": "f8406472a95e7a8e610ae411783a21e099f220d8267493ee50c699f2028a581e",
+          "text_bytes": 42456
+        }
+      ]
+    },
+    "window_stage1_q2048": {
+      "startup_log_sha256": "1784203ad37dce646814d78f13fa9e5173ad051c0bee22f571dd2f1371fd09e0",
+      "release_sha256": "c37f1f2acc5f6303406acaa295ac0d872ca73ca79754f084120dc740e2fe6999",
+      "provenance_sha256": {
+        "0": "a3cdf9ae31dd3047276ac9ceca07649047826b3ecab8ddbb13ceb8df21e7cc9a",
+        "1": "bac9b9ebdb11a6202367c5627480fe127bf2ef0badc4f53c8cd72c5af494e506",
+        "2": "0419fc8b2a113464adddedfacf2fcb3d372bacc902868e1f8e09fa7a9977ccb2",
+        "3": "5afb06e8167d120fb88a51e41ff4f057fdf2a53d2ebecaf96c967494afb2b268"
+      },
+      "attention_source_sha256": "26efa2bd6370bf968b51d69b90a5353b4fedd4df426a2b1bcb75308a5221275d",
+      "aot_log_lines": {
+        "1": [
+          {
+            "startup_operation": "Directly load AOT compilation from path",
+            "model_path": "/root/.cache/vllm/torch_compile_cache/torch_aot_compile/39b2d4830be25235f81196086cb23c1cf9bec0f64c276776b62b696785a4e6c8/rank_1_0/model",
+            "line": 286,
+            "log_text": "(Worker_TP1 pid=220409) INFO 11-29 20:22:50 [decorators.py:311] Directly load AOT compilation from path /root/.cache/vllm/torch_compile_cache/torch_aot_compile/39b2d4830be25235f81196086cb23c1cf9bec0f64c276776b62b696785a4e6c8/rank_1_0/model"
+          }
+        ],
+        "0": [
+          {
+            "startup_operation": "Directly load AOT compilation from path",
+            "model_path": "/root/.cache/vllm/torch_compile_cache/torch_aot_compile/39b2d4830be25235f81196086cb23c1cf9bec0f64c276776b62b696785a4e6c8/rank_0_0/model",
+            "line": 287,
+            "log_text": "(Worker_TP0 pid=220408) INFO 11-29 20:22:50 [decorators.py:311] Directly load AOT compilation from path /root/.cache/vllm/torch_compile_cache/torch_aot_compile/39b2d4830be25235f81196086cb23c1cf9bec0f64c276776b62b696785a4e6c8/rank_0_0/model"
+          }
+        ],
+        "3": [
+          {
+            "startup_operation": "Directly load AOT compilation from path",
+            "model_path": "/root/.cache/vllm/torch_compile_cache/torch_aot_compile/39b2d4830be25235f81196086cb23c1cf9bec0f64c276776b62b696785a4e6c8/rank_3_0/model",
+            "line": 289,
+            "log_text": "(Worker_TP3 pid=220411) INFO 11-29 20:22:50 [decorators.py:311] Directly load AOT compilation from path /root/.cache/vllm/torch_compile_cache/torch_aot_compile/39b2d4830be25235f81196086cb23c1cf9bec0f64c276776b62b696785a4e6c8/rank_3_0/model"
+          }
+        ],
+        "2": [
+          {
+            "startup_operation": "Directly load AOT compilation from path",
+            "model_path": "/root/.cache/vllm/torch_compile_cache/torch_aot_compile/39b2d4830be25235f81196086cb23c1cf9bec0f64c276776b62b696785a4e6c8/rank_2_0/model",
+            "line": 290,
+            "log_text": "(Worker_TP2 pid=220410) INFO 11-29 20:22:50 [decorators.py:311] Directly load AOT compilation from path /root/.cache/vllm/torch_compile_cache/torch_aot_compile/39b2d4830be25235f81196086cb23c1cf9bec0f64c276776b62b696785a4e6c8/rank_2_0/model"
+          }
+        ]
+      },
+      "quality_inputs": [
+        {
+          "rank": 0,
+          "doc": 0,
+          "tag": "windowq-9fc8c63523ca4e71a5dc515a707b65ea",
+          "file": "long-quality/doc-0/rank-0.jsonl.gz",
+          "gzip_sha256": "5d770a400d43eff2316f6e640a017226371ff4410c4d7c7ef1caf53d873362ba",
+          "jsonl_sha256": "411cc8a739986c044ffa2fdd06d00c962f547465c8a8f4e424c80f8f838672a8"
+        },
+        {
+          "rank": 1,
+          "doc": 0,
+          "tag": "windowq-9fc8c63523ca4e71a5dc515a707b65ea",
+          "file": "long-quality/doc-0/rank-1.jsonl.gz",
+          "gzip_sha256": "fbd512b86856e8e06c11d6ca509e1205beb3a642f60c9ef2d5b103958da6f203",
+          "jsonl_sha256": "f63c27185e4235eec325888d0c4745a51a00bd3d08f020dfc17cfc70170aca0e"
+        },
+        {
+          "rank": 2,
+          "doc": 0,
+          "tag": "windowq-9fc8c63523ca4e71a5dc515a707b65ea",
+          "file": "long-quality/doc-0/rank-2.jsonl.gz",
+          "gzip_sha256": "14d2871f1e1adc3bd9630de4d98f9033c7aa651b5592c4cb3624d1cad3c005b6",
+          "jsonl_sha256": "a6ffe4a2129d90f4efc12f7773cce10ddf5712216bbd2d20fcbf982c08aa01af"
+        },
+        {
+          "rank": 3,
+          "doc": 0,
+          "tag": "windowq-9fc8c63523ca4e71a5dc515a707b65ea",
+          "file": "long-quality/doc-0/rank-3.jsonl.gz",
+          "gzip_sha256": "53a70b64e67cfb07b559b3e7443e23d37b6f3b7a774a7db2171515b47a2050a4",
+          "jsonl_sha256": "a8c20feeb971a8793ab6a72386e8497e03dd9c9f18166b7cb90661e3266d01f0"
+        },
+        {
+          "rank": 0,
+          "doc": 5,
+          "tag": "windowq-c5a3c4630e7c40da9b7b2384898a17c2",
+          "file": "long-quality/doc-5/rank-0.jsonl.gz",
+          "gzip_sha256": "4a95ddd1301cc7b22b2cf6cf82023d48ec6c28c44dd15bfb0fee960fb94c9500",
+          "jsonl_sha256": "cd9366ad43d0209c6c5ff9824d1b232c52ebad328da546cfe5e20400ccef34cd"
+        },
+        {
+          "rank": 1,
+          "doc": 5,
+          "tag": "windowq-c5a3c4630e7c40da9b7b2384898a17c2",
+          "file": "long-quality/doc-5/rank-1.jsonl.gz",
+          "gzip_sha256": "a6b2c48cea175d2c11ffa4ab10a30397a25bc81b45ee60b13f9656e5b81c217c",
+          "jsonl_sha256": "feac89ac409ff1f1ad7b026b68b6bc83fff76945fa1da5196848da23cede042f"
+        },
+        {
+          "rank": 2,
+          "doc": 5,
+          "tag": "windowq-c5a3c4630e7c40da9b7b2384898a17c2",
+          "file": "long-quality/doc-5/rank-2.jsonl.gz",
+          "gzip_sha256": "b0906876149c3b1630f47b43ace401d95375f7220106282c78cb719a387a5d29",
+          "jsonl_sha256": "a3b2fe42ad4ad247b7eb6e8414ebc0a30d82fe0332131ecb0fcd7d7cc5b96480"
+        },
+        {
+          "rank": 3,
+          "doc": 5,
+          "tag": "windowq-c5a3c4630e7c40da9b7b2384898a17c2",
+          "file": "long-quality/doc-5/rank-3.jsonl.gz",
+          "gzip_sha256": "dce8e72e31e6fd5421194ccdac43ebd8e8378170e6dd4de1265631b2f48abc44",
+          "jsonl_sha256": "7ebb8e10a690327984033e077e5fd1f546d3c2273e879373ce0e91b98dfae2a2"
+        },
+        {
+          "rank": 0,
+          "doc": 9,
+          "tag": "windowq-a72b5fa3ffbe4cc3b7839b842e286bc5",
+          "file": "long-quality/doc-9/rank-0.jsonl.gz",
+          "gzip_sha256": "d5dd9d1fa13e0429fc927a2fca674ab76a61e6cb30eb07fb1182049eaf9f414c",
+          "jsonl_sha256": "753133bdd60825d0705cfd9efae93e1d9376b4487b76025a2db5154bb0fa20b8"
+        },
+        {
+          "rank": 1,
+          "doc": 9,
+          "tag": "windowq-a72b5fa3ffbe4cc3b7839b842e286bc5",
+          "file": "long-quality/doc-9/rank-1.jsonl.gz",
+          "gzip_sha256": "4d12a9a76059daf2158d842b04df6943572615a8fe98b5168202f337f2945cdf",
+          "jsonl_sha256": "98c7845f63ea17006af4d8a956ef1b2f3c53d7f0fc592cbf05e063e8f29558b9"
+        },
+        {
+          "rank": 2,
+          "doc": 9,
+          "tag": "windowq-a72b5fa3ffbe4cc3b7839b842e286bc5",
+          "file": "long-quality/doc-9/rank-2.jsonl.gz",
+          "gzip_sha256": "8e5cf8051ac12a1f5a73203e1eed6d2269e41498f072dd44eb88a5ae19a50d5e",
+          "jsonl_sha256": "28ca1668da73b179443eeafa5f48879cfc1dc2dfc99fce18bd1bda58c168d310"
+        },
+        {
+          "rank": 3,
+          "doc": 9,
+          "tag": "windowq-a72b5fa3ffbe4cc3b7839b842e286bc5",
+          "file": "long-quality/doc-9/rank-3.jsonl.gz",
+          "gzip_sha256": "d04b2be303f3a6fb391c58279784672dc7aac5a5741da30a4af71d6883eaa6d3",
+          "jsonl_sha256": "057158a96bbbd3cd7e05fe94345360d74a310ba0d3ba70d208813dc7d782e065"
+        },
+        {
+          "rank": 0,
+          "doc": 14,
+          "tag": "windowq-a874b6058a5d43738dff1dde775e3bac",
+          "file": "long-quality/doc-14/rank-0.jsonl.gz",
+          "gzip_sha256": "e87ad0a804d26d148dc24a8f61645eb95f27b800d8a37e4d27459a2c85dae0b5",
+          "jsonl_sha256": "82294114270dd90f6edf0461d9f964b6b7ef6e5ca9559e5a92b30899ae04ece4"
+        },
+        {
+          "rank": 1,
+          "doc": 14,
+          "tag": "windowq-a874b6058a5d43738dff1dde775e3bac",
+          "file": "long-quality/doc-14/rank-1.jsonl.gz",
+          "gzip_sha256": "40e0c9b780bafb795e223f1c4312ada1e3fd1ce6fae8503966e865ec1ef1d0f9",
+          "jsonl_sha256": "a9631c5152e3de705eda83c474edfe4cb41da63847ba64a2391f8bcc8bbddf1e"
+        },
+        {
+          "rank": 2,
+          "doc": 14,
+          "tag": "windowq-a874b6058a5d43738dff1dde775e3bac",
+          "file": "long-quality/doc-14/rank-2.jsonl.gz",
+          "gzip_sha256": "b8da15dd7634061cdfaf2764dbf2b7ca08c516315a2ad94f405085403155fc37",
+          "jsonl_sha256": "d8f1a549a24b27bcc9cf2fb74dea1d0caaeb497f825458d7439ce09124b13cf4"
+        },
+        {
+          "rank": 3,
+          "doc": 14,
+          "tag": "windowq-a874b6058a5d43738dff1dde775e3bac",
+          "file": "long-quality/doc-14/rank-3.jsonl.gz",
+          "gzip_sha256": "843442bd38975583b330d4aa7a87cdcadd2083b0df7c2be14b46b4a5bb07bbf5",
+          "jsonl_sha256": "2defd8906ef9ea4a528ce304fc98cab6565fd43809110adf192897020c19bc50"
+        }
+      ],
+      "kernels": [
+        {
+          "rank": 0,
+          "pid": 220408,
+          "head_dim": 256,
+          "compiled_hash": "6ba20d8bcde4af144b2b0174f3f333817407154d409280c1e3eaae222e5bae68",
+          "scope": "full_prefill",
+          "other_observed_shapes": {},
+          "compiler": {
+            "num_warps": 4,
+            "num_stages": 1,
+            "num_ctas": 1,
+            "shared": 25600
+          },
+          "base32_key": "NORA3C6N4SXRISZLAF2PH4ZTQF2AOFKNICJIBQPD5KXCELS3VZUA",
+          "source_directory": "/root/.cache/vllm/torch_compile_cache/torch_aot_compile/39b2d4830be25235f81196086cb23c1cf9bec0f64c276776b62b696785a4e6c8/inductor_cache/triton/0/NORA3C6N4SXRISZLAF2PH4ZTQF2AOFKNICJIBQPD5KXCELS3VZUA",
+          "output_directory": "window_stage1_q2048/rank-0/h256-6ba20d8bcde4af144b2b0174f3f333817407154d409280c1e3eaae222e5bae68",
+          "binary": "kernel_unified_attention.mcfatbin",
+          "members": {
+            "__grp__kernel_unified_attention.json": {
+              "sha256": "19c6a435f00110f6c0e3a3858e9c8f05ae772c9bf1d5dcdebdba7f184a9468b4",
+              "bytes": 1879
+            },
+            "kernel_unified_attention.json": {
+              "sha256": "7680affce6ebdb55e6c10a9c5ffebaa0ec61619d651bce3523e4dc5e24436fda",
+              "bytes": 1216
+            },
+            "kernel_unified_attention.llir": {
+              "sha256": "98c5f461507bdd43da55d797cc7af4cc14fd1eb96a33214cef726fa417b04577",
+              "bytes": 318130
+            },
+            "kernel_unified_attention.mcfatbin": {
+              "sha256": "355ef2c3264fbc4bea74a1bc0d65d437d1d4ef4ebcb327529ef326093d797426",
+              "bytes": 67404
+            },
+            "kernel_unified_attention.mlir": {
+              "sha256": "3548646f8448334e11fcda88d1ebbd22b8ca1612bb0ebea0b3559c3c0693d969",
+              "bytes": 509092
+            },
+            "kernel_unified_attention.source": {
+              "sha256": "118818d18dfd3ca608ff19ee2b2fdc44c12e3c89e7ba8cf14f589065eca0a117",
+              "bytes": 115270
+            },
+            "kernel_unified_attention.ttgir": {
+              "sha256": "7768cf46c4e4ce3e5aa2667b4726cbfe5680319e52b5b5c2723ab87fef345c12",
+              "bytes": 67631
+            },
+            "kernel_unified_attention.ttir": {
+              "sha256": "919c5f572b2fc3c695284814fd51a98dc32a812d76ef8af0c883994af7c21562",
+              "bytes": 54598
+            }
+          },
+          "container_sha256": "355ef2c3264fbc4bea74a1bc0d65d437d1d4ef4ebcb327529ef326093d797426",
+          "elf_sha256": "e4a6a78f8bfebea7e4729c4a38148a7ff99d35890bfd2dc40009f544be239a72",
+          "text_sha256": "3157e02a2d2ca9d734c484d14dbec34eea7050fa4ac23250d87ff8f01daad828",
+          "text_bytes": 31104
+        },
+        {
+          "rank": 0,
+          "pid": 220408,
+          "head_dim": 512,
+          "compiled_hash": "5f85404e348e4b0cb023a0db5871999302b2a54aac5a229b4169369eb0d54bb9",
+          "scope": "full_prefill",
+          "other_observed_shapes": {},
+          "compiler": {
+            "num_warps": 8,
+            "num_stages": 1,
+            "num_ctas": 1,
+            "shared": 65536
+          },
+          "base32_key": "L6CUATRURZFQZMBDUDNVQ4MZSMBLFJKKVRNCFG2BNE3J5MGVJO4Q",
+          "source_directory": "/root/.cache/vllm/torch_compile_cache/torch_aot_compile/39b2d4830be25235f81196086cb23c1cf9bec0f64c276776b62b696785a4e6c8/inductor_cache/triton/0/L6CUATRURZFQZMBDUDNVQ4MZSMBLFJKKVRNCFG2BNE3J5MGVJO4Q",
+          "output_directory": "window_stage1_q2048/rank-0/h512-5f85404e348e4b0cb023a0db5871999302b2a54aac5a229b4169369eb0d54bb9",
+          "binary": "kernel_unified_attention.mcfatbin",
+          "members": {
+            "__grp__kernel_unified_attention.json": {
+              "sha256": "f0ae1c00ddc8fc65bfcc84f239f5db4b58782ca9743c31a2bfb79dbcb84bd459",
+              "bytes": 1879
+            },
+            "kernel_unified_attention.json": {
+              "sha256": "51777510bc1651f664f2151257032d6375ec64a51647b29d8d72f530513bb70d",
+              "bytes": 1216
+            },
+            "kernel_unified_attention.llir": {
+              "sha256": "e329097769db4295c0c335f5444aa6f4fcce2a15ed1521506b642b6e84c90739",
+              "bytes": 630103
+            },
+            "kernel_unified_attention.mcfatbin": {
+              "sha256": "2dc5ab345402f6694e8886c8ef41bb7dfc5292cce1084d65273015c1edd9d75b",
+              "bytes": 83356
+            },
+            "kernel_unified_attention.mlir": {
+              "sha256": "35ea8aa72b5d4867811e16560bc677132ce593f1f53ce93b252cef374040218b",
+              "bytes": 839133
+            },
+            "kernel_unified_attention.source": {
+              "sha256": "6fa9d3fb5d0f0010820478697c2722ff6d4a3d3ce1043c28e7cad5b50e5d5f8e",
+              "bytes": 99534
+            },
+            "kernel_unified_attention.ttgir": {
+              "sha256": "f565bb9d586282334176e09fcc0d0650e2b6d6dbf17021589605a768eb27652d",
+              "bytes": 61951
+            },
+            "kernel_unified_attention.ttir": {
+              "sha256": "5d7ca8781c352993e5881bd56473db0fe02ce3426b5c9fa3905288a4fa73a2fa",
+              "bytes": 49191
+            }
+          },
+          "container_sha256": "2dc5ab345402f6694e8886c8ef41bb7dfc5292cce1084d65273015c1edd9d75b",
+          "elf_sha256": "457464dd9387ee8a30fc1ea15c7882cef6a6f74e5dc7cb8317d0e52256833ab0",
+          "text_sha256": "f8406472a95e7a8e610ae411783a21e099f220d8267493ee50c699f2028a581e",
+          "text_bytes": 42456
+        },
+        {
+          "rank": 1,
+          "pid": 220409,
+          "head_dim": 256,
+          "compiled_hash": "6ba20d8bcde4af144b2b0174f3f333817407154d409280c1e3eaae222e5bae68",
+          "scope": "full_prefill",
+          "other_observed_shapes": {},
+          "compiler": {
+            "num_warps": 4,
+            "num_stages": 1,
+            "num_ctas": 1,
+            "shared": 25600
+          },
+          "base32_key": "NORA3C6N4SXRISZLAF2PH4ZTQF2AOFKNICJIBQPD5KXCELS3VZUA",
+          "source_directory": "/root/.cache/vllm/torch_compile_cache/torch_aot_compile/39b2d4830be25235f81196086cb23c1cf9bec0f64c276776b62b696785a4e6c8/inductor_cache/triton/1/NORA3C6N4SXRISZLAF2PH4ZTQF2AOFKNICJIBQPD5KXCELS3VZUA",
+          "output_directory": "window_stage1_q2048/rank-1/h256-6ba20d8bcde4af144b2b0174f3f333817407154d409280c1e3eaae222e5bae68",
+          "binary": "kernel_unified_attention.mcfatbin",
+          "members": {
+            "__grp__kernel_unified_attention.json": {
+              "sha256": "619247ae66eeadfbe98b2156d49275844c791bde0d49a4509c11bd269730332d",
+              "bytes": 1879
+            },
+            "kernel_unified_attention.json": {
+              "sha256": "7680affce6ebdb55e6c10a9c5ffebaa0ec61619d651bce3523e4dc5e24436fda",
+              "bytes": 1216
+            },
+            "kernel_unified_attention.llir": {
+              "sha256": "6700c5e53e4481c90344f5eff05827c9240375f7c7fd9c89bfc62b2985d29f67",
+              "bytes": 318130
+            },
+            "kernel_unified_attention.mcfatbin": {
+              "sha256": "355ef2c3264fbc4bea74a1bc0d65d437d1d4ef4ebcb327529ef326093d797426",
+              "bytes": 67404
+            },
+            "kernel_unified_attention.mlir": {
+              "sha256": "3548646f8448334e11fcda88d1ebbd22b8ca1612bb0ebea0b3559c3c0693d969",
+              "bytes": 509092
+            },
+            "kernel_unified_attention.source": {
+              "sha256": "118818d18dfd3ca608ff19ee2b2fdc44c12e3c89e7ba8cf14f589065eca0a117",
+              "bytes": 115270
+            },
+            "kernel_unified_attention.ttgir": {
+              "sha256": "7768cf46c4e4ce3e5aa2667b4726cbfe5680319e52b5b5c2723ab87fef345c12",
+              "bytes": 67631
+            },
+            "kernel_unified_attention.ttir": {
+              "sha256": "919c5f572b2fc3c695284814fd51a98dc32a812d76ef8af0c883994af7c21562",
+              "bytes": 54598
+            }
+          },
+          "container_sha256": "355ef2c3264fbc4bea74a1bc0d65d437d1d4ef4ebcb327529ef326093d797426",
+          "elf_sha256": "e4a6a78f8bfebea7e4729c4a38148a7ff99d35890bfd2dc40009f544be239a72",
+          "text_sha256": "3157e02a2d2ca9d734c484d14dbec34eea7050fa4ac23250d87ff8f01daad828",
+          "text_bytes": 31104
+        },
+        {
+          "rank": 1,
+          "pid": 220409,
+          "head_dim": 512,
+          "compiled_hash": "5f85404e348e4b0cb023a0db5871999302b2a54aac5a229b4169369eb0d54bb9",
+          "scope": "full_prefill",
+          "other_observed_shapes": {},
+          "compiler": {
+            "num_warps": 8,
+            "num_stages": 1,
+            "num_ctas": 1,
+            "shared": 65536
+          },
+          "base32_key": "L6CUATRURZFQZMBDUDNVQ4MZSMBLFJKKVRNCFG2BNE3J5MGVJO4Q",
+          "source_directory": "/root/.cache/vllm/torch_compile_cache/torch_aot_compile/39b2d4830be25235f81196086cb23c1cf9bec0f64c276776b62b696785a4e6c8/inductor_cache/triton/1/L6CUATRURZFQZMBDUDNVQ4MZSMBLFJKKVRNCFG2BNE3J5MGVJO4Q",
+          "output_directory": "window_stage1_q2048/rank-1/h512-5f85404e348e4b0cb023a0db5871999302b2a54aac5a229b4169369eb0d54bb9",
+          "binary": "kernel_unified_attention.mcfatbin",
+          "members": {
+            "__grp__kernel_unified_attention.json": {
+              "sha256": "1af81e7147a9092102a3d13bb99db1b6c5cf9358e7d2a3780656600e291c0a93",
+              "bytes": 1879
+            },
+            "kernel_unified_attention.json": {
+              "sha256": "51777510bc1651f664f2151257032d6375ec64a51647b29d8d72f530513bb70d",
+              "bytes": 1216
+            },
+            "kernel_unified_attention.llir": {
+              "sha256": "ae365c648029fa22c2c00a364ab107672a786a7c08f1215950e306fd212bfdbc",
+              "bytes": 630103
+            },
+            "kernel_unified_attention.mcfatbin": {
+              "sha256": "2dc5ab345402f6694e8886c8ef41bb7dfc5292cce1084d65273015c1edd9d75b",
+              "bytes": 83356
+            },
+            "kernel_unified_attention.mlir": {
+              "sha256": "35ea8aa72b5d4867811e16560bc677132ce593f1f53ce93b252cef374040218b",
+              "bytes": 839133
+            },
+            "kernel_unified_attention.source": {
+              "sha256": "6fa9d3fb5d0f0010820478697c2722ff6d4a3d3ce1043c28e7cad5b50e5d5f8e",
+              "bytes": 99534
+            },
+            "kernel_unified_attention.ttgir": {
+              "sha256": "f565bb9d586282334176e09fcc0d0650e2b6d6dbf17021589605a768eb27652d",
+              "bytes": 61951
+            },
+            "kernel_unified_attention.ttir": {
+              "sha256": "5d7ca8781c352993e5881bd56473db0fe02ce3426b5c9fa3905288a4fa73a2fa",
+              "bytes": 49191
+            }
+          },
+          "container_sha256": "2dc5ab345402f6694e8886c8ef41bb7dfc5292cce1084d65273015c1edd9d75b",
+          "elf_sha256": "457464dd9387ee8a30fc1ea15c7882cef6a6f74e5dc7cb8317d0e52256833ab0",
+          "text_sha256": "f8406472a95e7a8e610ae411783a21e099f220d8267493ee50c699f2028a581e",
+          "text_bytes": 42456
+        },
+        {
+          "rank": 2,
+          "pid": 220410,
+          "head_dim": 256,
+          "compiled_hash": "6ba20d8bcde4af144b2b0174f3f333817407154d409280c1e3eaae222e5bae68",
+          "scope": "full_prefill",
+          "other_observed_shapes": {},
+          "compiler": {
+            "num_warps": 4,
+            "num_stages": 1,
+            "num_ctas": 1,
+            "shared": 25600
+          },
+          "base32_key": "NORA3C6N4SXRISZLAF2PH4ZTQF2AOFKNICJIBQPD5KXCELS3VZUA",
+          "source_directory": "/root/.cache/vllm/torch_compile_cache/torch_aot_compile/39b2d4830be25235f81196086cb23c1cf9bec0f64c276776b62b696785a4e6c8/inductor_cache/triton/2/NORA3C6N4SXRISZLAF2PH4ZTQF2AOFKNICJIBQPD5KXCELS3VZUA",
+          "output_directory": "window_stage1_q2048/rank-2/h256-6ba20d8bcde4af144b2b0174f3f333817407154d409280c1e3eaae222e5bae68",
+          "binary": "kernel_unified_attention.mcfatbin",
+          "members": {
+            "__grp__kernel_unified_attention.json": {
+              "sha256": "bc32a240837719646822eeb665b9854efc0058374853583aebe95eced4e219ab",
+              "bytes": 1879
+            },
+            "kernel_unified_attention.json": {
+              "sha256": "7680affce6ebdb55e6c10a9c5ffebaa0ec61619d651bce3523e4dc5e24436fda",
+              "bytes": 1216
+            },
+            "kernel_unified_attention.llir": {
+              "sha256": "029beb7b0659689b63baf2418a849d59b610e6655a5f22bcc1e28ea36288cb1a",
+              "bytes": 318130
+            },
+            "kernel_unified_attention.mcfatbin": {
+              "sha256": "355ef2c3264fbc4bea74a1bc0d65d437d1d4ef4ebcb327529ef326093d797426",
+              "bytes": 67404
+            },
+            "kernel_unified_attention.mlir": {
+              "sha256": "3548646f8448334e11fcda88d1ebbd22b8ca1612bb0ebea0b3559c3c0693d969",
+              "bytes": 509092
+            },
+            "kernel_unified_attention.source": {
+              "sha256": "118818d18dfd3ca608ff19ee2b2fdc44c12e3c89e7ba8cf14f589065eca0a117",
+              "bytes": 115270
+            },
+            "kernel_unified_attention.ttgir": {
+              "sha256": "7768cf46c4e4ce3e5aa2667b4726cbfe5680319e52b5b5c2723ab87fef345c12",
+              "bytes": 67631
+            },
+            "kernel_unified_attention.ttir": {
+              "sha256": "919c5f572b2fc3c695284814fd51a98dc32a812d76ef8af0c883994af7c21562",
+              "bytes": 54598
+            }
+          },
+          "container_sha256": "355ef2c3264fbc4bea74a1bc0d65d437d1d4ef4ebcb327529ef326093d797426",
+          "elf_sha256": "e4a6a78f8bfebea7e4729c4a38148a7ff99d35890bfd2dc40009f544be239a72",
+          "text_sha256": "3157e02a2d2ca9d734c484d14dbec34eea7050fa4ac23250d87ff8f01daad828",
+          "text_bytes": 31104
+        },
+        {
+          "rank": 2,
+          "pid": 220410,
+          "head_dim": 512,
+          "compiled_hash": "5f85404e348e4b0cb023a0db5871999302b2a54aac5a229b4169369eb0d54bb9",
+          "scope": "full_prefill",
+          "other_observed_shapes": {},
+          "compiler": {
+            "num_warps": 8,
+            "num_stages": 1,
+            "num_ctas": 1,
+            "shared": 65536
+          },
+          "base32_key": "L6CUATRURZFQZMBDUDNVQ4MZSMBLFJKKVRNCFG2BNE3J5MGVJO4Q",
+          "source_directory": "/root/.cache/vllm/torch_compile_cache/torch_aot_compile/39b2d4830be25235f81196086cb23c1cf9bec0f64c276776b62b696785a4e6c8/inductor_cache/triton/2/L6CUATRURZFQZMBDUDNVQ4MZSMBLFJKKVRNCFG2BNE3J5MGVJO4Q",
+          "output_directory": "window_stage1_q2048/rank-2/h512-5f85404e348e4b0cb023a0db5871999302b2a54aac5a229b4169369eb0d54bb9",
+          "binary": "kernel_unified_attention.mcfatbin",
+          "members": {
+            "__grp__kernel_unified_attention.json": {
+              "sha256": "dbffafed68046424dea9f3f21865b03296d4ba07b8a4ba0cf15b93c889f1f4c4",
+              "bytes": 1879
+            },
+            "kernel_unified_attention.json": {
+              "sha256": "51777510bc1651f664f2151257032d6375ec64a51647b29d8d72f530513bb70d",
+              "bytes": 1216
+            },
+            "kernel_unified_attention.llir": {
+              "sha256": "f2426cd8d5029c12ceb2c8ed85ef918552e5aa9801470d4df05034b5f2026d29",
+              "bytes": 630103
+            },
+            "kernel_unified_attention.mcfatbin": {
+              "sha256": "2dc5ab345402f6694e8886c8ef41bb7dfc5292cce1084d65273015c1edd9d75b",
+              "bytes": 83356
+            },
+            "kernel_unified_attention.mlir": {
+              "sha256": "35ea8aa72b5d4867811e16560bc677132ce593f1f53ce93b252cef374040218b",
+              "bytes": 839133
+            },
+            "kernel_unified_attention.source": {
+              "sha256": "6fa9d3fb5d0f0010820478697c2722ff6d4a3d3ce1043c28e7cad5b50e5d5f8e",
+              "bytes": 99534
+            },
+            "kernel_unified_attention.ttgir": {
+              "sha256": "f565bb9d586282334176e09fcc0d0650e2b6d6dbf17021589605a768eb27652d",
+              "bytes": 61951
+            },
+            "kernel_unified_attention.ttir": {
+              "sha256": "5d7ca8781c352993e5881bd56473db0fe02ce3426b5c9fa3905288a4fa73a2fa",
+              "bytes": 49191
+            }
+          },
+          "container_sha256": "2dc5ab345402f6694e8886c8ef41bb7dfc5292cce1084d65273015c1edd9d75b",
+          "elf_sha256": "457464dd9387ee8a30fc1ea15c7882cef6a6f74e5dc7cb8317d0e52256833ab0",
+          "text_sha256": "f8406472a95e7a8e610ae411783a21e099f220d8267493ee50c699f2028a581e",
+          "text_bytes": 42456
+        },
+        {
+          "rank": 3,
+          "pid": 220411,
+          "head_dim": 256,
+          "compiled_hash": "6ba20d8bcde4af144b2b0174f3f333817407154d409280c1e3eaae222e5bae68",
+          "scope": "full_prefill",
+          "other_observed_shapes": {},
+          "compiler": {
+            "num_warps": 4,
+            "num_stages": 1,
+            "num_ctas": 1,
+            "shared": 25600
+          },
+          "base32_key": "NORA3C6N4SXRISZLAF2PH4ZTQF2AOFKNICJIBQPD5KXCELS3VZUA",
+          "source_directory": "/root/.cache/vllm/torch_compile_cache/torch_aot_compile/39b2d4830be25235f81196086cb23c1cf9bec0f64c276776b62b696785a4e6c8/inductor_cache/triton/3/NORA3C6N4SXRISZLAF2PH4ZTQF2AOFKNICJIBQPD5KXCELS3VZUA",
+          "output_directory": "window_stage1_q2048/rank-3/h256-6ba20d8bcde4af144b2b0174f3f333817407154d409280c1e3eaae222e5bae68",
+          "binary": "kernel_unified_attention.mcfatbin",
+          "members": {
+            "__grp__kernel_unified_attention.json": {
+              "sha256": "dc09fb858fc47f4691990e00b0a8ad53aadc9a43bd5c93f1bd046de43d9d1499",
+              "bytes": 1879
+            },
+            "kernel_unified_attention.json": {
+              "sha256": "7680affce6ebdb55e6c10a9c5ffebaa0ec61619d651bce3523e4dc5e24436fda",
+              "bytes": 1216
+            },
+            "kernel_unified_attention.llir": {
+              "sha256": "32883ed8d8d1c8b1bcd8d4692405f2fac699bb5ab49c4510f33c0f9709d0af2a",
+              "bytes": 318130
+            },
+            "kernel_unified_attention.mcfatbin": {
+              "sha256": "355ef2c3264fbc4bea74a1bc0d65d437d1d4ef4ebcb327529ef326093d797426",
+              "bytes": 67404
+            },
+            "kernel_unified_attention.mlir": {
+              "sha256": "3548646f8448334e11fcda88d1ebbd22b8ca1612bb0ebea0b3559c3c0693d969",
+              "bytes": 509092
+            },
+            "kernel_unified_attention.source": {
+              "sha256": "118818d18dfd3ca608ff19ee2b2fdc44c12e3c89e7ba8cf14f589065eca0a117",
+              "bytes": 115270
+            },
+            "kernel_unified_attention.ttgir": {
+              "sha256": "7768cf46c4e4ce3e5aa2667b4726cbfe5680319e52b5b5c2723ab87fef345c12",
+              "bytes": 67631
+            },
+            "kernel_unified_attention.ttir": {
+              "sha256": "919c5f572b2fc3c695284814fd51a98dc32a812d76ef8af0c883994af7c21562",
+              "bytes": 54598
+            }
+          },
+          "container_sha256": "355ef2c3264fbc4bea74a1bc0d65d437d1d4ef4ebcb327529ef326093d797426",
+          "elf_sha256": "e4a6a78f8bfebea7e4729c4a38148a7ff99d35890bfd2dc40009f544be239a72",
+          "text_sha256": "3157e02a2d2ca9d734c484d14dbec34eea7050fa4ac23250d87ff8f01daad828",
+          "text_bytes": 31104
+        },
+        {
+          "rank": 3,
+          "pid": 220411,
+          "head_dim": 512,
+          "compiled_hash": "5f85404e348e4b0cb023a0db5871999302b2a54aac5a229b4169369eb0d54bb9",
+          "scope": "full_prefill",
+          "other_observed_shapes": {},
+          "compiler": {
+            "num_warps": 8,
+            "num_stages": 1,
+            "num_ctas": 1,
+            "shared": 65536
+          },
+          "base32_key": "L6CUATRURZFQZMBDUDNVQ4MZSMBLFJKKVRNCFG2BNE3J5MGVJO4Q",
+          "source_directory": "/root/.cache/vllm/torch_compile_cache/torch_aot_compile/39b2d4830be25235f81196086cb23c1cf9bec0f64c276776b62b696785a4e6c8/inductor_cache/triton/3/L6CUATRURZFQZMBDUDNVQ4MZSMBLFJKKVRNCFG2BNE3J5MGVJO4Q",
+          "output_directory": "window_stage1_q2048/rank-3/h512-5f85404e348e4b0cb023a0db5871999302b2a54aac5a229b4169369eb0d54bb9",
+          "binary": "kernel_unified_attention.mcfatbin",
+          "members": {
+            "__grp__kernel_unified_attention.json": {
+              "sha256": "6969532a90453b72a0ceb82639aaed57430fd0f4c7f3b566d1b98f3fae2e086e",
+              "bytes": 1879
+            },
+            "kernel_unified_attention.json": {
+              "sha256": "51777510bc1651f664f2151257032d6375ec64a51647b29d8d72f530513bb70d",
+              "bytes": 1216
+            },
+            "kernel_unified_attention.llir": {
+              "sha256": "57d5cc8e1d115bcb3b616a490ec82807bb9146bae2f86cc30c28d3ac0728c128",
+              "bytes": 630103
+            },
+            "kernel_unified_attention.mcfatbin": {
+              "sha256": "2dc5ab345402f6694e8886c8ef41bb7dfc5292cce1084d65273015c1edd9d75b",
+              "bytes": 83356
+            },
+            "kernel_unified_attention.mlir": {
+              "sha256": "35ea8aa72b5d4867811e16560bc677132ce593f1f53ce93b252cef374040218b",
+              "bytes": 839133
+            },
+            "kernel_unified_attention.source": {
+              "sha256": "6fa9d3fb5d0f0010820478697c2722ff6d4a3d3ce1043c28e7cad5b50e5d5f8e",
+              "bytes": 99534
+            },
+            "kernel_unified_attention.ttgir": {
+              "sha256": "f565bb9d586282334176e09fcc0d0650e2b6d6dbf17021589605a768eb27652d",
+              "bytes": 61951
+            },
+            "kernel_unified_attention.ttir": {
+              "sha256": "5d7ca8781c352993e5881bd56473db0fe02ce3426b5c9fa3905288a4fa73a2fa",
+              "bytes": 49191
+            }
+          },
+          "container_sha256": "2dc5ab345402f6694e8886c8ef41bb7dfc5292cce1084d65273015c1edd9d75b",
+          "elf_sha256": "457464dd9387ee8a30fc1ea15c7882cef6a6f74e5dc7cb8317d0e52256833ab0",
+          "text_sha256": "f8406472a95e7a8e610ae411783a21e099f220d8267493ee50c699f2028a581e",
+          "text_bytes": 42456
+        }
+      ]
+    }
+  }
+}

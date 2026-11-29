@@ -83,7 +83,17 @@ CUDA_VISIBLE_DEVICES=0 bash kernels/attention_prefill/run_benchmark.sh "$block_r
 
 执行 `run_serving_compare.sh "$scratch/run" compiled warps8_q2048 candidate-first "$samples"`。32K 首 token 中位耗时 97.147 → 92.516 秒，整条请求 113.363 → 108.739 秒，分别降低 4.77%、4.08%；8K 降幅为 2.85%、1.84%。八对性能输出全部相同，固定八题同为 7/8、220 个参考概率完全相同；四篇长文的 1,024 个 NLL 和四段续写也完全相同。两臂目标全局层实际编译参数 4 → 8 warps，窗口层保持 4。服务正常退出并释放四卡。[命令与原件](../raw/attention-prefill/serving-warps8-q2048/README.md) · [完整结果及范围](attention-prefill.md#第三轮四卡验证8-warps-作为下一轮对照)
 
-本范围下一轮优化以 `warps8_q2048` 为起点；PV 累加候选继续单独保留。新候选尚未验证并发 4 和更广泛语料，下一步优先对当前 compiled 配置重新做设备时间归因，再决定窗口层等后续改动。静态编译资料显示算式保留、每线程私有存储和读写调用点有所下降，尚无动态流量或占用率证据。[微核编译解释](../raw/attention-prefill/warps8-codegen/README.md) · [真实服务编译核对](../raw/attention-prefill/warps8-serving-codegen/README.md)
+本范围下一轮优化以 `warps8_q2048` 为起点。PV 累加候选继续单独保留。8-warps 服务仍缺并发 4 和更广泛语料验证。静态编译资料显示算式保留、每线程私有存储和读写调用点有所下降，尚无动态流量或占用率证据。[微核编译解释](../raw/attention-prefill/warps8-codegen/README.md) · [真实服务编译核对](../raw/attention-prefill/warps8-serving-codegen/README.md)
+
+### 编译态服务的 H256 滑窗层
+
+对当前全局 8-warps 版本独立采样了一条 8K 输入、2 token 输出的四卡请求。960 个逐层 Prefill 调用全部关联到设备 kernel，滑窗层占单卡全部 kernel 活跃时间的 44.36%–46.37%。首次从默认 Triton 缓存取编译文件时遇到 `FileNotFoundError`；根据各个 worker 的启动日志定位 AOT 缓存后，成功取回四个 rank、两种头维度的 56 份文件。错误发生在采样完成后的导出阶段。[原始命令、报错与恢复记录](../raw/attention-prefill/profile-compiled-warps8/README.md)
+
+执行 `CUDA_VISIBLE_DEVICES=0 bash kernels/attention_prefill/run_window_benchmark.sh "$scratch/run"`，只把完整 H256 滑窗块的 warp 数从 4 改为 8。五种 KV 长度的单卡耗时增加 18.22%–18.52%。给同一命令追加 `window_warps2_q2048`、`window_stage1_q2048`、`window_stage2_q2048`，每项在新的运行目录独立做三轮交错计时。2 warps 使耗时增加 0.95%–1.98%，2 stages 降低 14.77%–14.98%，1 stage 降低 40.74%–41.84%。例如 8K 的 1-stage 对照为 24.977 → 14.548 毫秒，每块共享内存从 58,368 降至 25,600 字节。四组共 36 个设备用例的 BF16 输出全部逐位相同，选 1 stage 进入正式服务对照。[五种长度、全部命令及原件](window-attention.md)
+
+执行 `run_window_serving.sh "$scratch/run" window_stage1_q2048 "$samples" candidate-first`。每 rank 固定 36 GiB、58,982 个 KV 块。8K 首 token 从 10.445 降至 8.400 秒，整请求从 18.682 降至 16.633 秒。32K 分别从 92.518 降至 83.875 秒、108.737 降至 100.105 秒。八对性能流输出完全一致，八题同为 7/8，220 个参考分数、长文的 1,024 个参考分数与四段贪心续写均一致。两臂退出并释放四卡。在本次 TP4 BF16 编译态、并发 1、2,048-token 分块的 8K/32K 负载采用 1-stage 基线；先候选后控制的顺序效应仍在测量内。[运行命令及范围](window-attention.md) · [逐波原件](../raw/attention-prefill/serving-window-stage1/README.md) · [独立复算](../processed/window-serving-stage1.json)
+
+服务结束后的首次编译文件导出错误地寻找 `doc-1`，报 `FileNotFoundError`。根据四个实际文章编号 0、5、9、14 重新定位观察文件。服务性能测量和长文质量校验已在导出前通过。[报错与编译产物核验](../raw/attention-prefill/window-stage1-serving-codegen/README.md)
 
 ### 专家 GEMM 的下一步边界
 

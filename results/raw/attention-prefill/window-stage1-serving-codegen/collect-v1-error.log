@@ -1,0 +1,24 @@
+0
+quality-compare.json
+{'order': ['baseline', 'candidate'], 'n_cases': 8, 'normalized_correct': [7, 7], 'identical_output_cases': 8, 'paired_teacher_cases': 8, 'paired_teacher_target_tokens': 220, 'paired_teacher_nll_per_target_token': [0.06516374557590018, 0.06516374557590018]}
+long-quality-compare.json
+{'model': 'gemma-4-31B-it', 'baseline': 'warps8_q2048', 'candidate': 'window_stage1_q2048', 'source_sha256': {'warps8_q2048': 'd3e60b5b8fdf9002e5ed6f9cdf08950b5253c5a0ae5083f7174af5a8a2e2063b', 'window_stage1_q2048': '26efa2bd6370bf968b51d69b90a5353b4fedd4df426a2b1bcb75308a5221275d'}, 'gate': {'passed': True, 'gold_positions': 1024, 'different_gold_nll': 0, 'greedy_documents': 4, 'different_greedy_documents': 0}, 'parquet_sha256': '5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91', 'tokenizer_sha256': 'cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f', 'target_positions': [[1920, 2048], [3968, 4096]], 'summary': {'positions': 1024, 'baseline_mean_nll': 7.191674332641402, 'candidate_mean_nll': 7.191674332641402, 'mean_delta_nll': 0.0, 'mean_absolute_delta_nll': 0.0, 'absolute_delta_nll': {'p50': 0.0, 'p95': 0.0, 'p99': 0.0, 'max': 0.0}}, 'block_summaries': [{'positions': 512, 'baseline_mean_nll': 6.2652133915690005, 'candidate_mean_nll': 6.2652133915690005, 'mean_delta_nll': 0.0, 'mean_absolute_delta_nll': 0.0, 'absolute_delta_nll': {'p50': 0.0, 'p95': 0.0, 'p99': 0.0, 'max': 0.0}}, {'positions': 512, 'baseline_mean_nll': 8.118135273713804, 'candidate_mean_nll': 8.118135273713804, 'mean_delta_nll': 0.0, 'mean_absolute_delta_nll': 0.0, 'absolute_delta_nll': {'p50': 0.0, 'p95': 0.0, 'p99': 0.0, 'max': 0.0}}]}
+baseline release True
+window_stage1_q2048 release True
+8744ad61f0c22debec158fe244881caa4f5a0c4448eaf1712edacb6b9ec08b03  /data/MetaX-InferLab/runs/window-stage1-serving-bFkpLH/window_service_cache.py
+Traceback (most recent call last):
+  File "/data/MetaX-InferLab/runs/window-stage1-serving-bFkpLH/window_service_cache.py", line 298, in <module>
+    args.fn(args)
+  File "/data/MetaX-InferLab/runs/window-stage1-serving-bFkpLH/window_service_cache.py", line 172, in collect
+    observed, others, inputs = document_hashes(arm,name,workers)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/MetaX-InferLab/runs/window-stage1-serving-bFkpLH/window_service_cache.py", line 104, in document_hashes
+    packed = path.read_bytes()
+             ^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.12/pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/data/MetaX-InferLab/runs/window-stage1-serving-bFkpLH/run/baseline/long-quality/doc-1/rank-0.jsonl.gz'

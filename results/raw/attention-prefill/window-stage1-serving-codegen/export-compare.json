@@ -1,0 +1,258 @@
+{
+  "export_manifest_sha256": "84c42b1719ba69d7cc0ac76cc4474075939edaea70ec38bd7ad20b173c5ba112",
+  "micro_references": {
+    "inputs": {
+      "results\\raw\\attention-prefill\\window-tuning\\window_stage1_q2048\\compiled-text.json": "f53cbc52534fae65a680c46d357a9b2ff2b9d998e6e87de52d7cd53fad9fffa2",
+      "results\\raw\\attention-prefill\\warps8-codegen\\summary.json": "0a866a9657e4290910b17e6dea2c7b8faf62293654ac3e535fdf886d78ccce12",
+      "window-stage1-gVPvDJ.tar.gz": "436c78b646d4a2dae274d2072407a273bc3ff4a6dc1d900249302485b52fa0ae",
+      "results\\raw\\attention-prefill\\micro-warps8-q2048\\compiled-cache.tar.gz": "0d01d5babf9ce451adf53e9861520af293f41f0095c0ad77efbd042857ae7740"
+    },
+    "global": {
+      "compiled_hash": "78ad1c3798cbfc141e6d87f2c4c5efd53b87bec7143f3144a3cd8b1150ca49d0",
+      "container_sha256": "8070e4ca11c82220bfa895c4a17f6b6210d72329b427f3e92a01914bd3a6f8ca",
+      "elf_sha256": "457464dd9387ee8a30fc1ea15c7882cef6a6f74e5dc7cb8317d0e52256833ab0",
+      "text_sha256": "f8406472a95e7a8e610ae411783a21e099f220d8267493ee50c699f2028a581e",
+      "text_bytes": 42456
+    },
+    "baseline": {
+      "compiled_hash": "0f5c289a5bbc89c17231815cc51846f191d2c6201349da6536b189bd4629bca0",
+      "text_sha256": "0eff176e3c3a78cc954a2d58ce04eda9ce7dffc52b596826649ae5e5ee283f62",
+      "text_bytes": 73656,
+      "verified_against_micro_tar": true
+    },
+    "window_stage1_q2048": {
+      "compiled_hash": "6ba20d8bcde4af144b2b0174f3f333817407154d409280c1e3eaae222e5bae68",
+      "text_sha256": "3157e02a2d2ca9d734c484d14dbec34eea7050fa4ac23250d87ff8f01daad828",
+      "text_bytes": 31104,
+      "verified_against_micro_tar": true
+    }
+  },
+  "service_vs_micro": [
+    {
+      "arm": "baseline",
+      "rank": 0,
+      "head_dim": 256,
+      "runtime_hash": "0f5c289a5bbc89c17231815cc51846f191d2c6201349da6536b189bd4629bca0",
+      "micro_hash": "0f5c289a5bbc89c17231815cc51846f191d2c6201349da6536b189bd4629bca0",
+      "compiled_hash_equal": true,
+      "runtime_text_sha256": "0eff176e3c3a78cc954a2d58ce04eda9ce7dffc52b596826649ae5e5ee283f62",
+      "micro_text_sha256": "0eff176e3c3a78cc954a2d58ce04eda9ce7dffc52b596826649ae5e5ee283f62",
+      "text_equal": true
+    },
+    {
+      "arm": "baseline",
+      "rank": 0,
+      "head_dim": 512,
+      "runtime_hash": "5f85404e348e4b0cb023a0db5871999302b2a54aac5a229b4169369eb0d54bb9",
+      "micro_hash": "78ad1c3798cbfc141e6d87f2c4c5efd53b87bec7143f3144a3cd8b1150ca49d0",
+      "compiled_hash_equal": false,
+      "runtime_text_sha256": "f8406472a95e7a8e610ae411783a21e099f220d8267493ee50c699f2028a581e",
+      "micro_text_sha256": "f8406472a95e7a8e610ae411783a21e099f220d8267493ee50c699f2028a581e",
+      "text_equal": true
+    },
+    {
+      "arm": "baseline",
+      "rank": 1,
+      "head_dim": 256,
+      "runtime_hash": "0f5c289a5bbc89c17231815cc51846f191d2c6201349da6536b189bd4629bca0",
+      "micro_hash": "0f5c289a5bbc89c17231815cc51846f191d2c6201349da6536b189bd4629bca0",
+      "compiled_hash_equal": true,
+      "runtime_text_sha256": "0eff176e3c3a78cc954a2d58ce04eda9ce7dffc52b596826649ae5e5ee283f62",
+      "micro_text_sha256": "0eff176e3c3a78cc954a2d58ce04eda9ce7dffc52b596826649ae5e5ee283f62",
+      "text_equal": true
+    },
+    {
+      "arm": "baseline",
+      "rank": 1,
+      "head_dim": 512,
+      "runtime_hash": "5f85404e348e4b0cb023a0db5871999302b2a54aac5a229b4169369eb0d54bb9",
+      "micro_hash": "78ad1c3798cbfc141e6d87f2c4c5efd53b87bec7143f3144a3cd8b1150ca49d0",
+      "compiled_hash_equal": false,
+      "runtime_text_sha256": "f8406472a95e7a8e610ae411783a21e099f220d8267493ee50c699f2028a581e",
+      "micro_text_sha256": "f8406472a95e7a8e610ae411783a21e099f220d8267493ee50c699f2028a581e",
+      "text_equal": true
+    },
+    {
+      "arm": "baseline",
+      "rank": 2,
+      "head_dim": 256,
+      "runtime_hash": "0f5c289a5bbc89c17231815cc51846f191d2c6201349da6536b189bd4629bca0",
+      "micro_hash": "0f5c289a5bbc89c17231815cc51846f191d2c6201349da6536b189bd4629bca0",
+      "compiled_hash_equal": true,
+      "runtime_text_sha256": "0eff176e3c3a78cc954a2d58ce04eda9ce7dffc52b596826649ae5e5ee283f62",
+      "micro_text_sha256": "0eff176e3c3a78cc954a2d58ce04eda9ce7dffc52b596826649ae5e5ee283f62",
+      "text_equal": true
+    },
+    {
+      "arm": "baseline",
+      "rank": 2,
+      "head_dim": 512,
+      "runtime_hash": "5f85404e348e4b0cb023a0db5871999302b2a54aac5a229b4169369eb0d54bb9",
+      "micro_hash": "78ad1c3798cbfc141e6d87f2c4c5efd53b87bec7143f3144a3cd8b1150ca49d0",
+      "compiled_hash_equal": false,
+      "runtime_text_sha256": "f8406472a95e7a8e610ae411783a21e099f220d8267493ee50c699f2028a581e",
+      "micro_text_sha256": "f8406472a95e7a8e610ae411783a21e099f220d8267493ee50c699f2028a581e",
+      "text_equal": true
+    },
+    {
+      "arm": "baseline",
+      "rank": 3,
+      "head_dim": 256,
+      "runtime_hash": "0f5c289a5bbc89c17231815cc51846f191d2c6201349da6536b189bd4629bca0",
+      "micro_hash": "0f5c289a5bbc89c17231815cc51846f191d2c6201349da6536b189bd4629bca0",
+      "compiled_hash_equal": true,
+      "runtime_text_sha256": "0eff176e3c3a78cc954a2d58ce04eda9ce7dffc52b596826649ae5e5ee283f62",
+      "micro_text_sha256": "0eff176e3c3a78cc954a2d58ce04eda9ce7dffc52b596826649ae5e5ee283f62",
+      "text_equal": true
+    },
+    {
+      "arm": "baseline",
+      "rank": 3,
+      "head_dim": 512,
+      "runtime_hash": "5f85404e348e4b0cb023a0db5871999302b2a54aac5a229b4169369eb0d54bb9",
+      "micro_hash": "78ad1c3798cbfc141e6d87f2c4c5efd53b87bec7143f3144a3cd8b1150ca49d0",
+      "compiled_hash_equal": false,
+      "runtime_text_sha256": "f8406472a95e7a8e610ae411783a21e099f220d8267493ee50c699f2028a581e",
+      "micro_text_sha256": "f8406472a95e7a8e610ae411783a21e099f220d8267493ee50c699f2028a581e",
+      "text_equal": true
+    },
+    {
+      "arm": "window_stage1_q2048",
+      "rank": 0,
+      "head_dim": 256,
+      "runtime_hash": "6ba20d8bcde4af144b2b0174f3f333817407154d409280c1e3eaae222e5bae68",
+      "micro_hash": "6ba20d8bcde4af144b2b0174f3f333817407154d409280c1e3eaae222e5bae68",
+      "compiled_hash_equal": true,
+      "runtime_text_sha256": "3157e02a2d2ca9d734c484d14dbec34eea7050fa4ac23250d87ff8f01daad828",
+      "micro_text_sha256": "3157e02a2d2ca9d734c484d14dbec34eea7050fa4ac23250d87ff8f01daad828",
+      "text_equal": true
+    },
+    {
+      "arm": "window_stage1_q2048",
+      "rank": 0,
+      "head_dim": 512,
+      "runtime_hash": "5f85404e348e4b0cb023a0db5871999302b2a54aac5a229b4169369eb0d54bb9",
+      "micro_hash": "78ad1c3798cbfc141e6d87f2c4c5efd53b87bec7143f3144a3cd8b1150ca49d0",
+      "compiled_hash_equal": false,
+      "runtime_text_sha256": "f8406472a95e7a8e610ae411783a21e099f220d8267493ee50c699f2028a581e",
+      "micro_text_sha256": "f8406472a95e7a8e610ae411783a21e099f220d8267493ee50c699f2028a581e",
+      "text_equal": true
+    },
+    {
+      "arm": "window_stage1_q2048",
+      "rank": 1,
+      "head_dim": 256,
+      "runtime_hash": "6ba20d8bcde4af144b2b0174f3f333817407154d409280c1e3eaae222e5bae68",
+      "micro_hash": "6ba20d8bcde4af144b2b0174f3f333817407154d409280c1e3eaae222e5bae68",
+      "compiled_hash_equal": true,
+      "runtime_text_sha256": "3157e02a2d2ca9d734c484d14dbec34eea7050fa4ac23250d87ff8f01daad828",
+      "micro_text_sha256": "3157e02a2d2ca9d734c484d14dbec34eea7050fa4ac23250d87ff8f01daad828",
+      "text_equal": true
+    },
+    {
+      "arm": "window_stage1_q2048",
+      "rank": 1,
+      "head_dim": 512,
+      "runtime_hash": "5f85404e348e4b0cb023a0db5871999302b2a54aac5a229b4169369eb0d54bb9",
+      "micro_hash": "78ad1c3798cbfc141e6d87f2c4c5efd53b87bec7143f3144a3cd8b1150ca49d0",
+      "compiled_hash_equal": false,
+      "runtime_text_sha256": "f8406472a95e7a8e610ae411783a21e099f220d8267493ee50c699f2028a581e",
+      "micro_text_sha256": "f8406472a95e7a8e610ae411783a21e099f220d8267493ee50c699f2028a581e",
+      "text_equal": true
+    },
+    {
+      "arm": "window_stage1_q2048",
+      "rank": 2,
+      "head_dim": 256,
+      "runtime_hash": "6ba20d8bcde4af144b2b0174f3f333817407154d409280c1e3eaae222e5bae68",
+      "micro_hash": "6ba20d8bcde4af144b2b0174f3f333817407154d409280c1e3eaae222e5bae68",
+      "compiled_hash_equal": true,
+      "runtime_text_sha256": "3157e02a2d2ca9d734c484d14dbec34eea7050fa4ac23250d87ff8f01daad828",
+      "micro_text_sha256": "3157e02a2d2ca9d734c484d14dbec34eea7050fa4ac23250d87ff8f01daad828",
+      "text_equal": true
+    },
+    {
+      "arm": "window_stage1_q2048",
+      "rank": 2,
+      "head_dim": 512,
+      "runtime_hash": "5f85404e348e4b0cb023a0db5871999302b2a54aac5a229b4169369eb0d54bb9",
+      "micro_hash": "78ad1c3798cbfc141e6d87f2c4c5efd53b87bec7143f3144a3cd8b1150ca49d0",
+      "compiled_hash_equal": false,
+      "runtime_text_sha256": "f8406472a95e7a8e610ae411783a21e099f220d8267493ee50c699f2028a581e",
+      "micro_text_sha256": "f8406472a95e7a8e610ae411783a21e099f220d8267493ee50c699f2028a581e",
+      "text_equal": true
+    },
+    {
+      "arm": "window_stage1_q2048",
+      "rank": 3,
+      "head_dim": 256,
+      "runtime_hash": "6ba20d8bcde4af144b2b0174f3f333817407154d409280c1e3eaae222e5bae68",
+      "micro_hash": "6ba20d8bcde4af144b2b0174f3f333817407154d409280c1e3eaae222e5bae68",
+      "compiled_hash_equal": true,
+      "runtime_text_sha256": "3157e02a2d2ca9d734c484d14dbec34eea7050fa4ac23250d87ff8f01daad828",
+      "micro_text_sha256": "3157e02a2d2ca9d734c484d14dbec34eea7050fa4ac23250d87ff8f01daad828",
+      "text_equal": true
+    },
+    {
+      "arm": "window_stage1_q2048",
+      "rank": 3,
+      "head_dim": 512,
+      "runtime_hash": "5f85404e348e4b0cb023a0db5871999302b2a54aac5a229b4169369eb0d54bb9",
+      "micro_hash": "78ad1c3798cbfc141e6d87f2c4c5efd53b87bec7143f3144a3cd8b1150ca49d0",
+      "compiled_hash_equal": false,
+      "runtime_text_sha256": "f8406472a95e7a8e610ae411783a21e099f220d8267493ee50c699f2028a581e",
+      "micro_text_sha256": "f8406472a95e7a8e610ae411783a21e099f220d8267493ee50c699f2028a581e",
+      "text_equal": true
+    }
+  ],
+  "service_arm_pairs": [
+    {
+      "rank": 0,
+      "head_dim": 256,
+      "compiled_hash_equal": false,
+      "text_equal": false
+    },
+    {
+      "rank": 0,
+      "head_dim": 512,
+      "compiled_hash_equal": true,
+      "text_equal": true
+    },
+    {
+      "rank": 1,
+      "head_dim": 256,
+      "compiled_hash_equal": false,
+      "text_equal": false
+    },
+    {
+      "rank": 1,
+      "head_dim": 512,
+      "compiled_hash_equal": true,
+      "text_equal": true
+    },
+    {
+      "rank": 2,
+      "head_dim": 256,
+      "compiled_hash_equal": false,
+      "text_equal": false
+    },
+    {
+      "rank": 2,
+      "head_dim": 512,
+      "compiled_hash_equal": true,
+      "text_equal": true
+    },
+    {
+      "rank": 3,
+      "head_dim": 256,
+      "compiled_hash_equal": false,
+      "text_equal": false
+    },
+    {
+      "rank": 3,
+      "head_dim": 512,
+      "compiled_hash_equal": true,
+      "text_equal": true
+    }
+  ]
+}

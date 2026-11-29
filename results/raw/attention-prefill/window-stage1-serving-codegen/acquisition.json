@@ -1,0 +1,19 @@
+{
+  "private_download": {
+    "filename": "window-stage1-serving-bFkpLH-codegen.tar.gz",
+    "bytes": 2882742,
+    "sha256": "9daeb4aa2a062489b532e7682d1820ff2f409cf77b32717d1502c9cd9fb2dcfd"
+  },
+  "public_archive": {
+    "filename": "runtime-codegen.tar.gz",
+    "bytes": 2839237,
+    "sha256": "d3475677d4c7684c623b61557a0d28497ac9a963e9d045472dbe23148e7f596f"
+  },
+  "export_manifest_sha256": "84c42b1719ba69d7cc0ac76cc4474075939edaea70ec38bd7ad20b173c5ba112",
+  "exporter_sha256": "692235cf7ef3c485e2cbed54786b3d32175c52a1feb1e6573b60aae30e79f7bc",
+  "window_micro_original": {
+    "filename": "window-stage1-gVPvDJ.tar.gz",
+    "sha256": "436c78b646d4a2dae274d2072407a273bc3ff4a6dc1d900249302485b52fa0ae",
+    "bytes": 428550
+  }
+}
