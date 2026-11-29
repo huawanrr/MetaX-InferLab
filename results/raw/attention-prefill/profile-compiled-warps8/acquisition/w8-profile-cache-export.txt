@@ -1,0 +1,27 @@
+{
+  "0f5c289a5bbc89c17231815cc51846f191d2c6201349da6536b189bd4629bca0": [
+    "/root/.cache/vllm/torch_compile_cache/torch_aot_compile/1fac4360b90be231c332943ac57064d7a7f3d588b62cf6bd3f3e09c1bfc644d3/inductor_cache/triton/0/B5OCRGS3XSE4C4RRQFOMKGCG6GI5FRRACNE5UZJWWGE32RRJXSQA",
+    "/root/.cache/vllm/torch_compile_cache/torch_aot_compile/1fac4360b90be231c332943ac57064d7a7f3d588b62cf6bd3f3e09c1bfc644d3/inductor_cache/triton/1/B5OCRGS3XSE4C4RRQFOMKGCG6GI5FRRACNE5UZJWWGE32RRJXSQA",
+    "/root/.cache/vllm/torch_compile_cache/torch_aot_compile/3679fa0625414b91e27040df34c4357d87428bf768638b5ab38b26c215908da6/inductor_cache/triton/0/B5OCRGS3XSE4C4RRQFOMKGCG6GI5FRRACNE5UZJWWGE32RRJXSQA",
+    "/root/.cache/vllm/torch_compile_cache/torch_aot_compile/3679fa0625414b91e27040df34c4357d87428bf768638b5ab38b26c215908da6/inductor_cache/triton/1/B5OCRGS3XSE4C4RRQFOMKGCG6GI5FRRACNE5UZJWWGE32RRJXSQA",
+    "/root/.cache/vllm/torch_compile_cache/torch_aot_compile/39b2d4830be25235f81196086cb23c1cf9bec0f64c276776b62b696785a4e6c8/inductor_cache/triton/0/B5OCRGS3XSE4C4RRQFOMKGCG6GI5FRRACNE5UZJWWGE32RRJXSQA",
+    "/root/.cache/vllm/torch_compile_cache/torch_aot_compile/39b2d4830be25235f81196086cb23c1cf9bec0f64c276776b62b696785a4e6c8/inductor_cache/triton/1/B5OCRGS3XSE4C4RRQFOMKGCG6GI5FRRACNE5UZJWWGE32RRJXSQA",
+    "/root/.cache/vllm/torch_compile_cache/torch_aot_compile/39b2d4830be25235f81196086cb23c1cf9bec0f64c276776b62b696785a4e6c8/inductor_cache/triton/2/B5OCRGS3XSE4C4RRQFOMKGCG6GI5FRRACNE5UZJWWGE32RRJXSQA",
+    "/root/.cache/vllm/torch_compile_cache/torch_aot_compile/39b2d4830be25235f81196086cb23c1cf9bec0f64c276776b62b696785a4e6c8/inductor_cache/triton/3/B5OCRGS3XSE4C4RRQFOMKGCG6GI5FRRACNE5UZJWWGE32RRJXSQA",
+    "/root/.cache/vllm/torch_compile_cache/torch_aot_compile/42841db148b7ee355a8924468ddb2b0d96bfdc55c933cbd8b272d48594b9bebd/inductor_cache/triton/0/B5OCRGS3XSE4C4RRQFOMKGCG6GI5FRRACNE5UZJWWGE32RRJXSQA",
+    "/root/.cache/vllm/torch_compile_cache/torch_aot_compile/42841db148b7ee355a8924468ddb2b0d96bfdc55c933cbd8b272d48594b9bebd/inductor_cache/triton/1/B5OCRGS3XSE4C4RRQFOMKGCG6GI5FRRACNE5UZJWWGE32RRJXSQA",
+    "/root/.cache/vllm/torch_compile_cache/torch_aot_compile/8087dc81358b63038a62dc550885cfb478c6863a790d35dba25ea617fe71f387/inductor_cache/triton/0/B5OCRGS3XSE4C4RRQFOMKGCG6GI5FRRACNE5UZJWWGE32RRJXSQA",
+    "/root/.cache/vllm/torch_compile_cache/torch_aot_compile/8087dc81358b63038a62dc550885cfb478c6863a790d35dba25ea617fe71f387/inductor_cache/triton/1/B5OCRGS3XSE4C4RRQFOMKGCG6GI5FRRACNE5UZJWWGE32RRJXSQA",
+    "/root/.cache/vllm/torch_compile_cache/torch_aot_compile/8087dc81358b63038a62dc550885cfb478c6863a790d35dba25ea617fe71f387/inductor_cache/triton/2/B5OCRGS3XSE4C4RRQFOMKGCG6GI5FRRACNE5UZJWWGE32RRJXSQA",
+    "/root/.cache/vllm/torch_compile_cache/torch_aot_compile/8087dc81358b63038a62dc550885cfb478c6863a790d35dba25ea617fe71f387/inductor_cache/triton/3/B5OCRGS3XSE4C4RRQFOMKGCG6GI5FRRACNE5UZJWWGE32RRJXSQA",
+    "/root/.cache/vllm/torch_compile_cache/torch_aot_compile/cee6c00f6362d1fb7044693463dbd98057b9f442fe653eaaf915240b3f025fdd/inductor_cache/triton/0/B5OCRGS3XSE4C4RRQFOMKGCG6GI5FRRACNE5UZJWWGE32RRJXSQA",
+    "/root/.cache/vllm/torch_compile_cache/torch_aot_compile/cee6c00f6362d1fb7044693463dbd98057b9f442fe653eaaf915240b3f025fdd/inductor_cache/triton/1/B5OCRGS3XSE4C4RRQFOMKGCG6GI5FRRACNE5UZJWWGE32RRJXSQA"
+  ],
+  "5f85404e348e4b0cb023a0db5871999302b2a54aac5a229b4169369eb0d54bb9": [
+    "/root/.cache/vllm/torch_compile_cache/torch_aot_compile/39b2d4830be25235f81196086cb23c1cf9bec0f64c276776b62b696785a4e6c8/inductor_cache/triton/0/L6CUATRURZFQZMBDUDNVQ4MZSMBLFJKKVRNCFG2BNE3J5MGVJO4Q",
+    "/root/.cache/vllm/torch_compile_cache/torch_aot_compile/39b2d4830be25235f81196086cb23c1cf9bec0f64c276776b62b696785a4e6c8/inductor_cache/triton/1/L6CUATRURZFQZMBDUDNVQ4MZSMBLFJKKVRNCFG2BNE3J5MGVJO4Q",
+    "/root/.cache/vllm/torch_compile_cache/torch_aot_compile/39b2d4830be25235f81196086cb23c1cf9bec0f64c276776b62b696785a4e6c8/inductor_cache/triton/2/L6CUATRURZFQZMBDUDNVQ4MZSMBLFJKKVRNCFG2BNE3J5MGVJO4Q",
+    "/root/.cache/vllm/torch_compile_cache/torch_aot_compile/39b2d4830be25235f81196086cb23c1cf9bec0f64c276776b62b696785a4e6c8/inductor_cache/triton/3/L6CUATRURZFQZMBDUDNVQ4MZSMBLFJKKVRNCFG2BNE3J5MGVJO4Q"
+  ]
+}
+KV 58982
