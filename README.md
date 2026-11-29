@@ -4,6 +4,10 @@
 
 [本轮阶段小结](results/reports/stage-summary.md) · [按计划核对 12 项验收结果](results/reports/acceptance.md) · [从拓扑、KV 到跨卡传输的十幅图](results/reports/figures.md) · [按工作负载查看性能对照](docs/10_performance_analysis.md)
 
+复连后，给 26B-A4B 的每张卡同样的 **64 MiB KV 预算**，同时提交四条真实请求。三轮下来，BF16 共抢占 6 次，重新调度了 1,002 个已算过的位置；将缓存改为 FP8 E4M3 后，抢占和重算都降为零。两种配置都答对 12 个整数问题，完整 96-token 续写有 8 对一致。[逐请求时间线与三组对照](docs/03_scheduler_preemption.md) · [固定权重下的缓存容量与质量](results/reports/kv-dtype-serving.md)
+
+质量的变化也取决于怎样测。另测 8 道固定问答，BF16 和 FP8 的生成 token ID 全部一致；对 WikiText-2 的 2,048 个参考续文 token 逐位打分，FP8 的平均负对数似然由 5.5004 升至 5.6894。[自然文本取样与逐窗口对照](results/reports/wikitext-kv.md)
+
 ## 从一条实测结果读起
 
 31B 把 512 个输入 token 续写为 128 个输出 token，并发为 4 时，TP2 和 TP4 的聚合输出吞吐分别为 **65.14 和 102.75 token/s**。每个配置跑三轮，每轮 12 个正式请求。两组都使用经过数值校验的 Triton Attention tile 调整；这个比较衡量同一调整下的扩卡效果。[两卡原始数据](results/raw/baselines/31b-tp2/) · [四卡原始数据](results/raw/baselines/31b-tp4/)
@@ -41,4 +45,4 @@ bash scripts/run_moe_comparison.sh "$run"
 
 [项目计划原文](docs/project-plan.md)列出了整个研究范围。历史运行的模型响应、三轮压测、启动命令、失败记录和按源文件散列提取的日志片段位于 [results/raw/baselines](results/raw/baselines/)。由本轮新增的测量单独存档。
 
-首次使用新下载或重新复制的权重，可用示例中的 `--full` 逐分片核对 SHA-256。默认快速模式复核权重分片大小及配置、索引和 tokenizer 的散列值。[冻结清单](configs/models/verified-files.json) · [本轮快速核对记录](results/raw/inventory/files-checked.txt)
+首次使用新下载或重新复制的权重，可用示例中的 `--full` 逐分片核对 SHA-256。默认快速模式复核权重分片大小及配置、索引和 tokenizer 的散列值。本次复连完成了 18 个文件的全量核验。[冻结清单](configs/models/verified-files.json) · [完整核验记录](results/raw/inventory/full-model-check.txt) · [快速核对记录](results/raw/inventory/files-checked.txt)

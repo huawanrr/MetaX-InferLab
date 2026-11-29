@@ -1,0 +1,24 @@
+verification started: 2026-11-29T03:28:42Z
+verification ended: 2026-11-29T03:30:28Z
+gemma-4-26B-A4B-it model-00001-of-00002.safetensors sha256
+gemma-4-26B-A4B-it model-00002-of-00002.safetensors sha256
+gemma-4-26B-A4B-it tokenizer.json sha256
+gemma-4-26B-A4B-it model.safetensors.index.json git-blob-sha1
+gemma-4-26B-A4B-it chat_template.jinja git-blob-sha1
+gemma-4-26B-A4B-it config.json git-blob-sha1
+gemma-4-26B-A4B-it tokenizer_config.json git-blob-sha1
+gemma-4-26B-A4B-it processor_config.json git-blob-sha1
+gemma-4-26B-A4B-it generation_config.json git-blob-sha1
+gemma-4-31B-it model-00001-of-00002.safetensors sha256
+gemma-4-31B-it model-00002-of-00002.safetensors sha256
+gemma-4-31B-it tokenizer.json sha256
+gemma-4-31B-it model.safetensors.index.json git-blob-sha1
+gemma-4-31B-it chat_template.jinja git-blob-sha1
+gemma-4-31B-it config.json git-blob-sha1
+gemma-4-31B-it tokenizer_config.json git-blob-sha1
+gemma-4-31B-it processor_config.json git-blob-sha1
+gemma-4-31B-it generation_config.json git-blob-sha1
+command: python tools/topology/verify_models.py /data/models --full
+fee95ae7624253b1e46e4b051443c704d27379c1835df592cc0323a1f2e57412  tools/topology/verify_models.py
+7c64bbf0e492e74d9288dd2c98035bed7e854ad439a54384df893782c42d9fda  configs/models/verified-files.json
+0

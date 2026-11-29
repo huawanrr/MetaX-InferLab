@@ -1,0 +1,64 @@
+{
+  "run": "26b-kv-mixed-warm-0ir5lz2y",
+  "original_run": "26b-kv-precision-apohmo72",
+  "mx_smi_sampling": "outside each timed wave",
+  "script_sha256": "fe2fe3b5f28de8067dce0b0baa5850e681acbb2d191e067fbc359cf127b13150",
+  "dtype_harness_sha256": "b121b2d3526306549662b8fee7dbcfa38ecc141b8deb8da321195c8b5b92296e",
+  "original_jit_timing": {
+    "bf16": {
+      "stdout_sha256": "794fe5eb73079e9709b700c9d36cbb576c1a953706e9abe1b696b0ef60917344",
+      "start_of_service_events": [
+        {
+          "line": 258,
+          "type": "jit_warning",
+          "server_local_time": "11-29 11:36:16",
+          "kernel": "kernel_unified_attention"
+        },
+        {
+          "line": 259,
+          "type": "jit_warning",
+          "server_local_time": "11-29 11:36:17",
+          "kernel": "reduce_segments"
+        },
+        {
+          "line": 260,
+          "type": "first_answer_completed"
+        }
+      ]
+    },
+    "fp8": {
+      "stdout_sha256": "da098fc39f2949739082b2d99005fcc1477bb73d30165f10ae0da1703ab06dce",
+      "start_of_service_events": [
+        {
+          "line": 259,
+          "type": "jit_warning",
+          "server_local_time": "11-29 11:39:35",
+          "kernel": "kernel_unified_attention"
+        },
+        {
+          "line": 261,
+          "type": "jit_warning",
+          "server_local_time": "11-29 11:39:41",
+          "kernel": "reduce_segments"
+        },
+        {
+          "line": 262,
+          "type": "first_answer_completed"
+        }
+      ]
+    }
+  },
+  "other_gpus": {
+    "ordinals": [
+      0,
+      1
+    ],
+    "run": "26b-wikitext-chunked-XHxmAC",
+    "observed_timestamps": {
+      "bf16/start.utc": "2026-11-29T03:42:54Z",
+      "bf16/ready.utc": "2026-11-29T03:44:56Z",
+      "bf16/stopped.utc": "2026-11-29T03:45:15Z",
+      "fp8/start.utc": "2026-11-29T03:45:15Z"
+    }
+  }
+}

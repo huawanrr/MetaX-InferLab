@@ -1,0 +1,322 @@
+{
+  "pressure": [
+    {
+      "round": 1,
+      "burst_ms": 16246.000184677541,
+      "preemptions": 2,
+      "counter_delta": 2.0,
+      "preempted_requests": 2,
+      "scheduled": 1226,
+      "correct_first_answers": 4,
+      "unique": 892,
+      "repeated": 334,
+      "repeated_fraction_of_scheduled": 0.2724306688417618,
+      "max_sampled_pool_usage": 0.9852216748768473,
+      "max_sampled_running": 4.0,
+      "request_medians_ms": {
+        "ttft_ms": 2298.5784406773746,
+        "tpot_ms": 117.3216683152867,
+        "e2e_ms": 12369.753528619185
+      },
+      "board_vram_KiB_before": {
+        "2": 28949716,
+        "3": 28949712
+      },
+      "board_vram_KiB_after": {
+        "2": 28949716,
+        "3": 28949712
+      },
+      "output_sha256_by_prompt": [
+        "128c1afe698caa639b7d23dd5f8d64250af8ddaa6b99ab39a0cdd266d3db8f6e",
+        "e1450b3ab795ea93c8a939d6afdb1d3c578ea46c7a1b4ad9bcd7eefddc1c0db0",
+        "c49cb6ed34efc4755c0ed3dbb7a370361f5e3b7d01c9aa5b03c375aa25eff51a",
+        "0371af41750b0dc575298bf6e7d9fa6c10e355a2afbec0c95da2a2cfad35b91a"
+      ]
+    },
+    {
+      "round": 2,
+      "burst_ms": 10992.052150890231,
+      "preemptions": 2,
+      "counter_delta": 2.0,
+      "preempted_requests": 2,
+      "scheduled": 1226,
+      "correct_first_answers": 4,
+      "unique": 892,
+      "repeated": 334,
+      "repeated_fraction_of_scheduled": 0.2724306688417618,
+      "max_sampled_pool_usage": 0.9852216748768473,
+      "max_sampled_running": 4.0,
+      "request_medians_ms": {
+        "ttft_ms": 143.23154441080987,
+        "tpot_ms": 71.73768258653581,
+        "e2e_ms": 6958.950006170198
+      },
+      "board_vram_KiB_before": {
+        "2": 28949716,
+        "3": 28949712
+      },
+      "board_vram_KiB_after": {
+        "2": 28949716,
+        "3": 28949712
+      },
+      "output_sha256_by_prompt": [
+        "641d0750887ccf25c96996a28be0082d2f4a4cc669b1a03f29acd2e4d58aec1e",
+        "e1450b3ab795ea93c8a939d6afdb1d3c578ea46c7a1b4ad9bcd7eefddc1c0db0",
+        "3c0f1dcdfa3ee1e4b8a6effd12b9bf8b7627154ce3985dc0b68a4e210288ff25",
+        "01af90cca8598ba3d0faf850685cca519534df82b80789aa48e77f3841ca68e4"
+      ]
+    },
+    {
+      "round": 3,
+      "burst_ms": 11330.7974669151,
+      "preemptions": 2,
+      "counter_delta": 2.0,
+      "preempted_requests": 2,
+      "scheduled": 1226,
+      "correct_first_answers": 4,
+      "unique": 892,
+      "repeated": 334,
+      "repeated_fraction_of_scheduled": 0.2724306688417618,
+      "max_sampled_pool_usage": 0.9852216748768473,
+      "max_sampled_running": 4.0,
+      "request_medians_ms": {
+        "ttft_ms": 156.93807252682745,
+        "tpot_ms": 75.51005163328036,
+        "e2e_ms": 7330.614522565156
+      },
+      "board_vram_KiB_before": {
+        "2": 28949716,
+        "3": 28949712
+      },
+      "board_vram_KiB_after": {
+        "2": 28949716,
+        "3": 28949712
+      },
+      "output_sha256_by_prompt": [
+        "128c1afe698caa639b7d23dd5f8d64250af8ddaa6b99ab39a0cdd266d3db8f6e",
+        "e1450b3ab795ea93c8a939d6afdb1d3c578ea46c7a1b4ad9bcd7eefddc1c0db0",
+        "c49cb6ed34efc4755c0ed3dbb7a370361f5e3b7d01c9aa5b03c375aa25eff51a",
+        "0371af41750b0dc575298bf6e7d9fa6c10e355a2afbec0c95da2a2cfad35b91a"
+      ]
+    }
+  ],
+  "control": [
+    {
+      "round": 1,
+      "burst_ms": 6904.407362919301,
+      "preemptions": 0,
+      "counter_delta": 0.0,
+      "preempted_requests": 0,
+      "scheduled": 892,
+      "correct_first_answers": 4,
+      "unique": 892,
+      "repeated": 0,
+      "repeated_fraction_of_scheduled": 0.0,
+      "max_sampled_pool_usage": 0.37652811735941316,
+      "max_sampled_running": 4.0,
+      "request_medians_ms": {
+        "ttft_ms": 305.23129436187446,
+        "tpot_ms": 69.41390680394282,
+        "e2e_ms": 6899.728048127145
+      },
+      "board_vram_KiB_before": {
+        "2": 29144880,
+        "3": 29144880
+      },
+      "board_vram_KiB_after": {
+        "2": 29144880,
+        "3": 29144880
+      },
+      "output_sha256_by_prompt": [
+        "128c1afe698caa639b7d23dd5f8d64250af8ddaa6b99ab39a0cdd266d3db8f6e",
+        "e1450b3ab795ea93c8a939d6afdb1d3c578ea46c7a1b4ad9bcd7eefddc1c0db0",
+        "c49cb6ed34efc4755c0ed3dbb7a370361f5e3b7d01c9aa5b03c375aa25eff51a",
+        "0371af41750b0dc575298bf6e7d9fa6c10e355a2afbec0c95da2a2cfad35b91a"
+      ]
+    },
+    {
+      "round": 2,
+      "burst_ms": 6810.4825951159,
+      "preemptions": 0,
+      "counter_delta": 0.0,
+      "preempted_requests": 0,
+      "scheduled": 892,
+      "correct_first_answers": 4,
+      "unique": 892,
+      "repeated": 0,
+      "repeated_fraction_of_scheduled": 0.0,
+      "max_sampled_pool_usage": 0.37652811735941316,
+      "max_sampled_running": 4.0,
+      "request_medians_ms": {
+        "ttft_ms": 233.81233075633645,
+        "tpot_ms": 69.1830510543169,
+        "e2e_ms": 6806.708837393671
+      },
+      "board_vram_KiB_before": {
+        "2": 29144880,
+        "3": 29144880
+      },
+      "board_vram_KiB_after": {
+        "2": 29144420,
+        "3": 29144420
+      },
+      "output_sha256_by_prompt": [
+        "641d0750887ccf25c96996a28be0082d2f4a4cc669b1a03f29acd2e4d58aec1e",
+        "e1450b3ab795ea93c8a939d6afdb1d3c578ea46c7a1b4ad9bcd7eefddc1c0db0",
+        "c49cb6ed34efc4755c0ed3dbb7a370361f5e3b7d01c9aa5b03c375aa25eff51a",
+        "01af90cca8598ba3d0faf850685cca519534df82b80789aa48e77f3841ca68e4"
+      ]
+    },
+    {
+      "round": 3,
+      "burst_ms": 6472.871507052332,
+      "preemptions": 0,
+      "counter_delta": 0.0,
+      "preempted_requests": 0,
+      "scheduled": 892,
+      "correct_first_answers": 4,
+      "unique": 892,
+      "repeated": 0,
+      "repeated_fraction_of_scheduled": 0.0,
+      "max_sampled_pool_usage": 0.37652811735941316,
+      "max_sampled_running": 4.0,
+      "request_medians_ms": {
+        "ttft_ms": 160.33728327602148,
+        "tpot_ms": 66.40325050408903,
+        "e2e_ms": 6469.310079701245
+      },
+      "board_vram_KiB_before": {
+        "2": 29144420,
+        "3": 29144420
+      },
+      "board_vram_KiB_after": {
+        "2": 29144420,
+        "3": 29144420
+      },
+      "output_sha256_by_prompt": [
+        "128c1afe698caa639b7d23dd5f8d64250af8ddaa6b99ab39a0cdd266d3db8f6e",
+        "e1450b3ab795ea93c8a939d6afdb1d3c578ea46c7a1b4ad9bcd7eefddc1c0db0",
+        "3c0f1dcdfa3ee1e4b8a6effd12b9bf8b7627154ce3985dc0b68a4e210288ff25",
+        "01af90cca8598ba3d0faf850685cca519534df82b80789aa48e77f3841ca68e4"
+      ]
+    }
+  ],
+  "pressure-fp8": [
+    {
+      "round": 1,
+      "burst_ms": 11574.496550951153,
+      "preemptions": 0,
+      "counter_delta": 0.0,
+      "preempted_requests": 0,
+      "scheduled": 892,
+      "correct_first_answers": 4,
+      "unique": 892,
+      "repeated": 0,
+      "repeated_fraction_of_scheduled": 0.0,
+      "max_sampled_pool_usage": 0.7549019607843137,
+      "max_sampled_running": 4.0,
+      "request_medians_ms": {
+        "ttft_ms": 2683.0352500546724,
+        "tpot_ms": 93.54449727474466,
+        "e2e_ms": 11570.027811219916
+      },
+      "board_vram_KiB_before": {
+        "2": 28950320,
+        "3": 28950320
+      },
+      "board_vram_KiB_after": {
+        "2": 28950320,
+        "3": 28950320
+      },
+      "output_sha256_by_prompt": [
+        "128c1afe698caa639b7d23dd5f8d64250af8ddaa6b99ab39a0cdd266d3db8f6e",
+        "e1450b3ab795ea93c8a939d6afdb1d3c578ea46c7a1b4ad9bcd7eefddc1c0db0",
+        "3c0f1dcdfa3ee1e4b8a6effd12b9bf8b7627154ce3985dc0b68a4e210288ff25",
+        "0371af41750b0dc575298bf6e7d9fa6c10e355a2afbec0c95da2a2cfad35b91a"
+      ]
+    },
+    {
+      "round": 2,
+      "burst_ms": 6147.112442180514,
+      "preemptions": 0,
+      "counter_delta": 0.0,
+      "preempted_requests": 0,
+      "scheduled": 892,
+      "correct_first_answers": 4,
+      "unique": 892,
+      "repeated": 0,
+      "repeated_fraction_of_scheduled": 0.0,
+      "max_sampled_pool_usage": 0.7549019607843137,
+      "max_sampled_running": 4.0,
+      "request_medians_ms": {
+        "ttft_ms": 155.99320852197707,
+        "tpot_ms": 63.01836823603432,
+        "e2e_ms": 6142.786204116419
+      },
+      "board_vram_KiB_before": {
+        "2": 28950320,
+        "3": 28950320
+      },
+      "board_vram_KiB_after": {
+        "2": 28950320,
+        "3": 28950320
+      },
+      "output_sha256_by_prompt": [
+        "128c1afe698caa639b7d23dd5f8d64250af8ddaa6b99ab39a0cdd266d3db8f6e",
+        "e1450b3ab795ea93c8a939d6afdb1d3c578ea46c7a1b4ad9bcd7eefddc1c0db0",
+        "3c0f1dcdfa3ee1e4b8a6effd12b9bf8b7627154ce3985dc0b68a4e210288ff25",
+        "0371af41750b0dc575298bf6e7d9fa6c10e355a2afbec0c95da2a2cfad35b91a"
+      ]
+    },
+    {
+      "round": 3,
+      "burst_ms": 6201.689274050295,
+      "preemptions": 0,
+      "counter_delta": 0.0,
+      "preempted_requests": 0,
+      "scheduled": 892,
+      "correct_first_answers": 4,
+      "unique": 892,
+      "repeated": 0,
+      "repeated_fraction_of_scheduled": 0.0,
+      "max_sampled_pool_usage": 0.7549019607843137,
+      "max_sampled_running": 4.0,
+      "request_medians_ms": {
+        "ttft_ms": 164.87172152847052,
+        "tpot_ms": 63.50153209396491,
+        "e2e_ms": 6197.9366454761475
+      },
+      "board_vram_KiB_before": {
+        "2": 28950320,
+        "3": 28950320
+      },
+      "board_vram_KiB_after": {
+        "2": 28950320,
+        "3": 28950320
+      },
+      "output_sha256_by_prompt": [
+        "128c1afe698caa639b7d23dd5f8d64250af8ddaa6b99ab39a0cdd266d3db8f6e",
+        "e1450b3ab795ea93c8a939d6afdb1d3c578ea46c7a1b4ad9bcd7eefddc1c0db0",
+        "3c0f1dcdfa3ee1e4b8a6effd12b9bf8b7627154ce3985dc0b68a4e210288ff25",
+        "0371af41750b0dc575298bf6e7d9fa6c10e355a2afbec0c95da2a2cfad35b91a"
+      ]
+    }
+  ],
+  "matching_output_ids_vs_control_per_round": {
+    "pressure": [
+      4,
+      3,
+      2
+    ],
+    "pressure-fp8": [
+      3,
+      1,
+      3
+    ]
+  },
+  "matching_output_ids_at_equal_64_MiB_per_round": [
+    3,
+    2,
+    3
+  ]
+}

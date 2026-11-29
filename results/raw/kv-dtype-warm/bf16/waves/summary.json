@@ -1,0 +1,311 @@
+{
+  "prompt_sha256": "cb43a5a5eb395243abc7c3e2db426e79a114a24c54f205e52c7855c07a9015f6",
+  "model": "gemma-4-26B-A4B-it",
+  "fixture_order": [
+    0,
+    0,
+    1,
+    2
+  ],
+  "waves": [
+    {
+      "wave": 0,
+      "phase": "warmup",
+      "prompt_names": [
+        "mixed-0-0",
+        "mixed-0-1",
+        "mixed-0-2",
+        "mixed-0-3"
+      ],
+      "start_utc": "2026-11-29T03:44:15.119771+00:00",
+      "end_utc": "2026-11-29T03:44:18.955485+00:00",
+      "wall_s": 3.8356903633102775,
+      "output_tokens": 96,
+      "output_tokens_per_s": 25.02808905491268,
+      "gpu_before": {
+        "utc": "2026-11-29T03:44:15.118063+00:00",
+        "cards": [
+          {
+            "gpu": 0,
+            "util_pct": 0,
+            "used_mib": 862,
+            "total_mib": 65536
+          },
+          {
+            "gpu": 1,
+            "util_pct": 0,
+            "used_mib": 862,
+            "total_mib": 65536
+          },
+          {
+            "gpu": 2,
+            "util_pct": 0,
+            "used_mib": 57663,
+            "total_mib": 65536
+          },
+          {
+            "gpu": 3,
+            "util_pct": 0,
+            "used_mib": 57663,
+            "total_mib": 65536
+          }
+        ]
+      },
+      "gpu_after": {
+        "utc": "2026-11-29T03:44:19.096842+00:00",
+        "cards": [
+          {
+            "gpu": 0,
+            "util_pct": 0,
+            "used_mib": 862,
+            "total_mib": 65536
+          },
+          {
+            "gpu": 1,
+            "util_pct": 0,
+            "used_mib": 862,
+            "total_mib": 65536
+          },
+          {
+            "gpu": 2,
+            "util_pct": 9,
+            "used_mib": 57765,
+            "total_mib": 65536
+          },
+          {
+            "gpu": 3,
+            "util_pct": 7,
+            "used_mib": 57765,
+            "total_mib": 65536
+          }
+        ]
+      }
+    },
+    {
+      "wave": 1,
+      "phase": "measured",
+      "prompt_names": [
+        "mixed-0-0",
+        "mixed-0-1",
+        "mixed-0-2",
+        "mixed-0-3"
+      ],
+      "start_utc": "2026-11-29T03:44:19.209965+00:00",
+      "end_utc": "2026-11-29T03:44:21.792028+00:00",
+      "wall_s": 2.582047712057829,
+      "output_tokens": 96,
+      "output_tokens_per_s": 37.17979321284127,
+      "gpu_before": {
+        "utc": "2026-11-29T03:44:19.209420+00:00",
+        "cards": [
+          {
+            "gpu": 0,
+            "util_pct": 0,
+            "used_mib": 862,
+            "total_mib": 65536
+          },
+          {
+            "gpu": 1,
+            "util_pct": 0,
+            "used_mib": 862,
+            "total_mib": 65536
+          },
+          {
+            "gpu": 2,
+            "util_pct": 5,
+            "used_mib": 57765,
+            "total_mib": 65536
+          },
+          {
+            "gpu": 3,
+            "util_pct": 4,
+            "used_mib": 57765,
+            "total_mib": 65536
+          }
+        ]
+      },
+      "gpu_after": {
+        "utc": "2026-11-29T03:44:21.931611+00:00",
+        "cards": [
+          {
+            "gpu": 0,
+            "util_pct": 0,
+            "used_mib": 862,
+            "total_mib": 65536
+          },
+          {
+            "gpu": 1,
+            "util_pct": 0,
+            "used_mib": 862,
+            "total_mib": 65536
+          },
+          {
+            "gpu": 2,
+            "util_pct": 20,
+            "used_mib": 57765,
+            "total_mib": 65536
+          },
+          {
+            "gpu": 3,
+            "util_pct": 17,
+            "used_mib": 57765,
+            "total_mib": 65536
+          }
+        ]
+      }
+    },
+    {
+      "wave": 2,
+      "phase": "measured",
+      "prompt_names": [
+        "mixed-1-0",
+        "mixed-1-1",
+        "mixed-1-2",
+        "mixed-1-3"
+      ],
+      "start_utc": "2026-11-29T03:44:22.073143+00:00",
+      "end_utc": "2026-11-29T03:44:24.617875+00:00",
+      "wall_s": 2.5447163488715887,
+      "output_tokens": 96,
+      "output_tokens_per_s": 37.72522624872103,
+      "gpu_before": {
+        "utc": "2026-11-29T03:44:22.072629+00:00",
+        "cards": [
+          {
+            "gpu": 0,
+            "util_pct": 0,
+            "used_mib": 862,
+            "total_mib": 65536
+          },
+          {
+            "gpu": 1,
+            "util_pct": 0,
+            "used_mib": 862,
+            "total_mib": 65536
+          },
+          {
+            "gpu": 2,
+            "util_pct": 16,
+            "used_mib": 57765,
+            "total_mib": 65536
+          },
+          {
+            "gpu": 3,
+            "util_pct": 14,
+            "used_mib": 57765,
+            "total_mib": 65536
+          }
+        ]
+      },
+      "gpu_after": {
+        "utc": "2026-11-29T03:44:24.706506+00:00",
+        "cards": [
+          {
+            "gpu": 0,
+            "util_pct": 1,
+            "used_mib": 2294,
+            "total_mib": 65536
+          },
+          {
+            "gpu": 1,
+            "util_pct": 0,
+            "used_mib": 2294,
+            "total_mib": 65536
+          },
+          {
+            "gpu": 2,
+            "util_pct": 20,
+            "used_mib": 57765,
+            "total_mib": 65536
+          },
+          {
+            "gpu": 3,
+            "util_pct": 17,
+            "used_mib": 57765,
+            "total_mib": 65536
+          }
+        ]
+      }
+    },
+    {
+      "wave": 3,
+      "phase": "measured",
+      "prompt_names": [
+        "mixed-2-0",
+        "mixed-2-1",
+        "mixed-2-2",
+        "mixed-2-3"
+      ],
+      "start_utc": "2026-11-29T03:44:24.795701+00:00",
+      "end_utc": "2026-11-29T03:44:27.462126+00:00",
+      "wall_s": 2.666403119917959,
+      "output_tokens": 96,
+      "output_tokens_per_s": 36.00355823276781,
+      "gpu_before": {
+        "utc": "2026-11-29T03:44:24.795163+00:00",
+        "cards": [
+          {
+            "gpu": 0,
+            "util_pct": 1,
+            "used_mib": 2294,
+            "total_mib": 65536
+          },
+          {
+            "gpu": 1,
+            "util_pct": 0,
+            "used_mib": 2294,
+            "total_mib": 65536
+          },
+          {
+            "gpu": 2,
+            "util_pct": 17,
+            "used_mib": 57765,
+            "total_mib": 65536
+          },
+          {
+            "gpu": 3,
+            "util_pct": 14,
+            "used_mib": 57765,
+            "total_mib": 65536
+          }
+        ]
+      },
+      "gpu_after": {
+        "utc": "2026-11-29T03:44:27.563634+00:00",
+        "cards": [
+          {
+            "gpu": 0,
+            "util_pct": 0,
+            "used_mib": 27661,
+            "total_mib": 65536
+          },
+          {
+            "gpu": 1,
+            "util_pct": 0,
+            "used_mib": 27661,
+            "total_mib": 65536
+          },
+          {
+            "gpu": 2,
+            "util_pct": 18,
+            "used_mib": 57765,
+            "total_mib": 65536
+          },
+          {
+            "gpu": 3,
+            "util_pct": 16,
+            "used_mib": 57765,
+            "total_mib": 65536
+          }
+        ]
+      }
+    }
+  ],
+  "warmed": {
+    "waves": 3,
+    "requests": 12,
+    "output_tokens": 288,
+    "sum_wave_wall_s": 7.793167180847377,
+    "output_tokens_per_s": 36.955449988009214
+  }
+}

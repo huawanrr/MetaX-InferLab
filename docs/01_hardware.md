@@ -21,6 +21,8 @@
 
 模型采用持久卷上已校验的 IT 权重，服务按 BF16、纯文本运行。软件清单同时保存 vLLM 安装文件的 SHA-256 和 TileLang、MCCL 库、DeepEP、NIXL、Mooncake 的可见状况。容器镜像的 registry digest 未暴露，主机 CPU 型号字段按容器报告原样保存。重新采集使用 `python tools/topology/collect.py`。[31B 固定版本](https://huggingface.co/google/gemma-4-31B-it/tree/842da3794eaa0b77d5f08bae87a17459d91ff475) · [26B 固定版本](https://huggingface.co/google/gemma-4-26B-A4B-it/tree/4d7ae4984b7db7de8f8457170b3f1a419ee76d52)
 
+复连后再次从持久卷读取两款模型的 18 个文件，与上述两个 revision 的冻结清单逐项比较。四个 safetensors 分片合计 114,158,348,164 字节，全部通过完整 SHA-256 校验。其余 14 个配置、索引和 tokenizer 文件按清单中的 SHA-256 或 Git blob SHA-1 核验。驱动、MACA 版本、列入清单的软件包版本、四个 vLLM 安装源文件的散列及四卡 PCI/NUMA 归属也与上轮一致。[完整文件校验](../results/raw/inventory/full-model-check.txt) · [期望散列和文件大小](../configs/models/verified-files.json) · [复连环境对照](../results/raw/inventory/resumed-environment.json)
+
 ## 一张卡上的显存去了哪里
 
 | 服务配置 | 日志报告权重 GiB | 可分给 KV 的 GiB | 引擎报告的 token 容量 |

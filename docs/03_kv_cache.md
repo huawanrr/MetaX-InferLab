@@ -51,7 +51,7 @@ python3 tests/correctness/test_kv_estimator.py
 
 在一张 C500 上，给 257 个历史位置分配倒序且不连续的物理页。在每两个有效页之间插入空页，尾页空槽写入哨兵值，再由块表恢复逻辑顺序。对 16、32、64、128 四种块长，尾页空槽分别为 15、31、63、127。用 256 维滑窗的 17 个 query 和 512 维全局层的单个 query 测试这四种布局。每种布局都运行 BF16 和每张量比例因子的 FP8 E4M3FN，16/16 个用例通过 FP32 参考核验；该数值检查不计时。[C500 逐例结果](../results/raw/attention/paged-kv-cases.json) · [数值探针](../tests/kernels/paged_kv.py)
 
-BF16 与直接使用该份缓存的 FP32 参考之间，最大绝对误差为 0.003573。FP8 分别取非单位 K、V 比例因子 0.125 与 0.25，与解量化后 FP32 参考的最大差为 0.003153；若参考保留量化前的 K/V，最大差增至 0.056159。前一项检查实际页访问与解量化，后一项还包括 FP8 存储引入的误差。全模型 FP8 KV 的回答质量和吞吐仍需另测。
+BF16 与直接使用该份缓存的 FP32 参考之间，最大绝对误差为 0.003573。FP8 分别取非单位 K、V 比例因子 0.125 与 0.25，与解量化后 FP32 参考的最大差为 0.003153；若参考保留量化前的 K/V，最大差增至 0.056159。前一项检查实际页访问与解量化，后一项还包括 FP8 存储引入的误差。26B TP2 在整模型服务中的固定答案、目标 token 概率和吞吐已另行测量。[完整服务对照](../results/reports/kv-dtype-serving.md)
 
 ```bash
 python3 -P scripts/c500_triton_attention/prepare.py
@@ -70,6 +70,6 @@ CUDA_VISIBLE_DEVICES=0 PYTHONPATH="$PWD/scripts/c500_triton_attention${PYTHONPAT
 | 全局，1 个 query、512 维、1 个 KV 头 | BF16 | 1,088 KiB | 656.83 | 646.26 |
 | 同上 | FP8 E4M3FN | 544 KiB | 702.25 | 699.51 |
 
-同流时间取 10 批、每批 24 次的每次平均值，再取中位数。设备 kernel 时间来自另一次 Kineto 采样，每组 24 个 `kernel_unified_attention` 的算术平均。每组均通过上文的 FP32 数值对照。FP8 把 K/V 存储减半，但这两个形状的时间变化方向相反。表中不包含块表、输出、分配器保留空间或生成 KV 的代价。探针单列了 K/V 缩放张量，滑窗一对共 16 字节，全局一对共 8 字节。整模型 FP8 KV 的质量与服务吞吐尚待单独运行。
+同流时间取 10 批、每批 24 次的每次平均值，再取中位数。设备 kernel 时间来自另一次 Kineto 采样，每组 24 个 `kernel_unified_attention` 的算术平均。每组均通过上文的 FP32 数值对照。FP8 把 K/V 存储减半，但这两个形状的时间变化方向相反。表中不包含块表、输出、分配器保留空间或生成 KV 的代价。探针单列了 K/V 缩放张量，滑窗一对共 16 字节，全局一对共 8 字节。26B TP2 整模型的两次实测中，单卡 KV 池均约 28.62 GiB，FP8 容纳的 token 数约为 BF16 的两倍。[服务容量、精度与吞吐](../results/reports/kv-dtype-serving.md)
 
 复现时沿用上面的 `PYTHONPATH` 与设备选择，给同一个探针添加 `--measure-block16` 并用新的输出文件名。

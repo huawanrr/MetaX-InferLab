@@ -1,0 +1,17 @@
+{
+  "model": "gemma-4-26B-A4B-it",
+  "method": "safetensors headers cross-checked against the weight_map index",
+  "tensor_count": 1013,
+  "shard_tensor_counts": {
+    "model-00001-of-00002.safetensors": 955,
+    "model-00002-of-00002.safetensors": 58
+  },
+  "tensor_counts_by_storage_dtype": {
+    "BF16": 1013
+  },
+  "payload_bytes_by_storage_dtype": {
+    "BF16": 51611872412
+  },
+  "explicit_k_or_v_scale_tensor_names": [],
+  "scale_name_pattern": "component k_scale, v_scale, k_cache_scale, v_cache_scale or kv_scale"
+}

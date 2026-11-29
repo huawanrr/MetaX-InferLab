@@ -1,0 +1,31 @@
+{
+  "run": "26b-kv-precision-apohmo72",
+  "start_device_ordinal": [
+    0,
+    1
+  ],
+  "python": "3.12.11",
+  "platform_class": "MxsmlMacaPlatform",
+  "platform_is_cuda": false,
+  "platform_fp8_dtype": "torch.float8_e4m3fn",
+  "entrypoint_sha256": {
+    "benchmarks/kv_cache/dtype.sh": "b121b2d3526306549662b8fee7dbcfa38ecc141b8deb8da321195c8b5b92296e",
+    "benchmarks/kv_cache/kv_dtype_worker.py": "9946f814f3bc948072580c775e1f3bd10ab84a60dab84b09e745123bbeec287b",
+    "benchmarks/kv_cache/client.py": "f7f0a86535f9512abfc71ac8a516aab0e207398a334d7e0c54f2161f3314114f",
+    "benchmarks/serving/scheduler_probe.py": "3c6026e98b4a5aa0815e66273d5cfb5737301a3df0705f44b2ac94c2fd31a2d6",
+    "benchmarks/kv_cache/quality.py": "8e2f1609a8076c6bfce4abf58e0ca6e549037cdfdadca42a582525ddf7884272",
+    "benchmarks/kv_cache/quality-cases.json": "05a06f7395dca5667c59db4a1755d0c3209190166b3d94d67d96d57425c532d9",
+    "scripts/c500_triton_attention/triton_unified_attention.py": "940912ee3e65cdd6efd72b327e8be7ffc397eb6bf0db3e8bb78d82d8703d0fb6",
+    "scripts/start_vllm.sh": "3499d4bc8b26a19505a159c7edd15178759b02c161fb744c9545f30cbe48d2f5",
+    "scripts/stop_vllm.sh": "a70a5e7b7a2349c0e377e8975ab0a6eac14e46105bb1776be573585747f2552a"
+  },
+  "installed_file_sha256": {
+    "vllm_metax/platform.py": "9ff4203b3e9253ac6408eee8f3e4aa370ed057a2eddf9d31b62e8977f050ea35",
+    "vllm_metax/v1/attention/backends/triton_attn.py": "5be22fc90e847b81526c0179daca68fe7b06a664b98a7aae57615c417d72817b",
+    "vllm/v1/attention/ops/triton_reshape_and_cache_flash.py": "6cac51475b8c656992a21b2d150acd3a16a95a7ab7d49aab151a3ef13c24b80d",
+    "vllm/v1/worker/gpu_worker.py": "5e8faf3e00649289c81c2917dd4557a80b0b351c33295d8e0c4b204a304e6552",
+    "vllm/model_executor/layers/attention/attention.py": "64a1b218f04a7178d9d41c12fc6ae08f6cff648031bf118216019a48d15572c7",
+    "vllm/model_executor/layers/quantization/kv_cache.py": "cd09817e065d5b0074382fc04a2374ca0ba1c879b3cd125b62f4738e1631ea8a"
+  },
+  "checkpoint_kv_scale_keys": []
+}

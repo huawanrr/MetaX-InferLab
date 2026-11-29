@@ -1,0 +1,20 @@
+{
+  "model": "gemma-4-26B-A4B-it",
+  "fixture_sha256": "05a06f7395dca5667c59db4a1755d0c3209190166b3d94d67d96d57425c532d9",
+  "runner_sha256": "8e2f1609a8076c6bfce4abf58e0ca6e549037cdfdadca42a582525ddf7884272",
+  "case_ids": [
+    "arithmetic",
+    "short_order",
+    "early",
+    "middle",
+    "late",
+    "follow",
+    "ordered_8",
+    "ordered_16"
+  ],
+  "temperature": 0,
+  "seed": 1751,
+  "max_tokens_short": 64,
+  "max_tokens_ordered": 224,
+  "teacher_target": "standalone canonical answer token IDs without added special tokens"
+}

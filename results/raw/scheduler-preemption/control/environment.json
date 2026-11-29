@@ -1,0 +1,23 @@
+{
+  "service_start": "2026-11-29T11:34:36+08:00",
+  "startup_log_excerpts": [
+    "11-29 11:36:26 [gpu_model_runner.py:5515] Model loading took 23.91 GiB memory and 17.526055 seconds",
+    "11-29 11:36:30 [kv_cache_utils.py:1869] GPU KV cache size: 2,254 tokens, Maximum concurrency for 256 tokens per request: 8.81x"
+  ],
+  "source_sha256": {
+    "v1/core/sched/scheduler.py": "4b79ab760c3864af6838d555c01335deea3aac97c9be2be415fa0e5dab32f07e",
+    "v1/core/kv_cache_manager.py": "2d20c3d98845cfd8d88a2f66b8fc6402ea1fcfbee16879d2364a4a9e45b8fa47",
+    "v1/metrics/loggers.py": "d5a91626cf79118f98ae6438c842cb30fc44ca14463c7e2af5871e3da8e51bcf"
+  },
+  "package_versions": {
+    "torch": "2.10.0+metax3.8.2.2",
+    "vllm": "0.28.0",
+    "vllm-metax": "0.28.0+g666b8f.d20260929.maca3.8.2.401.torch2.10.0"
+  },
+  "round_written_utc": {
+    "round-1": "2026-11-29T03:37:11.860742+00:00",
+    "round-2": "2026-11-29T03:37:18.896864+00:00",
+    "round-3": "2026-11-29T03:37:25.616981+00:00"
+  },
+  "pool_bytes_per_card": 268435456
+}

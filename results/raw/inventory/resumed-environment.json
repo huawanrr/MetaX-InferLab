@@ -1,0 +1,62 @@
+{
+  "captured_utc": "2026-11-29T03:35:22.911849+00:00",
+  "baseline_sha256": "e73c8b1775f6016b3c3a8159908fc4abfc321078d8bbc59e904a95fe41715cab",
+  "actual": {
+    "packages": {
+      "torch": "2.10.0+metax3.8.2.2",
+      "vllm": "0.28.0",
+      "vllm-metax": "0.28.0+g666b8f.d20260929.maca3.8.2.401.torch2.10.0",
+      "transformers": "5.17.0",
+      "mcoplib": "0.4.13+gcdc10b7.maca3.8.2.6.torch2.10",
+      "triton": "3.6.0+metax3.8.2.2",
+      "tilelang": "0.1.12+maca",
+      "nixl": "1.0.0+maca3.8.2.401",
+      "deep-ep": "1.0.0+metax3.8.2.1torch2.10",
+      "mooncake-transfer-engine": "0.3.12+geb7daa.d20260924.maca3.8.2.105",
+      "oneflow": null
+    },
+    "source_sha256": {
+      "v1/core/kv_cache_manager.py": "2d20c3d98845cfd8d88a2f66b8fc6402ea1fcfbee16879d2364a4a9e45b8fa47",
+      "v1/core/kv_cache_utils.py": "088f2201bee86fade694e78141b6e99a5cd0cdd23c5c7ab3526dd119f76e4aec",
+      "model_executor/models/gemma4.py": "6074e4a2f0c40a5bb28d101060fb4fe64f11ac6ee0cb6f524a9bb3deaceab797",
+      "v1/attention/ops/triton_unified_attention.py": "992a2bc892e2e2b43fbd3c8163816ccf7e97ced56cb542bd827adb0ddb2df9fa"
+    },
+    "runtime": {
+      "driver": "3.9.35",
+      "maca": "3.8.2.6",
+      "mx-smi": "2.3.4"
+    },
+    "pci": [
+      {
+        "vendor": "0x9999",
+        "device": "0x4001",
+        "numa_node": "0",
+        "bdf": "0000:45:00.0"
+      },
+      {
+        "vendor": "0x9999",
+        "device": "0x4001",
+        "numa_node": "0",
+        "bdf": "0000:58:00.0"
+      },
+      {
+        "vendor": "0x9999",
+        "device": "0x4001",
+        "numa_node": "1",
+        "bdf": "0000:84:00.0"
+      },
+      {
+        "vendor": "0x9999",
+        "device": "0x4001",
+        "numa_node": "1",
+        "bdf": "0000:ac:00.0"
+      }
+    ]
+  },
+  "matched_fields": {
+    "packages": true,
+    "source_sha256": true,
+    "runtime": true,
+    "pci": true
+  }
+}
