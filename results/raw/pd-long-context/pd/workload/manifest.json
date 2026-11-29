@@ -1,0 +1,21 @@
+{
+  "model": "gemma-4-31B-it",
+  "max_model_len": 33280,
+  "cases": [
+    "2048:128:1",
+    "2048:512:4",
+    "8192:128:1",
+    "8192:512:4",
+    "32768:128:1",
+    "32768:512:4"
+  ],
+  "repeats": 3,
+  "http_socket_timeout_seconds": 1800,
+  "public_endpoint": "http://127.0.0.1:8030",
+  "decode": "http://127.0.0.1:8020",
+  "prefill": "http://127.0.0.1:8010",
+  "vocabulary_sha256": "aaaf71388ffeaf9f4240eceb1b78eab68ee48adc15c35433bd971f4c5c4898ca",
+  "input_generation": "inferlab-pd-v1 with case/phase/round/slot; unique cache salt per request",
+  "round_design": "one concurrent warmup wave followed by independently salted measured waves per shape",
+  "itl": "only intervals between individually delivered token-bearing SSE chunks"
+}

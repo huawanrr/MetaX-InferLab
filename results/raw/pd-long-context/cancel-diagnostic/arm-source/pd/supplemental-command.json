@@ -1,0 +1,22 @@
+{
+  "command": [
+    "/opt/conda/bin/python",
+    "/data/MetaX-InferLab/runs/31b-long-pd-cancel-Z0Dsh5/arm-source/pd/semantic_wave.py",
+    "--model",
+    "gemma-4-31B-it",
+    "--out",
+    "/data/MetaX-InferLab/runs/31b-long-pd-cancel-Z0Dsh5/pd/cancel/semantic-wave.json"
+  ],
+  "exit_code": 0,
+  "executed_after_recovery": true,
+  "started_after": [
+    "cmpl-4a8a253c-0dfc-4c1a-9e54-0e2394b384ba"
+  ],
+  "holding_own_diagnostic_shell_only": {
+    "pid": 69992,
+    "start_ticks": "415093216",
+    "outer": 65438,
+    "utc_epoch": 1795937239.720056,
+    "only": "hold the owning diagnostic Bash waiter for one post-recovery semantic wave. The probe, API, and workers are untouched."
+  }
+}

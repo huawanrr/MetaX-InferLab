@@ -1,0 +1,43 @@
+{
+  "model": "/data/models/gemma-4-31B-it",
+  "command": [
+    "bash",
+    "distributed/pd/run_sweep.sh",
+    "/data/MetaX-InferLab/runs/31b-long-pd-mGK5Uj",
+    "all"
+  ],
+  "cwd": "/data/MetaX-InferLab",
+  "environment": {
+    "C500_PD_CASES": "2048:128:1 2048:512:4 8192:128:1 8192:512:4 32768:128:1 32768:512:4",
+    "C500_PD_REPEATS": "3"
+  },
+  "detached_wrapper": "setsid; stdout and stderr to driver.log; stdin from /dev/null",
+  "preflight": {
+    "original_command": "/opt/conda/bin/python -B -c 'import sys;sys.path.insert(0,\"/data/MetaX-InferLab/distributed/pd\");from mooncake_events import TransferObserver;print(TransferObserver.__name__)'",
+    "original_environment": "noninteractive SSH with MACA_PATH unset",
+    "terminal_error_excerpt": "TypeError: stat: path should be string, bytes, os.PathLike or integer, not NoneType",
+    "terminal_warning": "Warning: MACA_PATH is not set or your setting is invalid. Current MACA_PATH: None",
+    "stack_anchor": "torch/utils/cpp_extension.py, _find_cuda_home, os.path.exists(MACA_HOME)",
+    "evidence_scope": "Original preflight stderr was terminal output; no standalone full stderr was captured. Both production engines' command files and successful requests confirm the corrected environment.",
+    "fixed_environment": "MACA_PATH=/opt/maca MACA_CLANG_PATH=/opt/maca/mxgpu_llvm/bin; MACA/OMPI/UCX/driver lib and binary paths as in run_sweep.sh",
+    "verified_import_stdout": "TransferObserver",
+    "verified_import_command": "export MACA_PATH=/opt/maca MACA_CLANG_PATH=/opt/maca/mxgpu_llvm/bin LD_LIBRARY_PATH=/opt/maca/lib:/opt/maca/ompi/lib:/opt/maca/ucx/lib:/opt/mxdriver/lib; PATH=/opt/conda/bin:$PATH; cd /data/MetaX-InferLab/distributed/pd; python -B -c 'from mooncake_events import TransferObserver;print(TransferObserver.__name__)'"
+  },
+  "proxy": {
+    "git_blob": "09880a32aa3521a1f75d4c2a2a4980087d7b683e",
+    "cached_source": "/data/C500-MoE-PDServe/scripts/mooncake_connector_proxy.py",
+    "staging_destination": "/data/MetaX-InferLab/scripts/mooncake_connector_proxy.py",
+    "action": "Verified blob and copied unchanged before any service launched"
+  },
+  "client_timeout": {
+    "tp4_seconds": 600,
+    "pd_seconds": 1800,
+    "meaning": "socket read timeout, not whole-wave deadline",
+    "change": "PD arm not yet launched; new scripts installed at new inodes while existing TP4 driver retained original inode. This adjustment did not follow a 600-second timeout."
+  },
+  "native_mooncake_timeout": {
+    "environment": "VLLM_MOONCAKE_ABORT_REQUEST_TIMEOUT",
+    "initial_default_seconds": 480,
+    "proxy_httpx_timeout": null
+  }
+}

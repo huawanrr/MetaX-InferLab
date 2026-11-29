@@ -1,0 +1,4 @@
+/data/MetaX-InferLab/runs/31b-long-pd-cancel-Z0Dsh5/pd/prefill server=70023 port=8010
+/data/MetaX-InferLab/runs/31b-long-pd-cancel-Z0Dsh5/pd/decode server=70039 port=8020
+PD ready on port 8030
+cancel=single_finished_request_not_identified observation_complete=True recovery_ok=True

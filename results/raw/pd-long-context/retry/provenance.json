@@ -1,0 +1,29 @@
+{
+  "run": "31b-long-pd-lease-YdsDjN",
+  "full_server_logs": {
+    "pd/prefill/stdout.log": {
+      "raw_bytes": 61190,
+      "sha256": "e45dd4a80b9d223b9b8c514d8bbeced2abb2f92dba2f0f7a80fbf3ea1395c338",
+      "extracted_lines": 25
+    },
+    "pd/prefill/stderr.log": {
+      "raw_bytes": 5510,
+      "sha256": "7f0d996fb16939760fb7b6f56e5c495e76150b89c88a38ad9f02c9723b5527e2",
+      "extracted_lines": 0
+    },
+    "pd/decode/stdout.log": {
+      "raw_bytes": 97687,
+      "sha256": "2c7d408b4da7ecc1f223ec480c396e9ec0a1ca725adb97b189325697567bdac6",
+      "extracted_lines": 7
+    },
+    "pd/decode/stderr.log": {
+      "raw_bytes": 4692,
+      "sha256": "1600c0ff3fbecb8aee770f8053ead5a7b5e80f9dbb394703d887881edb6f3087",
+      "extracted_lines": 0
+    },
+    "pd/proxy.log": {
+      "raw_bytes": 1765,
+      "sha256": "38a07f37e74766035adb1304d5229d04e76e579f6bbe404b6fdcdabd4a600e31"
+    }
+  }
+}

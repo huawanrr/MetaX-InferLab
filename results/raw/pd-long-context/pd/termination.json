@@ -1,0 +1,158 @@
+{
+  "utc": "2026-11-29T06:14:32.437297+00:00",
+  "reason": "Experiment driver terminated only its own sweep client after two native 480s P-side-ready failures left two requests deferred. The configured 1800s HTTP read timeout did not expire.",
+  "interrupted_case": "32768:512:4",
+  "phase": "warmup",
+  "completed_accepted_waves_before_case": 20,
+  "note": "The client flushes the wave only after all futures finish. No completed client-side JSON for this failed warmup is available.",
+  "pidfd_target": {
+    "pid": 55363,
+    "ppid": 51780,
+    "start_ticks": 414391309,
+    "state": "S"
+  },
+  "parent": {
+    "pid": 51780,
+    "ppid": 45059,
+    "start_ticks": 414378107,
+    "state": "S"
+  },
+  "root_driver": {
+    "pid": 45059,
+    "ppid": 1,
+    "start_ticks": 414026523,
+    "state": "S"
+  },
+  "argv": [
+    "python3",
+    "/data/MetaX-InferLab/distributed/pd/sweep.py",
+    "--base",
+    "http://127.0.0.1:8030",
+    "--decode",
+    "http://127.0.0.1:8020",
+    "--model",
+    "gemma-4-31B-it",
+    "--out",
+    "/data/MetaX-InferLab/runs/31b-long-pd-mGK5Uj/pd/workload",
+    "--repeats",
+    "3",
+    "--timeout",
+    "1800",
+    "--prefill",
+    "http://127.0.0.1:8010",
+    "--events",
+    "/data/MetaX-InferLab/runs/31b-long-pd-mGK5Uj/pd/connector-events",
+    "--cases",
+    "2048:128:1",
+    "2048:512:4",
+    "8192:128:1",
+    "8192:512:4",
+    "32768:128:1",
+    "32768:512:4"
+  ],
+  "parent_argv": [
+    "bash",
+    "/data/MetaX-InferLab/distributed/pd/run_sweep.sh",
+    "/data/MetaX-InferLab/runs/31b-long-pd-mGK5Uj",
+    "pd"
+  ],
+  "cwd": "/data/MetaX-InferLab",
+  "stdout_verified_to_run_log": true,
+  "boot_id": "0f4f0f8f-8166-4eaf-b26b-ecda31459d5e",
+  "metrics": {
+    "prefill": [
+      "vllm:num_requests_running{engine=\"0\",model_name=\"gemma-4-31B-it\"} 0.0",
+      "vllm:num_requests_waiting{engine=\"0\",model_name=\"gemma-4-31B-it\"} 0.0",
+      "vllm:kv_cache_usage_perc{engine=\"0\",model_name=\"gemma-4-31B-it\"} 0.1406446211804102",
+      "vllm:prompt_tokens_by_source_total{engine=\"0\",model_name=\"gemma-4-31B-it\",source=\"local_compute\"} 466971.0",
+      "vllm:prompt_tokens_by_source_total{engine=\"0\",model_name=\"gemma-4-31B-it\",source=\"local_cache_hit\"} 0.0",
+      "vllm:prompt_tokens_by_source_total{engine=\"0\",model_name=\"gemma-4-31B-it\",source=\"external_kv_transfer\"} 0.0",
+      "vllm:request_success_total{engine=\"0\",finished_reason=\"stop\",model_name=\"gemma-4-31B-it\"} 0.0",
+      "vllm:request_success_total{engine=\"0\",finished_reason=\"length\",model_name=\"gemma-4-31B-it\"} 49.0",
+      "vllm:request_success_total{engine=\"0\",finished_reason=\"abort\",model_name=\"gemma-4-31B-it\"} 0.0",
+      "vllm:request_success_total{engine=\"0\",finished_reason=\"error\",model_name=\"gemma-4-31B-it\"} 0.0",
+      "vllm:request_success_total{engine=\"0\",finished_reason=\"repetition\",model_name=\"gemma-4-31B-it\"} 0.0"
+    ],
+    "decode": [
+      "vllm:num_requests_running{engine=\"0\",model_name=\"gemma-4-31B-it\"} 0.0",
+      "vllm:num_requests_waiting{engine=\"0\",model_name=\"gemma-4-31B-it\"} 2.0",
+      "vllm:kv_cache_usage_perc{engine=\"0\",model_name=\"gemma-4-31B-it\"} 0.1406446211804102",
+      "vllm:prompt_tokens_by_source_total{engine=\"0\",model_name=\"gemma-4-31B-it\",source=\"local_compute\"} 0.0",
+      "vllm:prompt_tokens_by_source_total{engine=\"0\",model_name=\"gemma-4-31B-it\",source=\"local_cache_hit\"} 0.0",
+      "vllm:prompt_tokens_by_source_total{engine=\"0\",model_name=\"gemma-4-31B-it\",source=\"external_kv_transfer\"} 401435.0",
+      "vllm:request_success_total{engine=\"0\",finished_reason=\"stop\",model_name=\"gemma-4-31B-it\"} 1.0",
+      "vllm:request_success_total{engine=\"0\",finished_reason=\"length\",model_name=\"gemma-4-31B-it\"} 46.0",
+      "vllm:request_success_total{engine=\"0\",finished_reason=\"abort\",model_name=\"gemma-4-31B-it\"} 0.0",
+      "vllm:request_success_total{engine=\"0\",finished_reason=\"error\",model_name=\"gemma-4-31B-it\"} 0.0",
+      "vllm:request_success_total{engine=\"0\",finished_reason=\"repetition\",model_name=\"gemma-4-31B-it\"} 0.0"
+    ]
+  },
+  "server_processes": [
+    {
+      "pid": 51810,
+      "ppid": 1,
+      "start_ticks": 414378173,
+      "state": "R",
+      "role": "prefill",
+      "type": "APIServer"
+    },
+    {
+      "pid": 52614,
+      "ppid": 51810,
+      "start_ticks": 414381862,
+      "state": "S",
+      "role": "prefill",
+      "type": "VLLM::EngineCore"
+    },
+    {
+      "pid": 53369,
+      "ppid": 52614,
+      "start_ticks": 414384380,
+      "state": "R",
+      "role": "prefill",
+      "type": "VLLM::Worker_TP0"
+    },
+    {
+      "pid": 53370,
+      "ppid": 52614,
+      "start_ticks": 414384380,
+      "state": "R",
+      "role": "prefill",
+      "type": "VLLM::Worker_TP1"
+    },
+    {
+      "pid": 51827,
+      "ppid": 1,
+      "start_ticks": 414378230,
+      "state": "S",
+      "role": "decode",
+      "type": "APIServer"
+    },
+    {
+      "pid": 52638,
+      "ppid": 51827,
+      "start_ticks": 414381889,
+      "state": "S",
+      "role": "decode",
+      "type": "VLLM::EngineCore"
+    },
+    {
+      "pid": 53396,
+      "ppid": 52638,
+      "start_ticks": 414384399,
+      "state": "R",
+      "role": "decode",
+      "type": "VLLM::Worker_TP0"
+    },
+    {
+      "pid": 53397,
+      "ppid": 52638,
+      "start_ticks": 414384399,
+      "state": "R",
+      "role": "decode",
+      "type": "VLLM::Worker_TP1"
+    }
+  ],
+  "signal": "SIGTERM",
+  "confirmed_pidfd_exit": true
+}

@@ -1,0 +1,29 @@
+{
+  "run": "31b-long-pd-cancel-Z0Dsh5",
+  "full_server_logs": {
+    "pd/prefill/stdout.log": {
+      "raw_bytes": 51093,
+      "sha256": "59bbac10ce5341db63ea6417479c3776cd1cf59359bf31504f105c301028e01d",
+      "extracted_lines": 9
+    },
+    "pd/prefill/stderr.log": {
+      "raw_bytes": 5510,
+      "sha256": "588cda034711939338e991d693e586b820275c1e535acb910ae9396c2924699b",
+      "extracted_lines": 0
+    },
+    "pd/decode/stdout.log": {
+      "raw_bytes": 53270,
+      "sha256": "534991bdce8df080e20ea0d388f8a9a8ae8e0bfbcc83f09b21e0d14e23972e19",
+      "extracted_lines": 7
+    },
+    "pd/decode/stderr.log": {
+      "raw_bytes": 4692,
+      "sha256": "25dec3c5aaddef91eab02f74519e7b66a1f201b5076b6e42632b167666eabaeb",
+      "extracted_lines": 0
+    },
+    "pd/proxy.log": {
+      "raw_bytes": 909,
+      "sha256": "adecb33d8b616751eb6bf7b12526e1afd2e69d08430cf384b9ad1fdf89b08749"
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "experiment": "31B TP4 vs 2P2D, 6 predeclared cases; additional cancellation observations are independent",
+  "runs": [
+    {
+      "directory": ".",
+      "remote_run": "31b-long-pd-mGK5Uj",
+      "description": "Original full TP4 and first five accepted PD cases. The last PD warmup timed out at the native 480 s wait. The experiment driver terminated the stuck client after capturing the failure.",
+      "started_utc": "2026-11-29T04:26:28Z",
+      "completed_utc": "2026-11-29T06:16:06Z",
+      "raw_run_exit": "143",
+      "pd_matrix_exit": "143",
+      "pd_cancel_exit": "1",
+      "payload_files_sha256_verified": 70,
+      "payload_sha256_manifest": "./sha256.json"
+    },
+    {
+      "directory": "port-precheck-attempt",
+      "remote_run": "31b-long-pd-lease-v74pqY",
+      "description": "Aborted prior to engine launch. Two ports briefly rejected the non-reuse bind.",
+      "started_utc": "2026-11-29T06:16:07Z",
+      "completed_utc": "2026-11-29T06:16:07Z",
+      "raw_run_exit": "1",
+      "pd_matrix_exit": null,
+      "pd_cancel_exit": null,
+      "payload_files_sha256_verified": 18,
+      "payload_sha256_manifest": "port-precheck-attempt/sha256.json"
+    },
+    {
+      "directory": "retry",
+      "remote_run": "31b-long-pd-lease-YdsDjN",
+      "description": "Only the complete 32K/512/C4 case, one warmup and three measured waves, native configured wait 1800 s. The default metrics-only cancel classification was inconclusive.",
+      "started_utc": "2026-11-29T06:17:10Z",
+      "completed_utc": "2026-11-29T07:24:13Z",
+      "raw_run_exit": "1",
+      "pd_matrix_exit": "0",
+      "pd_cancel_exit": "1",
+      "payload_files_sha256_verified": 46,
+      "payload_sha256_manifest": "retry/sha256.json"
+    },
+    {
+      "directory": "cancel-diagnostic",
+      "remote_run": "31b-long-pd-cancel-Z0Dsh5",
+      "description": "Separate request-log diagnostic: 60 s, recovery, then one four-way distinct arithmetic validation. No matrix data.",
+      "started_utc": "2026-11-29T07:24:15Z",
+      "completed_utc": "2026-11-29T07:28:32Z",
+      "raw_run_exit": "0",
+      "pd_matrix_exit": null,
+      "pd_cancel_exit": "0",
+      "payload_files_sha256_verified": 39,
+      "payload_sha256_manifest": "cancel-diagnostic/sha256.json"
+    }
+  ],
+  "measurement": {
+    "formal_waves_per_case_per_arm": 3,
+    "formal_requests_per_arm": 45,
+    "formal_generated_tokens_per_arm": 19584,
+    "paired_conditions": 6,
+    "accepted_first_pd_cases": 5,
+    "accepted_retry_pd_cases": 1,
+    "failed_warmup_location": "pd/native-timeout-warmup.json",
+    "failed_client_termination": "pd/termination.json",
+    "all_kv_tokens_per_formal_arm": 645120,
+    "comparison": "comparison.json"
+  },
+  "raw_logs": "Full vendor logs remain in the named /data/MetaX-InferLab/runs directories. Source SHA-256 and extracted-line counts are in each provenance.json. Each sha256.json describes payloads from one run. The run index, comparison and cross-run source audit are assembled after those per-run manifests."
+}

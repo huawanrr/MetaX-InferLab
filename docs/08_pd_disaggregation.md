@@ -33,6 +33,12 @@
 
 复核器要求每轮服务计数之和在两端一致、Decode 的本地重算增量为零、外部 KV 增量为正，同时检查发送端成功事件和客户端完成数。原始目录下需要两个端点的 Prometheus 快照、三轮压测 JSON，以及 Prefill 的 stdout 日志。[计数复核脚本](../distributed/pd/audit_transfer.py)
 
+## 31B 长提示与四并发
+
+将输入扩展到 2K、8K、32K，每档分别测 128 输出/并发 1 和 512 输出/并发 4，同一组四卡的 TP4 和 2P2D 共跑 90 个正式请求。最长四并发时，2P2D 的首 token P50 从 TP4 的 278.64 秒延长至 537.68 秒，但开始生成后的 ITL P99 从 9.885 秒降至 0.176 秒。每个 32K 请求实际传输 3.28125 GiB。两个生产 rank 的三波交接都依次出现在约 215、430、645、859 秒。默认连接器等待 480 秒时，最后两条在交接前失败，将等待调为 1,800 秒后，原负载的预热和三个正式波次全部通过。[六格吞吐、时延与传输字节](../results/reports/pd-long-context.md) · [错误传播到调度器的边界](../results/reports/mooncake-failure.md)
+
+另对代理执行生成中途主动断流。客户端收到 16 个生成 token 即关闭，随后采集 60 秒两端指标和独立恢复请求的回包。[取消、队列与请求日志](../results/reports/pd-active-cancel.md)
+
 ## NIXL 2P2D 的两次部署
 
 同一份 31B IT BF16 权重，Prefill 用 GPU 0、1，Decode 用 GPU 2、3，均为 TP2 + eager。验证程序先让 Decode 独立回答算术题，得到 42，再将同一提示交给 Prefill 生成 KV。每次握手使用新的 cache salt。客户端把生产者返回的远端块号、引擎和请求标识交给 Decode。随后核对回答、外部 token、本地计算量、连接器成功字节和失败事件。[验证程序](../distributed/pd/verify_nixl.py)

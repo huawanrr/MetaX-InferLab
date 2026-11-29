@@ -1,0 +1,197 @@
+{
+  "utc": "2026-11-29T06:12:22.385233+00:00",
+  "processes": [
+    {
+      "pid": 51810,
+      "role": "prefill",
+      "type": "APIServer",
+      "environment": null,
+      "effective_from_installed_parser_s": 480
+    },
+    {
+      "pid": 52614,
+      "role": "prefill",
+      "type": "VLLM::EngineCore",
+      "environment": null,
+      "effective_from_installed_parser_s": 480
+    },
+    {
+      "pid": 53369,
+      "role": "prefill",
+      "type": "VLLM::Worker_TP0",
+      "environment": null,
+      "effective_from_installed_parser_s": 480
+    },
+    {
+      "pid": 53370,
+      "role": "prefill",
+      "type": "VLLM::Worker_TP1",
+      "environment": null,
+      "effective_from_installed_parser_s": 480
+    },
+    {
+      "pid": 51827,
+      "role": "decode",
+      "type": "APIServer",
+      "environment": null,
+      "effective_from_installed_parser_s": 480
+    },
+    {
+      "pid": 52638,
+      "role": "decode",
+      "type": "VLLM::EngineCore",
+      "environment": null,
+      "effective_from_installed_parser_s": 480
+    },
+    {
+      "pid": 53396,
+      "role": "decode",
+      "type": "VLLM::Worker_TP0",
+      "environment": null,
+      "effective_from_installed_parser_s": 480
+    },
+    {
+      "pid": 53397,
+      "role": "decode",
+      "type": "VLLM::Worker_TP1",
+      "environment": null,
+      "effective_from_installed_parser_s": 480
+    }
+  ],
+  "installed_sources": {
+    "envs.py": {
+      "sha256": "f596585ba92c05504b6815d24c7e75f6910f925aa5b6c5d57ce898dbed40c4d9",
+      "ranges": [
+        {
+          "first": 1807,
+          "last": 1810,
+          "lines": [
+            "    # Timeout (in seconds) for MooncakeConnector in PD disaggregated setup.",
+            "    \"VLLM_MOONCAKE_ABORT_REQUEST_TIMEOUT\": lambda: int(",
+            "        os.getenv(\"VLLM_MOONCAKE_ABORT_REQUEST_TIMEOUT\", \"480\")",
+            "    ),"
+          ]
+        }
+      ]
+    },
+    "distributed/kv_transfer/kv_connector/v1/mooncake/mooncake_connector.py": {
+      "sha256": "ebc0299dd6630032ed4b6897bf1bb2166b04a1379811527f0c74567092beb59a",
+      "ranges": [
+        {
+          "first": 1274,
+          "last": 1294,
+          "lines": [
+            "",
+            "        while wait_tasks:",
+            "            done, pending = await asyncio.wait(",
+            "                wait_tasks,",
+            "                timeout=envs.VLLM_MOONCAKE_ABORT_REQUEST_TIMEOUT,",
+            "                return_when=asyncio.FIRST_COMPLETED,",
+            "            )",
+            "",
+            "            if not done:",
+            "                # Timeout, abort all pending requests.",
+            "                for task in wait_tasks:",
+            "                    task.cancel()",
+            "                logger.warning(",
+            "                    \"Timeout waiting for P side ready: %s\", list(pending_reqs)",
+            "                )",
+            "                response = MooncakeXferResponse(",
+            "                    status=MooncakeXferResponseStatus.FINISH,",
+            "                    err_reqs=list(pending_reqs),",
+            "                    err_msg=\"Timeout waiting for P side ready.\",",
+            "                )",
+            "                await sock.send_multipart((identity, self._encoder.encode(response)))"
+          ]
+        },
+        {
+          "first": 1751,
+          "last": 1772,
+          "lines": [
+            "    async def fetch_finished_sending_reqs(self) -> set[ReqId]:",
+            "        finished_sending_reqs = self.finished_sending_reqs",
+            "        self.finished_sending_reqs = set()",
+            "",
+            "        # Handle timeout to avoid stranding blocks on remote.",
+            "        now = time.perf_counter()",
+            "",
+            "        expired_transfer_id = []",
+            "        for transfer_id, send_meta in self.reqs_need_send.items():",
+            "            if (",
+            "                send_meta.p_req_id",
+            "                and send_meta.expire_time < now",
+            "                and send_meta.sending == 0",
+            "            ):",
+            "                logger.warning(",
+            "                    \"Request %s timed out after %d seconds without \"",
+            "                    \"being sent. Freeing its blocks on the producer side.\",",
+            "                    send_meta.p_req_id,",
+            "                    envs.VLLM_MOONCAKE_ABORT_REQUEST_TIMEOUT,",
+            "                )",
+            "                self.xfer_stats.record_kv_expired_req()",
+            "                finished_sending_reqs.add(send_meta.p_req_id)"
+          ]
+        },
+        {
+          "first": 1852,
+          "last": 1874,
+          "lines": [
+            "            with make_zmq_socket(",
+            "                self.async_zmq_ctx, worker_addr, zmq.DEALER, bind=False, linger=0",
+            "            ) as sock:",
+            "                # If something goes wrong, let P wait timeout first (in asyncio.wait()).",
+            "                sock.setsockopt(",
+            "                    zmq.RCVTIMEO, (envs.VLLM_MOONCAKE_ABORT_REQUEST_TIMEOUT + 60) * 1000",
+            "                )",
+            "                await sock.send(encoded_data)",
+            "                while True:",
+            "                    ret_msg = await sock.recv()",
+            "                    response = self._xfer_resp_decoder.decode(ret_msg)",
+            "                    if response.status == MooncakeXferResponseStatus.ERROR:",
+            "                        logger.error(",
+            "                            \"Error happens during transferring kvcache for %s: %s\",",
+            "                            req_ids,",
+            "                            response.err_msg,",
+            "                        )",
+            "                        self.xfer_stats.record_failed_recv()",
+            "                        return",
+            "                    self.process_pulling_result(response, pull_metas)",
+            "                    if response.status == MooncakeXferResponseStatus.FINISH:",
+            "                        break",
+            "        except zmq.ContextTerminated:"
+          ]
+        },
+        {
+          "first": 1881,
+          "last": 1904,
+          "lines": [
+            "    def process_pulling_result(",
+            "        self,",
+            "        response: MooncakeXferResponse,",
+            "        pull_metas: dict[ReqId, PullReqMeta],",
+            "    ):",
+            "        ok_reqs: list[ReqId] = response.ok_reqs or []",
+            "",
+            "        for req_id in ok_reqs:",
+            "            pull_meta = pull_metas[req_id]",
+            "            # No race because we are in async loop.",
+            "            pull_meta.pull_tasks_count -= 1",
+            "            if pull_meta.pull_tasks_count == 0:",
+            "                self.finished_recving_reqs.add(pull_meta.d_req_id)",
+            "",
+            "        if ok_reqs:",
+            "            logger.debug(\"pulling kv_caches for %s finished\", ok_reqs)",
+            "",
+            "        if response.err_reqs:",
+            "            logger.error(",
+            "                \"pulling kv_caches for %s failed: %s\",",
+            "                response.err_reqs,",
+            "                response.err_msg,",
+            "            )",
+            ""
+          ]
+        }
+      ]
+    }
+  }
+}

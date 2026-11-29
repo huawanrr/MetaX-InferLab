@@ -1,0 +1,207 @@
+{
+  "stage": "observations",
+  "partial_stream": [
+    {
+      "ms": 4192.869904,
+      "chunk_tokens": 1,
+      "total_tokens": 1
+    },
+    {
+      "ms": 4255.713711,
+      "chunk_tokens": 1,
+      "total_tokens": 2
+    },
+    {
+      "ms": 4320.240546,
+      "chunk_tokens": 1,
+      "total_tokens": 3
+    },
+    {
+      "ms": 4384.776632,
+      "chunk_tokens": 1,
+      "total_tokens": 4
+    },
+    {
+      "ms": 4448.809613,
+      "chunk_tokens": 1,
+      "total_tokens": 5
+    },
+    {
+      "ms": 4512.470208,
+      "chunk_tokens": 1,
+      "total_tokens": 6
+    },
+    {
+      "ms": 4575.860487,
+      "chunk_tokens": 1,
+      "total_tokens": 7
+    },
+    {
+      "ms": 4639.062746,
+      "chunk_tokens": 1,
+      "total_tokens": 8
+    },
+    {
+      "ms": 4702.134599,
+      "chunk_tokens": 1,
+      "total_tokens": 9
+    },
+    {
+      "ms": 4765.599981,
+      "chunk_tokens": 1,
+      "total_tokens": 10
+    },
+    {
+      "ms": 4829.024428,
+      "chunk_tokens": 1,
+      "total_tokens": 11
+    },
+    {
+      "ms": 4892.154936,
+      "chunk_tokens": 1,
+      "total_tokens": 12
+    },
+    {
+      "ms": 4955.398755,
+      "chunk_tokens": 1,
+      "total_tokens": 13
+    },
+    {
+      "ms": 5020.570662,
+      "chunk_tokens": 1,
+      "total_tokens": 14
+    },
+    {
+      "ms": 5083.869214,
+      "chunk_tokens": 1,
+      "total_tokens": 15
+    },
+    {
+      "ms": 5146.87311,
+      "chunk_tokens": 1,
+      "total_tokens": 16
+    }
+  ],
+  "observation_complete": true,
+  "attribution": "single_finished_request_not_identified",
+  "recovery_ok": true,
+  "observation": "client disconnect after >=16 of 4096 tokens, then up to 60 s before independent recovery",
+  "start_mono_ns": 4151066517990245,
+  "closed_mono_ns": 4151071664900077,
+  "received": 16,
+  "sse_ids": [
+    "cmpl-4a8a253c-0dfc-4c1a-9e54-0e2394b384ba"
+  ],
+  "first_observed_abort_s": null,
+  "last_valid_observation_s": 59.043428281,
+  "request_matched": true,
+  "sse_transfer_sha256": "3d92d72e2be73a96f78cd4398fb0db437d33fffeeeba3373c8886020700a8ea2",
+  "rank_request_hashes": {
+    "0": [
+      "3d92d72e2be73a96f78cd4398fb0db437d33fffeeeba3373c8886020700a8ea2"
+    ],
+    "1": [
+      "3d92d72e2be73a96f78cd4398fb0db437d33fffeeeba3373c8886020700a8ea2"
+    ]
+  },
+  "queues_at_baseline": true,
+  "final_delta": {
+    "prefill": {
+      "num_requests_running": 0.0,
+      "num_requests_waiting": 0.0,
+      "kv_cache_usage_perc": 0.0,
+      "num_preemptions_total": 0.0,
+      "prompt_tokens_by_source_total/local_compute": 2048.0,
+      "prompt_tokens_by_source_total/local_cache_hit": 0.0,
+      "prompt_tokens_by_source_total/external_kv_transfer": 0.0,
+      "generation_tokens_total": 1.0,
+      "request_success_total/stop": 0.0,
+      "request_success_total/length": 1.0,
+      "request_success_total/abort": 0.0,
+      "request_success_total/error": 0.0,
+      "request_success_total/repetition": 0.0
+    },
+    "decode": {
+      "num_requests_running": 0.0,
+      "num_requests_waiting": 0.0,
+      "kv_cache_usage_perc": 0.0,
+      "num_preemptions_total": 0.0,
+      "prompt_tokens_by_source_total/local_compute": 0.0,
+      "prompt_tokens_by_source_total/local_cache_hit": 0.0,
+      "prompt_tokens_by_source_total/external_kv_transfer": 2048.0,
+      "generation_tokens_total": 16.0,
+      "request_success_total/stop": 0.0,
+      "request_success_total/length": 0.0,
+      "request_success_total/abort": 0.0,
+      "request_success_total/error": 0.0,
+      "request_success_total/repetition": 0.0
+    }
+  },
+  "delta_since_first_post_close_snapshot": {
+    "prefill": {
+      "num_requests_running": 0.0,
+      "num_requests_waiting": 0.0,
+      "kv_cache_usage_perc": 0.0,
+      "num_preemptions_total": 0.0,
+      "prompt_tokens_by_source_total/local_compute": 0.0,
+      "prompt_tokens_by_source_total/local_cache_hit": 0.0,
+      "prompt_tokens_by_source_total/external_kv_transfer": 0.0,
+      "generation_tokens_total": 0.0,
+      "request_success_total/stop": 0.0,
+      "request_success_total/length": 0.0,
+      "request_success_total/abort": 0.0,
+      "request_success_total/error": 0.0,
+      "request_success_total/repetition": 0.0
+    },
+    "decode": {
+      "num_requests_running": -1.0,
+      "num_requests_waiting": 0.0,
+      "kv_cache_usage_perc": -0.020406027626622025,
+      "num_preemptions_total": 0.0,
+      "prompt_tokens_by_source_total/local_compute": 0.0,
+      "prompt_tokens_by_source_total/local_cache_hit": 0.0,
+      "prompt_tokens_by_source_total/external_kv_transfer": 0.0,
+      "generation_tokens_total": 0.0,
+      "request_success_total/stop": 0.0,
+      "request_success_total/length": 0.0,
+      "request_success_total/abort": 0.0,
+      "request_success_total/error": 0.0,
+      "request_success_total/repetition": 0.0
+    }
+  },
+  "connector_events": [
+    {
+      "clock_ns": 4151070032420538,
+      "kind": "transfer",
+      "rank": 1,
+      "role": "kv_producer",
+      "duration_s": 0.030894591007381678,
+      "bytes": 503316480,
+      "descriptors": 60,
+      "request_hashes": [
+        "3d92d72e2be73a96f78cd4398fb0db437d33fffeeeba3373c8886020700a8ea2"
+      ]
+    },
+    {
+      "clock_ns": 4151070034357380,
+      "kind": "transfer",
+      "rank": 0,
+      "role": "kv_producer",
+      "duration_s": 0.03138616494834423,
+      "bytes": 503316480,
+      "descriptors": 60,
+      "request_hashes": [
+        "3d92d72e2be73a96f78cd4398fb0db437d33fffeeeba3373c8886020700a8ea2"
+      ]
+    }
+  ],
+  "attribution_conclusive": false,
+  "decode_abort_dispatch": {
+    "scope": "Decode AsyncLLM returned from submitting this request's abort to EngineCore",
+    "request_log": "stdout.log",
+    "lines": [
+      "(APIServer pid=70039) INFO 11-29 15:26:34 [async_llm.py:761] Aborted request(s) cmpl-4a8a253c-0dfc-4c1a-9e54-0e2394b384ba-0-897a8d10."
+    ],
+    "confirmed_with_observation": true
+  }
+}

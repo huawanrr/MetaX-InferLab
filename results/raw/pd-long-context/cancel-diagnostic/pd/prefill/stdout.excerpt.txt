@@ -1,0 +1,9 @@
+(Worker_TP1 pid=71582) INFO 11-29 15:25:47 [platform.py:476] Using AttentionBackendEnum.TRITON_ATTN backend.
+(Worker_TP1 pid=71582) INFO 11-29 15:25:47 [platform.py:476] Using AttentionBackendEnum.TRITON_ATTN backend.
+(Worker_TP0 pid=71581) INFO 11-29 15:25:47 [platform.py:476] Using AttentionBackendEnum.TRITON_ATTN backend.
+(Worker_TP0 pid=71581) INFO 11-29 15:25:47 [platform.py:476] Using AttentionBackendEnum.TRITON_ATTN backend.
+(Worker_TP0 pid=71581) INFO 11-29 15:26:10 [gpu_model_runner.py:5515] Model loading took 29.08 GiB memory and 22.162593 seconds
+(Worker_TP0 pid=71581) INFO 11-29 15:26:15 [gpu_worker.py:578] Available KV cache memory: 23.33 GiB
+(EngineCore pid=70838) INFO 11-29 15:26:15 [kv_cache_utils.py:1869] GPU KV cache size: 317,247 tokens, Maximum concurrency for 33,280 tokens per request: 9.53x
+(APIServer pid=70023) INFO 11-29 15:26:34 [metrics.py:103] KV Transfer metrics: Num successful transfers=2, Avg xfer time (ms)=31.14, P90 xfer time (ms)=31.337, Avg MB per transfer=480.0, Throughput (MB/s)=15414.071, Avg number of descriptors=60.0, Num failed transfers=0, Num failed recvs=0, Num KV expired reqs=0
+(APIServer pid=70023) INFO 11-29 15:27:44 [metrics.py:103] KV Transfer metrics: Num successful transfers=2, Avg xfer time (ms)=1.181, P90 xfer time (ms)=1.361, Avg MB per transfer=13.75, Throughput (MB/s)=11644.715, Avg number of descriptors=90.0, Num failed transfers=0, Num failed recvs=0, Num KV expired reqs=0

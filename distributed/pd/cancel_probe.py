@@ -131,6 +131,24 @@ def classify(delta, stable, recovered, received, identified):
     return "queues_restored_finish_reason_unresolved"
 
 
+def decode_abort_dispatch(path, result):
+    """Match the installed AsyncLLM logger after it submits an EngineCore abort."""
+    ids = result.get("sse_ids", [])
+    candidates = []
+    if len(ids) == 1 and re.fullmatch(r"cmpl-[A-Za-z0-9-]+", ids[0]):
+        request = re.compile(r"(?<![\w-])" + re.escape(ids[0]) + r"(?:-[\w-]+)?(?=[,.\s]|$)")
+        for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
+            if "Aborted request(s)" in line and request.search(line.partition("Aborted request(s)")[2]):
+                candidates.append(line)
+    dec = result.get("final_delta", {}).get("decode", {})
+    generated = dec.get("generation_tokens_total")
+    received = result.get("received", 0)
+    confirmed = bool(candidates and result.get("request_matched") and result.get("queues_at_baseline")
+                     and generated is not None and 0 < received <= generated < 4096)
+    return {"scope": "Decode AsyncLLM returned from submitting this request's abort to EngineCore",
+            "request_log": path.name, "lines": candidates, "confirmed_with_observation": confirmed}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--base", default="http://127.0.0.1:8030")
@@ -138,6 +156,8 @@ def main():
     parser.add_argument("--decode", default="http://127.0.0.1:8020")
     parser.add_argument("--model", required=True)
     parser.add_argument("--events", type=Path, required=True)
+    parser.add_argument("--decode-request-log", type=Path,
+                        help="Decode stdout from a separate --enable-log-requests diagnostic")
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
     args.out.mkdir(exist_ok=False)
@@ -220,10 +240,14 @@ def main():
     save(args.out / "status.json", result)
     result["attribution_conclusive"] = result["attribution"] in {
         "abort_before_limit", "abort_before_limit_and_queues_restored", "generation_reached_length_after_client_close"}
+    if args.decode_request_log:
+        result["decode_abort_dispatch"] = decode_abort_dispatch(args.decode_request_log, result)
     save(args.out / "status.json", result)
     print(f"cancel={result['attribution']} observation_complete={result['observation_complete']} "
           f"recovery_ok={result['recovery_ok']}", flush=True)
-    return int(not (result["observation_complete"] and result["attribution_conclusive"] and result["recovery_ok"]))
+    dispatch = result.get("decode_abort_dispatch", {}).get("confirmed_with_observation", False)
+    return int(not (result["observation_complete"] and (result["attribution_conclusive"] or dispatch)
+                    and result["recovery_ok"]))
 
 
 if __name__ == "__main__":

@@ -1,0 +1,50 @@
+/data/MetaX-InferLab/runs/31b-long-pd-mGK5Uj/tp4/server server=45090 port=18413
+2048:128:1 warmup 0 accepted=True wall=10.20s
+2048:128:1 measured 1 accepted=True wall=10.26s
+2048:128:1 measured 2 accepted=True wall=10.23s
+2048:128:1 measured 3 accepted=True wall=10.12s
+2048:512:4 warmup 0 accepted=True wall=41.94s
+2048:512:4 measured 1 accepted=True wall=40.47s
+2048:512:4 measured 2 accepted=True wall=40.67s
+2048:512:4 measured 3 accepted=True wall=41.01s
+8192:128:1 warmup 0 accepted=True wall=20.69s
+8192:128:1 measured 1 accepted=True wall=20.91s
+8192:128:1 measured 2 accepted=True wall=21.15s
+8192:128:1 measured 3 accepted=True wall=20.73s
+8192:512:4 warmup 0 accepted=True wall=99.85s
+8192:512:4 measured 1 accepted=True wall=99.65s
+8192:512:4 measured 2 accepted=True wall=99.76s
+8192:512:4 measured 3 accepted=True wall=100.00s
+32768:128:1 warmup 0 accepted=True wall=127.17s
+32768:128:1 measured 1 accepted=True wall=127.16s
+32768:128:1 measured 2 accepted=True wall=127.09s
+32768:128:1 measured 3 accepted=True wall=127.08s
+32768:512:4 warmup 0 accepted=True wall=545.85s
+32768:512:4 measured 1 accepted=True wall=545.84s
+32768:512:4 measured 2 accepted=True wall=545.95s
+32768:512:4 measured 3 accepted=True wall=546.04s
+/data/MetaX-InferLab/runs/31b-long-pd-mGK5Uj/pd/prefill server=51810 port=8010
+/data/MetaX-InferLab/runs/31b-long-pd-mGK5Uj/pd/decode server=51827 port=8020
+PD ready on port 8030
+2048:128:1 warmup 0 accepted=True wall=11.32s
+2048:128:1 measured 1 accepted=True wall=11.36s
+2048:128:1 measured 2 accepted=True wall=11.18s
+2048:128:1 measured 3 accepted=True wall=11.32s
+2048:512:4 warmup 0 accepted=True wall=64.33s
+2048:512:4 measured 1 accepted=True wall=61.96s
+2048:512:4 measured 2 accepted=True wall=61.75s
+2048:512:4 measured 3 accepted=True wall=62.03s
+8192:128:1 warmup 0 accepted=True wall=34.25s
+8192:128:1 measured 1 accepted=True wall=34.29s
+8192:128:1 measured 2 accepted=True wall=34.37s
+8192:128:1 measured 3 accepted=True wall=34.40s
+8192:512:4 warmup 0 accepted=True wall=147.17s
+8192:512:4 measured 1 accepted=True wall=147.07s
+8192:512:4 measured 2 accepted=True wall=147.29s
+8192:512:4 measured 3 accepted=True wall=147.11s
+32768:128:1 warmup 0 accepted=True wall=237.22s
+32768:128:1 measured 1 accepted=True wall=237.22s
+32768:128:1 measured 2 accepted=True wall=237.20s
+32768:128:1 measured 3 accepted=True wall=237.32s
+Terminated
+cancel=single_finished_request_not_identified observation_complete=True recovery_ok=True

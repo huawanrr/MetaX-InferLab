@@ -1,0 +1,39 @@
+{
+  "run": "31b-long-pd-mGK5Uj",
+  "full_server_logs": {
+    "tp4/server/stdout.log": {
+      "raw_bytes": 119574,
+      "sha256": "6f10e8a336eb9c8f1e45f1d2645de29065c838a4a99c0430165a1fea7bc4d5fa",
+      "extracted_lines": 11
+    },
+    "tp4/server/stderr.log": {
+      "raw_bytes": 3622,
+      "sha256": "a833560d835349edaa76bc58e6b5b7d2bb6f94d1233e5b196f82fc9c91269ecc",
+      "extracted_lines": 0
+    },
+    "pd/prefill/stdout.log": {
+      "raw_bytes": 83958,
+      "sha256": "33fa5aa44de783e375c3f339c9ad854fcf1f1d012870d9266caac5d732bafaad",
+      "extracted_lines": 49
+    },
+    "pd/prefill/stderr.log": {
+      "raw_bytes": 5510,
+      "sha256": "b4c28850a20b4ad1d13e7860c7275d6a871de83bc529e499217f97ab6950f4a1",
+      "extracted_lines": 0
+    },
+    "pd/decode/stdout.log": {
+      "raw_bytes": 93027,
+      "sha256": "53562de999a6e5dd04e410d3a88f8498041b8adc55dab0955ff1ae42ab04d1ef",
+      "extracted_lines": 11
+    },
+    "pd/decode/stderr.log": {
+      "raw_bytes": 4692,
+      "sha256": "0edcc1d43c4ad77fca68727cf0101598350b2ffaeab493bc6aacc9abf8553959",
+      "extracted_lines": 0
+    },
+    "pd/proxy.log": {
+      "raw_bytes": 3909,
+      "sha256": "5bfa8c9e483bf8c63d37fd16d0aea6aa74c4396375584aecaea33998faa54a95"
+    }
+  }
+}

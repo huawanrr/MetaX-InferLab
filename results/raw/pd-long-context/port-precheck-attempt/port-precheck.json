@@ -1,0 +1,47 @@
+{
+  "checks": [
+    {
+      "port": 8010,
+      "reuseaddr": false,
+      "error": null
+    },
+    {
+      "port": 8010,
+      "reuseaddr": true,
+      "error": null
+    },
+    {
+      "port": 8020,
+      "reuseaddr": false,
+      "error": null
+    },
+    {
+      "port": 8020,
+      "reuseaddr": true,
+      "error": null
+    },
+    {
+      "port": 8030,
+      "reuseaddr": false,
+      "error": null
+    },
+    {
+      "port": 8030,
+      "reuseaddr": true,
+      "error": null
+    },
+    {
+      "port": 8998,
+      "reuseaddr": false,
+      "error": null
+    },
+    {
+      "port": 8998,
+      "reuseaddr": true,
+      "error": null
+    }
+  ],
+  "proc_net_tcp_local_remote_state": [],
+  "first_diagnostic_utc": "06:16:33",
+  "first_diagnostic": "8010 and 8020 returned errno 98 without SO_REUSEADDR and both bound/listened successfully with it; 8030 and 8998 succeeded with either setting"
+}

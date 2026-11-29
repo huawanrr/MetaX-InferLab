@@ -1,0 +1,21 @@
+1808:    "VLLM_MOONCAKE_ABORT_REQUEST_TIMEOUT": lambda: int(
+1809-        os.getenv("VLLM_MOONCAKE_ABORT_REQUEST_TIMEOUT", "480")
+1810-    ),
+
+        while wait_tasks:
+            done, pending = await asyncio.wait(
+                wait_tasks,
+                timeout=envs.VLLM_MOONCAKE_ABORT_REQUEST_TIMEOUT,
+                return_when=asyncio.FIRST_COMPLETED,
+            )
+
+            if not done:
+                # Timeout, abort all pending requests.
+                for task in wait_tasks:
+                    task.cancel()
+                logger.warning(
+                    "Timeout waiting for P side ready: %s", list(pending_reqs)
+                )
+                response = MooncakeXferResponse(
+                    status=MooncakeXferResponseStatus.FINISH,
+                    err_reqs=list(pending_reqs),

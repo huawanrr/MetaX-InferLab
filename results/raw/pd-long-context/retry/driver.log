@@ -1,0 +1,8 @@
+/data/MetaX-InferLab/runs/31b-long-pd-lease-YdsDjN/pd/prefill server=60351 port=8010
+/data/MetaX-InferLab/runs/31b-long-pd-lease-YdsDjN/pd/decode server=60369 port=8020
+PD ready on port 8030
+32768:512:4 warmup 0 accepted=True wall=948.34s
+32768:512:4 measured 1 accepted=True wall=948.19s
+32768:512:4 measured 2 accepted=True wall=948.36s
+32768:512:4 measured 3 accepted=True wall=948.24s
+cancel=single_finished_request_not_identified observation_complete=True recovery_ok=True

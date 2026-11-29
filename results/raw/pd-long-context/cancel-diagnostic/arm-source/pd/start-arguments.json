@@ -1,0 +1,21 @@
+{
+  "experiment": "separate clean diagnostic only, after successful 32K matrix and an unresolved clean cancellation observation",
+  "cwd": "/data/MetaX-InferLab/runs/31b-long-pd-cancel-Z0Dsh5/source",
+  "command": [
+    "bash",
+    "distributed/pd/run_sweep.sh",
+    "/data/MetaX-InferLab/runs/31b-long-pd-cancel-Z0Dsh5",
+    "cancel-only"
+  ],
+  "env": {
+    "VLLM_MOONCAKE_ABORT_REQUEST_TIMEOUT": "1800"
+  },
+  "flags_added": [
+    "--enable-log-requests",
+    "--max-log-len",
+    "1"
+  ],
+  "matrix_requests": 0,
+  "runtime_scope": "one 2048/4096 midstream disconnect then independent arithmetic recovery",
+  "matching": "exact external SSE request ID in Decode AsyncLLM Aborted request(s) line plus matched transfers, observed tokens < 4096 and queues restored; dispatch is not a worker acknowledgment"
+}

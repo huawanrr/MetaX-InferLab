@@ -1,0 +1,71 @@
+{
+  "utc": "2026-11-29T06:11:12.679299+00:00",
+  "arm": "pd",
+  "case": "32768:512:4",
+  "phase": "warmup",
+  "source": "installed Mooncake connector defaults; VLLM_MOONCAKE_ABORT_REQUEST_TIMEOUT unset",
+  "events": {
+    "prefill": [
+      {
+        "log": "stdout.log",
+        "line": "(Worker_TP1 pid=53370) WARNING 11-29 14:08:10 [mooncake_connector.py:1286] Timeout waiting for P side ready: ['cmpl-a3c6b7f8-1ae2-40f1-97c8-b577b3b3da35-0-a161a916']"
+      },
+      {
+        "log": "stdout.log",
+        "line": "(Worker_TP0 pid=53369) WARNING 11-29 14:08:10 [mooncake_connector.py:1286] Timeout waiting for P side ready: ['cmpl-a3c6b7f8-1ae2-40f1-97c8-b577b3b3da35-0-a161a916']"
+      },
+      {
+        "log": "stdout.log",
+        "line": "(Worker_TP1 pid=53370) WARNING 11-29 14:08:10 [mooncake_connector.py:1286] Timeout waiting for P side ready: ['cmpl-aba47a01-9164-4ba5-8884-488d75ed8ae6-0-8e4e7995']"
+      },
+      {
+        "log": "stdout.log",
+        "line": "(Worker_TP0 pid=53369) WARNING 11-29 14:08:10 [mooncake_connector.py:1286] Timeout waiting for P side ready: ['cmpl-aba47a01-9164-4ba5-8884-488d75ed8ae6-0-8e4e7995']"
+      }
+    ],
+    "decode": [
+      {
+        "log": "stdout.log",
+        "line": "(Worker_TP1 pid=53397) ERROR 11-29 14:08:10 [mooncake_connector.py:1899] pulling kv_caches for ['cmpl-a3c6b7f8-1ae2-40f1-97c8-b577b3b3da35-0-a161a916'] failed: Timeout waiting for P side ready."
+      },
+      {
+        "log": "stdout.log",
+        "line": "(Worker_TP0 pid=53396) ERROR 11-29 14:08:10 [mooncake_connector.py:1899] pulling kv_caches for ['cmpl-a3c6b7f8-1ae2-40f1-97c8-b577b3b3da35-0-a161a916'] failed: Timeout waiting for P side ready."
+      },
+      {
+        "log": "stdout.log",
+        "line": "(Worker_TP1 pid=53397) ERROR 11-29 14:08:10 [mooncake_connector.py:1899] pulling kv_caches for ['cmpl-aba47a01-9164-4ba5-8884-488d75ed8ae6-0-8e4e7995'] failed: Timeout waiting for P side ready."
+      },
+      {
+        "log": "stdout.log",
+        "line": "(Worker_TP0 pid=53396) ERROR 11-29 14:08:10 [mooncake_connector.py:1899] pulling kv_caches for ['cmpl-aba47a01-9164-4ba5-8884-488d75ed8ae6-0-8e4e7995'] failed: Timeout waiting for P side ready."
+      }
+    ]
+  },
+  "metrics": {
+    "prefill": [
+      "vllm:num_requests_running{engine=\"0\",model_name=\"gemma-4-31B-it\"} 1.0",
+      "vllm:num_requests_waiting{engine=\"0\",model_name=\"gemma-4-31B-it\"} 0.0",
+      "vllm:prompt_tokens_by_source_total{engine=\"0\",model_name=\"gemma-4-31B-it\",source=\"local_compute\"} 434203.0",
+      "vllm:prompt_tokens_by_source_total{engine=\"0\",model_name=\"gemma-4-31B-it\",source=\"local_cache_hit\"} 0.0",
+      "vllm:prompt_tokens_by_source_total{engine=\"0\",model_name=\"gemma-4-31B-it\",source=\"external_kv_transfer\"} 0.0",
+      "vllm:request_success_total{engine=\"0\",finished_reason=\"stop\",model_name=\"gemma-4-31B-it\"} 0.0",
+      "vllm:request_success_total{engine=\"0\",finished_reason=\"length\",model_name=\"gemma-4-31B-it\"} 48.0",
+      "vllm:request_success_total{engine=\"0\",finished_reason=\"abort\",model_name=\"gemma-4-31B-it\"} 0.0",
+      "vllm:request_success_total{engine=\"0\",finished_reason=\"error\",model_name=\"gemma-4-31B-it\"} 0.0",
+      "vllm:request_success_total{engine=\"0\",finished_reason=\"repetition\",model_name=\"gemma-4-31B-it\"} 0.0"
+    ],
+    "decode": [
+      "vllm:num_requests_running{engine=\"0\",model_name=\"gemma-4-31B-it\"} 0.0",
+      "vllm:num_requests_waiting{engine=\"0\",model_name=\"gemma-4-31B-it\"} 2.0",
+      "vllm:prompt_tokens_by_source_total{engine=\"0\",model_name=\"gemma-4-31B-it\",source=\"local_compute\"} 0.0",
+      "vllm:prompt_tokens_by_source_total{engine=\"0\",model_name=\"gemma-4-31B-it\",source=\"local_cache_hit\"} 0.0",
+      "vllm:prompt_tokens_by_source_total{engine=\"0\",model_name=\"gemma-4-31B-it\",source=\"external_kv_transfer\"} 401435.0",
+      "vllm:request_success_total{engine=\"0\",finished_reason=\"stop\",model_name=\"gemma-4-31B-it\"} 1.0",
+      "vllm:request_success_total{engine=\"0\",finished_reason=\"length\",model_name=\"gemma-4-31B-it\"} 46.0",
+      "vllm:request_success_total{engine=\"0\",finished_reason=\"abort\",model_name=\"gemma-4-31B-it\"} 0.0",
+      "vllm:request_success_total{engine=\"0\",finished_reason=\"error\",model_name=\"gemma-4-31B-it\"} 0.0",
+      "vllm:request_success_total{engine=\"0\",finished_reason=\"repetition\",model_name=\"gemma-4-31B-it\"} 0.0"
+    ]
+  }
+}

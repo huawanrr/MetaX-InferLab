@@ -31,7 +31,9 @@ if digest != "09880a32aa3521a1f75d4c2a2a4980087d7b683e":
     raise SystemExit(f"Unexpected Mooncake proxy Git blob: {digest}")
 for port in sys.argv[2:]:
     with socket.socket() as listener:
+        listener.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
         listener.bind(("127.0.0.1", int(port)))
+        listener.listen(1)
 PY
 
 date -Is >"$run/start.txt"

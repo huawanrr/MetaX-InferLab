@@ -1,0 +1,246 @@
+{
+  "passed": true,
+  "overlapping": true,
+  "requests": [
+    {
+      "body": {
+        "model": "gemma-4-31B-it",
+        "messages": [
+          {
+            "role": "user",
+            "content": "What is 13 times 7? Respond with the number only."
+          }
+        ],
+        "temperature": 0,
+        "max_tokens": 32,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        }
+      },
+      "expected": 91,
+      "started_ns": 4151157296520727,
+      "ok": true,
+      "response": {
+        "id": "chatcmpl-2801d1de-11ed-4cd9-b90b-92d4ffa6c15e",
+        "object": "chat.completion",
+        "created": 1795937280,
+        "model": "gemma-4-31B-it",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "91",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "reasoning": null
+            },
+            "logprobs": null,
+            "finish_reason": "stop",
+            "stop_reason": 106,
+            "token_ids": null,
+            "routed_experts": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.28.0-tp2-f22a6d64",
+        "usage": {
+          "prompt_tokens": 28,
+          "total_tokens": 31,
+          "completion_tokens": 3,
+          "prompt_tokens_details": null,
+          "completion_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null,
+        "ec_transfer_params": null,
+        "metrics": null
+      },
+      "completed_ns": 4151163358691457
+    },
+    {
+      "body": {
+        "model": "gemma-4-31B-it",
+        "messages": [
+          {
+            "role": "user",
+            "content": "What is 12 times 6? Respond with the number only."
+          }
+        ],
+        "temperature": 0,
+        "max_tokens": 32,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        }
+      },
+      "expected": 72,
+      "started_ns": 4151157298006992,
+      "ok": true,
+      "response": {
+        "id": "chatcmpl-d16e0254-2de1-40e6-b0b4-2c52f8337b46",
+        "object": "chat.completion",
+        "created": 1795937280,
+        "model": "gemma-4-31B-it",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "72",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "reasoning": null
+            },
+            "logprobs": null,
+            "finish_reason": "stop",
+            "stop_reason": 106,
+            "token_ids": null,
+            "routed_experts": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.28.0-tp2-f22a6d64",
+        "usage": {
+          "prompt_tokens": 28,
+          "total_tokens": 31,
+          "completion_tokens": 3,
+          "prompt_tokens_details": null,
+          "completion_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null,
+        "ec_transfer_params": null,
+        "metrics": null
+      },
+      "completed_ns": 4151163358134386
+    },
+    {
+      "body": {
+        "model": "gemma-4-31B-it",
+        "messages": [
+          {
+            "role": "user",
+            "content": "What is 11 times 11? Respond with the number only."
+          }
+        ],
+        "temperature": 0,
+        "max_tokens": 32,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        }
+      },
+      "expected": 121,
+      "started_ns": 4151157299375195,
+      "ok": true,
+      "response": {
+        "id": "chatcmpl-014023d2-1684-48bf-81b0-a09c48ac4704",
+        "object": "chat.completion",
+        "created": 1795937280,
+        "model": "gemma-4-31B-it",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "121",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "reasoning": null
+            },
+            "logprobs": null,
+            "finish_reason": "stop",
+            "stop_reason": 106,
+            "token_ids": null,
+            "routed_experts": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.28.0-tp2-f22a6d64",
+        "usage": {
+          "prompt_tokens": 29,
+          "total_tokens": 33,
+          "completion_tokens": 4,
+          "prompt_tokens_details": null,
+          "completion_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null,
+        "ec_transfer_params": null,
+        "metrics": null
+      },
+      "completed_ns": 4151157895359663
+    },
+    {
+      "body": {
+        "model": "gemma-4-31B-it",
+        "messages": [
+          {
+            "role": "user",
+            "content": "What is 12 times 12? Respond with the number only."
+          }
+        ],
+        "temperature": 0,
+        "max_tokens": 32,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        }
+      },
+      "expected": 144,
+      "started_ns": 4151157300725315,
+      "ok": true,
+      "response": {
+        "id": "chatcmpl-df55dc61-cea1-4d0b-b3fd-08bdf7b63959",
+        "object": "chat.completion",
+        "created": 1795937280,
+        "model": "gemma-4-31B-it",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "144",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "reasoning": null
+            },
+            "logprobs": null,
+            "finish_reason": "stop",
+            "stop_reason": 106,
+            "token_ids": null,
+            "routed_experts": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.28.0-tp2-f22a6d64",
+        "usage": {
+          "prompt_tokens": 29,
+          "total_tokens": 33,
+          "completion_tokens": 4,
+          "prompt_tokens_details": null,
+          "completion_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null,
+        "ec_transfer_params": null,
+        "metrics": null
+      },
+      "completed_ns": 4151163421774991
+    }
+  ]
+}

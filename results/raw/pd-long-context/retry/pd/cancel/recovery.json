@@ -1,0 +1,40 @@
+{
+  "id": "chatcmpl-db6cebf7-1d6b-4523-8f42-b76bf3db7f52",
+  "object": "chat.completion",
+  "created": 1795937027,
+  "model": "gemma-4-31B-it",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "42",
+        "refusal": null,
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "reasoning": null
+      },
+      "logprobs": null,
+      "finish_reason": "stop",
+      "stop_reason": 106,
+      "token_ids": null,
+      "routed_experts": null
+    }
+  ],
+  "service_tier": null,
+  "system_fingerprint": "vllm-0.28.0-tp2-f22a6d64",
+  "usage": {
+    "prompt_tokens": 27,
+    "total_tokens": 30,
+    "completion_tokens": 3,
+    "prompt_tokens_details": null,
+    "completion_tokens_details": null
+  },
+  "prompt_logprobs": null,
+  "prompt_token_ids": null,
+  "prompt_text": null,
+  "kv_transfer_params": null,
+  "ec_transfer_params": null,
+  "metrics": null
+}

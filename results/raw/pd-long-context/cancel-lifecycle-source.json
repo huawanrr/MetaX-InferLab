@@ -1,0 +1,112 @@
+{
+  "scope": "Read-only source audit of the installed packages and cached fixed proxy on the experiment host; no per-request EngineCore abort acknowledgment was produced by these source checks.",
+  "files": [
+    {
+      "path": "scripts/mooncake_connector_proxy.py",
+      "sha256": "f8dd08a4548c2b32464e5dab67aa2a5d8925f5e9caed6403c83e888f509fdd51",
+      "anchors": [
+        [
+          307,
+          312,
+          "HTTPX async stream context manager"
+        ],
+        [
+          335,
+          347,
+          "Iterate data from Decode inside the outward response generator"
+        ]
+      ]
+    },
+    {
+      "path": "starlette/responses.py",
+      "sha256": "10a5f318bb014296e57d9a3f6ffa51d478e21b07d5bf978597dba2ec9dc21e4a",
+      "anchors": [
+        [
+          242,
+          245,
+          "Read the ASGI http.disconnect event"
+        ],
+        [
+          272,
+          280,
+          "For ASGI below 2.4, cancel the paired streaming task"
+        ]
+      ]
+    },
+    {
+      "path": "httpx/_client.py",
+      "sha256": "c43f941baefe58c91e96d00039e1868fe719d91453026d7db1647194563bff8d",
+      "anchors": [
+        [
+          1589,
+          1592,
+          "Close the downstream response in finally"
+        ]
+      ]
+    },
+    {
+      "path": "vllm/v1/engine/async_llm.py",
+      "sha256": "bceed0b3f5f0c834fef79525f2462a092f082390f0070526280abc95945837dd",
+      "anchors": [
+        [
+          619,
+          624,
+          "Cancelled generator calls abort"
+        ],
+        [
+          757,
+          761,
+          "Drop local output processing state and submit EngineCore abort"
+        ]
+      ]
+    },
+    {
+      "path": "vllm/v1/engine/output_processor.py",
+      "sha256": "c310a768931ab46ec9ac14ccbb433f07253b65553b7c859d1ca10f453efcb37c",
+      "anchors": [
+        [
+          505,
+          524,
+          "Remove request state and send a synthesized ABORT to its output queue"
+        ],
+        [
+          629,
+          636,
+          "Skip engine outputs for IDs whose request state is already gone"
+        ],
+        [
+          700,
+          716,
+          "Update completion statistics at a processed terminal engine output"
+        ]
+      ]
+    },
+    {
+      "path": "vllm/v1/metrics/loggers.py",
+      "sha256": "d5a91626cf79118f98ae6438c842cb30fc44ca14463c7e2af5871e3da8e51bcf",
+      "anchors": [
+        [
+          1202,
+          1204,
+          "Increment generation token count from iteration stats"
+        ],
+        [
+          1221,
+          1224,
+          "Increment completion reason counters from finished_requests"
+        ]
+      ]
+    },
+    {
+      "path": "vllm/engine/arg_utils.py",
+      "sha256": "75636c2a7903738f0e8954394fcedfced318d30a41598a8aca533be2ea2c38c4",
+      "anchors": [
+        [
+          2852,
+          2852,
+          "Request-level logging is off by default in this build"
+        ]
+      ]
+    }
+  ]
+}

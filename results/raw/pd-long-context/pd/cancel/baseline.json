@@ -1,0 +1,209 @@
+{
+  "stable": true,
+  "snapshots": [
+    {
+      "prefill": {
+        "values": {
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.1406446211804102,
+          "num_preemptions_total": 0.0,
+          "prompt_tokens_by_source_total/local_compute": 466971.0,
+          "prompt_tokens_by_source_total/local_cache_hit": 0.0,
+          "prompt_tokens_by_source_total/external_kv_transfer": 0.0,
+          "generation_tokens_total": 49.0,
+          "request_success_total/stop": 0.0,
+          "request_success_total/length": 49.0,
+          "request_success_total/abort": 0.0,
+          "request_success_total/error": 0.0,
+          "request_success_total/repetition": 0.0
+        },
+        "missing_metrics": [],
+        "prometheus": [
+          "vllm:num_requests_running{engine=\"0\",model_name=\"gemma-4-31B-it\"} 0.0",
+          "vllm:num_requests_waiting{engine=\"0\",model_name=\"gemma-4-31B-it\"} 0.0",
+          "vllm:kv_cache_usage_perc{engine=\"0\",model_name=\"gemma-4-31B-it\"} 0.1406446211804102",
+          "vllm:num_preemptions_total{engine=\"0\",model_name=\"gemma-4-31B-it\"} 0.0",
+          "vllm:prompt_tokens_by_source_total{engine=\"0\",model_name=\"gemma-4-31B-it\",source=\"local_compute\"} 466971.0",
+          "vllm:prompt_tokens_by_source_total{engine=\"0\",model_name=\"gemma-4-31B-it\",source=\"local_cache_hit\"} 0.0",
+          "vllm:prompt_tokens_by_source_total{engine=\"0\",model_name=\"gemma-4-31B-it\",source=\"external_kv_transfer\"} 0.0",
+          "vllm:generation_tokens_total{engine=\"0\",model_name=\"gemma-4-31B-it\"} 49.0",
+          "vllm:request_success_total{engine=\"0\",finished_reason=\"stop\",model_name=\"gemma-4-31B-it\"} 0.0",
+          "vllm:request_success_total{engine=\"0\",finished_reason=\"length\",model_name=\"gemma-4-31B-it\"} 49.0",
+          "vllm:request_success_total{engine=\"0\",finished_reason=\"abort\",model_name=\"gemma-4-31B-it\"} 0.0",
+          "vllm:request_success_total{engine=\"0\",finished_reason=\"error\",model_name=\"gemma-4-31B-it\"} 0.0",
+          "vllm:request_success_total{engine=\"0\",finished_reason=\"repetition\",model_name=\"gemma-4-31B-it\"} 0.0"
+        ]
+      },
+      "decode": {
+        "values": {
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.1406446211804102,
+          "num_preemptions_total": 0.0,
+          "prompt_tokens_by_source_total/local_compute": 0.0,
+          "prompt_tokens_by_source_total/local_cache_hit": 0.0,
+          "prompt_tokens_by_source_total/external_kv_transfer": 401435.0,
+          "generation_tokens_total": 18947.0,
+          "request_success_total/stop": 1.0,
+          "request_success_total/length": 46.0,
+          "request_success_total/abort": 0.0,
+          "request_success_total/error": 0.0,
+          "request_success_total/repetition": 0.0
+        },
+        "missing_metrics": [],
+        "prometheus": [
+          "vllm:num_requests_running{engine=\"0\",model_name=\"gemma-4-31B-it\"} 0.0",
+          "vllm:num_requests_waiting{engine=\"0\",model_name=\"gemma-4-31B-it\"} 0.0",
+          "vllm:kv_cache_usage_perc{engine=\"0\",model_name=\"gemma-4-31B-it\"} 0.1406446211804102",
+          "vllm:num_preemptions_total{engine=\"0\",model_name=\"gemma-4-31B-it\"} 0.0",
+          "vllm:prompt_tokens_by_source_total{engine=\"0\",model_name=\"gemma-4-31B-it\",source=\"local_compute\"} 0.0",
+          "vllm:prompt_tokens_by_source_total{engine=\"0\",model_name=\"gemma-4-31B-it\",source=\"local_cache_hit\"} 0.0",
+          "vllm:prompt_tokens_by_source_total{engine=\"0\",model_name=\"gemma-4-31B-it\",source=\"external_kv_transfer\"} 401435.0",
+          "vllm:generation_tokens_total{engine=\"0\",model_name=\"gemma-4-31B-it\"} 18947.0",
+          "vllm:request_success_total{engine=\"0\",finished_reason=\"stop\",model_name=\"gemma-4-31B-it\"} 1.0",
+          "vllm:request_success_total{engine=\"0\",finished_reason=\"length\",model_name=\"gemma-4-31B-it\"} 46.0",
+          "vllm:request_success_total{engine=\"0\",finished_reason=\"abort\",model_name=\"gemma-4-31B-it\"} 0.0",
+          "vllm:request_success_total{engine=\"0\",finished_reason=\"error\",model_name=\"gemma-4-31B-it\"} 0.0",
+          "vllm:request_success_total{engine=\"0\",finished_reason=\"repetition\",model_name=\"gemma-4-31B-it\"} 0.0"
+        ]
+      }
+    },
+    {
+      "prefill": {
+        "values": {
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.1406446211804102,
+          "num_preemptions_total": 0.0,
+          "prompt_tokens_by_source_total/local_compute": 466971.0,
+          "prompt_tokens_by_source_total/local_cache_hit": 0.0,
+          "prompt_tokens_by_source_total/external_kv_transfer": 0.0,
+          "generation_tokens_total": 49.0,
+          "request_success_total/stop": 0.0,
+          "request_success_total/length": 49.0,
+          "request_success_total/abort": 0.0,
+          "request_success_total/error": 0.0,
+          "request_success_total/repetition": 0.0
+        },
+        "missing_metrics": [],
+        "prometheus": [
+          "vllm:num_requests_running{engine=\"0\",model_name=\"gemma-4-31B-it\"} 0.0",
+          "vllm:num_requests_waiting{engine=\"0\",model_name=\"gemma-4-31B-it\"} 0.0",
+          "vllm:kv_cache_usage_perc{engine=\"0\",model_name=\"gemma-4-31B-it\"} 0.1406446211804102",
+          "vllm:num_preemptions_total{engine=\"0\",model_name=\"gemma-4-31B-it\"} 0.0",
+          "vllm:prompt_tokens_by_source_total{engine=\"0\",model_name=\"gemma-4-31B-it\",source=\"local_compute\"} 466971.0",
+          "vllm:prompt_tokens_by_source_total{engine=\"0\",model_name=\"gemma-4-31B-it\",source=\"local_cache_hit\"} 0.0",
+          "vllm:prompt_tokens_by_source_total{engine=\"0\",model_name=\"gemma-4-31B-it\",source=\"external_kv_transfer\"} 0.0",
+          "vllm:generation_tokens_total{engine=\"0\",model_name=\"gemma-4-31B-it\"} 49.0",
+          "vllm:request_success_total{engine=\"0\",finished_reason=\"stop\",model_name=\"gemma-4-31B-it\"} 0.0",
+          "vllm:request_success_total{engine=\"0\",finished_reason=\"length\",model_name=\"gemma-4-31B-it\"} 49.0",
+          "vllm:request_success_total{engine=\"0\",finished_reason=\"abort\",model_name=\"gemma-4-31B-it\"} 0.0",
+          "vllm:request_success_total{engine=\"0\",finished_reason=\"error\",model_name=\"gemma-4-31B-it\"} 0.0",
+          "vllm:request_success_total{engine=\"0\",finished_reason=\"repetition\",model_name=\"gemma-4-31B-it\"} 0.0"
+        ]
+      },
+      "decode": {
+        "values": {
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.1406446211804102,
+          "num_preemptions_total": 0.0,
+          "prompt_tokens_by_source_total/local_compute": 0.0,
+          "prompt_tokens_by_source_total/local_cache_hit": 0.0,
+          "prompt_tokens_by_source_total/external_kv_transfer": 401435.0,
+          "generation_tokens_total": 18947.0,
+          "request_success_total/stop": 1.0,
+          "request_success_total/length": 46.0,
+          "request_success_total/abort": 0.0,
+          "request_success_total/error": 0.0,
+          "request_success_total/repetition": 0.0
+        },
+        "missing_metrics": [],
+        "prometheus": [
+          "vllm:num_requests_running{engine=\"0\",model_name=\"gemma-4-31B-it\"} 0.0",
+          "vllm:num_requests_waiting{engine=\"0\",model_name=\"gemma-4-31B-it\"} 0.0",
+          "vllm:kv_cache_usage_perc{engine=\"0\",model_name=\"gemma-4-31B-it\"} 0.1406446211804102",
+          "vllm:num_preemptions_total{engine=\"0\",model_name=\"gemma-4-31B-it\"} 0.0",
+          "vllm:prompt_tokens_by_source_total{engine=\"0\",model_name=\"gemma-4-31B-it\",source=\"local_compute\"} 0.0",
+          "vllm:prompt_tokens_by_source_total{engine=\"0\",model_name=\"gemma-4-31B-it\",source=\"local_cache_hit\"} 0.0",
+          "vllm:prompt_tokens_by_source_total{engine=\"0\",model_name=\"gemma-4-31B-it\",source=\"external_kv_transfer\"} 401435.0",
+          "vllm:generation_tokens_total{engine=\"0\",model_name=\"gemma-4-31B-it\"} 18947.0",
+          "vllm:request_success_total{engine=\"0\",finished_reason=\"stop\",model_name=\"gemma-4-31B-it\"} 1.0",
+          "vllm:request_success_total{engine=\"0\",finished_reason=\"length\",model_name=\"gemma-4-31B-it\"} 46.0",
+          "vllm:request_success_total{engine=\"0\",finished_reason=\"abort\",model_name=\"gemma-4-31B-it\"} 0.0",
+          "vllm:request_success_total{engine=\"0\",finished_reason=\"error\",model_name=\"gemma-4-31B-it\"} 0.0",
+          "vllm:request_success_total{engine=\"0\",finished_reason=\"repetition\",model_name=\"gemma-4-31B-it\"} 0.0"
+        ]
+      }
+    },
+    {
+      "prefill": {
+        "values": {
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.1406446211804102,
+          "num_preemptions_total": 0.0,
+          "prompt_tokens_by_source_total/local_compute": 466971.0,
+          "prompt_tokens_by_source_total/local_cache_hit": 0.0,
+          "prompt_tokens_by_source_total/external_kv_transfer": 0.0,
+          "generation_tokens_total": 49.0,
+          "request_success_total/stop": 0.0,
+          "request_success_total/length": 49.0,
+          "request_success_total/abort": 0.0,
+          "request_success_total/error": 0.0,
+          "request_success_total/repetition": 0.0
+        },
+        "missing_metrics": [],
+        "prometheus": [
+          "vllm:num_requests_running{engine=\"0\",model_name=\"gemma-4-31B-it\"} 0.0",
+          "vllm:num_requests_waiting{engine=\"0\",model_name=\"gemma-4-31B-it\"} 0.0",
+          "vllm:kv_cache_usage_perc{engine=\"0\",model_name=\"gemma-4-31B-it\"} 0.1406446211804102",
+          "vllm:num_preemptions_total{engine=\"0\",model_name=\"gemma-4-31B-it\"} 0.0",
+          "vllm:prompt_tokens_by_source_total{engine=\"0\",model_name=\"gemma-4-31B-it\",source=\"local_compute\"} 466971.0",
+          "vllm:prompt_tokens_by_source_total{engine=\"0\",model_name=\"gemma-4-31B-it\",source=\"local_cache_hit\"} 0.0",
+          "vllm:prompt_tokens_by_source_total{engine=\"0\",model_name=\"gemma-4-31B-it\",source=\"external_kv_transfer\"} 0.0",
+          "vllm:generation_tokens_total{engine=\"0\",model_name=\"gemma-4-31B-it\"} 49.0",
+          "vllm:request_success_total{engine=\"0\",finished_reason=\"stop\",model_name=\"gemma-4-31B-it\"} 0.0",
+          "vllm:request_success_total{engine=\"0\",finished_reason=\"length\",model_name=\"gemma-4-31B-it\"} 49.0",
+          "vllm:request_success_total{engine=\"0\",finished_reason=\"abort\",model_name=\"gemma-4-31B-it\"} 0.0",
+          "vllm:request_success_total{engine=\"0\",finished_reason=\"error\",model_name=\"gemma-4-31B-it\"} 0.0",
+          "vllm:request_success_total{engine=\"0\",finished_reason=\"repetition\",model_name=\"gemma-4-31B-it\"} 0.0"
+        ]
+      },
+      "decode": {
+        "values": {
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.1406446211804102,
+          "num_preemptions_total": 0.0,
+          "prompt_tokens_by_source_total/local_compute": 0.0,
+          "prompt_tokens_by_source_total/local_cache_hit": 0.0,
+          "prompt_tokens_by_source_total/external_kv_transfer": 401435.0,
+          "generation_tokens_total": 18947.0,
+          "request_success_total/stop": 1.0,
+          "request_success_total/length": 46.0,
+          "request_success_total/abort": 0.0,
+          "request_success_total/error": 0.0,
+          "request_success_total/repetition": 0.0
+        },
+        "missing_metrics": [],
+        "prometheus": [
+          "vllm:num_requests_running{engine=\"0\",model_name=\"gemma-4-31B-it\"} 0.0",
+          "vllm:num_requests_waiting{engine=\"0\",model_name=\"gemma-4-31B-it\"} 0.0",
+          "vllm:kv_cache_usage_perc{engine=\"0\",model_name=\"gemma-4-31B-it\"} 0.1406446211804102",
+          "vllm:num_preemptions_total{engine=\"0\",model_name=\"gemma-4-31B-it\"} 0.0",
+          "vllm:prompt_tokens_by_source_total{engine=\"0\",model_name=\"gemma-4-31B-it\",source=\"local_compute\"} 0.0",
+          "vllm:prompt_tokens_by_source_total{engine=\"0\",model_name=\"gemma-4-31B-it\",source=\"local_cache_hit\"} 0.0",
+          "vllm:prompt_tokens_by_source_total{engine=\"0\",model_name=\"gemma-4-31B-it\",source=\"external_kv_transfer\"} 401435.0",
+          "vllm:generation_tokens_total{engine=\"0\",model_name=\"gemma-4-31B-it\"} 18947.0",
+          "vllm:request_success_total{engine=\"0\",finished_reason=\"stop\",model_name=\"gemma-4-31B-it\"} 1.0",
+          "vllm:request_success_total{engine=\"0\",finished_reason=\"length\",model_name=\"gemma-4-31B-it\"} 46.0",
+          "vllm:request_success_total{engine=\"0\",finished_reason=\"abort\",model_name=\"gemma-4-31B-it\"} 0.0",
+          "vllm:request_success_total{engine=\"0\",finished_reason=\"error\",model_name=\"gemma-4-31B-it\"} 0.0",
+          "vllm:request_success_total{engine=\"0\",finished_reason=\"repetition\",model_name=\"gemma-4-31B-it\"} 0.0"
+        ]
+      }
+    }
+  ]
+}

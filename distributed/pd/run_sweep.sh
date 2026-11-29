@@ -20,7 +20,12 @@ if [[ $arm == all ]]; then
   fi
   exit "$pd_status"
 fi
-[[ $arm == tp4 || $arm == pd ]] || { echo 'Expected tp4, pd, or all' >&2; exit 2; }
+cancel_only=0
+if [[ $arm == cancel-only ]]; then
+  arm=pd
+  cancel_only=1
+fi
+[[ $arm == tp4 || $arm == pd ]] || { echo 'Expected tp4, pd, all, or cancel-only' >&2; exit 2; }
 dir="$root/$arm"
 mkdir "$dir"
 export MACA_PATH=${MACA_PATH:-/opt/maca}
@@ -42,6 +47,11 @@ export INFERLAB_MOONCAKE_EVENTS="$dir/connector-events"
 mkdir "$INFERLAB_MOONCAKE_EVENTS"
 flags=(--enforce-eager --attention-backend TRITON_ATTN --max-num-batched-tokens 2048
        --enable-chunked-prefill --enable-prefix-caching --worker-cls mooncake_events.TransferObserver)
+cancel_options=()
+if (( cancel_only )); then
+  flags+=(--enable-log-requests --max-log-len 1)
+  cancel_options=(--decode-request-log "$dir/decode/stdout.log")
+fi
 cases=()
 if [[ -n ${C500_PD_CASES:-} ]]; then
   read -r -a selected <<< "$C500_PD_CASES"
@@ -131,16 +141,25 @@ fi
 date -u +%FT%TZ > "$dir/ready.utc"
 mx-smi --show-memory > "$dir/ready-memory.txt"
 matrix_status=0
-python3 "$here/sweep.py" --base "$base" --decode "$decode" --model "$name" \
-  --out "$dir/workload" --repeats "${C500_PD_REPEATS:-3}" --timeout "$http_timeout" \
-  "${more[@]}" "${cases[@]}" || matrix_status=$?
-echo "$matrix_status" > "$dir/matrix.status"
-mx-smi --show-memory > "$dir/after-matrix-memory.txt"
+if (( ! cancel_only )); then
+  python3 "$here/sweep.py" --base "$base" --decode "$decode" --model "$name" \
+    --out "$dir/workload" --repeats "${C500_PD_REPEATS:-3}" --timeout "$http_timeout" \
+    "${more[@]}" "${cases[@]}" || matrix_status=$?
+  echo "$matrix_status" > "$dir/matrix.status"
+  mx-smi --show-memory > "$dir/after-matrix-memory.txt"
+fi
 cancel_status=0
 if [[ $arm == pd ]]; then
   python3 "$here/cancel_probe.py" --model "$name" --out "$dir/cancel" \
-    --events "$INFERLAB_MOONCAKE_EVENTS" || cancel_status=$?
+    --events "$INFERLAB_MOONCAKE_EVENTS" "${cancel_options[@]}" || cancel_status=$?
   echo "$cancel_status" > "$dir/cancel.status"
+  if (( cancel_only )); then
+    semantic_status=0
+    python3 "$here/semantic_wave.py" --model "$name" \
+      --out "$dir/cancel/semantic-wave.json" || semantic_status=$?
+    echo "$semantic_status" > "$dir/semantic-wave.status"
+    (( semantic_status == 0 )) || exit "$semantic_status"
+  fi
 fi
 (( matrix_status == 0 )) || exit "$matrix_status"
 exit "$cancel_status"

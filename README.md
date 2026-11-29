@@ -29,7 +29,7 @@
 | 算子快了多少，生成请求有没有跟着变快 | [RMSNorm、Grouped GEMM 与真实请求](docs/05_kernel_optimization.md) |
 | 张量并行、流水线并行和多副本怎样分工 | [各配置的请求与设备记录](docs/06_parallelism.md) |
 | 专家负载如何影响通信 | [路由与 DeepEP 微基准](docs/07_moe.md) · [服务里的设备 trace](docs/07_moe_trace.md) |
-| Decode 怎样使用 Prefill 传来的 KV | [分离部署与逐轮计数](docs/08_pd_disaggregation.md) |
+| Decode 怎样使用 Prefill 传来的 KV | [分离部署与逐轮计数](docs/08_pd_disaggregation.md) · [2K–32K 六格对照](results/reports/pd-long-context.md) · [断流与恢复](results/reports/pd-active-cancel.md) |
 | 同一层跨 GPU 拆开是否划算 | [Attention / FFN 四卡原型](docs/09_af_disaggregation.md) |
 | 哪些结果能放在同一张表里 | [性能分析与测量范围](docs/10_performance_analysis.md) · [基线清单](results/reports/baseline-inventory.md) |
 
