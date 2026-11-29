@@ -73,7 +73,7 @@ python -P kernels/attention_prefill/profile_report.py \
 
 ## 两次真实服务启动，逐轮比较同一条请求
 
-从仓库根目录运行。四卡均空闲、指定候选已通过单卡正确性和资源检查后，脚本依次启动 31B BF16 TP4 基线与候选。服务第三个参数选择 `tile32`（默认）、`blockm32` 或 `blockm32_q2048`。服务参数相同，包括模型长度 33,280、chunked Prefill 每步最多 2,048 token、开启前缀缓存。服务默认监听本机端口 18423，可通过 `C500_ATTN_SERVING_PORT` 指定空闲端口。[启动脚本](run_serving_compare.sh)
+从仓库根目录运行。四卡均空闲、指定候选已通过单卡正确性和资源检查后，脚本启动 31B BF16 TP4 基线与候选。服务第三个参数选择 `tile32`（默认）、`blockm32`、`blockm32_q2048` 或 `pvacc_q2048`。前三项以兼容 M16 为对照，PV 项以已验证的窄 M32 为对照，实际角色写入模块清单和性能报告。服务参数相同，包括模型长度 33,280、chunked Prefill 每步最多 2,048 token、开启前缀缓存。服务默认监听本机端口 18423，可通过 `C500_ATTN_SERVING_PORT` 指定空闲端口。[启动脚本](run_serving_compare.sh)
 
 第二个参数选共同的执行模式。`eager` 是本轮长 PD 对照和设备归因使用的模式；`compiled` 使用原短请求基线的 `VLLM_COMPILE` 与 `FULL_AND_PIECEWISE` 策略，按当前最多四条序列捕获 1、2、4 的形状。选择写入 `execution-mode.txt`，两臂实际参数须完全相同。原短基线的上下文为 4096、捕获上限为 8，不能直接把旧数字当作新长输入的对照。候选收益应在共同启用编译和图的配置下重新验证。[历史 TP4 实际配置](../../results/raw/baselines/31b-tp4/stdout.excerpt.txt)
 
@@ -85,6 +85,20 @@ bash kernels/attention_prefill/run_serving_compare.sh "$AB_PARENT/ab" compiled b
 
 每臂先后测 8,192 和 32,768 token 的输入。每个长度独立热身一次，再串行发三条请求，每条生成 128 token。两臂按输入长度和轮号配对，使用同样的输入 token ID、贪心采样和随机种子。每条请求使用唯一的 cache salt，并以该请求前后的 Prometheus 计数确认全部输入由本地计算。四个 worker 只在启动时登记内核源码指纹。计时服务不启用 profiler，客户端从发送请求计时到收到 SSE 的 `[DONE]`。TTFT 取首个含生成 token 的事件，只有每个事件都恰好交付一个 token 时才报告 TPOT。[测量与原始响应复核](serving_compare.py)
 
-先看 `ab/performance-compare.json` 的六对正式结果，再到各臂的 `perf/i8192-r1/` 等目录查看实际请求、完整 SSE、生成文本、整数 token ID 和前后缓存指标。贪心生成中，一个位置的 token 变化会改变后续解码的输入。对照文件给出首个分叉位置和两条序列的相同位置数。长度和缓存计数通过的配对仍可比较耗时，分叉后的解码沿各自的前缀进行。两臂分块运行，先基线、后候选，三轮中位数仍包含运行顺序的影响。出现值得复查的收益时，可再安排一轮反序对照。
+先看 `ab/performance-compare.json` 的六对正式结果，再到各臂的 `perf/i8192-r1/` 等目录查看实际请求、完整 SSE、生成文本、整数 token ID 和前后缓存指标。贪心生成中，一个位置的 token 变化会改变后续解码的输入。对照文件给出首个分叉位置和两条序列的相同位置数。长度和缓存计数通过的配对仍可比较耗时，分叉后的解码沿各自的前缀进行。两臂分块运行，第四个参数可选 `baseline-first`（默认）或 `candidate-first`，顺序另存 `arm-order.txt`。三轮中位数仍包含运行顺序的影响。
 
 每臂完成性能请求后，另跑相同的八道固定问答，保存生成文本、token ID、按标准答案的判分，以及 teacher forcing 给出的标准答案逐 token 对数概率。`ab/quality-compare.json` 汇总答对题数、生成序列一致题数和可取得的配对 NLL。这八题用于检查已测任务的行为变化。每臂停止后，`release.json` 记录端口与四卡进程表的逐次检查。停止和等待共用 35 秒期限，任一资源仍被占用时结束本次运行并保留现场。[固定问答与评分](../../benchmarks/kv_cache/quality.py) · [回收检查](serving_release.py)
+
+PV 改动会改变部分 BF16 输出，服务对照还要求四篇自然长文。以下数据路径已在当前服务器核验；准备器检查固定 parquet 和 31B tokenizer 的 SHA，再按指定文章生成居中的 4,096-token 窗口。第五个参数是这份输入清单。
+
+```bash
+PV_PARENT=$(mktemp -d /data/MetaX-InferLab/runs/attention-pv-serving-XXXXXX)
+python -P kernels/attention_prefill/long_quality.py prepare \
+    --parquet /data/inferlab-wikitext2.IXChGu/test.parquet \
+    --model-dir /data/models/gemma-4-31B-it --output "$PV_PARENT/long-samples.json"
+PYTHONFAULTHANDLER=1 bash kernels/attention_prefill/run_serving_compare.sh \
+    "$PV_PARENT/run" compiled pvacc_q2048 candidate-first "$PV_PARENT/long-samples.json" \
+    > "$PV_PARENT/driver.log" 2>&1
+```
+
+此模式只在本机监听的服务启用开发 RPC。计时前核对四个 worker 未挂质量观察器；所有性能与固定问答请求完成后，才在每篇长文前后分别挂载、撤下观察器。逐 rank 的层名、实际 Q/K 长度、终端 launch 参数和编译指纹用于核验两块完整 Prefill。每篇直接比较块内两个 128-token 区间的参考概率，共 1,024 个位置，并保留每篇 64-token 贪心续写。完整 HTTP 字节、独立盐、缓存计数和 RPC 记录可复算，`long-quality-compare.json` 报告逐位置和逐篇变化。这四篇的结果不能外推为全面质量保证。[长文输入及评分](long_quality.py) · [只在质量阶段挂载的观察器](quality_observer.py)

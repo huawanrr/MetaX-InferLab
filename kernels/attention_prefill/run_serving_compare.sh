@@ -6,7 +6,22 @@ repo=$(cd "$here/../.." && pwd)
 run=${1:?provide a new A/B output directory}
 execution=${2:-eager}
 candidate=${3:-tile32}
-[[ $candidate == tile32 || $candidate == blockm32 || $candidate == blockm32_q2048 ]] || { echo 'Expected candidate: tile32, blockm32 or blockm32_q2048' >&2; exit 2; }
+order=${4:-baseline-first}
+samples=${5:-}
+[[ $# -le 5 && ( $candidate == tile32 || $candidate == blockm32 || $candidate == blockm32_q2048 || $candidate == pvacc_q2048 ) ]] || { echo 'Expected candidate: tile32, blockm32, blockm32_q2048 or pvacc_q2048' >&2; exit 2; }
+case "$order" in
+    baseline-first) arms=(baseline "$candidate") ;;
+    candidate-first) arms=("$candidate" baseline) ;;
+    *) echo 'Expected order: baseline-first or candidate-first' >&2; exit 2 ;;
+esac
+if [[ $candidate == pvacc_q2048 ]]; then
+    [[ -n $samples && -f $samples ]] || { echo 'PV requires a prepared long-quality samples JSON as argument 5' >&2; exit 2; }
+    # This benchmark binds only 127.0.0.1. RPC attaches the quality observer
+    # after performance and fixed-answer requests have all finished.
+    export VLLM_SERVER_DEV_MODE=1
+else
+    [[ -z $samples ]] || { echo 'Long-quality samples are supported only for the PV comparison' >&2; exit 2; }
+fi
 case "$execution" in
     eager) execution_flags=(--enforce-eager) ;;
     compiled) execution_flags=(--compilation-config '{"mode":3,"cudagraph_mode":"FULL_AND_PIECEWISE","cudagraph_capture_sizes":[1,2,4],"max_cudagraph_capture_size":4}') ;;
@@ -26,12 +41,21 @@ mkdir "$run"
 run=$(cd "$run" && pwd)
 printf '%s\n' "$execution" > "$run/execution-mode.txt"
 printf '%s\n' "$candidate" > "$run/candidate.txt"
+printf '%s\n' "${arms[@]}" > "$run/arm-order.txt"
+if [[ $candidate == pvacc_q2048 ]]; then
+    cp "$samples" "$run/long-quality-samples.json"
+fi
 mkdir "$run/source"
 cp "$here"/{serving_compare.py,serving_worker.py,serving_release.py,run_serving_compare.sh,prepare.py} "$run/source/"
 cp "$repo"/scripts/{start_vllm.sh,stop_vllm.sh,vllm_process.py,c500_triton_attention/sitecustomize.py} "$run/source/"
 cp "$repo/benchmarks/serving/scheduler_probe.py" "$repo"/benchmarks/kv_cache/{quality.py,quality-cases.json} "$run/source/"
+if [[ $candidate == pvacc_q2048 ]]; then
+    cp "$here"/{long_quality.py,quality_observer.py} "$run/source/"
+    cp "$repo/benchmarks/kv_cache/corpus/prepare.py" "$run/source/corpus_prepare.py"
+fi
 sha256sum "$run/source/"* > "$run/source.sha256"
 python3 -P "$here/prepare.py" --candidate "$candidate" --output "$run/modules" > "$run/prepare.log"
+reference=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["baseline_variant"])' "$run/modules/manifest.json")
 flags=("${execution_flags[@]}" --attention-backend TRITON_ATTN --max-num-batched-tokens 2048
        --enable-chunked-prefill --enable-prefix-caching --worker-cls serving_worker.ServingWorker)
 arm_dir=
@@ -54,7 +78,7 @@ finish() {
 trap finish EXIT
 trap 'exit 130' INT
 trap 'exit 143' TERM
-for arm in baseline "$candidate"; do
+for arm in "${arms[@]}"; do
     arm_dir="$run/$arm"
     mkdir "$arm_dir" "$arm_dir/provenance"
     mx-smi --show-process > "$arm_dir/before-process.txt"
@@ -85,11 +109,38 @@ for row in rows:
 os.kill(int((arm / "server/server.pid").read_text()), 0)
 PY
     date -u +%FT%TZ > "$arm_dir/ready.utc"
-    python3 -P "$here/serving_compare.py" run --base "$base" --arm "$arm" --out "$arm_dir/perf" \
+    if [[ $candidate == pvacc_q2048 ]]; then
+        python3 - "$base" "$arm_dir" <<'PY'
+import json, os, sys
+from pathlib import Path
+from urllib.request import Request, urlopen
+body = {"method": "inferlab_quality_trace", "kwargs": {"action": "status"}, "timeout": 30}
+request = Request(sys.argv[1] + "/collective_rpc", data=json.dumps(body).encode(),
+                  headers={"Content-Type": "application/json"})
+with urlopen(request, timeout=35) as response:
+    result = json.load(response)
+rows = result["results"]
+Path(sys.argv[2], "observer-before-performance.json").write_text(json.dumps(result, indent=2))
+startup = [json.loads(p.read_bytes()) for p in Path(sys.argv[2], "provenance").glob("rank-*.json")]
+identities = {r["rank"]: r["pid"] for r in startup}
+if len(rows) != 4 or {r["rank"] for r in rows} != {0,1,2,3} or any(
+    r["active"] or r["source_sha256"] != os.environ["INFERLAB_EXPECTED_ATTENTION_SHA256"]
+    or r["pid"] != identities[r["rank"]] for r in rows
+):
+    raise ValueError("Expected four workers with no quality observer before timed requests")
+PY
+    fi
+    python3 -P "$here/serving_compare.py" run --base "$base" --arm "$arm" --baseline-variant "$reference" --out "$arm_dir/perf" \
         > "$arm_dir/performance.log" 2>&1
     date -u +%FT%TZ > "$arm_dir/performance-finished.utc"
     python3 -P "$repo/benchmarks/kv_cache/quality.py" run --endpoint "$base" --model gemma-4-31B-it \
         --output-dir "$arm_dir/quality" > "$arm_dir/quality.log" 2>&1
+    if [[ $candidate == pvacc_q2048 ]]; then
+        quality_arm=$arm
+        [[ $arm != baseline ]] || quality_arm=$reference
+        python3 -P "$here/long_quality.py" run --base-url "$base" --samples "$run/long-quality-samples.json" \
+            --arm "$quality_arm" --output-dir "$arm_dir/long-quality" > "$arm_dir/long-quality.log" 2>&1
+    fi
     stop_owned
 done
 python3 - "$run" "$candidate" <<'PY'
@@ -105,10 +156,11 @@ for arm in ("baseline", candidate):
     workers = [json.loads(p.read_bytes()) for p in sorted((directory / "provenance").glob("rank-*.json"))]
     receipt[arm] = {"argv": argv, "device_selection": next(s for s in command if s.startswith("export CUDA_VISIBLE")),
                     "attention_source": [r["source_sha256"] for r in workers],
-                    "backend_source": [r["backend_sha256"] for r in workers]}
+                    "backend_source": [r["backend_sha256"] for r in workers],
+                    "runtime_environment": [r["runtime_environment"] for r in workers]}
 with (root / "runtime-pair.json").open("x") as stream:
     json.dump(receipt, stream, indent=2)
-for key in ("argv", "device_selection", "backend_source"):
+for key in ("argv", "device_selection", "backend_source", "runtime_environment"):
     if receipt["baseline"][key] != receipt[candidate][key]:
         raise ValueError(f"The two launches differ in {key}")
 if receipt["baseline"]["attention_source"] == receipt[candidate]["attention_source"]:
@@ -118,3 +170,7 @@ python3 -P "$here/serving_compare.py" compare --baseline "$run/baseline/perf" \
     --candidate "$run/$candidate/perf" --output "$run/performance-compare.json"
 python3 -P "$repo/benchmarks/kv_cache/quality.py" compare --baseline "$run/baseline/quality" \
     --candidate "$run/$candidate/quality" --output "$run/quality-compare.json"
+if [[ $candidate == pvacc_q2048 ]]; then
+    python3 -P "$here/long_quality.py" compare --baseline "$run/baseline/long-quality" \
+        --candidate "$run/$candidate/long-quality" --output "$run/long-quality-compare.json"
+fi

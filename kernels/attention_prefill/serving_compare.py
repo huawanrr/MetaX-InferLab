@@ -195,7 +195,8 @@ def run(args):
             vocab = json.load(res)["tokens"]
         if not vocab or any(type(t) is not int or t < 0 for t in vocab):
             raise ValueError("Invalid fixture vocabulary")
-        save(args.out / "workload.json", {"arm": args.arm, "model": MODEL, "vocab": vocab,
+        save(args.out / "workload.json", {"arm": args.arm,
+             "baseline_variant": getattr(args, "baseline_variant", "compat_tile16"), "model": MODEL, "vocab": vocab,
              "vocab_sha256": ids_hash(vocab), "started_utc": utc(), "concurrency": 1, "context": ctx,
              "profile": False, "request_seed": 678, "sampling_temperature": 0, "output_tokens": OUTPUT})
         for n, repeat in SHAPES:
@@ -231,8 +232,11 @@ def compare(args):
     dirs = (args.baseline, args.candidate)
     meta = [json.loads((d / "workload.json").read_bytes()) for d in dirs]
     candidate = meta[1]["arm"]
-    if meta[0]["arm"] != "baseline" or candidate not in ("tile32", "blockm32", "blockm32_q2048"):
+    if meta[0]["arm"] != "baseline" or candidate not in ("tile32", "blockm32", "blockm32_q2048", "pvacc_q2048"):
         raise ValueError("Expected baseline followed by a supported candidate")
+    control = "blockm32_q2048" if candidate == "pvacc_q2048" else "compat_tile16"
+    if any(m.get("baseline_variant", "compat_tile16") != control for m in meta):
+        raise ValueError("The selected candidate has the wrong baseline variant")
     delta_key = f"{candidate}_minus_baseline"
     for field in ("model", "vocab", "context", "profile", "concurrency", "request_seed",
                   "sampling_temperature", "output_tokens"):
@@ -263,7 +267,7 @@ def compare(args):
                            for f in ("ttft_ms", "wall_ms", "tpot_ms", "output_tokens_per_s")
                            if all(p[f][delta_key] is not None for p in measured)}
     exact = all(p["ids_equal"] and p["text_equal"] for p in pairs)
-    save(args.output, {"candidate_variant": candidate,
+    save(args.output, {"candidate_variant": candidate, "baseline_variant": control,
          "arm_order": [m["arm"] for m in sorted(meta, key=lambda m: m["started_utc"])],
          "order_design": "one block per arm; time/order effects are not separated", "pairs": pairs,
          "measured_medians": summary, "all_outputs_exact": exact, "formal_pairs": 6, "warmup_pairs": 2})
@@ -277,7 +281,8 @@ if __name__ == "__main__":
     sub = parser.add_subparsers(dest="mode", required=True)
     execute = sub.add_parser("run")
     execute.add_argument("--base", required=True)
-    execute.add_argument("--arm", choices=("baseline", "tile32", "blockm32", "blockm32_q2048"), required=True)
+    execute.add_argument("--arm", choices=("baseline", "tile32", "blockm32", "blockm32_q2048", "pvacc_q2048"), required=True)
+    execute.add_argument("--baseline-variant", choices=("compat_tile16", "blockm32_q2048"), default="compat_tile16")
     execute.add_argument("--out", type=Path, required=True)
     execute.add_argument("--timeout", type=int, default=600)
     pair = sub.add_parser("compare")

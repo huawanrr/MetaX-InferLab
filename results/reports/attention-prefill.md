@@ -78,3 +78,11 @@ python -c 'import json, sys; a, b = (json.load(open(p, encoding="utf-8")) for p 
 独立的八题质量评测中，两臂均答对 7/8，同错 `follow`。八对自由生成的输出 ID 全部一致，220 个固定参考答案 token 的对数概率逐位相同，平均负对数似然均为 **0.065164 nats/token**。短题输入为 28、50 个 token，其余六题为 2,781–2,858 个 token。较长题可能包含完整的 2,048-token 分块，实际调度与逐 token 内核分派未在这些请求上采样。[分题答案、长度与 NLL](../raw/attention-prefill/serving-compiled/quality-compare.json) · [固定题原始输出](../raw/attention-prefill/serving-compiled/blockm32_q2048/quality/)
 
 基线与候选分别于 08:16:23、08:28:27 UTC 确认端口和四卡释放。成功运行的 193 份现场原件包括两个仅在各自服务启动期运行的观察器及记录。旧失败原件独立保留。[原始文件映射与 SHA-256](../raw/attention-prefill/serving-compiled/artifact-manifest.json) · [基线回收](../raw/attention-prefill/serving-compiled/baseline/release.json) · [候选回收](../raw/attention-prefill/serving-compiled/blockm32_q2048/release.json)
+
+## 第二轮单卡实验，改变 PV 的累加顺序
+
+这一轮用已完成服务对照的窄守卫 `blockm32_q2048` 作控制，两臂均保持 M32、Q4、KV tile 16 和单流水级。控制组先从零计算这一块注意力权重与 V 的乘积，再合并上一块的输出。候选 `pvacc_q2048` 把按当前 softmax 比例重标定的旧 FP32 输出直接交给矩阵乘作为累加初值。实测编译产物的 TTGIR 与此相符，LLVM IR 中 64 处静态 MMA 调用里，从零开始的由 33 处变为 1 处。每线程静态私有内存由 1,164 降至 1,072 字节。这是编译资源读数，尚未采集运行中的 spill 次数和内存流量，无法将全部耗时差归因于这 92 字节。[实际 IR、LLVM 与 ELF 记录](../raw/attention-prefill/micro-pvacc-q2048/dataflow.json)
+
+固定 Q 长 2,048，KV 长 2K、8K、32K 时，控制 / 候选的单卡 stream event 中位耗时分别为 **31.461 / 19.878、198.693 / 124.968、870.739 / 549.119 毫秒**，对应 1.583×、1.590×、1.586×。9 个冒烟用例及 3 个长形状通过预设 FP32 参考标准（绝对容差 0.025、相对容差 0.03、相对 L2 上限 0.02）。改变累加顺序会改变舍入。32K 的 8,388,608 个 BF16 输出中有 39,894 个与控制组不同，最大绝对差 0.00048828125；两臂相对 FP32 的 L2 误差为 0.002238746 和 0.002238767。七个回退用例逐元素相同。[逐轮计时与误差](../raw/attention-prefill/micro-pvacc-q2048/long.json) · [运行命令与数值验收](../raw/attention-prefill/micro-pvacc-q2048/README.md)
+
+上述加速比对应单卡算子。PV 的整模型服务性能及长文本质量仍待验证。计划另用四篇各 4,096 token 的自然文本检查 1,024 个固定参考位置，并比较四段各 64 token 的贪心续写，记录测试位置所属的 Prefill 分块。

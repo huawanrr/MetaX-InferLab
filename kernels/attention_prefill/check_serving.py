@@ -109,18 +109,27 @@ def main():
         try:
             out = Path(tmp)
             args = SimpleNamespace(base=f"http://127.0.0.1:{server.server_port}", timeout=3)
-            for arm, mode in (("baseline", "normal"), ("tile32", "divergent"), ("blockm32", "divergent"),
-                              ("blockm32_q2048", "divergent")):
+            for folder, arm, mode, reference in (
+                ("baseline", "baseline", "normal", "compat_tile16"),
+                ("tile32", "tile32", "divergent", "compat_tile16"),
+                ("blockm32", "blockm32", "divergent", "compat_tile16"),
+                ("blockm32_q2048", "blockm32_q2048", "divergent", "compat_tile16"),
+                ("pv-control", "baseline", "normal", "blockm32_q2048"),
+                ("pvacc_q2048", "pvacc_q2048", "divergent", "blockm32_q2048"),
+            ):
                 server.counters = dict.fromkeys(SOURCES, 0)
                 server.mode = mode
-                args.arm, args.out = arm, out / arm
+                args.arm, args.out, args.baseline_variant = arm, out / folder, reference
                 run(args)
-            for candidate in ("tile32", "blockm32", "blockm32_q2048"):
-                paired = SimpleNamespace(baseline=out/"baseline", candidate=out/candidate,
+            for candidate in ("tile32", "blockm32", "blockm32_q2048", "pvacc_q2048"):
+                control_folder = "pv-control" if candidate == "pvacc_q2048" else "baseline"
+                reference = "blockm32_q2048" if candidate == "pvacc_q2048" else "compat_tile16"
+                paired = SimpleNamespace(baseline=out/control_folder, candidate=out/candidate,
                                          output=out/f"compare-{candidate}.json")
                 assert compare(paired) == 0
                 report = json.loads(paired.output.read_bytes())
                 assert report["candidate_variant"] == candidate
+                assert report["baseline_variant"] == reference
                 assert not report["all_outputs_exact"] and report["formal_pairs"] == 6
                 assert len(report["pairs"]) == 8
                 for pair in report["pairs"]:
@@ -129,6 +138,13 @@ def main():
                     assert pair["first_different_index"] == (17 if n == INPUTS[0] else None)
                     assert (pair["tpot_ms"]["baseline"] is not None) == (n == 8192)
                     assert candidate in pair["wall_ms"] and f"{candidate}_minus_baseline" in pair["wall_ms"]
+            try:
+                compare(SimpleNamespace(baseline=out/"baseline", candidate=out/"pvacc_q2048",
+                                        output=out/"wrong-pv-control.json"))
+            except ValueError as error:
+                assert "baseline variant" in str(error)
+            else:
+                raise AssertionError("PV was incorrectly compared against the M16 control")
             for mode in ("truncated", "hit", "http"):
                 args.out = out/mode
                 args.out.mkdir()
@@ -147,7 +163,7 @@ def main():
         finally:
             server.shutdown()
             thread.join()
-    print("PASS: 32 complete streams, 24 raw-SSE pair replays, 3 retained failure cases, 2 release scenarios")
+    print("PASS: 48 complete streams, 32 raw-SSE pair replays, wrong PV control rejected, 3 retained failure cases, 2 release scenarios")
 
 
 if __name__ == "__main__":

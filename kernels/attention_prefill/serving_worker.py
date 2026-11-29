@@ -9,6 +9,15 @@ from vllm.v1.worker.gpu_worker import Worker
 
 
 class ServingWorker(Worker):
+    def inferlab_quality_trace(self, action, tag=None):
+        # Imported and attached only by explicit RPC after all timing requests.
+        if action == "status":
+            return {"rank": int(self.rank), "pid": os.getpid(),
+                    "active": getattr(self, "_inferlab_quality_observer", None) is not None,
+                    "source_sha256": os.environ["INFERLAB_EXPECTED_ATTENTION_SHA256"]}
+        from quality_observer import control
+        return control(self, action, tag)
+
     def initialize_from_config(self, kv_cache_config):
         super().initialize_from_config(kv_cache_config)
         from vllm_metax.v1.attention.backends import triton_attn
@@ -27,5 +36,8 @@ class ServingWorker(Worker):
         output = Path(os.environ["INFERLAB_ATTN_STARTUP_DIR"], f"rank-{self.rank}.json")
         with output.open("x", encoding="utf-8") as out:
             json.dump({"rank": self.rank, "pid": os.getpid(), "layers": layers, "source_sha256": sha,
-                       "source": str(source), "backend_sha256": hashlib.sha256(
+                       "source": str(source),
+                       "runtime_environment": {key: os.environ.get(key) for key in
+                                               ("VLLM_SERVER_DEV_MODE", "PYTHONFAULTHANDLER")},
+                       "backend_sha256": hashlib.sha256(
                            Path(triton_attn.__file__).read_bytes()).hexdigest()}, out)
