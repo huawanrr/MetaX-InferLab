@@ -1,0 +1,202 @@
+{
+  "source_bundle_sha256": "3fab29b404f2a0ad46e2c1b831e0aefbbc7921a8d219f91e63b2eb8d28de8951",
+  "status": 0,
+  "candidate": "blockm32_q2048",
+  "candidate_source_sha256": "5890064c5a1c425598c9ff813cb18cc5a5d17579bb27e87076cc5c4fcc6070cf",
+  "gpu_cases": 8,
+  "rows": [
+    {
+      "case": "odd-tail",
+      "active": false,
+      "baseline_and_candidate_gpu_compiler_hash_identical": true,
+      "stream_event_median_us": [
+        497.70667155583703,
+        503.89333566029865
+      ],
+      "stream_event_range_us": [
+        [
+          480.2560011545817,
+          536.7466608683268
+        ],
+        [
+          483.242670694987,
+          524.288018544515
+        ]
+      ],
+      "kineto_device_us": [
+        428.544,
+        432.896
+      ]
+    },
+    {
+      "case": "ragged-prefill-decode",
+      "active": false,
+      "baseline_and_candidate_gpu_compiler_hash_identical": true,
+      "stream_event_median_us": [
+        558.5920015970867,
+        562.773327032725
+      ],
+      "stream_event_range_us": [
+        [
+          547.9253530502319,
+          579.4986486434937
+        ],
+        [
+          553.6426703135172,
+          582.314650217692
+        ]
+      ],
+      "kineto_device_us": [
+        479.232,
+        471.552
+      ]
+    },
+    {
+      "case": "smaller-kernel-page",
+      "active": false,
+      "baseline_and_candidate_gpu_compiler_hash_identical": true,
+      "stream_event_median_us": [
+        699.1359790166218,
+        704.3413321177165
+      ],
+      "stream_event_range_us": [
+        [
+          687.018632888794,
+          725.3333727518717
+        ],
+        [
+          680.618683497111,
+          722.7733135223389
+        ]
+      ],
+      "kineto_device_us": [
+        639.232,
+        633.344
+      ]
+    },
+    {
+      "case": "global-decode-2d",
+      "active": false,
+      "baseline_and_candidate_gpu_compiler_hash_identical": true,
+      "stream_event_median_us": [
+        492.8426742553711,
+        494.03733015060425
+      ],
+      "stream_event_range_us": [
+        [
+          482.7306667963664,
+          502.35732396443683
+        ],
+        [
+          475.6480058034261,
+          498.090664545695
+        ]
+      ],
+      "kineto_device_us": [
+        437.248,
+        406.784
+      ]
+    },
+    {
+      "case": "global-decode-segmented",
+      "active": false,
+      "baseline_and_candidate_gpu_compiler_hash_identical": true,
+      "stream_event_median_us": [
+        387.4559998512268,
+        391.4666771888733
+      ],
+      "stream_event_range_us": [
+        [
+          384.08533732096356,
+          423.93600940704346
+        ],
+        [
+          382.54932562510174,
+          418.81601015726727
+        ]
+      ],
+      "kineto_device_us": [
+        194.304,
+        194.56
+      ]
+    },
+    {
+      "case": "31b-windowed",
+      "active": false,
+      "baseline_and_candidate_gpu_compiler_hash_identical": true,
+      "stream_event_median_us": [
+        1719.9787298838296,
+        1719.381332397461
+      ],
+      "stream_event_range_us": [
+        [
+          1706.1546643575032,
+          1759.1466903686523
+        ],
+        [
+          1703.5093307495117,
+          1745.5786069234211
+        ]
+      ],
+      "kineto_device_us": [
+        1635.072,
+        1645.824
+      ]
+    },
+    {
+      "case": "windowed-512-fallback",
+      "active": false,
+      "baseline_and_candidate_gpu_compiler_hash_identical": true,
+      "stream_event_median_us": [
+        282.06933538119,
+        286.5919967492422
+      ],
+      "stream_event_range_us": [
+        [
+          276.5653332074483,
+          306.17600679397583
+        ],
+        [
+          279.63733673095703,
+          297.04533020655316
+        ]
+      ],
+      "kineto_device_us": [
+        111.104,
+        111.616
+      ]
+    },
+    {
+      "case": "q2048-kv2048",
+      "active": true,
+      "baseline_and_candidate_gpu_compiler_hash_identical": false,
+      "stream_event_median_us": [
+        34887.68005371094,
+        31530.836741129555
+      ],
+      "stream_event_range_us": [
+        [
+          34778.282165527344,
+          34987.691243489586
+        ],
+        [
+          31335.2533976237,
+          31638.870239257812
+        ]
+      ],
+      "kineto_device_us": [
+        34945.28,
+        31368.704
+      ]
+    }
+  ],
+  "row_variants": [
+    "baseline",
+    "blockm32_q2048"
+  ],
+  "full_2048_baseline_and_candidate_launches_and_compiler_hash_match_previous_broad_experiment": true,
+  "other_seven_cases_launches_and_compiler_hash_match_baseline": true,
+  "all_eight_cases_exact_bf16_outputs_between_arms": true,
+  "gpu_long_suite_run": false,
+  "reason_for_bounded_smoke": "At Q=2048/KV=2048 C500 launch arguments, grid, metadata and compiler hash for each arm exactly match the preceding broad experiment. At Q=2048 with KV=8192/32768 the independent CPU comparison verified the same Triton call as broad on the same input; the existing broad profile contains the long GPU measurements."
+}

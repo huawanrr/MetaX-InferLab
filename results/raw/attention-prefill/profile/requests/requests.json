@@ -1,0 +1,63 @@
+{
+  "model": "gemma-4-31B-it",
+  "prompt_sha256": "5044b104d78f9eeca76dc80e3a81ef0b576c02805ad9e5e5256043ac62e7b3e1",
+  "timing_scope": "instrumented profile evidence, excluded from service A/B",
+  "requests": [
+    {
+      "phase": "warmup",
+      "start_utc": "2026-11-29T07:31:12.098513+00:00",
+      "cache_salt": "attention-profile-7cea25d1f7d9451d9a49e7948aff6243",
+      "ok": true,
+      "ttft_ms": 11843.023960012943,
+      "tpot_ms": 646.088759880513,
+      "itl_ms": [
+        646.088759880513
+      ],
+      "e2el_ms": 12489.733786787838,
+      "usage": {
+        "prompt_tokens": 8192,
+        "total_tokens": 8194,
+        "completion_tokens": 2
+      },
+      "chunks_ms_and_tokens": [
+        [
+          11843.023960012943,
+          1
+        ],
+        [
+          12489.112719893456,
+          1
+        ]
+      ],
+      "end_utc": "2026-11-29T07:31:24.588316+00:00"
+    },
+    {
+      "phase": "profile",
+      "start_utc": "2026-11-29T07:31:24.597060+00:00",
+      "cache_salt": "attention-profile-82b2cfe669394c8ba889f89e068386d1",
+      "ok": true,
+      "ttft_ms": 11562.338938005269,
+      "tpot_ms": 115.82750082015991,
+      "itl_ms": [
+        115.82750082015991
+      ],
+      "e2el_ms": 11678.773280698806,
+      "usage": {
+        "prompt_tokens": 8192,
+        "total_tokens": 8194,
+        "completion_tokens": 2
+      },
+      "chunks_ms_and_tokens": [
+        [
+          11562.338938005269,
+          1
+        ],
+        [
+          11678.166438825428,
+          1
+        ]
+      ],
+      "end_utc": "2026-11-29T07:31:36.275897+00:00"
+    }
+  ]
+}

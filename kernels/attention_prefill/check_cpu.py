@@ -13,20 +13,22 @@ import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from fixtures import reference
-from prepare import MODULE
+from prepare import CANDIDATES, MODULE
 from profile_report import analyze
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--modules", type=Path, required=True)
+    parser.add_argument("--candidate", choices=CANDIDATES, default="tile32")
     args = parser.parse_args()
-    tree = ast.parse((args.modules / "tile32" / MODULE).read_bytes())
+    tree = ast.parse((args.modules / args.candidate / MODULE).read_bytes())
     branch = next(n for n in ast.walk(tree) if isinstance(n, ast.If) and
                   any(isinstance(s, ast.Assign) and ast.unparse(s.targets[0]) == "long_global" for s in n.body))
     select = compile(ast.Module(body=[branch], type_ignores=[]), "<actual candidate selector>", "exec")
     bf = torch.empty(1, dtype=torch.bfloat16)
     base = dict(q=bf, k=bf, v=bf, out=bf, head_size=512, tile_size=32, launch_num_stages=None,
+                BLOCK_M=16, window_size=(-1, -1),
                 num_query_heads=8, num_kv_heads=1, max_seqlen_q=2048, KVQuantMode=SimpleNamespace(NONE=0),
                 kv_quant_mode=0, block_size=32, use_td=False, output_scale=None, softmax_scale=1.0,
                 use_causal=True, use_per_seq_causal=False, sliding_window_val=0, use_mm_prefix=False,
@@ -37,13 +39,21 @@ def main():
                {"use_rswa": True}, {"chunk_lookback": 3}, {"use_alibi_slopes": True}, {"use_qq_bias": True},
                {"sinks": bf}, {"softcap": 30.0}, {"output_scale": bf}, {"softmax_scale": 0.125},
                {"out": bf.float()}, {"k": bf.float()}, {"v": bf.float()}, {"q": bf.half()}, {"head_size": 256}]
+    if args.candidate == "blockm32_q2048":
+        toggles.extend({"max_seqlen_q": n} for n in (17, 33, 2047, 2049))
     for change in toggles:
         state = dict(base, **change)
+        if "sliding_window_val" in change:
+            state["window_size"] = (change["sliding_window_val"] - 1, 0)
         exec(select, {"torch": torch}, state)
         targeted = change == {}
-        wide = targeted or change.get("head_size") == 256
-        assert state["tile_size"] == (32 if wide else 16), change
-        assert state["launch_num_stages"] == (None if change.get("head_size") == 256 else 1), change
+        if args.candidate == "tile32":
+            wide = targeted or change.get("head_size") == 256
+            assert state["tile_size"] == (32 if wide else 16), change
+            assert state["launch_num_stages"] == (None if change.get("head_size") == 256 else 1), change
+        else:
+            assert state["BLOCK_M"] == (32 if targeted else 16), change
+            assert state["tile_size"] == 32 and state["launch_num_stages"] is None, change
     torch.set_num_threads(1)
     g = torch.Generator().manual_seed(1751)
     for kv, length, qn, window in [(1, 19, 7, 0), (4, 19, 19, 5), (1, 31, 1, 0)]:

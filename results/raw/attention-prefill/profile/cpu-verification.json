@@ -1,0 +1,108 @@
+{
+  "scope": "offline recomputation from byte-identical full gzip Chrome traces and original worker logs; the recomputed parsed report equals attached-kernels.json in full",
+  "inputs_manifest": "artifact-manifest.json",
+  "attached_report_sha256": "497c371fe646cea08278399fa0fb0f2449c265021b234e97a6b5e04c0a075ac2",
+  "ranks": [
+    {
+      "rank": 0,
+      "trace": "trace/rank0.1795937496526528251.pt.trace.json.gz",
+      "gzip_sha256": "b6ff0feb0c019673572a41fd02ba75d9fc0a6e909fcb2cfbd47051d12b0640bd",
+      "trace_event_count": 82682,
+      "device_kernel_event_count": 7022,
+      "kernel_events_with_pid_tid_positive_correlation": 7022,
+      "worker_call_rows_warmup_plus_capture": 600,
+      "calls_in_capture": 300,
+      "calls_with_linked_kernel": 300,
+      "calls_at_prefill": {
+        "256": 200,
+        "512": 40
+      },
+      "calls_at_decode": {
+        "256": 50,
+        "512": 10
+      },
+      "full_attention_prefill_s": 5.305079038085937,
+      "sliding_window_prefill_s": 4.652358142578125,
+      "decode_attention_s": 0.0446671259765625,
+      "attention_active_union_s": 10.002104306640625,
+      "device_kernel_active_union_s": 11.546849984375,
+      "attention_fraction_of_device_kernel_union": 0.8662192996510132
+    },
+    {
+      "rank": 1,
+      "trace": "trace/rank1.1795937496523522605.pt.trace.json.gz",
+      "gzip_sha256": "1f86e1153a58ecea2f8f55ea2b7b05ec21e44354667ada458e8d7f87c9ef05e7",
+      "trace_event_count": 82684,
+      "device_kernel_event_count": 7022,
+      "kernel_events_with_pid_tid_positive_correlation": 7022,
+      "worker_call_rows_warmup_plus_capture": 600,
+      "calls_in_capture": 300,
+      "calls_with_linked_kernel": 300,
+      "calls_at_prefill": {
+        "256": 200,
+        "512": 40
+      },
+      "calls_at_decode": {
+        "256": 50,
+        "512": 10
+      },
+      "full_attention_prefill_s": 5.299712001953125,
+      "sliding_window_prefill_s": 4.815530754882812,
+      "decode_attention_s": 0.044573947265625,
+      "attention_active_union_s": 10.159816704101562,
+      "device_kernel_active_union_s": 11.540448203125,
+      "attention_fraction_of_device_kernel_union": 0.8803658684027904
+    },
+    {
+      "rank": 2,
+      "trace": "trace/rank2.1795937496522227803.pt.trace.json.gz",
+      "gzip_sha256": "8d2e2196f14ef17760451cf6590fca0986e1ea457d445a01335b5f649238c268",
+      "trace_event_count": 82684,
+      "device_kernel_event_count": 7022,
+      "kernel_events_with_pid_tid_positive_correlation": 7022,
+      "worker_call_rows_warmup_plus_capture": 600,
+      "calls_in_capture": 300,
+      "calls_with_linked_kernel": 300,
+      "calls_at_prefill": {
+        "256": 200,
+        "512": 40
+      },
+      "calls_at_decode": {
+        "256": 50,
+        "512": 10
+      },
+      "full_attention_prefill_s": 5.2760703984375,
+      "sliding_window_prefill_s": 4.623914489257812,
+      "decode_attention_s": 0.04449715234375,
+      "attention_active_union_s": 9.944482040039063,
+      "device_kernel_active_union_s": 11.481663891601562,
+      "attention_fraction_of_device_kernel_union": 0.8661185463992814
+    },
+    {
+      "rank": 3,
+      "trace": "trace/rank3.1795937496521540946.pt.trace.json.gz",
+      "gzip_sha256": "1e523b55f87bdff3abdd62c05a4c1b9d80210ad65ba0f487c0ba55129deb2af8",
+      "trace_event_count": 82684,
+      "device_kernel_event_count": 7022,
+      "kernel_events_with_pid_tid_positive_correlation": 7022,
+      "worker_call_rows_warmup_plus_capture": 600,
+      "calls_in_capture": 300,
+      "calls_with_linked_kernel": 300,
+      "calls_at_prefill": {
+        "256": 200,
+        "512": 40
+      },
+      "calls_at_decode": {
+        "256": 50,
+        "512": 10
+      },
+      "full_attention_prefill_s": 5.264217853515625,
+      "sliding_window_prefill_s": 4.614461184570312,
+      "decode_attention_s": 0.044499701171875,
+      "attention_active_union_s": 9.923178739257812,
+      "device_kernel_active_union_s": 11.523393478515626,
+      "attention_fraction_of_device_kernel_union": 0.8611333768788443
+    }
+  ],
+  "prompt_sha256_verified": "5044b104d78f9eeca76dc80e3a81ef0b576c02805ad9e5e5256043ac62e7b3e1"
+}

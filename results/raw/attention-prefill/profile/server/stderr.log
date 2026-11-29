@@ -1,0 +1,41 @@
+/opt/conda/lib/python3.12/site-packages/flashinfer/gdn_prefill.py:27: UserWarning: fla package is not installed, gdn_prefill module will not be available. Install via: pip install flash_linear_attention-*.whl
+  warnings.warn(
+(APIServer pid=74155) [transformers] `SiglipImageProcessorFast` is deprecated. The `Fast` suffix for image processors has been removed; use `SiglipImageProcessor` instead.
+(EngineCore pid=74575) /opt/conda/lib/python3.12/site-packages/flashinfer/gdn_prefill.py:27: UserWarning: fla package is not installed, gdn_prefill module will not be available. Install via: pip install flash_linear_attention-*.whl
+(EngineCore pid=74575)   warnings.warn(
+/opt/conda/lib/python3.12/site-packages/flashinfer/gdn_prefill.py:27: UserWarning: fla package is not installed, gdn_prefill module will not be available. Install via: pip install flash_linear_attention-*.whl
+  warnings.warn(
+/opt/conda/lib/python3.12/site-packages/flashinfer/gdn_prefill.py:27: UserWarning: fla package is not installed, gdn_prefill module will not be available. Install via: pip install flash_linear_attention-*.whl
+  warnings.warn(
+/opt/conda/lib/python3.12/site-packages/flashinfer/gdn_prefill.py:27: UserWarning: fla package is not installed, gdn_prefill module will not be available. Install via: pip install flash_linear_attention-*.whl
+  warnings.warn(
+/opt/conda/lib/python3.12/site-packages/flashinfer/gdn_prefill.py:27: UserWarning: fla package is not installed, gdn_prefill module will not be available. Install via: pip install flash_linear_attention-*.whl
+  warnings.warn(
+[transformers] `SiglipImageProcessorFast` is deprecated. The `Fast` suffix for image processors has been removed; use `SiglipImageProcessor` instead.
+[transformers] `SiglipImageProcessorFast` is deprecated. The `Fast` suffix for image processors has been removed; use `SiglipImageProcessor` instead.
+[transformers] `SiglipImageProcessorFast` is deprecated. The `Fast` suffix for image processors has been removed; use `SiglipImageProcessor` instead.
+[transformers] `SiglipImageProcessorFast` is deprecated. The `Fast` suffix for image processors has been removed; use `SiglipImageProcessor` instead.
+(Worker_TP0 pid=74972) Loading safetensors checkpoint shards:   0% Completed | 0/2 [00:00<?, ?it/s]
+(Worker_TP0 pid=74972) Loading safetensors checkpoint shards:  50% Completed | 1/2 [00:09<00:09,  9.30s/it]
+(Worker_TP0 pid=74972) Loading safetensors checkpoint shards: 100% Completed | 2/2 [00:13<00:00,  6.38s/it]
+(Worker_TP0 pid=74972) Loading safetensors checkpoint shards: 100% Completed | 2/2 [00:13<00:00,  6.82s/it]
+(Worker_TP0 pid=74972) 
+(EngineCore pid=74575) [transformers] `SiglipImageProcessorFast` is deprecated. The `Fast` suffix for image processors has been removed; use `SiglipImageProcessor` instead.
+(APIServer pid=74155) INFO:     Started server process [74155]
+(APIServer pid=74155) INFO:     Waiting for application startup.
+(APIServer pid=74155) INFO:     Application startup complete.
+(Worker_TP0 pid=74972) /opt/conda/lib/python3.12/site-packages/torch/profiler/profiler.py:217: UserWarning: Warning: Profiler clears events at the end of each cycle.Only events from the current cycle will be reported.To keep events across cycles, set acc_events=True.
+(Worker_TP0 pid=74972)   _warn_once(
+(Worker_TP2 pid=74974) /opt/conda/lib/python3.12/site-packages/torch/profiler/profiler.py:217: UserWarning: Warning: Profiler clears events at the end of each cycle.Only events from the current cycle will be reported.To keep events across cycles, set acc_events=True.
+(Worker_TP3 pid=74975) /opt/conda/lib/python3.12/site-packages/torch/profiler/profiler.py:217: UserWarning: Warning: Profiler clears events at the end of each cycle.Only events from the current cycle will be reported.To keep events across cycles, set acc_events=True.
+(Worker_TP2 pid=74974)   _warn_once(
+(Worker_TP3 pid=74975)   _warn_once(
+(Worker_TP1 pid=74973) /opt/conda/lib/python3.12/site-packages/torch/profiler/profiler.py:217: UserWarning: Warning: Profiler clears events at the end of each cycle.Only events from the current cycle will be reported.To keep events across cycles, set acc_events=True.
+(Worker_TP1 pid=74973)   _warn_once(
+(APIServer pid=74155) INFO:     Shutting down
+(APIServer pid=74155) INFO:     Waiting for application shutdown.
+(APIServer pid=74155) INFO:     Application shutdown complete.
+/opt/conda/lib/python3.12/multiprocessing/resource_tracker.py:279: UserWarning: resource_tracker: There appear to be 4 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '
+/opt/conda/lib/python3.12/multiprocessing/resource_tracker.py:279: UserWarning: resource_tracker: There appear to be 6 leaked shared_memory objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '

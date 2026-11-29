@@ -1,0 +1,28 @@
+Traceback (most recent call last):
+  File "/data/MetaX-InferLab/runs/attention-micro-VMFh8w/run-nhd/source/kernels/attention_prefill/benchmark.py", line 273, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/data/MetaX-InferLab/runs/attention-micro-VMFh8w/run-nhd/source/kernels/attention_prefill/benchmark.py", line 253, in main
+    run_case(case, modules, backend, args, record)
+  File "/data/MetaX-InferLab/runs/attention-micro-VMFh8w/run-nhd/source/kernels/attention_prefill/benchmark.py", line 124, in run_case
+    inspect_launch(module, calls[variant], data["inspection_launches"])
+  File "/data/MetaX-InferLab/runs/attention-micro-VMFh8w/run-nhd/source/kernels/attention_prefill/benchmark.py", line 79, in inspect_launch
+    module.unified_attention(**kwargs)
+  File "/data/MetaX-InferLab/runs/attention-micro-VMFh8w/run-nhd/modules/tile32/triton_unified_attention.py", line 1103, in unified_attention
+    kernel_unified_attention[grid](
+  File "/data/MetaX-InferLab/runs/attention-micro-VMFh8w/run-nhd/source/kernels/attention_prefill/benchmark.py", line 63, in capture
+    compiled = launch(*args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.12/site-packages/triton/runtime/jit.py", line 370, in <lambda>
+    return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.12/site-packages/triton/runtime/jit.py", line 746, in run
+    launch_metadata = kernel.launch_metadata(grid, stream, *bound_args.values())
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.12/site-packages/triton/compiler/compiler.py", line 485, in launch_metadata
+    self._init_handles()
+  File "/opt/conda/lib/python3.12/site-packages/triton/compiler/compiler.py", line 457, in _init_handles
+    raise_(OutOfResources(self.metadata.shared, max_shared, "shared memory"))
+  File "/opt/conda/lib/python3.12/site-packages/triton/compiler/compiler.py", line 449, in raise_
+    raise err
+triton.runtime.errors.OutOfResources: out of resource: shared memory, Required: 81920, Hardware limit: 65536. Reducing block sizes or `num_stages` may help.

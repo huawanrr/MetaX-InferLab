@@ -1,0 +1,495 @@
+INFO 11-29 15:29:13 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 11-29 15:29:13 [__init__.py:54] - metax -> vllm_metax:register
+INFO 11-29 15:29:13 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 11-29 15:29:14 [__init__.py:254] Platform plugin metax is activated
+INFO 11-29 15:29:14 [envs.py:136] vllm-metax would try to sets VLLM_USE_FLASHINFER_SAMPLER default to False. Reason: controlled by VLLM_METAX_USE_FLASHINFER_SAMPLER; disabled by default
+INFO 11-29 15:29:14 [envs.py:136] vllm-metax would try to sets VLLM_ENGINE_READY_TIMEOUT_S default to 7200. Reason: set timeout to 7200s for model loading
+INFO 11-29 15:29:14 [envs.py:136] vllm-metax would try to sets VLLM_FLOAT32_MATMUL_PRECISION default to high. Reason: set float32 matmul precision to high for better performance on Maca platform
+INFO 11-29 15:29:14 [envs.py:136] vllm-metax would try to sets VLLM_USE_V2_MODEL_RUNNER default to False. Reason: v2 model runner is still under development and not fully tested on Maca platform, disable it by default
+INFO 11-29 15:29:14 [envs.py:136] vllm-metax would try to sets VLLM_USE_DEEP_GEMM_E8M0 default to False. Reason: USE_DEEP_GEMM_E8M0 default to false on Maca platform
+INFO 11-29 15:29:14 [envs.py:136] vllm-metax would try to sets VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS default to False. Reason: disable CUDA graph memory estimate in the KV cache budget on Maca platform
+Version info:Mcoplib_Version = '0.4.13'
+Build_Maca_Version = '3.8.2.6'
+Build_Torch_Version = '2.10.0+metax3.8.2.2'
+Min_Compatibility_Maca_Version = '3.7.0'
+GIT_BRANCH = 'HEAD'
+GIT_COMMIT = 'cdc10b7'
+Vllm Op Version = 0.28.0
+SGlang Op Version  = 0.5.17 
+
+INFO mcoplib version: None
+
+INFO: Torch version compatibility check passed: build=2.10.0+metax3.8.2.2, runtime=2.10.0+metax3.8.2.2.
+
+INFO: Release major.minor matching,  successful:3.8. 
+
+INFO: MACA minimum compatibility check passed: 3.8.2 >= 3.7.0.
+
+(APIServer pid=74155) INFO 11-29 15:29:38 [api_utils.py:333] 
+(APIServer pid=74155) INFO 11-29 15:29:38 [api_utils.py:333]        █     █     █▄   ▄█
+(APIServer pid=74155) INFO 11-29 15:29:38 [api_utils.py:333]  ▄▄ ▄█ █     █     █ ▀▄▀ █  version 0.28.0
+(APIServer pid=74155) INFO 11-29 15:29:38 [api_utils.py:333]   █▄█▀ █     █     █     █  model   /data/models/gemma-4-31B-it
+(APIServer pid=74155) INFO 11-29 15:29:38 [api_utils.py:333]    ▀▀  ▀▀▀▀▀ ▀▀▀▀▀ ▀     ▀
+(APIServer pid=74155) INFO 11-29 15:29:38 [api_utils.py:333] 
+(APIServer pid=74155) INFO 11-29 15:29:38 [api_utils.py:272] non-default args: {'model_tag': '/data/models/gemma-4-31B-it', 'host': '127.0.0.1', 'port': 18421, 'model': '/data/models/gemma-4-31B-it', 'dtype': 'bfloat16', 'max_model_len': 33280, 'enforce_eager': True, 'served_model_name': ['gemma-4-31B-it'], 'attention_backend': 'TRITON_ATTN', 'tensor_parallel_size': 4, 'worker_cls': 'profile_worker.PrefillProfileWorker', 'gpu_memory_utilization': 0.85, 'enable_prefix_caching': True, 'language_model_only': True, 'max_num_batched_tokens': 2048, 'max_num_seqs': 4, 'enable_chunked_prefill': True, 'profiler_config': ProfilerConfig(profiler='torch', torch_profiler_dir='/data/MetaX-InferLab/runs/attention-profile-2BEXUi/profile/trace', proton_profiler_dir='', proton_context='shadow', proton_data='tree', proton_backend=None, proton_mode=None, proton_hook=None, proton_output_format=None, torch_profiler_with_stack=False, torch_profiler_with_flops=False, torch_profiler_use_gzip=True, torch_profiler_dump_cuda_time_total=True, torch_profiler_record_shapes=False, torch_profiler_with_memory=False, capture_torch_profiler=False, detailed_trace_annotation=False, ignore_frontend=True, delay_iterations=0, max_iterations=0, warmup_iterations=0, active_iterations=5, wait_iterations=0)}
+(APIServer pid=74155) INFO 11-29 15:29:38 [model.py:672] Resolved architecture: Gemma4ForConditionalGeneration
+(APIServer pid=74155) INFO 11-29 15:29:38 [model.py:1965] Using max model len 33280
+(APIServer pid=74155) INFO 11-29 15:29:40 [registry.py:141] All limits of multimodal modalities supported by the model are set to 0, running in text-only mode.
+(APIServer pid=74155) INFO 11-29 15:29:40 [model.py:875] Disabled mm_prefix attention mode because multimodal inputs are configuration-disabled. Attention backends without mm_prefix support may now be selected.
+(APIServer pid=74155) WARNING 11-29 15:29:40 [vllm.py:1285] Enforce eager set, disabling torch.compile and CUDAGraphs. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none
+(APIServer pid=74155) WARNING 11-29 15:29:40 [vllm.py:1354] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.
+(APIServer pid=74155) INFO 11-29 15:29:40 [kernel.py:308] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'])
+(APIServer pid=74155) INFO 11-29 15:29:40 [vllm.py:1533] Cudagraph is disabled under eager mode
+(APIServer pid=74155) INFO 11-29 15:29:40 [platform.py:329] Switching sleep_mode_backend from 'cumem' to 'macamem' for Maca platform
+(APIServer pid=74155) INFO 11-29 15:29:40 [envs.py:136] vllm-metax would try to sets VLLM_TUNED_CONFIG_FOLDER default to /opt/conda/lib/python3.12/site-packages/vllm_metax/model_executor/layers/fused_moe/configs/H=5376. Reason: set FusedMoE tuned config dir by hidden_size=5376
+(APIServer pid=74155) INFO 11-29 15:29:40 [compilation.py:329] Enabled custom fusions: norm_quant, act_quant
+INFO 11-29 15:29:49 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 11-29 15:29:49 [__init__.py:54] - metax -> vllm_metax:register
+INFO 11-29 15:29:49 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 11-29 15:29:49 [__init__.py:254] Platform plugin metax is activated
+INFO 11-29 15:29:49 [envs.py:136] vllm-metax would try to sets VLLM_USE_FLASHINFER_SAMPLER default to False. Reason: controlled by VLLM_METAX_USE_FLASHINFER_SAMPLER; disabled by default
+WARNING 11-29 15:29:49 [envs.py:145] Detected VLLM_USE_FLASHINFER_SAMPLER was manually set to 0.
+WARNING 11-29 15:29:49 [envs.py:151] Not overriding VLLM_USE_FLASHINFER_SAMPLER to False because it was manually set. If you want to override it, set `forced=True`.
+INFO 11-29 15:29:49 [envs.py:136] vllm-metax would try to sets VLLM_ENGINE_READY_TIMEOUT_S default to 7200. Reason: set timeout to 7200s for model loading
+WARNING 11-29 15:29:49 [envs.py:145] Detected VLLM_ENGINE_READY_TIMEOUT_S was manually set to 7200.
+WARNING 11-29 15:29:49 [envs.py:151] Not overriding VLLM_ENGINE_READY_TIMEOUT_S to 7200 because it was manually set. If you want to override it, set `forced=True`.
+INFO 11-29 15:29:49 [envs.py:136] vllm-metax would try to sets VLLM_FLOAT32_MATMUL_PRECISION default to high. Reason: set float32 matmul precision to high for better performance on Maca platform
+WARNING 11-29 15:29:49 [envs.py:145] Detected VLLM_FLOAT32_MATMUL_PRECISION was manually set to high.
+WARNING 11-29 15:29:49 [envs.py:151] Not overriding VLLM_FLOAT32_MATMUL_PRECISION to high because it was manually set. If you want to override it, set `forced=True`.
+INFO 11-29 15:29:49 [envs.py:136] vllm-metax would try to sets VLLM_USE_V2_MODEL_RUNNER default to False. Reason: v2 model runner is still under development and not fully tested on Maca platform, disable it by default
+WARNING 11-29 15:29:49 [envs.py:145] Detected VLLM_USE_V2_MODEL_RUNNER was manually set to 0.
+WARNING 11-29 15:29:49 [envs.py:151] Not overriding VLLM_USE_V2_MODEL_RUNNER to False because it was manually set. If you want to override it, set `forced=True`.
+INFO 11-29 15:29:49 [envs.py:136] vllm-metax would try to sets VLLM_USE_DEEP_GEMM_E8M0 default to False. Reason: USE_DEEP_GEMM_E8M0 default to false on Maca platform
+WARNING 11-29 15:29:49 [envs.py:145] Detected VLLM_USE_DEEP_GEMM_E8M0 was manually set to 0.
+WARNING 11-29 15:29:49 [envs.py:151] Not overriding VLLM_USE_DEEP_GEMM_E8M0 to False because it was manually set. If you want to override it, set `forced=True`.
+INFO 11-29 15:29:49 [envs.py:136] vllm-metax would try to sets VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS default to False. Reason: disable CUDA graph memory estimate in the KV cache budget on Maca platform
+WARNING 11-29 15:29:49 [envs.py:145] Detected VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS was manually set to 0.
+WARNING 11-29 15:29:49 [envs.py:151] Not overriding VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS to False because it was manually set. If you want to override it, set `forced=True`.
+(EngineCore pid=74575) Version info:Mcoplib_Version = '0.4.13'
+(EngineCore pid=74575) Build_Maca_Version = '3.8.2.6'
+(EngineCore pid=74575) Build_Torch_Version = '2.10.0+metax3.8.2.2'
+(EngineCore pid=74575) Min_Compatibility_Maca_Version = '3.7.0'
+(EngineCore pid=74575) GIT_BRANCH = 'HEAD'
+(EngineCore pid=74575) GIT_COMMIT = 'cdc10b7'
+(EngineCore pid=74575) Vllm Op Version = 0.28.0
+(EngineCore pid=74575) SGlang Op Version  = 0.5.17 
+(EngineCore pid=74575) 
+(EngineCore pid=74575) INFO mcoplib version: None
+(EngineCore pid=74575) 
+(EngineCore pid=74575) INFO: Torch version compatibility check passed: build=2.10.0+metax3.8.2.2, runtime=2.10.0+metax3.8.2.2.
+(EngineCore pid=74575) 
+(EngineCore pid=74575) INFO: Release major.minor matching,  successful:3.8. 
+(EngineCore pid=74575) 
+(EngineCore pid=74575) INFO: MACA minimum compatibility check passed: 3.8.2 >= 3.7.0.
+(EngineCore pid=74575) 
+(EngineCore pid=74575) INFO 11-29 15:30:13 [core.py:122] Initializing a V1 LLM engine (v0.28.0) with config: model='/data/models/gemma-4-31B-it', speculative_config=None, tokenizer='/data/models/gemma-4-31B-it', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=33280, download_dir=None, load_format=auto, tensor_parallel_size=4, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=True, quantization=None, quantization_config=None, enforce_eager=True, enable_return_routed_experts=False, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=gemma-4-31B-it, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.NONE: 0>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['all'], 'ir_enable_torch_wrap': False, 'splitting_ops': [], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'compile_sizes': [], 'compile_ranges_endpoints': [2048], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'size_asserts': False, 'alignment_asserts': False, 'scalar_asserts': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.NONE: 0>, 'cudagraph_num_of_warmups': 0, 'cudagraph_capture_sizes': [], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': True, 'fuse_act_quant': True, 'fuse_attn_quant': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 0, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': True, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native']), enable_flashinfer_autotune=False, enable_cutedsl_warmup=False, enable_jit_warmup=False, enable_bf16x3_router_gemm=False, moe_backend='auto', linear_backend='auto')
+(EngineCore pid=74575) INFO 11-29 15:30:13 [multiproc_executor.py:150] DP group leader: node_rank=0, node_rank_within_dp=0, master_addr=127.0.0.1, mq_connect_ip=10.254.0.4 (local), world_size=4, local_world_size=4
+INFO 11-29 15:30:14 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 11-29 15:30:14 [__init__.py:54] - metax -> vllm_metax:register
+INFO 11-29 15:30:14 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 11-29 15:30:14 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 11-29 15:30:14 [__init__.py:54] - metax -> vllm_metax:register
+INFO 11-29 15:30:14 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 11-29 15:30:14 [__init__.py:254] Platform plugin metax is activated
+INFO 11-29 15:30:14 [__init__.py:254] Platform plugin metax is activated
+INFO 11-29 15:30:14 [envs.py:136] vllm-metax would try to sets VLLM_USE_FLASHINFER_SAMPLER default to False. Reason: controlled by VLLM_METAX_USE_FLASHINFER_SAMPLER; disabled by default
+WARNING 11-29 15:30:14 [envs.py:145] Detected VLLM_USE_FLASHINFER_SAMPLER was manually set to 0.
+WARNING 11-29 15:30:14 [envs.py:151] Not overriding VLLM_USE_FLASHINFER_SAMPLER to False because it was manually set. If you want to override it, set `forced=True`.
+INFO 11-29 15:30:14 [envs.py:136] vllm-metax would try to sets VLLM_ENGINE_READY_TIMEOUT_S default to 7200. Reason: set timeout to 7200s for model loading
+WARNING 11-29 15:30:14 [envs.py:145] Detected VLLM_ENGINE_READY_TIMEOUT_S was manually set to 7200.
+WARNING 11-29 15:30:14 [envs.py:151] Not overriding VLLM_ENGINE_READY_TIMEOUT_S to 7200 because it was manually set. If you want to override it, set `forced=True`.
+INFO 11-29 15:30:14 [envs.py:136] vllm-metax would try to sets VLLM_FLOAT32_MATMUL_PRECISION default to high. Reason: set float32 matmul precision to high for better performance on Maca platform
+WARNING 11-29 15:30:14 [envs.py:145] Detected VLLM_FLOAT32_MATMUL_PRECISION was manually set to high.
+WARNING 11-29 15:30:14 [envs.py:151] Not overriding VLLM_FLOAT32_MATMUL_PRECISION to high because it was manually set. If you want to override it, set `forced=True`.
+INFO 11-29 15:30:14 [envs.py:136] vllm-metax would try to sets VLLM_USE_V2_MODEL_RUNNER default to False. Reason: v2 model runner is still under development and not fully tested on Maca platform, disable it by default
+WARNING 11-29 15:30:14 [envs.py:145] Detected VLLM_USE_V2_MODEL_RUNNER was manually set to 0.
+WARNING 11-29 15:30:14 [envs.py:151] Not overriding VLLM_USE_V2_MODEL_RUNNER to False because it was manually set. If you want to override it, set `forced=True`.
+INFO 11-29 15:30:14 [envs.py:136] vllm-metax would try to sets VLLM_USE_DEEP_GEMM_E8M0 default to False. Reason: USE_DEEP_GEMM_E8M0 default to false on Maca platform
+WARNING 11-29 15:30:14 [envs.py:145] Detected VLLM_USE_DEEP_GEMM_E8M0 was manually set to 0.
+WARNING 11-29 15:30:14 [envs.py:151] Not overriding VLLM_USE_DEEP_GEMM_E8M0 to False because it was manually set. If you want to override it, set `forced=True`.
+INFO 11-29 15:30:14 [envs.py:136] vllm-metax would try to sets VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS default to False. Reason: disable CUDA graph memory estimate in the KV cache budget on Maca platform
+WARNING 11-29 15:30:14 [envs.py:145] Detected VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS was manually set to 0.
+INFO 11-29 15:30:14 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+WARNING 11-29 15:30:14 [envs.py:151] Not overriding VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS to False because it was manually set. If you want to override it, set `forced=True`.
+INFO 11-29 15:30:14 [__init__.py:54] - metax -> vllm_metax:register
+INFO 11-29 15:30:14 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 11-29 15:30:14 [envs.py:136] vllm-metax would try to sets VLLM_USE_FLASHINFER_SAMPLER default to False. Reason: controlled by VLLM_METAX_USE_FLASHINFER_SAMPLER; disabled by default
+WARNING 11-29 15:30:14 [envs.py:145] Detected VLLM_USE_FLASHINFER_SAMPLER was manually set to 0.
+WARNING 11-29 15:30:14 [envs.py:151] Not overriding VLLM_USE_FLASHINFER_SAMPLER to False because it was manually set. If you want to override it, set `forced=True`.
+INFO 11-29 15:30:14 [envs.py:136] vllm-metax would try to sets VLLM_ENGINE_READY_TIMEOUT_S default to 7200. Reason: set timeout to 7200s for model loading
+WARNING 11-29 15:30:14 [envs.py:145] Detected VLLM_ENGINE_READY_TIMEOUT_S was manually set to 7200.
+WARNING 11-29 15:30:14 [envs.py:151] Not overriding VLLM_ENGINE_READY_TIMEOUT_S to 7200 because it was manually set. If you want to override it, set `forced=True`.
+INFO 11-29 15:30:14 [envs.py:136] vllm-metax would try to sets VLLM_FLOAT32_MATMUL_PRECISION default to high. Reason: set float32 matmul precision to high for better performance on Maca platform
+WARNING 11-29 15:30:14 [envs.py:145] Detected VLLM_FLOAT32_MATMUL_PRECISION was manually set to high.
+INFO 11-29 15:30:14 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+WARNING 11-29 15:30:14 [envs.py:151] Not overriding VLLM_FLOAT32_MATMUL_PRECISION to high because it was manually set. If you want to override it, set `forced=True`.
+INFO 11-29 15:30:14 [envs.py:136] vllm-metax would try to sets VLLM_USE_V2_MODEL_RUNNER default to False. Reason: v2 model runner is still under development and not fully tested on Maca platform, disable it by default
+WARNING 11-29 15:30:14 [envs.py:145] Detected VLLM_USE_V2_MODEL_RUNNER was manually set to 0.
+WARNING 11-29 15:30:14 [envs.py:151] Not overriding VLLM_USE_V2_MODEL_RUNNER to False because it was manually set. If you want to override it, set `forced=True`.
+INFO 11-29 15:30:14 [__init__.py:54] - metax -> vllm_metax:register
+INFO 11-29 15:30:14 [envs.py:136] vllm-metax would try to sets VLLM_USE_DEEP_GEMM_E8M0 default to False. Reason: USE_DEEP_GEMM_E8M0 default to false on Maca platform
+INFO 11-29 15:30:14 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+WARNING 11-29 15:30:14 [envs.py:145] Detected VLLM_USE_DEEP_GEMM_E8M0 was manually set to 0.
+WARNING 11-29 15:30:14 [envs.py:151] Not overriding VLLM_USE_DEEP_GEMM_E8M0 to False because it was manually set. If you want to override it, set `forced=True`.
+INFO 11-29 15:30:14 [envs.py:136] vllm-metax would try to sets VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS default to False. Reason: disable CUDA graph memory estimate in the KV cache budget on Maca platform
+WARNING 11-29 15:30:14 [envs.py:145] Detected VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS was manually set to 0.
+WARNING 11-29 15:30:14 [envs.py:151] Not overriding VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS to False because it was manually set. If you want to override it, set `forced=True`.
+INFO 11-29 15:30:14 [__init__.py:254] Platform plugin metax is activated
+INFO 11-29 15:30:14 [__init__.py:254] Platform plugin metax is activated
+INFO 11-29 15:30:14 [envs.py:136] vllm-metax would try to sets VLLM_USE_FLASHINFER_SAMPLER default to False. Reason: controlled by VLLM_METAX_USE_FLASHINFER_SAMPLER; disabled by default
+WARNING 11-29 15:30:14 [envs.py:145] Detected VLLM_USE_FLASHINFER_SAMPLER was manually set to 0.
+WARNING 11-29 15:30:14 [envs.py:151] Not overriding VLLM_USE_FLASHINFER_SAMPLER to False because it was manually set. If you want to override it, set `forced=True`.
+INFO 11-29 15:30:14 [envs.py:136] vllm-metax would try to sets VLLM_ENGINE_READY_TIMEOUT_S default to 7200. Reason: set timeout to 7200s for model loading
+WARNING 11-29 15:30:14 [envs.py:145] Detected VLLM_ENGINE_READY_TIMEOUT_S was manually set to 7200.
+WARNING 11-29 15:30:14 [envs.py:151] Not overriding VLLM_ENGINE_READY_TIMEOUT_S to 7200 because it was manually set. If you want to override it, set `forced=True`.
+INFO 11-29 15:30:14 [envs.py:136] vllm-metax would try to sets VLLM_FLOAT32_MATMUL_PRECISION default to high. Reason: set float32 matmul precision to high for better performance on Maca platform
+WARNING 11-29 15:30:14 [envs.py:145] Detected VLLM_FLOAT32_MATMUL_PRECISION was manually set to high.
+WARNING 11-29 15:30:14 [envs.py:151] Not overriding VLLM_FLOAT32_MATMUL_PRECISION to high because it was manually set. If you want to override it, set `forced=True`.
+INFO 11-29 15:30:14 [envs.py:136] vllm-metax would try to sets VLLM_USE_V2_MODEL_RUNNER default to False. Reason: v2 model runner is still under development and not fully tested on Maca platform, disable it by default
+WARNING 11-29 15:30:14 [envs.py:145] Detected VLLM_USE_V2_MODEL_RUNNER was manually set to 0.
+WARNING 11-29 15:30:14 [envs.py:151] Not overriding VLLM_USE_V2_MODEL_RUNNER to False because it was manually set. If you want to override it, set `forced=True`.
+INFO 11-29 15:30:14 [envs.py:136] vllm-metax would try to sets VLLM_USE_DEEP_GEMM_E8M0 default to False. Reason: USE_DEEP_GEMM_E8M0 default to false on Maca platform
+WARNING 11-29 15:30:14 [envs.py:145] Detected VLLM_USE_DEEP_GEMM_E8M0 was manually set to 0.
+WARNING 11-29 15:30:14 [envs.py:151] Not overriding VLLM_USE_DEEP_GEMM_E8M0 to False because it was manually set. If you want to override it, set `forced=True`.
+INFO 11-29 15:30:14 [envs.py:136] vllm-metax would try to sets VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS default to False. Reason: disable CUDA graph memory estimate in the KV cache budget on Maca platform
+WARNING 11-29 15:30:14 [envs.py:145] Detected VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS was manually set to 0.
+WARNING 11-29 15:30:14 [envs.py:151] Not overriding VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS to False because it was manually set. If you want to override it, set `forced=True`.
+INFO 11-29 15:30:14 [envs.py:136] vllm-metax would try to sets VLLM_USE_FLASHINFER_SAMPLER default to False. Reason: controlled by VLLM_METAX_USE_FLASHINFER_SAMPLER; disabled by default
+WARNING 11-29 15:30:14 [envs.py:145] Detected VLLM_USE_FLASHINFER_SAMPLER was manually set to 0.
+WARNING 11-29 15:30:14 [envs.py:151] Not overriding VLLM_USE_FLASHINFER_SAMPLER to False because it was manually set. If you want to override it, set `forced=True`.
+INFO 11-29 15:30:14 [envs.py:136] vllm-metax would try to sets VLLM_ENGINE_READY_TIMEOUT_S default to 7200. Reason: set timeout to 7200s for model loading
+WARNING 11-29 15:30:14 [envs.py:145] Detected VLLM_ENGINE_READY_TIMEOUT_S was manually set to 7200.
+WARNING 11-29 15:30:14 [envs.py:151] Not overriding VLLM_ENGINE_READY_TIMEOUT_S to 7200 because it was manually set. If you want to override it, set `forced=True`.
+INFO 11-29 15:30:14 [envs.py:136] vllm-metax would try to sets VLLM_FLOAT32_MATMUL_PRECISION default to high. Reason: set float32 matmul precision to high for better performance on Maca platform
+WARNING 11-29 15:30:14 [envs.py:145] Detected VLLM_FLOAT32_MATMUL_PRECISION was manually set to high.
+WARNING 11-29 15:30:14 [envs.py:151] Not overriding VLLM_FLOAT32_MATMUL_PRECISION to high because it was manually set. If you want to override it, set `forced=True`.
+INFO 11-29 15:30:14 [envs.py:136] vllm-metax would try to sets VLLM_USE_V2_MODEL_RUNNER default to False. Reason: v2 model runner is still under development and not fully tested on Maca platform, disable it by default
+WARNING 11-29 15:30:14 [envs.py:145] Detected VLLM_USE_V2_MODEL_RUNNER was manually set to 0.
+WARNING 11-29 15:30:14 [envs.py:151] Not overriding VLLM_USE_V2_MODEL_RUNNER to False because it was manually set. If you want to override it, set `forced=True`.
+INFO 11-29 15:30:14 [envs.py:136] vllm-metax would try to sets VLLM_USE_DEEP_GEMM_E8M0 default to False. Reason: USE_DEEP_GEMM_E8M0 default to false on Maca platform
+WARNING 11-29 15:30:14 [envs.py:145] Detected VLLM_USE_DEEP_GEMM_E8M0 was manually set to 0.
+WARNING 11-29 15:30:14 [envs.py:151] Not overriding VLLM_USE_DEEP_GEMM_E8M0 to False because it was manually set. If you want to override it, set `forced=True`.
+INFO 11-29 15:30:14 [envs.py:136] vllm-metax would try to sets VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS default to False. Reason: disable CUDA graph memory estimate in the KV cache budget on Maca platform
+WARNING 11-29 15:30:14 [envs.py:145] Detected VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS was manually set to 0.
+WARNING 11-29 15:30:14 [envs.py:151] Not overriding VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS to False because it was manually set. If you want to override it, set `forced=True`.
+Version info:Mcoplib_Version = '0.4.13'
+Build_Maca_Version = '3.8.2.6'
+Build_Torch_Version = '2.10.0+metax3.8.2.2'
+Min_Compatibility_Maca_Version = '3.7.0'
+GIT_BRANCH = 'HEAD'
+GIT_COMMIT = 'cdc10b7'
+Vllm Op Version = 0.28.0
+SGlang Op Version  = 0.5.17 
+
+INFO mcoplib version: None
+
+INFO: Torch version compatibility check passed: build=2.10.0+metax3.8.2.2, runtime=2.10.0+metax3.8.2.2.
+
+INFO: Release major.minor matching,  successful:3.8. 
+
+INFO: MACA minimum compatibility check passed: 3.8.2 >= 3.7.0.
+
+INFO 11-29 15:30:40 [registry.py:141] All limits of multimodal modalities supported by the model are set to 0, running in text-only mode.
+(Worker pid=74975) INFO 11-29 15:30:40 [parallel_state.py:1638] world_size=4 rank=3 local_rank=3 distributed_init_method=file:///tmp/vllm_dist_cd2db27cfdfd440a8b1f73f1cc6ae110 backend=nccl
+Version info:Mcoplib_Version = '0.4.13'
+Build_Maca_Version = '3.8.2.6'
+Build_Torch_Version = '2.10.0+metax3.8.2.2'
+Min_Compatibility_Maca_Version = '3.7.0'
+GIT_BRANCH = 'HEAD'
+GIT_COMMIT = 'cdc10b7'
+Vllm Op Version = 0.28.0
+SGlang Op Version  = 0.5.17 
+
+INFO mcoplib version: None
+
+INFO: Torch version compatibility check passed: build=2.10.0+metax3.8.2.2, runtime=2.10.0+metax3.8.2.2.
+
+INFO: Release major.minor matching,  successful:3.8. 
+
+INFO: MACA minimum compatibility check passed: 3.8.2 >= 3.7.0.
+
+INFO 11-29 15:30:41 [registry.py:141] All limits of multimodal modalities supported by the model are set to 0, running in text-only mode.
+Version info:Mcoplib_Version = '0.4.13'
+Build_Maca_Version = '3.8.2.6'
+Build_Torch_Version = '2.10.0+metax3.8.2.2'
+Min_Compatibility_Maca_Version = '3.7.0'
+GIT_BRANCH = 'HEAD'
+GIT_COMMIT = 'cdc10b7'
+Vllm Op Version = 0.28.0
+SGlang Op Version  = 0.5.17 
+
+INFO mcoplib version: None
+
+INFO: Torch version compatibility check passed: build=2.10.0+metax3.8.2.2, runtime=2.10.0+metax3.8.2.2.
+
+INFO: Release major.minor matching,  successful:3.8. 
+
+INFO: MACA minimum compatibility check passed: 3.8.2 >= 3.7.0.
+
+INFO 11-29 15:30:41 [registry.py:141] All limits of multimodal modalities supported by the model are set to 0, running in text-only mode.
+(Worker pid=74974) INFO 11-29 15:30:41 [parallel_state.py:1638] world_size=4 rank=2 local_rank=2 distributed_init_method=file:///tmp/vllm_dist_cd2db27cfdfd440a8b1f73f1cc6ae110 backend=nccl
+(Worker pid=74972) INFO 11-29 15:30:41 [parallel_state.py:1638] world_size=4 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_cd2db27cfdfd440a8b1f73f1cc6ae110 backend=nccl
+Version info:Mcoplib_Version = '0.4.13'
+Build_Maca_Version = '3.8.2.6'
+Build_Torch_Version = '2.10.0+metax3.8.2.2'
+Min_Compatibility_Maca_Version = '3.7.0'
+GIT_BRANCH = 'HEAD'
+GIT_COMMIT = 'cdc10b7'
+Vllm Op Version = 0.28.0
+SGlang Op Version  = 0.5.17 
+
+INFO mcoplib version: None
+
+INFO: Torch version compatibility check passed: build=2.10.0+metax3.8.2.2, runtime=2.10.0+metax3.8.2.2.
+
+INFO: Release major.minor matching,  successful:3.8. 
+
+INFO: MACA minimum compatibility check passed: 3.8.2 >= 3.7.0.
+
+INFO 11-29 15:30:41 [registry.py:141] All limits of multimodal modalities supported by the model are set to 0, running in text-only mode.
+(Worker pid=74973) INFO 11-29 15:30:41 [parallel_state.py:1638] world_size=4 rank=1 local_rank=1 distributed_init_method=file:///tmp/vllm_dist_cd2db27cfdfd440a8b1f73f1cc6ae110 backend=nccl
+(Worker pid=74972) INFO 11-29 15:30:41 [mccl.py:27] Found mccl from library libmccl.so
+(Worker pid=74972) INFO 11-29 15:30:41 [pynccl.py:113] vLLM is using nccl==2.16.5
+(Worker pid=74972) INFO 11-29 15:30:41 [cuda_communicator.py:266] Using ['PYNCCL'] all-reduce backends (in dispatch order) for group 'tp:0' out of potential backends: ['NCCL_SYMM_MEM', 'QUICK_REDUCE', 'FLASHINFER', 'AITER_CUSTOM', 'CUSTOM', 'SYMM_MEM', 'PYNCCL'].
+(Worker pid=74972) INFO 11-29 15:30:41 [parallel_state.py:1982] rank 0 in world size 4 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, EP rank N/A, EPLB rank N/A
+(Worker_TP0 pid=74972) INFO 11-29 15:30:41 [gpu_model_runner.py:5419] Starting to load model /data/models/gemma-4-31B-it...
+(Worker_TP3 pid=74975) INFO 11-29 15:30:42 [kernel.py:308] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'])
+(Worker_TP1 pid=74973) INFO 11-29 15:30:42 [kernel.py:308] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'])
+(Worker_TP3 pid=74975) INFO 11-29 15:30:42 [envs.py:136] vllm-metax would try to sets VLLM_TUNED_CONFIG_FOLDER default to /opt/conda/lib/python3.12/site-packages/vllm_metax/model_executor/layers/fused_moe/configs/H=5376. Reason: set FusedMoE tuned config dir by hidden_size=5376
+(Worker_TP3 pid=74975) WARNING 11-29 15:30:42 [envs.py:145] Detected VLLM_TUNED_CONFIG_FOLDER was manually set to /opt/conda/lib/python3.12/site-packages/vllm_metax/model_executor/layers/fused_moe/configs/H=5376.
+(Worker_TP3 pid=74975) WARNING 11-29 15:30:42 [envs.py:159] Forced override is enabled. Overriding VLLM_TUNED_CONFIG_FOLDER to /opt/conda/lib/python3.12/site-packages/vllm_metax/model_executor/layers/fused_moe/configs/H=5376.
+(Worker_TP1 pid=74973) INFO 11-29 15:30:42 [envs.py:136] vllm-metax would try to sets VLLM_TUNED_CONFIG_FOLDER default to /opt/conda/lib/python3.12/site-packages/vllm_metax/model_executor/layers/fused_moe/configs/H=5376. Reason: set FusedMoE tuned config dir by hidden_size=5376
+(Worker_TP1 pid=74973) WARNING 11-29 15:30:42 [envs.py:145] Detected VLLM_TUNED_CONFIG_FOLDER was manually set to /opt/conda/lib/python3.12/site-packages/vllm_metax/model_executor/layers/fused_moe/configs/H=5376.
+(Worker_TP1 pid=74973) WARNING 11-29 15:30:42 [envs.py:159] Forced override is enabled. Overriding VLLM_TUNED_CONFIG_FOLDER to /opt/conda/lib/python3.12/site-packages/vllm_metax/model_executor/layers/fused_moe/configs/H=5376.
+(Worker_TP0 pid=74972) WARNING 11-29 15:30:42 [vllm.py:1285] Enforce eager set, disabling torch.compile and CUDAGraphs. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none
+(Worker_TP0 pid=74972) WARNING 11-29 15:30:42 [vllm.py:1354] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.
+(Worker_TP0 pid=74972) INFO 11-29 15:30:42 [kernel.py:308] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'])
+(Worker_TP0 pid=74972) INFO 11-29 15:30:42 [vllm.py:1533] Cudagraph is disabled under eager mode
+(Worker_TP0 pid=74972) INFO 11-29 15:30:42 [envs.py:136] vllm-metax would try to sets VLLM_TUNED_CONFIG_FOLDER default to /opt/conda/lib/python3.12/site-packages/vllm_metax/model_executor/layers/fused_moe/configs/H=5376. Reason: set FusedMoE tuned config dir by hidden_size=5376
+(Worker_TP0 pid=74972) WARNING 11-29 15:30:42 [envs.py:145] Detected VLLM_TUNED_CONFIG_FOLDER was manually set to /opt/conda/lib/python3.12/site-packages/vllm_metax/model_executor/layers/fused_moe/configs/H=5376.
+(Worker_TP0 pid=74972) WARNING 11-29 15:30:42 [envs.py:159] Forced override is enabled. Overriding VLLM_TUNED_CONFIG_FOLDER to /opt/conda/lib/python3.12/site-packages/vllm_metax/model_executor/layers/fused_moe/configs/H=5376.
+(Worker_TP0 pid=74972) INFO 11-29 15:30:42 [compilation.py:329] Enabled custom fusions: norm_quant, act_quant
+(Worker_TP2 pid=74974) INFO 11-29 15:30:42 [kernel.py:308] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'])
+(Worker_TP2 pid=74974) INFO 11-29 15:30:42 [envs.py:136] vllm-metax would try to sets VLLM_TUNED_CONFIG_FOLDER default to /opt/conda/lib/python3.12/site-packages/vllm_metax/model_executor/layers/fused_moe/configs/H=5376. Reason: set FusedMoE tuned config dir by hidden_size=5376
+(Worker_TP2 pid=74974) WARNING 11-29 15:30:42 [envs.py:145] Detected VLLM_TUNED_CONFIG_FOLDER was manually set to /opt/conda/lib/python3.12/site-packages/vllm_metax/model_executor/layers/fused_moe/configs/H=5376.
+(Worker_TP2 pid=74974) WARNING 11-29 15:30:42 [envs.py:159] Forced override is enabled. Overriding VLLM_TUNED_CONFIG_FOLDER to /opt/conda/lib/python3.12/site-packages/vllm_metax/model_executor/layers/fused_moe/configs/H=5376.
+(Worker_TP3 pid=74975) INFO 11-29 15:30:42 [platform.py:476] Using AttentionBackendEnum.TRITON_ATTN backend.
+(Worker_TP1 pid=74973) INFO 11-29 15:30:42 [platform.py:476] Using AttentionBackendEnum.TRITON_ATTN backend.
+(Worker_TP0 pid=74972) INFO 11-29 15:30:42 [platform.py:476] Using AttentionBackendEnum.TRITON_ATTN backend.
+(Worker_TP2 pid=74974) INFO 11-29 15:30:42 [platform.py:476] Using AttentionBackendEnum.TRITON_ATTN backend.
+(Worker_TP3 pid=74975) INFO 11-29 15:30:42 [platform.py:476] Using AttentionBackendEnum.TRITON_ATTN backend.
+(Worker_TP1 pid=74973) INFO 11-29 15:30:42 [platform.py:476] Using AttentionBackendEnum.TRITON_ATTN backend.
+(Worker_TP0 pid=74972) INFO 11-29 15:30:42 [platform.py:476] Using AttentionBackendEnum.TRITON_ATTN backend.
+(Worker_TP2 pid=74974) INFO 11-29 15:30:42 [platform.py:476] Using AttentionBackendEnum.TRITON_ATTN backend.
+(Worker_TP0 pid=74972) INFO 11-29 15:30:42 [weight_utils.py:858] Filesystem type for checkpoints: EXT4. Checkpoint size: 58.25 GiB. Available RAM: 139.83 GiB.
+(Worker_TP0 pid=74972) INFO 11-29 15:30:42 [weight_utils.py:881] Auto-prefetch is disabled because the filesystem (EXT4) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+(Worker_TP0 pid=74972) INFO 11-29 15:30:56 [default_loader.py:430] Loading weights took 14.03 seconds
+(Worker_TP0 pid=74972) INFO 11-29 15:30:57 [gpu_model_runner.py:5515] Model loading took 14.81 GiB memory and 14.397047 seconds
+(EngineCore pid=74575) INFO 11-29 15:30:57 [torch_utils.py:262] Reducing Torch threads from 12 to 1 for serving. Set OMP_NUM_THREADS in the external environment to override.
+(Worker_TP0 pid=74972) INFO 11-29 15:31:02 [gpu_worker.py:578] Available KV cache memory: 37.24 GiB
+(EngineCore pid=74575) INFO 11-29 15:31:02 [kv_cache_utils.py:1869] GPU KV cache size: 1,012,824 tokens, Maximum concurrency for 33,280 tokens per request: 30.43x
+(Worker_TP0 pid=74972) INFO 11-29 15:31:02 [ll_bf16.py:30] cuteDSL (CUTLASS Python) not available, ll_bf16_gemm disabled
+(Worker_TP3 pid=74975) INFO 11-29 15:31:02 [ll_bf16.py:30] cuteDSL (CUTLASS Python) not available, ll_bf16_gemm disabled
+(Worker_TP2 pid=74974) INFO 11-29 15:31:02 [ll_bf16.py:30] cuteDSL (CUTLASS Python) not available, ll_bf16_gemm disabled
+(Worker_TP1 pid=74973) INFO 11-29 15:31:02 [ll_bf16.py:30] cuteDSL (CUTLASS Python) not available, ll_bf16_gemm disabled
+(Worker_TP2 pid=74974) INFO 11-29 15:31:03 [gpu_worker.py:804] Free memory on device (60.78/63.59 GiB) on startup. Desired GPU memory utilization is (0.85, 54.05 GiB). Actual usage is 16.08 GiB for consumed memory (weights + non-torch), 0.17 GiB for peak activation, and 0.0 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=40436260864` (37.66 GiB) to fit into requested memory, or `--kv-cache-memory=47656759296` (44.38 GiB) to fully utilize gpu memory. Current kv cache memory in use is 37.81 GiB.
+(Worker_TP1 pid=74973) INFO 11-29 15:31:03 [gpu_worker.py:804] Free memory on device (60.78/63.59 GiB) on startup. Desired GPU memory utilization is (0.85, 54.05 GiB). Actual usage is 16.08 GiB for consumed memory (weights + non-torch), 0.17 GiB for peak activation, and 0.0 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=40436260864` (37.66 GiB) to fit into requested memory, or `--kv-cache-memory=47656763392` (44.38 GiB) to fully utilize gpu memory. Current kv cache memory in use is 37.81 GiB.
+(Worker_TP3 pid=74975) INFO 11-29 15:31:03 [gpu_worker.py:804] Free memory on device (61.4/63.59 GiB) on startup. Desired GPU memory utilization is (0.85, 54.05 GiB). Actual usage is 16.14 GiB for consumed memory (weights + non-torch), 0.17 GiB for peak activation, and 0.0 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=40369152000` (37.6 GiB) to fit into requested memory, or `--kv-cache-memory=48260743168` (44.95 GiB) to fully utilize gpu memory. Current kv cache memory in use is 37.74 GiB.
+(Worker_TP0 pid=74972) INFO 11-29 15:31:03 [kernel_warmup.py:170] Skipping FlashInfer autotune because it is disabled.
+(Worker_TP0 pid=74972) INFO 11-29 15:31:03 [gpu_worker.py:804] Free memory on device (61.4/63.59 GiB) on startup. Desired GPU memory utilization is (0.85, 54.05 GiB). Actual usage is 16.64 GiB for consumed memory (weights + non-torch), 0.17 GiB for peak activation, and 0.0 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=39832281088` (37.1 GiB) to fit into requested memory, or `--kv-cache-memory=47723868160` (44.45 GiB) to fully utilize gpu memory. Current kv cache memory in use is 37.24 GiB.
+(Worker_TP3 pid=74975) INFO 11-29 15:31:03 [jit_monitor.py:85] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(Worker_TP0 pid=74972) INFO 11-29 15:31:03 [jit_monitor.py:85] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(Worker_TP2 pid=74974) INFO 11-29 15:31:03 [jit_monitor.py:85] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(Worker_TP1 pid=74973) INFO 11-29 15:31:03 [jit_monitor.py:85] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(Worker_TP0 pid=74972) INFO 11-29 15:31:04 [torch_utils.py:262] Reducing Torch threads from 12 to 1 for serving. Set OMP_NUM_THREADS in the external environment to override.
+(EngineCore pid=74575) INFO 11-29 15:31:04 [core.py:354] init engine (profile, create kv cache, warmup model) took 6.80 s
+(EngineCore pid=74575) INFO 11-29 15:31:06 [registry.py:141] All limits of multimodal modalities supported by the model are set to 0, running in text-only mode.
+(EngineCore pid=74575) WARNING 11-29 15:31:07 [vllm.py:1285] Enforce eager set, disabling torch.compile and CUDAGraphs. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none
+(EngineCore pid=74575) WARNING 11-29 15:31:07 [vllm.py:1354] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.
+(EngineCore pid=74575) INFO 11-29 15:31:07 [kernel.py:308] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'])
+(EngineCore pid=74575) INFO 11-29 15:31:07 [vllm.py:1533] Cudagraph is disabled under eager mode
+(EngineCore pid=74575) INFO 11-29 15:31:07 [envs.py:136] vllm-metax would try to sets VLLM_TUNED_CONFIG_FOLDER default to /opt/conda/lib/python3.12/site-packages/vllm_metax/model_executor/layers/fused_moe/configs/H=5376. Reason: set FusedMoE tuned config dir by hidden_size=5376
+(EngineCore pid=74575) WARNING 11-29 15:31:07 [envs.py:145] Detected VLLM_TUNED_CONFIG_FOLDER was manually set to /opt/conda/lib/python3.12/site-packages/vllm_metax/model_executor/layers/fused_moe/configs/H=5376.
+(EngineCore pid=74575) WARNING 11-29 15:31:07 [envs.py:159] Forced override is enabled. Overriding VLLM_TUNED_CONFIG_FOLDER to /opt/conda/lib/python3.12/site-packages/vllm_metax/model_executor/layers/fused_moe/configs/H=5376.
+(EngineCore pid=74575) INFO 11-29 15:31:07 [compilation.py:329] Enabled custom fusions: norm_quant, act_quant
+(APIServer pid=74155) INFO 11-29 15:31:07 [api_server.py:653] Supported tasks: ['generate']
+(APIServer pid=74155) WARNING 11-29 15:31:07 [api_router.py:41] Profiler with mode 'torch' is enabled in the API server. This should ONLY be used for local development!
+(APIServer pid=74155) INFO 11-29 15:31:09 [hf.py:551] Detected the chat template content format to be 'openai'. You can set `--chat-template-content-format` to override this.
+(APIServer pid=74155) WARNING 11-29 15:31:09 [model.py:1713] Default vLLM sampling parameters have been overridden by the model's `generation_config.json`: `{'temperature': 1.0, 'top_k': 64, 'top_p': 0.95}`. If this is not intended, please relaunch vLLM instance with `--generation-config vllm`.
+(APIServer pid=74155) INFO 11-29 15:31:09 [api_server.py:657] Starting vLLM server on http://127.0.0.1:18421
+(APIServer pid=74155) INFO 11-29 15:31:09 [launcher.py:51] Available routes are:
+(APIServer pid=74155) INFO 11-29 15:31:09 [launcher.py:60] Route: /openapi.json, Methods: HEAD, GET
+(APIServer pid=74155) INFO 11-29 15:31:09 [launcher.py:60] Route: /docs, Methods: HEAD, GET
+(APIServer pid=74155) INFO 11-29 15:31:09 [launcher.py:60] Route: /docs/oauth2-redirect, Methods: HEAD, GET
+(APIServer pid=74155) INFO 11-29 15:31:09 [launcher.py:60] Route: /redoc, Methods: HEAD, GET
+(APIServer pid=74155) INFO 11-29 15:31:09 [launcher.py:60] Route: /load, Methods: GET
+(APIServer pid=74155) INFO 11-29 15:31:09 [launcher.py:60] Route: /version, Methods: GET
+(APIServer pid=74155) INFO 11-29 15:31:09 [launcher.py:60] Route: /health, Methods: GET
+(APIServer pid=74155) INFO 11-29 15:31:09 [launcher.py:60] Route: /metrics, Methods: GET
+(APIServer pid=74155) INFO 11-29 15:31:09 [launcher.py:60] Route: /start_profile, Methods: POST
+(APIServer pid=74155) INFO 11-29 15:31:09 [launcher.py:60] Route: /stop_profile, Methods: POST
+(APIServer pid=74155) INFO 11-29 15:31:09 [launcher.py:60] Route: /tokenize, Methods: POST
+(APIServer pid=74155) INFO 11-29 15:31:09 [launcher.py:60] Route: /detokenize, Methods: POST
+(APIServer pid=74155) INFO 11-29 15:31:09 [launcher.py:60] Route: /v1/models, Methods: GET
+(APIServer pid=74155) INFO 11-29 15:31:09 [launcher.py:60] Route: /ping, Methods: GET
+(APIServer pid=74155) INFO 11-29 15:31:09 [launcher.py:60] Route: /ping, Methods: POST
+(APIServer pid=74155) INFO 11-29 15:31:09 [launcher.py:60] Route: /invocations, Methods: POST
+(APIServer pid=74155) INFO 11-29 15:31:09 [launcher.py:60] Route: /v1/chat/completions, Methods: POST
+(APIServer pid=74155) INFO 11-29 15:31:09 [launcher.py:60] Route: /v1/chat/completions/batch, Methods: POST
+(APIServer pid=74155) INFO 11-29 15:31:09 [launcher.py:60] Route: /v1/responses, Methods: POST
+(APIServer pid=74155) INFO 11-29 15:31:09 [launcher.py:60] Route: /v1/responses/{response_id}, Methods: GET
+(APIServer pid=74155) INFO 11-29 15:31:09 [launcher.py:60] Route: /v1/responses/{response_id}/cancel, Methods: POST
+(APIServer pid=74155) INFO 11-29 15:31:09 [launcher.py:60] Route: /v1/completions, Methods: POST
+(APIServer pid=74155) INFO 11-29 15:31:09 [launcher.py:60] Route: /v1/messages, Methods: POST
+(APIServer pid=74155) INFO 11-29 15:31:09 [launcher.py:60] Route: /v1/messages/count_tokens, Methods: POST
+(APIServer pid=74155) INFO 11-29 15:31:09 [launcher.py:60] Route: /generative_scoring, Methods: POST
+(APIServer pid=74155) INFO 11-29 15:31:09 [launcher.py:60] Route: /scale_elastic_ep, Methods: POST
+(APIServer pid=74155) INFO 11-29 15:31:09 [launcher.py:60] Route: /is_scaling_elastic_ep, Methods: POST
+(APIServer pid=74155) INFO 11-29 15:31:09 [launcher.py:60] Route: /v1/chat/completions/render, Methods: POST
+(APIServer pid=74155) INFO 11-29 15:31:09 [launcher.py:60] Route: /v1/completions/render, Methods: POST
+(APIServer pid=74155) INFO 11-29 15:31:09 [launcher.py:60] Route: /v1/chat/completions/derender, Methods: POST
+(APIServer pid=74155) INFO 11-29 15:31:09 [launcher.py:60] Route: /v1/completions/derender, Methods: POST
+(APIServer pid=74155) INFO 11-29 15:31:09 [launcher.py:60] Route: /inference/v1/generate, Methods: POST
+(APIServer pid=74155) INFO:     127.0.0.1:57252 - "GET /health HTTP/1.1" 200 OK
+(APIServer pid=74155) INFO:     127.0.0.1:57254 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=74155) INFO:     127.0.0.1:57260 - "POST /v1/completions HTTP/1.1" 200 OK
+(Worker_TP0 pid=74972) WARNING 11-29 15:31:12 [jit_monitor.py:141] Triton kernel JIT compilation during inference: kernel_unified_attention. This causes a latency spike; consider extending warmup to cover this shape/config.
+(Worker_TP0 pid=74972) WARNING 11-29 15:31:24 [jit_monitor.py:141] Triton kernel JIT compilation during inference: reduce_segments. This causes a latency spike; consider extending warmup to cover this shape/config.
+(APIServer pid=74155) INFO 11-29 15:31:24 [api_router.py:23] Starting profiler...
+(Worker_TP0 pid=74972) INFO 11-29 15:31:24 [wrapper.py:189] Torch profiling enabled. Traces will be saved to: /data/MetaX-InferLab/runs/attention-profile-2BEXUi/profile/trace
+(APIServer pid=74155) INFO 11-29 15:31:24 [api_router.py:25] Profiler started.
+(APIServer pid=74155) INFO:     127.0.0.1:50630 - "POST /start_profile HTTP/1.1" 200 OK
+(APIServer pid=74155) INFO:     127.0.0.1:50636 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=74155) INFO 11-29 15:31:30 [loggers.py:310] Engine 000: Avg prompt throughput: 819.2 tokens/s, Avg generation throughput: 0.2 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 1.8%, Prefix cache hit rate: 0.0%
+(APIServer pid=74155) INFO 11-29 15:31:36 [api_router.py:31] Stopping profiler...
+(APIServer pid=74155) INFO 11-29 15:31:40 [loggers.py:310] Engine 000: Avg prompt throughput: 819.2 tokens/s, Avg generation throughput: 0.2 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 0.0%
+(Worker_TP0 pid=74972) -------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+(Worker_TP0 pid=74972)                                                    Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  
+(Worker_TP0 pid=74972) -------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+(Worker_TP0 pid=74972)                 execute_context_1(2048)_generation_0(0)         0.00%       0.000us         0.00%       0.000us       0.000us       11.470s        99.33%       11.470s        2.867s             4  
+(Worker_TP0 pid=74972)                     vllm::unified_attention_with_output         0.59%      68.355ms         1.24%     143.835ms     479.451us       10.002s        86.62%       10.002s      33.340ms           300  
+(Worker_TP0 pid=74972)                                kernel_unified_attention         0.00%       0.000us         0.00%       0.000us       0.000us       10.002s        86.61%       10.002s      33.339ms           300  
+(Worker_TP0 pid=74972)                                        vllm::all_reduce         0.28%      32.082ms         0.39%      45.653ms      75.460us     763.188ms         6.61%     763.188ms       1.261ms           605  
+(Worker_TP0 pid=74972) mcclKernel_AllReduce_RING_SIMPLE_Sum_mccl_bfloat16(m...         0.00%       0.000us         0.00%       0.000us       0.000us     694.698ms         6.02%     694.698ms       1.435ms           484  
+(Worker_TP0 pid=74972)                                                aten::mm         0.23%      26.505ms         0.32%      37.572ms      31.180us     641.788ms         5.56%     641.788ms     532.604us          1205  
+(Worker_TP0 pid=74972) mcblas__Mck_bf16gemm_tn_128x128x128_4m1n8k_256t_4sta...         0.00%       0.000us         0.00%       0.000us       0.000us     552.493ms         4.78%     552.493ms     767.351us           720  
+(Worker_TP0 pid=74972)                  inferlab_attn/r0/n504/h512/q2048/k8192         0.00%       0.000us         0.00%       0.000us       0.000us     231.260ms         2.00%     231.260ms     231.260ms             1  
+(Worker_TP0 pid=74972)                  inferlab_attn/r0/n516/h512/q2048/k8192         0.00%       0.000us         0.00%       0.000us       0.000us     231.132ms         2.00%     231.132ms     231.132ms             1  
+(Worker_TP0 pid=74972)                  inferlab_attn/r0/n498/h512/q2048/k8192         0.00%       0.000us         0.00%       0.000us       0.000us     230.962ms         2.00%     230.962ms     230.962ms             1  
+(Worker_TP0 pid=74972)                  inferlab_attn/r0/n528/h512/q2048/k8192         0.00%       0.000us         0.00%       0.000us       0.000us     230.879ms         2.00%     230.879ms     230.879ms             1  
+(Worker_TP0 pid=74972)                  inferlab_attn/r0/n540/h512/q2048/k8192         0.00%       0.000us         0.00%       0.000us       0.000us     230.864ms         2.00%     230.864ms     230.864ms             1  
+(Worker_TP0 pid=74972)                  inferlab_attn/r0/n486/h512/q2048/k8192         0.00%       0.000us         0.00%       0.000us       0.000us     230.784ms         2.00%     230.784ms     230.784ms             1  
+(Worker_TP0 pid=74972)                  inferlab_attn/r0/n534/h512/q2048/k8192         0.00%       0.000us         0.00%       0.000us       0.000us     230.660ms         2.00%     230.660ms     230.660ms             1  
+(Worker_TP0 pid=74972)                  inferlab_attn/r0/n492/h512/q2048/k8192         0.00%       0.000us         0.00%       0.000us       0.000us     230.645ms         2.00%     230.645ms     230.645ms             1  
+(Worker_TP0 pid=74972)                  inferlab_attn/r0/n522/h512/q2048/k8192         0.00%       0.000us         0.00%       0.000us       0.000us     230.643ms         2.00%     230.643ms     230.643ms             1  
+(Worker_TP0 pid=74972)                  inferlab_attn/r0/n510/h512/q2048/k8192         0.00%       0.000us         0.00%       0.000us       0.000us     230.500ms         2.00%     230.500ms     230.500ms             1  
+(Worker_TP0 pid=74972)                  inferlab_attn/r0/n456/h512/q2048/k6144         0.00%       0.000us         0.00%       0.000us       0.000us     165.494ms         1.43%     165.494ms     165.494ms             1  
+(Worker_TP0 pid=74972)                  inferlab_attn/r0/n450/h512/q2048/k6144         0.00%       0.000us         0.00%       0.000us       0.000us     165.469ms         1.43%     165.469ms     165.469ms             1  
+(Worker_TP0 pid=74972)                  inferlab_attn/r0/n426/h512/q2048/k6144         0.00%       0.000us         0.00%       0.000us       0.000us     165.458ms         1.43%     165.458ms     165.458ms             1  
+(Worker_TP0 pid=74972)                  inferlab_attn/r0/n444/h512/q2048/k6144         0.00%       0.000us         0.00%       0.000us       0.000us     165.456ms         1.43%     165.456ms     165.456ms             1  
+(Worker_TP0 pid=74972)                  inferlab_attn/r0/n432/h512/q2048/k6144         0.00%       0.000us         0.00%       0.000us       0.000us     165.394ms         1.43%     165.394ms     165.394ms             1  
+(Worker_TP0 pid=74972)                  inferlab_attn/r0/n438/h512/q2048/k6144         0.00%       0.000us         0.00%       0.000us       0.000us     165.337ms         1.43%     165.337ms     165.337ms             1  
+(Worker_TP0 pid=74972)                  inferlab_attn/r0/n462/h512/q2048/k6144         0.00%       0.000us         0.00%       0.000us       0.000us     165.323ms         1.43%     165.323ms     165.323ms             1  
+(Worker_TP0 pid=74972)                  inferlab_attn/r0/n468/h512/q2048/k6144         0.00%       0.000us         0.00%       0.000us       0.000us     165.231ms         1.43%     165.231ms     165.231ms             1  
+(Worker_TP0 pid=74972)                  inferlab_attn/r0/n474/h512/q2048/k6144         0.00%       0.000us         0.00%       0.000us       0.000us     165.179ms         1.43%     165.179ms     165.179ms             1  
+(Worker_TP0 pid=74972)                  inferlab_attn/r0/n480/h512/q2048/k6144         0.00%       0.000us         0.00%       0.000us       0.000us     165.162ms         1.43%     165.162ms     165.162ms             1  
+(Worker_TP0 pid=74972)                    execute_context_0(0)_generation_1(1)         0.00%       0.000us         0.00%       0.000us       0.000us     141.238ms         1.22%     141.238ms     141.238ms             1  
+(Worker_TP0 pid=74972)                  inferlab_attn/r0/n372/h512/q2048/k4096         0.00%       0.000us         0.00%       0.000us       0.000us     100.209ms         0.87%     100.209ms     100.209ms             1  
+(Worker_TP0 pid=74972)                  inferlab_attn/r0/n396/h512/q2048/k4096         0.00%       0.000us         0.00%       0.000us       0.000us     100.036ms         0.87%     100.036ms     100.036ms             1  
+(Worker_TP0 pid=74972)                  inferlab_attn/r0/n378/h512/q2048/k4096         0.00%       0.000us         0.00%       0.000us       0.000us     100.017ms         0.87%     100.017ms     100.017ms             1  
+(Worker_TP0 pid=74972)                  inferlab_attn/r0/n402/h512/q2048/k4096         0.00%       0.000us         0.00%       0.000us       0.000us      99.955ms         0.87%      99.955ms      99.955ms             1  
+(Worker_TP0 pid=74972)                  inferlab_attn/r0/n420/h512/q2048/k4096         0.00%       0.000us         0.00%       0.000us       0.000us      99.796ms         0.86%      99.796ms      99.796ms             1  
+(Worker_TP0 pid=74972)                  inferlab_attn/r0/n414/h512/q2048/k4096         0.00%       0.000us         0.00%       0.000us       0.000us      99.755ms         0.86%      99.755ms      99.755ms             1  
+(Worker_TP0 pid=74972)                  inferlab_attn/r0/n384/h512/q2048/k4096         0.00%       0.000us         0.00%       0.000us       0.000us      99.669ms         0.86%      99.669ms      99.669ms             1  
+(Worker_TP0 pid=74972)                  inferlab_attn/r0/n408/h512/q2048/k4096         0.00%       0.000us         0.00%       0.000us       0.000us      99.666ms         0.86%      99.666ms      99.666ms             1  
+(Worker_TP0 pid=74972)                  inferlab_attn/r0/n390/h512/q2048/k4096         0.00%       0.000us         0.00%       0.000us       0.000us      99.560ms         0.86%      99.560ms      99.560ms             1  
+(Worker_TP0 pid=74972)                  inferlab_attn/r0/n366/h512/q2048/k4096         0.00%       0.000us         0.00%       0.000us       0.000us      99.539ms         0.86%      99.539ms      99.539ms             1  
+(Worker_TP0 pid=74972) mcclKernel_AllReduce_TREE_LL_Sum_mccl_bfloat16(mcclD...         0.00%       0.000us         0.00%       0.000us       0.000us      68.490ms         0.59%      68.490ms     566.035us           121  
+(Worker_TP0 pid=74972) mcblas__Mck_bf16gemm_tn_256x256x64_2m1n8k_512t_4stag...         0.00%       0.000us         0.00%       0.000us       0.000us      52.155ms         0.45%      52.155ms     260.776us           200  
+(Worker_TP0 pid=74972)                                            _C::rms_norm         0.11%      12.319ms         0.23%      26.583ms      12.628us      50.482ms         0.44%      50.482ms      23.982us          2105  
+(Worker_TP0 pid=74972) void vllm::rms_norm_cached_kernel<c10::BFloat16, 8, ...         0.00%       0.000us         0.00%       0.000us       0.000us      37.013ms         0.32%      37.013ms      38.395us           964  
+(Worker_TP0 pid=74972)                  inferlab_attn/r0/n318/h512/q2048/k2048         0.00%       0.000us         0.00%       0.000us       0.000us      34.588ms         0.30%      34.588ms      34.588ms             1  
+(Worker_TP0 pid=74972)                  inferlab_attn/r0/n336/h512/q2048/k2048         0.00%       0.000us         0.00%       0.000us       0.000us      34.548ms         0.30%      34.548ms      34.548ms             1  
+(Worker_TP0 pid=74972)                  inferlab_attn/r0/n360/h512/q2048/k2048         0.00%       0.000us         0.00%       0.000us       0.000us      34.532ms         0.30%      34.532ms      34.532ms             1  
+(Worker_TP0 pid=74972)                  inferlab_attn/r0/n330/h512/q2048/k2048         0.00%       0.000us         0.00%       0.000us       0.000us      34.515ms         0.30%      34.515ms      34.515ms             1  
+(Worker_TP0 pid=74972)                  inferlab_attn/r0/n348/h512/q2048/k2048         0.00%       0.000us         0.00%       0.000us       0.000us      34.509ms         0.30%      34.509ms      34.509ms             1  
+(Worker_TP0 pid=74972)                  inferlab_attn/r0/n306/h512/q2048/k2048         0.00%       0.000us         0.00%       0.000us       0.000us      34.500ms         0.30%      34.500ms      34.500ms             1  
+(Worker_TP0 pid=74972)                  inferlab_attn/r0/n342/h512/q2048/k2048         0.00%       0.000us         0.00%       0.000us       0.000us      34.489ms         0.30%      34.489ms      34.489ms             1  
+(Worker_TP0 pid=74972)                  inferlab_attn/r0/n354/h512/q2048/k2048         0.00%       0.000us         0.00%       0.000us       0.000us      34.485ms         0.30%      34.485ms      34.485ms             1  
+(Worker_TP0 pid=74972)                  inferlab_attn/r0/n324/h512/q2048/k2048         0.00%       0.000us         0.00%       0.000us       0.000us      34.447ms         0.30%      34.447ms      34.447ms             1  
+(Worker_TP0 pid=74972)                  inferlab_attn/r0/n312/h512/q2048/k2048         0.00%       0.000us         0.00%       0.000us       0.000us      34.429ms         0.30%      34.429ms      34.429ms             1  
+(Worker_TP0 pid=74972) void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us      24.826ms         0.21%      24.826ms      31.033us           800  
+(Worker_TP0 pid=74972)                  inferlab_attn/r0/n391/h256/q2048/k4096         0.00%       0.000us         0.00%       0.000us       0.000us      24.718ms         0.21%      24.718ms      24.718ms             1  
+(Worker_TP0 pid=74972)                  inferlab_attn/r0/n471/h256/q2048/k6144         0.00%       0.000us         0.00%       0.000us       0.000us      24.717ms         0.21%      24.717ms      24.717ms             1  
+(Worker_TP0 pid=74972)                  inferlab_attn/r0/n388/h256/q2048/k4096         0.00%       0.000us         0.00%       0.000us       0.000us      24.711ms         0.21%      24.711ms      24.711ms             1  
+(Worker_TP0 pid=74972)                  inferlab_attn/r0/n526/h256/q2048/k8192         0.00%       0.000us         0.00%       0.000us       0.000us      24.710ms         0.21%      24.710ms      24.710ms             1  
+(Worker_TP0 pid=74972)                  inferlab_attn/r0/n381/h256/q2048/k4096         0.00%       0.000us         0.00%       0.000us       0.000us      24.709ms         0.21%      24.709ms      24.709ms             1  
+(Worker_TP0 pid=74972)                  inferlab_attn/r0/n389/h256/q2048/k4096         0.00%       0.000us         0.00%       0.000us       0.000us      24.709ms         0.21%      24.709ms      24.709ms             1  
+(Worker_TP0 pid=74972)                  inferlab_attn/r0/n465/h256/q2048/k6144         0.00%       0.000us         0.00%       0.000us       0.000us      24.705ms         0.21%      24.705ms      24.705ms             1  
+(Worker_TP0 pid=74972)                  inferlab_attn/r0/n483/h256/q2048/k8192         0.00%       0.000us         0.00%       0.000us       0.000us      24.702ms         0.21%      24.702ms      24.702ms             1  
+(Worker_TP0 pid=74972)                  inferlab_attn/r0/n403/h256/q2048/k4096         0.00%       0.000us         0.00%       0.000us       0.000us      24.702ms         0.21%      24.702ms      24.702ms             1  
+(Worker_TP0 pid=74972)                  inferlab_attn/r0/n417/h256/q2048/k4096         0.00%       0.000us         0.00%       0.000us       0.000us      24.700ms         0.21%      24.700ms      24.700ms             1  
+(Worker_TP0 pid=74972)                  inferlab_attn/r0/n439/h256/q2048/k6144         0.00%       0.000us         0.00%       0.000us       0.000us      24.695ms         0.21%      24.695ms      24.695ms             1  
+(Worker_TP0 pid=74972)                  inferlab_attn/r0/n387/h256/q2048/k4096         0.00%       0.000us         0.00%       0.000us       0.000us      24.694ms         0.21%      24.694ms      24.694ms             1  
+(Worker_TP0 pid=74972)                  inferlab_attn/r0/n475/h256/q2048/k6144         0.00%       0.000us         0.00%       0.000us       0.000us      24.693ms         0.21%      24.693ms      24.693ms             1  
+(Worker_TP0 pid=74972)                  inferlab_attn/r0/n532/h256/q2048/k8192         0.00%       0.000us         0.00%       0.000us       0.000us      24.691ms         0.21%      24.691ms      24.691ms             1  
+(Worker_TP0 pid=74972)                  inferlab_attn/r0/n494/h256/q2048/k8192         0.00%       0.000us         0.00%       0.000us       0.000us      24.690ms         0.21%      24.690ms      24.690ms             1  
+(Worker_TP0 pid=74972)                  inferlab_attn/r0/n495/h256/q2048/k8192         0.00%       0.000us         0.00%       0.000us       0.000us      24.690ms         0.21%      24.690ms      24.690ms             1  
+(Worker_TP0 pid=74972)                  inferlab_attn/r0/n508/h256/q2048/k8192         0.00%       0.000us         0.00%       0.000us       0.000us      24.689ms         0.21%      24.689ms      24.689ms             1  
+(Worker_TP0 pid=74972)                  inferlab_attn/r0/n421/h256/q2048/k6144         0.00%       0.000us         0.00%       0.000us       0.000us      24.685ms         0.21%      24.685ms      24.685ms             1  
+(Worker_TP0 pid=74972)                  inferlab_attn/r0/n527/h256/q2048/k8192         0.00%       0.000us         0.00%       0.000us       0.000us      24.684ms         0.21%      24.684ms      24.684ms             1  
+(Worker_TP0 pid=74972)                  inferlab_attn/r0/n521/h256/q2048/k8192         0.00%       0.000us         0.00%       0.000us       0.000us      24.683ms         0.21%      24.683ms      24.683ms             1  
+(Worker_TP0 pid=74972)                  inferlab_attn/r0/n379/h256/q2048/k4096         0.00%       0.000us         0.00%       0.000us       0.000us      24.683ms         0.21%      24.683ms      24.683ms             1  
+(Worker_TP0 pid=74972)                  inferlab_attn/r0/n448/h256/q2048/k6144         0.00%       0.000us         0.00%       0.000us       0.000us      24.682ms         0.21%      24.682ms      24.682ms             1  
+(Worker_TP0 pid=74972)                  inferlab_attn/r0/n524/h256/q2048/k8192         0.00%       0.000us         0.00%       0.000us       0.000us      24.682ms         0.21%      24.682ms      24.682ms             1  
+(Worker_TP0 pid=74972)                  inferlab_attn/r0/n431/h256/q2048/k6144         0.00%       0.000us         0.00%       0.000us       0.000us      24.682ms         0.21%      24.682ms      24.682ms             1  
+(Worker_TP0 pid=74972)                  inferlab_attn/r0/n477/h256/q2048/k6144         0.00%       0.000us         0.00%       0.000us       0.000us      24.680ms         0.21%      24.680ms      24.680ms             1  
+(Worker_TP0 pid=74972)                  inferlab_attn/r0/n460/h256/q2048/k6144         0.00%       0.000us         0.00%       0.000us       0.000us      24.679ms         0.21%      24.679ms      24.679ms             1  
+(Worker_TP0 pid=74972)                  inferlab_attn/r0/n371/h256/q2048/k4096         0.00%       0.000us         0.00%       0.000us       0.000us      24.679ms         0.21%      24.679ms      24.679ms             1  
+(Worker_TP0 pid=74972)                  inferlab_attn/r0/n463/h256/q2048/k6144         0.00%       0.000us         0.00%       0.000us       0.000us      24.678ms         0.21%      24.678ms      24.678ms             1  
+(Worker_TP0 pid=74972)                  inferlab_attn/r0/n517/h256/q2048/k8192         0.00%       0.000us         0.00%       0.000us       0.000us      24.677ms         0.21%      24.677ms      24.677ms             1  
+(Worker_TP0 pid=74972)                  inferlab_attn/r0/n406/h256/q2048/k4096         0.00%       0.000us         0.00%       0.000us       0.000us      24.677ms         0.21%      24.677ms      24.677ms             1  
+(Worker_TP0 pid=74972)                  inferlab_attn/r0/n478/h256/q2048/k6144         0.00%       0.000us         0.00%       0.000us       0.000us      24.675ms         0.21%      24.675ms      24.675ms             1  
+(Worker_TP0 pid=74972)                  inferlab_attn/r0/n537/h256/q2048/k8192         0.00%       0.000us         0.00%       0.000us       0.000us      24.674ms         0.21%      24.674ms      24.674ms             1  
+(Worker_TP0 pid=74972)                  inferlab_attn/r0/n393/h256/q2048/k4096         0.00%       0.000us         0.00%       0.000us       0.000us      24.674ms         0.21%      24.674ms      24.674ms             1  
+(Worker_TP0 pid=74972)                  inferlab_attn/r0/n501/h256/q2048/k8192         0.00%       0.000us         0.00%       0.000us       0.000us      24.672ms         0.21%      24.672ms      24.672ms             1  
+(Worker_TP0 pid=74972)                  inferlab_attn/r0/n497/h256/q2048/k8192         0.00%       0.000us         0.00%       0.000us       0.000us      24.671ms         0.21%      24.671ms      24.671ms             1  
+(Worker_TP0 pid=74972)                  inferlab_attn/r0/n382/h256/q2048/k4096         0.00%       0.000us         0.00%       0.000us       0.000us      24.671ms         0.21%      24.671ms      24.671ms             1  
+(Worker_TP0 pid=74972)                  inferlab_attn/r0/n461/h256/q2048/k6144         0.00%       0.000us         0.00%       0.000us       0.000us      24.671ms         0.21%      24.671ms      24.671ms             1  
+(Worker_TP0 pid=74972)                  inferlab_attn/r0/n385/h256/q2048/k4096         0.00%       0.000us         0.00%       0.000us       0.000us      24.670ms         0.21%      24.670ms      24.670ms             1  
+(Worker_TP0 pid=74972)                  inferlab_attn/r0/n373/h256/q2048/k4096         0.00%       0.000us         0.00%       0.000us       0.000us      24.670ms         0.21%      24.670ms      24.670ms             1  
+(Worker_TP0 pid=74972)                  inferlab_attn/r0/n424/h256/q2048/k6144         0.00%       0.000us         0.00%       0.000us       0.000us      24.669ms         0.21%      24.669ms      24.669ms             1  
+(Worker_TP0 pid=74972)                  inferlab_attn/r0/n383/h256/q2048/k4096         0.00%       0.000us         0.00%       0.000us       0.000us      24.668ms         0.21%      24.668ms      24.668ms             1  
+(Worker_TP0 pid=74972)                  inferlab_attn/r0/n484/h256/q2048/k8192         0.00%       0.000us         0.00%       0.000us       0.000us      24.668ms         0.21%      24.668ms      24.668ms             1  
+(Worker_TP0 pid=74972)                  inferlab_attn/r0/n535/h256/q2048/k8192         0.00%       0.000us         0.00%       0.000us       0.000us      24.668ms         0.21%      24.668ms      24.668ms             1  
+(Worker_TP0 pid=74972)                  inferlab_attn/r0/n397/h256/q2048/k4096         0.00%       0.000us         0.00%       0.000us       0.000us      24.668ms         0.21%      24.668ms      24.668ms             1  
+(Worker_TP0 pid=74972)                  inferlab_attn/r0/n441/h256/q2048/k6144         0.00%       0.000us         0.00%       0.000us       0.000us      24.668ms         0.21%      24.668ms      24.668ms             1  
+(Worker_TP0 pid=74972)                  inferlab_attn/r0/n482/h256/q2048/k8192         0.00%       0.000us         0.00%       0.000us       0.000us      24.668ms         0.21%      24.668ms      24.668ms             1  
+(Worker_TP0 pid=74972)                  inferlab_attn/r0/n459/h256/q2048/k6144         0.00%       0.000us         0.00%       0.000us       0.000us      24.668ms         0.21%      24.668ms      24.668ms             1  
+(Worker_TP0 pid=74972) -------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+(Worker_TP0 pid=74972) Self CPU time total: 11.614s
+(Worker_TP0 pid=74972) Self CUDA time total: 11.547s
+(Worker_TP0 pid=74972) 
+(Worker_TP0 pid=74972) INFO 11-29 15:31:41 [wrapper.py:80] Profiler stopped successfully.
+(APIServer pid=74155) INFO 11-29 15:31:42 [api_router.py:33] Profiler stopped.
+(APIServer pid=74155) INFO:     127.0.0.1:58618 - "POST /stop_profile HTTP/1.1" 200 OK
+(APIServer pid=74155) INFO 11-29 15:31:44 [launcher.py:114] [shutdown] API server: shutdown triggered
+(APIServer pid=74155) INFO 11-29 15:31:44 [launcher.py:130] [shutdown] API server: stopping engine client mode=abort timeout=0s
+(APIServer pid=74155) INFO 11-29 15:31:44 [core_client.py:689] [shutdown] MPClient: start timeout=0s
+(APIServer pid=74155) INFO 11-29 15:31:44 [core_client.py:691] [shutdown] MPClient: stopping engine manager
+(APIServer pid=74155) INFO 11-29 15:31:44 [utils.py:615] [shutdown] Process manager: send sigterm to process EngineCore
+(APIServer pid=74155) WARNING 11-29 15:31:44 [utils.py:635] [shutdown] Process manager: force killing remaining processes count=1
+(APIServer pid=74155) WARNING 11-29 15:31:44 [utils.py:640] [shutdown] Process manager: force killing remaining process EngineCore pid 74575
+(EngineCore pid=74575) INFO 11-29 15:31:44 [core.py:1329] [shutdown] EngineCore: trigger received signal=SIGTERM
+(EngineCore pid=74575) INFO 11-29 15:31:44 [core.py:1465] [shutdown] EngineCore: start mode=abort timeout=0s
+(EngineCore pid=74575) INFO 11-29 15:31:44 [core.py:1496] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=74575) INFO 11-29 15:31:44 [core.py:1342] [shutdown] EngineCore: exiting busy loop
+(EngineCore pid=74575) INFO 11-29 15:31:44 [multiproc_executor.py:469] [shutdown] Executor: waiting for worker exit count=4
+(Worker_TP0 pid=74972) INFO 11-29 15:31:44 [multiproc_executor.py:833] Parent process exited, terminating worker queues
+(Worker_TP0 pid=74972) INFO 11-29 15:31:44 [wrapper.py:156] Shutting down profiler
+(APIServer pid=74155) INFO 11-29 15:31:44 [core_client.py:693] [shutdown] MPClient: engine manager stopped
+(APIServer pid=74155) INFO 11-29 15:31:44 [core_client.py:694] [shutdown] MPClient: cleaning up background resources
+(APIServer pid=74155) INFO 11-29 15:31:44 [core_client.py:696] [shutdown] MPClient: complete
+(APIServer pid=74155) INFO 11-29 15:31:44 [launcher.py:139] [shutdown] API server: engine client stopped
+(APIServer pid=74155) INFO 11-29 15:31:44 [launcher.py:142] [shutdown] API server: signalling HTTP server shutdown
+(APIServer pid=74155) INFO 11-29 15:31:44 [launcher.py:163] [shutdown] API server: shutting down FastAPI HTTP server

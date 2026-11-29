@@ -31,19 +31,32 @@
 
 矩阵后完成断流、恢复和四条不同算式的并发检查。独立日志服务取得了与 SSE ID 匹配的 Decode API 取消提交日志，观察窗口内队列与 KV 使用率回到基线，恢复题及并发题全部正确。当前仍没有逐请求的 EngineCore 执行或物理页释放回执。[取消与恢复的证据范围](pd-active-cancel.md)
 
-## 下一轮候选与验证顺序
+## 31B 长 Prefill 的分块实验
 
-优先检查 31B 的 512 维全局 Attention Prefill。当前可用版本同时缩小了 tile 和流水级，单独把长 Prefill 的 tile 恢复到 32、保留单流水级，是待验证的性能假设。需要先记录真实调用的 Q/K/V 视图、物理页大小、缩放参数和设备时间，再验证资源占用、分页数值和算子时间，最后接入相同部署的真实请求。候选尚未取得 GPU 测量结果。
+四卡 TP4 eager 的 8K 输入、2 token 输出设备采样中，四个 rank 均将 300/300 次 Attention 调用关联到实际 kernel，Attention 占每卡所有 kernel 活跃时间的 86.11%–88.04%。较少的 10 层全局 Attention 在四个分块中累计耗时 5.264–5.305 秒，50 层滑窗合计 4.614–4.816 秒。这组设备采样据此优先测试全局路径。[四卡原件、分母和复算命令](attention-prefill.md)
 
-如果真实设备时间主要消耗在 Prefill 各步之间的等待，再检查 token 调度预算。后续条目将追加实际运行命令、遇到的错误、修复过程及前后数据。[其他具体实验余项](remaining-tests.md)
+| 单卡尝试 | 现场结果 | 后续改动 |
+| --- | --- | --- |
+| 将全局层的 `TILE_SIZE` 从 16 改为 32，保留单流水级 | 第一次独立调用无法从当前 vLLM 配置推导 KV 布局。显式导出 `VLLM_KV_CACHE_LAYOUT=NHD` 后，基线在 Q17 / KV257 正常执行。候选编译要求 81,920 字节共享内存，超过 C500 的 65,536 字节上限，未得到候选耗时 | 保留 `TILE_SIZE=16` 和已验收的页布局，测试改变 query 方向分块。[两次运行命令和错误](../raw/attention-prefill/micro-tile32/attempts.tar.gz) · [原始错误值](../raw/attention-prefill/micro-tile32/tile32.json) |
+| 将 `BLOCK_M` 从 16 提至 32，8:1 的 Q/KV heads 使 `BLOCK_Q` 从 2 变为 4 | 10 个 GPU 用例通过，两臂数值最大绝对差为 0。Q=2048、KV=2048/8192/32768 时，单次调用的 stream event 中位耗时减少 9.92% / 15.00% / 15.52%。同一分支在 Q17 和混合短 Q 上增加 53.03% 和 39.04% | 服务候选 `blockm32_q2048` 将最大 Q 长度守卫从 `>1` 收窄至 `==2048`，让短形状继续使用基线分支。尚需在相同编译模式下比较无 profiler 的服务性能及生成质量。[逐轮数据和数值验收](../raw/attention-prefill/micro-blockm32/verification.json) · [服务参数和运行说明](../../kernels/attention_prefill/README.md) |
 
-### 本轮工具准备与验收
+窄守卫另完成 38 个 CPU 分派用例和 8 个单卡 GPU 用例。七个回退形状的编译哈希与基线一致，两种短形状的计时范围与基线重叠。唯一启用新分块的 Q=KV=2,048 从 34.8877 降至 31.5308 ms，编译哈希与宽守卫相同。八组 BF16 输出均与基线逐元素一致。KV=8K/32K 的窄守卫已核对分派，单卡长形状的实测数字来自前一轮宽守卫，四卡请求仍待同模式验证。[窄守卫 GPU 实测](../raw/attention-prefill/micro-blockm32-q2048/verification.json) · [独立 CPU 检查](../raw/attention-prefill/micro-blockm32-q2048/independent-cpu/README.md)
 
-[运行说明与完整命令](../../kernels/attention_prefill/README.md)包括三步：先对独立的 TP4 服务采集一个 8192:2 请求的四卡设备 trace，确认真实缓存视图并按 kernel launch 关联每层；随后用合成分页张量对照兼容版与 tile 32；候选通过后，再分别启动相同配置的无 profiler 服务，各测 8K、32K 输入和 128 输出，每格预热一次、正式三次。
+实测的单卡入口均以 `CUDA_VISIBLE_DEVICES=0` 运行，第二个位置参数 32 指全局 KV kernel 页长。每次用新的输出目录。tile32 的旧命令省略候选名（该版默认 tile32），完整命令行和当时的源码分别保存在归档。下面两段复现 tile32 与宽守卫；窄守卫单卡验证使用参数 `32 blockm32_q2048 smoke`。[窄守卫实际命令与源码](../raw/attention-prefill/micro-blockm32-q2048/attempt.tar.gz)
 
-目前完成的是 CPU 与静态检查：25 个候选选择分支、3 组独立 FP32 参考、模拟设备 trace 关联和完整 SSE 回放。服务工具保存实际输出 token ID，检查缓存来源，并另跑八题质量评测与参考答案评分。合成提示上的生成分叉会单独记录。首次服务对照按基线、候选分块运行，时间与顺序效应仍需后续反向对照检查。这些检查验证了测量入口，尚不能说明候选可以在 C500 上编译、数值通过或带来性能提升。
+```bash
+cd /data/MetaX-InferLab/repo
+tile_run=$(mktemp -d /data/MetaX-InferLab/runs/attention-tile32-repro-XXXXXX)
+CUDA_VISIBLE_DEVICES=0 bash kernels/attention_prefill/run_benchmark.sh "$tile_run/run" 32 tile32
+```
 
-历史 31B 短请求基线已启用 `VLLM_COMPILE` 和 `FULL_AND_PIECEWISE`，本次长 PD 对照使用 eager。后续服务脚本可选择共同的 eager 或 compiled 模式，均重新测量基线与候选。恢复历史已有的编译或图策略不能单独计作新增算子优化；各执行模式的绝对性能值也不混用。[历史运行配置](../raw/baselines/31b-tp4/stdout.excerpt.txt)
+```bash
+cd /data/MetaX-InferLab/repo
+block_run=$(mktemp -d /data/MetaX-InferLab/runs/attention-blockm32-repro-XXXXXX)
+CUDA_VISIBLE_DEVICES=0 bash kernels/attention_prefill/run_benchmark.sh "$block_run/run" 32 blockm32
+```
+
+服务对照保持基线与守卫版本双方一致的 compiled 模式，重新测量两边的 8K、32K 负载和八题质量。历史 31B 短请求基线启用了 `VLLM_COMPILE` 和 `FULL_AND_PIECEWISE`，此前长 PD 实验采用 eager。上述单卡时间和四卡 eager 的设备占比都不能直接折算为 compiled 请求的 TTFT 提升。[历史编译配置](../raw/baselines/31b-tp4/stdout.excerpt.txt) · [具体实验余项](remaining-tests.md)
 
 ### 专家 GEMM 的下一步边界
 

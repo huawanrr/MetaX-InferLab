@@ -19,21 +19,21 @@ import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from fixtures import make_inputs
-from prepare import CANDIDATE, COMPAT, COMPAT_SHA, MODULE, STOCK_SHA
+from prepare import CANDIDATES, COMPAT_SHA, MODULE, STOCK_SHA, candidate_source
 
 
-def load_variants(directory):
+def load_variants(directory, candidate):
     manifest = json.loads((directory / "manifest.json").read_text())
     if manifest["stock"] != STOCK_SHA or manifest["modules"]["baseline"] != COMPAT_SHA:
         raise ValueError("Wrong generated baseline")
     baseline = (directory / "baseline" / MODULE).read_bytes()
-    if baseline.count(COMPAT.encode()) != 1:
-        raise ValueError("Expected one frozen C500 compatibility branch")
-    expected_candidate = baseline.replace(COMPAT.encode(), CANDIDATE.encode())
-    if manifest["modules"]["tile32"] != hashlib.sha256(expected_candidate).hexdigest():
+    if manifest.get("candidate", "tile32") != candidate or set(manifest["modules"]) != {"baseline", candidate}:
+        raise ValueError("The generated modules and requested candidate differ")
+    expected_candidate = candidate_source(baseline.decode(), candidate).encode()
+    if manifest["modules"][candidate] != hashlib.sha256(expected_candidate).hexdigest():
         raise ValueError("The generated candidate and this checkout use different selectors")
     modules = {}
-    for name in ("baseline", "tile32"):
+    for name in ("baseline", candidate):
         path = directory / name / MODULE
         if hashlib.sha256(path.read_bytes()).hexdigest() != manifest["modules"][name]:
             raise ValueError(f"Module changed after preparation: {path}")
@@ -116,6 +116,17 @@ def run_case(case, modules, backend, args, row):
     common, expected = make_inputs(lengths, queries, dim, heads, window, page, backend, segmented)
     row["kv_view"] = {key: {"shape": list(common[key].shape), "stride": list(common[key].stride()),
                             "storage_offset": common[key].storage_offset()} for key in ("k", "v")}
+    # The four-KV-head window layers distinguish NHD from HND unambiguously.
+    # Both tuples came from the same real TP4 request as the global H512 view.
+    profiled_strides = {(512, 1, 32): (32768, 1024, 1024, 1),
+                        (256, 4, 16): (32768, 2048, 512, 1)}
+    expected_stride = profiled_strides.get((dim, heads, page))
+    if expected_stride is not None:
+        for key in ("k", "v"):
+            if common[key].stride() != expected_stride:
+                raise ValueError(f"TP4 {key} stride {common[key].stride()} differs from {expected_stride}")
+        if common["v"].storage_offset() - common["k"].storage_offset() != dim:
+            raise ValueError("K/V offset differs from the profiled interleaved cache")
     calls = {v: dict(common, out=torch.empty_like(common["q"])) for v in modules}
     row["variants"] = {}
     for variant, module in modules.items():
@@ -135,20 +146,30 @@ def run_case(case, modules, backend, args, row):
     first, second = (row["variants"][v]["inspection_launches"] for v in modules)
     if not first or not second or first[0]["kernel"] != "kernel_unified_attention":
         raise ValueError("Missing launch metadata")
-    active = dim == 512 and max(queries) > 1 and window == 0 and page % 32 == 0
+    active = dim == 512 and heads == 1 and max(queries) > 1 and window == 0 and page == 32
+    if args.candidate == "blockm32_q2048":
+        active = active and max(queries) == 2048
     for i, (a, b) in enumerate(zip(first, second, strict=True)):
         expected_args = dict(a["arguments"])
+        expected_grid = a["grid"]
         if active and i == 0:
             assert expected_args["TILE_SIZE"] == 16 and expected_args["num_stages"] == 1
-            expected_args["TILE_SIZE"] = 32
-        assert b["arguments"] == expected_args and a["grid"] == b["grid"] and a["kernel"] == b["kernel"]
+            if args.candidate == "tile32":
+                expected_args["TILE_SIZE"] = 32
+            else:
+                assert (expected_args["BLOCK_M"], expected_args["BLOCK_Q"]) == (16, 2)
+                assert expected_grid == [sum(queries) // 2 + len(queries), heads]
+                expected_args.update(BLOCK_M=32, BLOCK_Q=4)
+                expected_grid = [sum(queries) // 4 + len(queries), heads]
+        assert b["arguments"] == expected_args and b["grid"] == expected_grid and a["kernel"] == b["kernel"]
     if segmented and len(first) != 2:
         raise ValueError("The requested segmented decode was not observed")
     if not active:
-        assert torch.equal(calls["baseline"]["out"], calls["tile32"]["out"])
+        assert torch.equal(calls["baseline"]["out"], calls[args.candidate]["out"])
     row["max_absolute_difference_between_variants"] = (
-        calls["baseline"]["out"].float() - calls["tile32"]["out"].float()).abs().max().item()
-    row["tile32_active"] = second[0]["arguments"]["TILE_SIZE"] != first[0]["arguments"]["TILE_SIZE"]
+        calls["baseline"]["out"].float() - calls[args.candidate]["out"].float()).abs().max().item()
+    changed_arg = "TILE_SIZE" if args.candidate == "tile32" else "BLOCK_M"
+    row[f"{args.candidate}_active"] = second[0]["arguments"][changed_arg] != first[0]["arguments"][changed_arg]
     for variant, module in modules.items():
         for _ in range(args.warmup):
             module.unified_attention(**calls[variant])
@@ -194,6 +215,7 @@ def run_case(case, modules, backend, args, row):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--modules", type=Path, required=True)
+    parser.add_argument("--candidate", choices=CANDIDATES, default="tile32")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--global-kernel-block", type=int, choices=(16, 32), required=True,
                         help="31B global manager page is 32; confirm the backend kernel view on the serving rank")
@@ -209,7 +231,7 @@ def main():
         parser.error("workload sizes must be positive")
     if torch.cuda.device_count() != 1:
         parser.error("select exactly one C500 through CUDA_VISIBLE_DEVICES")
-    manifest, modules = load_variants(args.modules)
+    manifest, modules = load_variants(args.modules, args.candidate)
     torch.set_num_threads(args.cpu_threads)
     namespace, cls = args.backend_class.split(":")
     backend = getattr(import_module(namespace), cls)
@@ -243,6 +265,8 @@ def main():
             ("31b-windowed", [1041], [33], 256, 4, 1024, 16, False),
             ("windowed-512-fallback", [257], [17], 512, 1, 48, page, False),
         ]
+        if args.candidate == "blockm32_q2048" and args.suite == "smoke":
+            cases.append(("q2048-kv2048", [2048], [2048], 512, 1, 0, page, False))
     if args.suite in ("long", "all"):
         cases.extend((f"q2048-kv{n}", [n], [2048], 512, 1, 0, page, False)
                      for n in (2048, 8192, 32768))
@@ -260,11 +284,11 @@ def main():
         finally:
             save()
         print(case[0], record["status"], flush=True)
-    activated = [r["name"] for r in report["cases"] if r["tile32_active"]]
-    report["tile32_activated_cases"] = activated
+    activated = [r["name"] for r in report["cases"] if r[f"{args.candidate}_active"]]
+    report[f"{args.candidate}_activated_cases"] = activated
     report["status"] = "passed" if activated else "not_applicable"
     if not activated:
-        report["reason"] = "All collected launches retained the compatibility tile; no candidate was measured"
+        report["reason"] = "All collected launches retained the compatibility parameters"
     save()
     return 0 if activated else 3
 

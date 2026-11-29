@@ -1,0 +1,14 @@
+{
+  "module_sources": {
+    "stock (installed, before override)": "992a2bc892e2e2b43fbd3c8163816ccf7e97ced56cb542bd827adb0ddb2df9fa",
+    "baseline": "940912ee3e65cdd6efd72b327e8be7ffc397eb6bf0db3e8bb78d82d8703d0fb6",
+    "blockm32": "d3a617a9e8f695bf4c8f8722748088788929ada4548e8c67a7a3f939791b53bd",
+    "blockm32_q2048": "5890064c5a1c425598c9ff813cb18cc5a5d17579bb27e87076cc5c4fcc6070cf",
+    "generator at audit": "f1302020b3f75af89289c2180d5165bb6923d73bbc6bf37da61c1d1367a49dfd"
+  },
+  "audit_artifacts": {
+    "cpu-wrapper-dispatch.json": "cdff19f6953e66dc8869300d4721c2fa9e51ea9a9793922100c292d154015596",
+    "compare_wrappers.py": "04f00b7e1881907b68da6c6a78b4d56d48c2b736ca7a3269fbe6bb526f72691f",
+    "kv-blockm-independent.py": "916ac5c741ce93733d878696b2e1fd4ef28221bb07696b25bcee96de62cb08a4"
+  }
+}

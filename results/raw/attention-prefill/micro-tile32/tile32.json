@@ -1,0 +1,144 @@
+{
+  "source": {
+    "stock": "992a2bc892e2e2b43fbd3c8163816ccf7e97ced56cb542bd827adb0ddb2df9fa",
+    "modules": {
+      "baseline": "940912ee3e65cdd6efd72b327e8be7ffc397eb6bf0db3e8bb78d82d8703d0fb6",
+      "tile32": "adba04553c166f57b2750574070fdd4c1f47ce3e0a3a2ddc1499e3fd11890b01"
+    },
+    "sitecustomize": "199917f7a68ffc56c217de54efda877ef42329951766d64704d4f41eac8546d9"
+  },
+  "torch": "2.10.0+metax3.8.2.2",
+  "device": "MetaX C500",
+  "triton": "3.6.0+metax3.8.2.2",
+  "vllm": "0.28.0",
+  "vllm_metax": "0.28.0+g666b8f.d20260929.maca3.8.2.401.torch2.10.0",
+  "kv_backend_sha256": "5be22fc90e847b81526c0179daca68fe7b06a664b98a7aae57615c417d72817b",
+  "shared_memory_limit": 65536,
+  "backend": "vllm_metax.v1.attention.backends.triton_attn:MacaTritonAttentionBackend",
+  "global_kernel_block": 32,
+  "rounds": 8,
+  "calls": 3,
+  "warmup": 3,
+  "cpu_reference_threads": 8,
+  "softmax_scale": 1.0,
+  "seed": 481,
+  "reference_checks": {
+    "atol": 0.025,
+    "rtol": 0.03,
+    "max_relative_l2": 0.02
+  },
+  "event_scope": "elapsed stream time including launch gaps for repeated calls on the same KV",
+  "status": "failed",
+  "cases": [
+    {
+      "name": "odd-tail",
+      "lengths": [
+        257
+      ],
+      "queries": [
+        17
+      ],
+      "head_dim": 512,
+      "query_heads": 8,
+      "kv_heads": 1,
+      "sliding_window": 0,
+      "page": 32,
+      "segmented": false,
+      "kv_view": {
+        "k": {
+          "shape": [
+            19,
+            32,
+            1,
+            512
+          ],
+          "stride": [
+            32768,
+            1024,
+            1024,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "v": {
+          "shape": [
+            19,
+            32,
+            1,
+            512
+          ],
+          "stride": [
+            32768,
+            1024,
+            1024,
+            1
+          ],
+          "storage_offset": 512
+        }
+      },
+      "variants": {
+        "baseline": {
+          "inspection_launches": [
+            {
+              "kernel": "kernel_unified_attention",
+              "grid": [
+                9,
+                1
+              ],
+              "arguments": {
+                "TILE_SIZE": 16,
+                "BLOCK_M": 16,
+                "BLOCK_Q": 2,
+                "BLOCK_SIZE": 32,
+                "IS_3D": false,
+                "USE_TD": false,
+                "HEAD_SIZE": 512,
+                "SLIDING_WINDOW": 0,
+                "num_stages": 1
+              },
+              "compiler": {
+                "shared": 49152,
+                "num_stages": 1,
+                "num_warps": 4,
+                "num_ctas": 1
+              },
+              "compiled_hash": "a4eac822717db7978a6da27b5781c7b7b841010b163f28a259d2cb9a2ef9a6fd",
+              "registers": 256,
+              "spills": 256
+            }
+          ],
+          "event_us_per_call": [],
+          "nonfinite_elements": 0,
+          "max_absolute_error_vs_cpu": 0.0038089752197265625,
+          "relative_l2_error_vs_cpu": 0.0019567986018955708
+        },
+        "tile32": {
+          "inspection_launches": [
+            {
+              "kernel": "kernel_unified_attention",
+              "grid": [
+                9,
+                1
+              ],
+              "arguments": {
+                "TILE_SIZE": 32,
+                "BLOCK_M": 16,
+                "BLOCK_Q": 2,
+                "BLOCK_SIZE": 32,
+                "IS_3D": false,
+                "USE_TD": false,
+                "HEAD_SIZE": 512,
+                "SLIDING_WINDOW": 0,
+                "num_stages": 1
+              }
+            }
+          ],
+          "event_us_per_call": []
+        }
+      },
+      "status": "failed",
+      "error": "OutOfResources: out of resource: shared memory, Required: 81920, Hardware limit: 65536. Reducing block sizes or `num_stages` may help.",
+      "traceback": "Traceback (most recent call last):\n  File \"/data/MetaX-InferLab/runs/attention-micro-VMFh8w/run-nhd/source/kernels/attention_prefill/benchmark.py\", line 253, in main\n    run_case(case, modules, backend, args, record)\n  File \"/data/MetaX-InferLab/runs/attention-micro-VMFh8w/run-nhd/source/kernels/attention_prefill/benchmark.py\", line 124, in run_case\n    inspect_launch(module, calls[variant], data[\"inspection_launches\"])\n  File \"/data/MetaX-InferLab/runs/attention-micro-VMFh8w/run-nhd/source/kernels/attention_prefill/benchmark.py\", line 79, in inspect_launch\n    module.unified_attention(**kwargs)\n  File \"/data/MetaX-InferLab/runs/attention-micro-VMFh8w/run-nhd/modules/tile32/triton_unified_attention.py\", line 1103, in unified_attention\n    kernel_unified_attention[grid](\n  File \"/data/MetaX-InferLab/runs/attention-micro-VMFh8w/run-nhd/source/kernels/attention_prefill/benchmark.py\", line 63, in capture\n    compiled = launch(*args, **kwargs)\n               ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/conda/lib/python3.12/site-packages/triton/runtime/jit.py\", line 370, in <lambda>\n    return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)\n                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/conda/lib/python3.12/site-packages/triton/runtime/jit.py\", line 746, in run\n    launch_metadata = kernel.launch_metadata(grid, stream, *bound_args.values())\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/conda/lib/python3.12/site-packages/triton/compiler/compiler.py\", line 485, in launch_metadata\n    self._init_handles()\n  File \"/opt/conda/lib/python3.12/site-packages/triton/compiler/compiler.py\", line 457, in _init_handles\n    raise_(OutOfResources(self.metadata.shared, max_shared, \"shared memory\"))\n  File \"/opt/conda/lib/python3.12/site-packages/triton/compiler/compiler.py\", line 449, in raise_\n    raise err\ntriton.runtime.errors.OutOfResources: out of resource: shared memory, Required: 81920, Hardware limit: 65536. Reducing block sizes or `num_stages` may help.\n"
+    }
+  ]
+}

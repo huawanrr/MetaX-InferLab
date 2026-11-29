@@ -1,0 +1,1765 @@
+{
+  "scope": "CPU dispatch of the three actual Python wrappers, shape/stride-only tensors and stubbed MACA capability. Terminal Triton, allocations, compiler and GPU execution omitted. All launch grids, multiplicities, kwargs and pointer identities compared; nondefault mixed cases exercise the wrapper beyond the 2048-total-token serving budget.",
+  "sha256": {
+    "baseline": "940912ee3e65cdd6efd72b327e8be7ffc397eb6bf0db3e8bb78d82d8703d0fb6",
+    "blockm32": "d3a617a9e8f695bf4c8f8722748088788929ada4548e8c67a7a3f939791b53bd",
+    "blockm32_q2048": "5890064c5a1c425598c9ff813cb18cc5a5d17579bb27e87076cc5c4fcc6070cf"
+  },
+  "kernel_function_ast_sha256": "759cc41a06c8a231bc6436567f1c0c6bfb95b49957cc5bd262d5537207ea0325",
+  "cases": 38,
+  "narrow_active": 7,
+  "broad_active": 16,
+  "rows": [
+    {
+      "case": "q[1]",
+      "broad_active": false,
+      "q2048_active": false,
+      "launch_state": {
+        "baseline": {
+          "grid": [
+            1,
+            1
+          ],
+          "block_m": 16,
+          "block_q": 2,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        },
+        "blockm32": {
+          "grid": [
+            1,
+            1
+          ],
+          "block_m": 16,
+          "block_q": 2,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        },
+        "blockm32_q2048": {
+          "grid": [
+            1,
+            1
+          ],
+          "block_m": 16,
+          "block_q": 2,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        }
+      }
+    },
+    {
+      "case": "q[2]",
+      "broad_active": true,
+      "q2048_active": false,
+      "launch_state": {
+        "baseline": {
+          "grid": [
+            2,
+            1
+          ],
+          "block_m": 16,
+          "block_q": 2,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        },
+        "blockm32": {
+          "grid": [
+            1,
+            1
+          ],
+          "block_m": 32,
+          "block_q": 4,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        },
+        "blockm32_q2048": {
+          "grid": [
+            2,
+            1
+          ],
+          "block_m": 16,
+          "block_q": 2,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        }
+      }
+    },
+    {
+      "case": "q[17]",
+      "broad_active": true,
+      "q2048_active": false,
+      "launch_state": {
+        "baseline": {
+          "grid": [
+            9,
+            1
+          ],
+          "block_m": 16,
+          "block_q": 2,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        },
+        "blockm32": {
+          "grid": [
+            5,
+            1
+          ],
+          "block_m": 32,
+          "block_q": 4,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        },
+        "blockm32_q2048": {
+          "grid": [
+            9,
+            1
+          ],
+          "block_m": 16,
+          "block_q": 2,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        }
+      }
+    },
+    {
+      "case": "q[2047]",
+      "broad_active": true,
+      "q2048_active": false,
+      "launch_state": {
+        "baseline": {
+          "grid": [
+            1024,
+            1
+          ],
+          "block_m": 16,
+          "block_q": 2,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        },
+        "blockm32": {
+          "grid": [
+            512,
+            1
+          ],
+          "block_m": 32,
+          "block_q": 4,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        },
+        "blockm32_q2048": {
+          "grid": [
+            1024,
+            1
+          ],
+          "block_m": 16,
+          "block_q": 2,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        }
+      }
+    },
+    {
+      "case": "q[2048] kv[2048]",
+      "broad_active": true,
+      "q2048_active": true,
+      "launch_state": {
+        "baseline": {
+          "grid": [
+            1025,
+            1
+          ],
+          "block_m": 16,
+          "block_q": 2,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        },
+        "blockm32": {
+          "grid": [
+            513,
+            1
+          ],
+          "block_m": 32,
+          "block_q": 4,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        },
+        "blockm32_q2048": {
+          "grid": [
+            513,
+            1
+          ],
+          "block_m": 32,
+          "block_q": 4,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        }
+      }
+    },
+    {
+      "case": "q[2048] kv[8192]",
+      "broad_active": true,
+      "q2048_active": true,
+      "launch_state": {
+        "baseline": {
+          "grid": [
+            1025,
+            1
+          ],
+          "block_m": 16,
+          "block_q": 2,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        },
+        "blockm32": {
+          "grid": [
+            513,
+            1
+          ],
+          "block_m": 32,
+          "block_q": 4,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        },
+        "blockm32_q2048": {
+          "grid": [
+            513,
+            1
+          ],
+          "block_m": 32,
+          "block_q": 4,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        }
+      }
+    },
+    {
+      "case": "q[2048] kv[32768]",
+      "broad_active": true,
+      "q2048_active": true,
+      "launch_state": {
+        "baseline": {
+          "grid": [
+            1025,
+            1
+          ],
+          "block_m": 16,
+          "block_q": 2,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        },
+        "blockm32": {
+          "grid": [
+            513,
+            1
+          ],
+          "block_m": 32,
+          "block_q": 4,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        },
+        "blockm32_q2048": {
+          "grid": [
+            513,
+            1
+          ],
+          "block_m": 32,
+          "block_q": 4,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        }
+      }
+    },
+    {
+      "case": "q[2049]",
+      "broad_active": true,
+      "q2048_active": false,
+      "launch_state": {
+        "baseline": {
+          "grid": [
+            1025,
+            1
+          ],
+          "block_m": 16,
+          "block_q": 2,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        },
+        "blockm32": {
+          "grid": [
+            513,
+            1
+          ],
+          "block_m": 32,
+          "block_q": 4,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        },
+        "blockm32_q2048": {
+          "grid": [
+            1025,
+            1
+          ],
+          "block_m": 16,
+          "block_q": 2,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        }
+      }
+    },
+    {
+      "case": "q[1, 7, 17]",
+      "broad_active": true,
+      "q2048_active": false,
+      "launch_state": {
+        "baseline": {
+          "grid": [
+            15,
+            1
+          ],
+          "block_m": 16,
+          "block_q": 2,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        },
+        "blockm32": {
+          "grid": [
+            9,
+            1
+          ],
+          "block_m": 32,
+          "block_q": 4,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        },
+        "blockm32_q2048": {
+          "grid": [
+            15,
+            1
+          ],
+          "block_m": 16,
+          "block_q": 2,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        }
+      }
+    },
+    {
+      "case": "q[1024, 1024]",
+      "broad_active": true,
+      "q2048_active": false,
+      "launch_state": {
+        "baseline": {
+          "grid": [
+            1026,
+            1
+          ],
+          "block_m": 16,
+          "block_q": 2,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        },
+        "blockm32": {
+          "grid": [
+            514,
+            1
+          ],
+          "block_m": 32,
+          "block_q": 4,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        },
+        "blockm32_q2048": {
+          "grid": [
+            1026,
+            1
+          ],
+          "block_m": 16,
+          "block_q": 2,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        }
+      }
+    },
+    {
+      "case": "q[1, 2047]",
+      "broad_active": true,
+      "q2048_active": false,
+      "launch_state": {
+        "baseline": {
+          "grid": [
+            1026,
+            1
+          ],
+          "block_m": 16,
+          "block_q": 2,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        },
+        "blockm32": {
+          "grid": [
+            514,
+            1
+          ],
+          "block_m": 32,
+          "block_q": 4,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        },
+        "blockm32_q2048": {
+          "grid": [
+            1026,
+            1
+          ],
+          "block_m": 16,
+          "block_q": 2,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        }
+      }
+    },
+    {
+      "case": "q[1, 2048]",
+      "broad_active": true,
+      "q2048_active": true,
+      "launch_state": {
+        "baseline": {
+          "grid": [
+            1026,
+            1
+          ],
+          "block_m": 16,
+          "block_q": 2,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        },
+        "blockm32": {
+          "grid": [
+            514,
+            1
+          ],
+          "block_m": 32,
+          "block_q": 4,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        },
+        "blockm32_q2048": {
+          "grid": [
+            514,
+            1
+          ],
+          "block_m": 32,
+          "block_q": 4,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        }
+      }
+    },
+    {
+      "case": "q[2048, 1]",
+      "broad_active": true,
+      "q2048_active": true,
+      "launch_state": {
+        "baseline": {
+          "grid": [
+            1026,
+            1
+          ],
+          "block_m": 16,
+          "block_q": 2,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        },
+        "blockm32": {
+          "grid": [
+            514,
+            1
+          ],
+          "block_m": 32,
+          "block_q": 4,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        },
+        "blockm32_q2048": {
+          "grid": [
+            514,
+            1
+          ],
+          "block_m": 32,
+          "block_q": 4,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        }
+      }
+    },
+    {
+      "case": "q[2048, 2048]",
+      "broad_active": true,
+      "q2048_active": true,
+      "launch_state": {
+        "baseline": {
+          "grid": [
+            2050,
+            1
+          ],
+          "block_m": 16,
+          "block_q": 2,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        },
+        "blockm32": {
+          "grid": [
+            1026,
+            1
+          ],
+          "block_m": 32,
+          "block_q": 4,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        },
+        "blockm32_q2048": {
+          "grid": [
+            1026,
+            1
+          ],
+          "block_m": 32,
+          "block_q": 4,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        }
+      }
+    },
+    {
+      "case": "q[2047, 2049]",
+      "broad_active": true,
+      "q2048_active": false,
+      "launch_state": {
+        "baseline": {
+          "grid": [
+            2050,
+            1
+          ],
+          "block_m": 16,
+          "block_q": 2,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        },
+        "blockm32": {
+          "grid": [
+            1026,
+            1
+          ],
+          "block_m": 32,
+          "block_q": 4,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        },
+        "blockm32_q2048": {
+          "grid": [
+            2050,
+            1
+          ],
+          "block_m": 16,
+          "block_q": 2,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        }
+      }
+    },
+    {
+      "case": "q[1, 3, 33, 2048]",
+      "broad_active": true,
+      "q2048_active": true,
+      "launch_state": {
+        "baseline": {
+          "grid": [
+            1046,
+            1
+          ],
+          "block_m": 16,
+          "block_q": 2,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        },
+        "blockm32": {
+          "grid": [
+            525,
+            1
+          ],
+          "block_m": 32,
+          "block_q": 4,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        },
+        "blockm32_q2048": {
+          "grid": [
+            525,
+            1
+          ],
+          "block_m": 32,
+          "block_q": 4,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        }
+      }
+    },
+    {
+      "case": "q[2049, 1]",
+      "broad_active": true,
+      "q2048_active": false,
+      "launch_state": {
+        "baseline": {
+          "grid": [
+            1027,
+            1
+          ],
+          "block_m": 16,
+          "block_q": 2,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        },
+        "blockm32": {
+          "grid": [
+            514,
+            1
+          ],
+          "block_m": 32,
+          "block_q": 4,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        },
+        "blockm32_q2048": {
+          "grid": [
+            1027,
+            1
+          ],
+          "block_m": 16,
+          "block_q": 2,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        }
+      }
+    },
+    {
+      "case": "page16",
+      "broad_active": false,
+      "q2048_active": false,
+      "launch_state": {
+        "baseline": {
+          "grid": [
+            1025,
+            1
+          ],
+          "block_m": 16,
+          "block_q": 2,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        },
+        "blockm32": {
+          "grid": [
+            1025,
+            1
+          ],
+          "block_m": 16,
+          "block_q": 2,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        },
+        "blockm32_q2048": {
+          "grid": [
+            1025,
+            1
+          ],
+          "block_m": 16,
+          "block_q": 2,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        }
+      }
+    },
+    {
+      "case": "3d",
+      "broad_active": false,
+      "q2048_active": false,
+      "launch_state": {
+        "baseline": {
+          "grid": [
+            4,
+            1,
+            16
+          ],
+          "block_m": 16,
+          "block_q": 2,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": true,
+          "launches": 2
+        },
+        "blockm32": {
+          "grid": [
+            4,
+            1,
+            16
+          ],
+          "block_m": 16,
+          "block_q": 2,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": true,
+          "launches": 2
+        },
+        "blockm32_q2048": {
+          "grid": [
+            4,
+            1,
+            16
+          ],
+          "block_m": 16,
+          "block_q": 2,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": true,
+          "launches": 2
+        }
+      }
+    },
+    {
+      "case": "SW256",
+      "broad_active": false,
+      "q2048_active": false,
+      "launch_state": {
+        "baseline": {
+          "grid": [
+            257,
+            4
+          ],
+          "block_m": 16,
+          "block_q": 8,
+          "tile": 32,
+          "stages": null,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        },
+        "blockm32": {
+          "grid": [
+            257,
+            4
+          ],
+          "block_m": 16,
+          "block_q": 8,
+          "tile": 32,
+          "stages": null,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        },
+        "blockm32_q2048": {
+          "grid": [
+            257,
+            4
+          ],
+          "block_m": 16,
+          "block_q": 8,
+          "tile": 32,
+          "stages": null,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        }
+      }
+    },
+    {
+      "case": "window512",
+      "broad_active": false,
+      "q2048_active": false,
+      "launch_state": {
+        "baseline": {
+          "grid": [
+            1025,
+            1
+          ],
+          "block_m": 16,
+          "block_q": 2,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        },
+        "blockm32": {
+          "grid": [
+            1025,
+            1
+          ],
+          "block_m": 16,
+          "block_q": 2,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        },
+        "blockm32_q2048": {
+          "grid": [
+            1025,
+            1
+          ],
+          "block_m": 16,
+          "block_q": 2,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        }
+      }
+    },
+    {
+      "case": "k4",
+      "broad_active": false,
+      "q2048_active": false,
+      "launch_state": {
+        "baseline": {
+          "grid": [
+            257,
+            4
+          ],
+          "block_m": 16,
+          "block_q": 8,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        },
+        "blockm32": {
+          "grid": [
+            257,
+            4
+          ],
+          "block_m": 16,
+          "block_q": 8,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        },
+        "blockm32_q2048": {
+          "grid": [
+            257,
+            4
+          ],
+          "block_m": 16,
+          "block_q": 8,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        }
+      }
+    },
+    {
+      "case": "q4",
+      "broad_active": false,
+      "q2048_active": false,
+      "launch_state": {
+        "baseline": {
+          "grid": [
+            513,
+            1
+          ],
+          "block_m": 16,
+          "block_q": 4,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        },
+        "blockm32": {
+          "grid": [
+            513,
+            1
+          ],
+          "block_m": 16,
+          "block_q": 4,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        },
+        "blockm32_q2048": {
+          "grid": [
+            513,
+            1
+          ],
+          "block_m": 16,
+          "block_q": 4,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        }
+      }
+    },
+    {
+      "case": "td",
+      "broad_active": false,
+      "q2048_active": false,
+      "launch_state": {
+        "baseline": {
+          "grid": [
+            1025,
+            1
+          ],
+          "block_m": 16,
+          "block_q": 2,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        },
+        "blockm32": {
+          "grid": [
+            1025,
+            1
+          ],
+          "block_m": 16,
+          "block_q": 2,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        },
+        "blockm32_q2048": {
+          "grid": [
+            1025,
+            1
+          ],
+          "block_m": 16,
+          "block_q": 2,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        }
+      }
+    },
+    {
+      "case": "fp8",
+      "broad_active": false,
+      "q2048_active": false,
+      "launch_state": {
+        "baseline": {
+          "grid": [
+            1025,
+            1
+          ],
+          "block_m": 16,
+          "block_q": 2,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        },
+        "blockm32": {
+          "grid": [
+            1025,
+            1
+          ],
+          "block_m": 16,
+          "block_q": 2,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        },
+        "blockm32_q2048": {
+          "grid": [
+            1025,
+            1
+          ],
+          "block_m": 16,
+          "block_q": 2,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        }
+      }
+    },
+    {
+      "case": "fp8_pt",
+      "broad_active": false,
+      "q2048_active": false,
+      "launch_state": {
+        "baseline": {
+          "grid": [
+            1025,
+            1
+          ],
+          "block_m": 16,
+          "block_q": 2,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        },
+        "blockm32": {
+          "grid": [
+            1025,
+            1
+          ],
+          "block_m": 16,
+          "block_q": 2,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        },
+        "blockm32_q2048": {
+          "grid": [
+            1025,
+            1
+          ],
+          "block_m": 16,
+          "block_q": 2,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        }
+      }
+    },
+    {
+      "case": "nocausal",
+      "broad_active": false,
+      "q2048_active": false,
+      "launch_state": {
+        "baseline": {
+          "grid": [
+            1025,
+            1
+          ],
+          "block_m": 16,
+          "block_q": 2,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        },
+        "blockm32": {
+          "grid": [
+            1025,
+            1
+          ],
+          "block_m": 16,
+          "block_q": 2,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        },
+        "blockm32_q2048": {
+          "grid": [
+            1025,
+            1
+          ],
+          "block_m": 16,
+          "block_q": 2,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        }
+      }
+    },
+    {
+      "case": "vector_causal",
+      "broad_active": false,
+      "q2048_active": false,
+      "launch_state": {
+        "baseline": {
+          "grid": [
+            1025,
+            1
+          ],
+          "block_m": 16,
+          "block_q": 2,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        },
+        "blockm32": {
+          "grid": [
+            1025,
+            1
+          ],
+          "block_m": 16,
+          "block_q": 2,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        },
+        "blockm32_q2048": {
+          "grid": [
+            1025,
+            1
+          ],
+          "block_m": 16,
+          "block_q": 2,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        }
+      }
+    },
+    {
+      "case": "mm",
+      "broad_active": false,
+      "q2048_active": false,
+      "launch_state": {
+        "baseline": {
+          "grid": [
+            1025,
+            1
+          ],
+          "block_m": 16,
+          "block_q": 2,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        },
+        "blockm32": {
+          "grid": [
+            1025,
+            1
+          ],
+          "block_m": 16,
+          "block_q": 2,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        },
+        "blockm32_q2048": {
+          "grid": [
+            1025,
+            1
+          ],
+          "block_m": 16,
+          "block_q": 2,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        }
+      }
+    },
+    {
+      "case": "softcap",
+      "broad_active": false,
+      "q2048_active": false,
+      "launch_state": {
+        "baseline": {
+          "grid": [
+            1025,
+            1
+          ],
+          "block_m": 16,
+          "block_q": 2,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        },
+        "blockm32": {
+          "grid": [
+            1025,
+            1
+          ],
+          "block_m": 16,
+          "block_q": 2,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        },
+        "blockm32_q2048": {
+          "grid": [
+            1025,
+            1
+          ],
+          "block_m": 16,
+          "block_q": 2,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        }
+      }
+    },
+    {
+      "case": "qq",
+      "broad_active": false,
+      "q2048_active": false,
+      "launch_state": {
+        "baseline": {
+          "grid": [
+            1025,
+            1
+          ],
+          "block_m": 16,
+          "block_q": 2,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        },
+        "blockm32": {
+          "grid": [
+            1025,
+            1
+          ],
+          "block_m": 16,
+          "block_q": 2,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        },
+        "blockm32_q2048": {
+          "grid": [
+            1025,
+            1
+          ],
+          "block_m": 16,
+          "block_q": 2,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        }
+      }
+    },
+    {
+      "case": "sinks",
+      "broad_active": false,
+      "q2048_active": false,
+      "launch_state": {
+        "baseline": {
+          "grid": [
+            1025,
+            1
+          ],
+          "block_m": 16,
+          "block_q": 2,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        },
+        "blockm32": {
+          "grid": [
+            1025,
+            1
+          ],
+          "block_m": 16,
+          "block_q": 2,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        },
+        "blockm32_q2048": {
+          "grid": [
+            1025,
+            1
+          ],
+          "block_m": 16,
+          "block_q": 2,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        }
+      }
+    },
+    {
+      "case": "outscale",
+      "broad_active": false,
+      "q2048_active": false,
+      "launch_state": {
+        "baseline": {
+          "grid": [
+            1025,
+            1
+          ],
+          "block_m": 16,
+          "block_q": 2,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        },
+        "blockm32": {
+          "grid": [
+            1025,
+            1
+          ],
+          "block_m": 16,
+          "block_q": 2,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        },
+        "blockm32_q2048": {
+          "grid": [
+            1025,
+            1
+          ],
+          "block_m": 16,
+          "block_q": 2,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        }
+      }
+    },
+    {
+      "case": "scale",
+      "broad_active": false,
+      "q2048_active": false,
+      "launch_state": {
+        "baseline": {
+          "grid": [
+            1025,
+            1
+          ],
+          "block_m": 16,
+          "block_q": 2,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        },
+        "blockm32": {
+          "grid": [
+            1025,
+            1
+          ],
+          "block_m": 16,
+          "block_q": 2,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        },
+        "blockm32_q2048": {
+          "grid": [
+            1025,
+            1
+          ],
+          "block_m": 16,
+          "block_q": 2,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        }
+      }
+    },
+    {
+      "case": "alibi",
+      "broad_active": false,
+      "q2048_active": false,
+      "launch_state": {
+        "baseline": {
+          "grid": [
+            1025,
+            1
+          ],
+          "block_m": 16,
+          "block_q": 2,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        },
+        "blockm32": {
+          "grid": [
+            1025,
+            1
+          ],
+          "block_m": 16,
+          "block_q": 2,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        },
+        "blockm32_q2048": {
+          "grid": [
+            1025,
+            1
+          ],
+          "block_m": 16,
+          "block_q": 2,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        }
+      }
+    },
+    {
+      "case": "rswa",
+      "broad_active": false,
+      "q2048_active": false,
+      "launch_state": {
+        "baseline": {
+          "grid": [
+            1025,
+            1
+          ],
+          "block_m": 16,
+          "block_q": 2,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        },
+        "blockm32": {
+          "grid": [
+            1025,
+            1
+          ],
+          "block_m": 16,
+          "block_q": 2,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        },
+        "blockm32_q2048": {
+          "grid": [
+            1025,
+            1
+          ],
+          "block_m": 16,
+          "block_q": 2,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        }
+      }
+    },
+    {
+      "case": "fp16_q",
+      "broad_active": false,
+      "q2048_active": false,
+      "launch_state": {
+        "baseline": {
+          "grid": [
+            1025,
+            1
+          ],
+          "block_m": 16,
+          "block_q": 2,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        },
+        "blockm32": {
+          "grid": [
+            1025,
+            1
+          ],
+          "block_m": 16,
+          "block_q": 2,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        },
+        "blockm32_q2048": {
+          "grid": [
+            1025,
+            1
+          ],
+          "block_m": 16,
+          "block_q": 2,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        }
+      }
+    },
+    {
+      "case": "fp32_out",
+      "broad_active": false,
+      "q2048_active": false,
+      "launch_state": {
+        "baseline": {
+          "grid": [
+            1025,
+            1
+          ],
+          "block_m": 16,
+          "block_q": 2,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        },
+        "blockm32": {
+          "grid": [
+            1025,
+            1
+          ],
+          "block_m": 16,
+          "block_q": 2,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        },
+        "blockm32_q2048": {
+          "grid": [
+            1025,
+            1
+          ],
+          "block_m": 16,
+          "block_q": 2,
+          "tile": 16,
+          "stages": 1,
+          "warps_kwarg": null,
+          "is_3d": false,
+          "launches": 1
+        }
+      }
+    }
+  ]
+}

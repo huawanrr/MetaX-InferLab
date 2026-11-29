@@ -2,39 +2,50 @@
 
 基线取自当前 31B TP4 服务使用的 C500 兼容版。冻结官方 `triton_unified_attention.py` 的 SHA-256 为 `992a2bc892e2e2b43fbd3c8163816ccf7e97ced56cb542bd827adb0ddb2df9fa`。生成器先重建兼容版并核对 SHA-256，再另存单变量候选。两个模块都可以在独立进程中加载，厂商安装目录保持原样。[此前原版的启动错误](../../results/raw/attention/original.log) · [可运行基线的兼容改动](../../scripts/c500_triton_attention/prepare.py)
 
-候选只在本次纯文本全局因果 Prefill 的参数下允许 tile 从 16 增至 32。每卡 8 个 query 头、1 个 KV 头、每头 512 维，输入、KV 与输出均为 BF16，未量化，实际 kernel 页长 32，softmax scale 为 1，`num_stages=1`。每个 batch 可能混入单 token 序列，故包括 1/33/17 的不等长混排。单 token batch 继续走基线。256 维、滑窗、量化、tensor descriptor、其它输出类型及视觉前缀等均保留兼容配置。
+三项候选分别从同一兼容版派生，触发条件为纯文本全局因果 Prefill。每卡 8 个 query 头、1 个 KV 头、每头 512 维，输入、KV 与输出均为 BF16，未量化，实际 kernel 页长 32，softmax scale 为 1，`num_stages=1`。每个 batch 可能混入单 token 序列，故包括 1/33/17 的不等长混排。单 token batch 继续走基线。256 维、滑窗、量化、tensor descriptor、其它输出类型及视觉前缀等均保留兼容配置。
+
+`tile32` 将一次读取的 KV token 从 16 增至 32。首个冒烟用例 Q=17、KV=257 在 C500 上报告需要 81,920 字节共享内存，设备上限为 65,536；同输入的基线使用 49,152 字节，通过 FP32 参考检查。该候选在第一次 launch 前退出，未取得设备耗时。此前独立进程缺少 KV 布局时还触发了 vLLM 配置断言，两次运行的原始命令、标准错误和冻结源码均已归档。[错误及资源记录](../../results/raw/attention-prefill/micro-tile32/tile32.json) · [运行原件](../../results/raw/attention-prefill/micro-tile32/attempts.tar.gz)
+
+首次分发把启动与上传放在同一个远端任务中，启动先执行，Bash 返回 `No such file or directory`。归档的 `initial-dispatch/driver.log` 保留了原错，该次未取得进程退出码。随后等上传结束、确认脚本存在，再单独启动。第一次实际运行因缺少当前 vLLM 配置退出；下一次在新目录显式指定实测的 NHD 布局，进入了内核资源检查。[首次实际运行的异常栈](../../results/raw/attention-prefill/micro-tile32/config-missing.json)
+
+`blockm32` 保留 KV tile16，每个程序处理的 query/head 行从 16 增至 32。因为 8 个 query 头共享一个 KV 头，`BLOCK_Q` 从 2 变为 4。wrapper 使用新的 `BLOCK_Q` 推导实际 grid，候选在同一批 KV 上处理更多 query 行。两臂保留原有 warps 和 stages；编译资源、完整数值和实测耗时分别验收。
+
+`blockm32_q2048` 让同一内核选择仅在批次内最长 query **恰好有 2,048 个 token** 时生效，对应当前服务一次可调度的最大 token 数。短尾块、解码、整批不足 2,048 的请求保留基线。两条各 1,024 token 的序列合计虽有 2,048，最长 query 仍为 1,024，也会回退。独立 CPU 检查执行了三份实际 Python wrapper，对照了 38 组输入的 launch 参数、grid 和张量对象。
 
 31B TP4 的 cache 配置基础块长为 16，混合 KV manager 为全局层分配每块 32 个 token、滑窗层 16。MACA 后端支持 16 的倍数。BF16 缓存形状为 `[blocks, kv_heads, block, 2*dim]`，取实际 backend stride order 后，执行与服务相同的 `transpose(1,2).split(dim, dim=-1)`。全局层的 KV 投影可以共享权重，测量中使用独立的归一化后 K 和 V。真实 worker 的 K/V 视图、每层实际块长、scale、选定分支和 kernel 计时以回调与设备 trace 为准。[缓存页统一](../../docs/03_kv_cache.md) · [TP4 cache 配置](../../results/raw/kv-cache/tp4-31b-cache.prom)
 
 ## 生成与单卡测量
 
-以下命令从仓库根目录运行。使用新目录保留每次运行的两个模块、清单、完整命令、真实标准输出、标准错误及退出状态。
+等真实 TP4 worker 确认全局层物理页长、选定的 C500 空闲后，从仓库根目录运行。第二个参数为全局 kernel 页长，本次实测 32。真实 TP4 的全局 K/V stride 为 `[32768,1024,1024,1]`，V 的元素偏移为 512。窗口层四个 KV 头的 stride 为 `[32768,2048,512,1]`，V 偏移为 256，确认 NHD 排列。独立进程通过 `VLLM_KV_CACHE_LAYOUT=NHD` 复现这两组视图。脚本设置非交互 shell 所需的 MACA 编译器和库路径，并在新目录中冻结和校验源码。
 
 ```bash
-RUN=$(mktemp -d /data/MetaX-InferLab/runs/attention-prefill-XXXXXX)
-run_logged() {
-    local label=$1
-    shift
-    printf '%q ' "$@" > "$RUN/$label.command"
-    printf '\n' >> "$RUN/$label.command"
-    local status=0
-    "$@" > "$RUN/$label.stdout" 2> "$RUN/$label.stderr" || status=$?
-    printf '%s\n' "$status" > "$RUN/$label.status"
-    return "$status"
-}
-run_logged prepare python -P kernels/attention_prefill/prepare.py --output "$RUN/modules" &&
-run_logged check-cpu python -P kernels/attention_prefill/check_cpu.py --modules "$RUN/modules"
-
-# 全局页长 32 应先经真实 TP4 worker 确认。以下工作负载需独占单卡。
-run_logged smoke env CUDA_VISIBLE_DEVICES=0 python -P kernels/attention_prefill/benchmark.py \
-    --modules "$RUN/modules" --global-kernel-block 32 --suite smoke --output "$RUN/smoke" &&
-run_logged long env CUDA_VISIBLE_DEVICES=0 python -P kernels/attention_prefill/benchmark.py \
-    --modules "$RUN/modules" --global-kernel-block 32 --suite long --output "$RUN/long"
+PARENT=$(mktemp -d /data/MetaX-InferLab/runs/attention-prefill-XXXXXX)
+CUDA_VISIBLE_DEVICES=0 bash kernels/attention_prefill/run_benchmark.sh "$PARENT/run" 32
+# 复现第二项时另取新输出目录。
+CUDA_VISIBLE_DEVICES=0 bash kernels/attention_prefill/run_benchmark.sh "$PARENT/blockm-run" 32 blockm32
+# 测量短输入回退以及完整 Q=2048 块命中。
+CUDA_VISIBLE_DEVICES=0 bash kernels/attention_prefill/run_benchmark.sh "$PARENT/exactq-run" 32 blockm32_q2048 smoke
 ```
+
+`run/steps/` 保存每步的实际命令、起止 UTC、stdout、stderr 和退出码。先生成模块、校验 CPU 参考与分支，再检查所选卡的进程与显存。smoke 通过且所选卡仍空闲才进入 long。根目录的 `status` 保存整次运行的退出码。每个 suite 的 `measurements.json`、设备 trace 与编译资源可独立复核。[单卡启动脚本](run_benchmark.sh)
 
 长形状固定 Q=2048，KV 分别为 2048、8192、32768，后两组覆盖已缓存前缀。输入为合成张量；FP32 参考按 query 分块、遍历所有 query 位置和头。先检查完整输出和实际启动参数，预热后按八轮均衡 AB/BA 顺序用设备事件计时。独立的检查调用保存 Triton 编译器暴露的共享内存、寄存器和 spill 字段；缺少的值保持空值。另一次独立调用保存每个用例和实现的 Kineto 原始压缩 trace。若候选资源超限或未通过正确性，检查 `measurements.json` 的逐实现记录、traceback 和 stderr，再决定是否测试独立的下一项改动。
 
-数值验收同时要求每个有限输出满足 `atol=0.025, rtol=0.03`，整张输出相对 FP32 参考的 L2 误差至多 2%。后一项用于检查 32K 前缀下幅值较小的分量。流计时重复访问同一份 KV，包含两次事件之间的实际 launch 间隔；独立 Kineto 文件提供逐 kernel 设备耗时。若所有用例的实际启动参数都未切换到 tile 32，报告标为 `not_applicable`，退出码为 3，提醒后续服务 A/B 暂无候选可比较。
+数值验收同时要求每个有限输出满足 `atol=0.025, rtol=0.03`，整张输出相对 FP32 参考的 L2 误差至多 2%。后一项用于检查 32K 前缀下幅值较小的分量。流计时重复访问同一份 KV，包含两次事件之间的实际 launch 间隔；独立 Kineto 文件提供逐 kernel 设备耗时。若所有用例的实际启动参数均沿用基线，报告标为 `not_applicable`，退出码为 3。
+
+### C500 单卡实测
+
+blockm32 通过 7 个 smoke 和 3 个长形状。5 个用例实际切换参数，另外 5 个回退。10 组输入的两臂 BF16 输出逐元素一致，均通过 CPU FP32 检查。候选使用 65,536 字节共享内存，每个程序保留 4 个 warps。表中列出 Q=2048、单请求的同一层调用，事件列为八轮中位数，Kineto 列为独立采集的一次设备 kernel 耗时。[逐用例原始 JSON](../../results/raw/attention-prefill/micro-blockm32/long.json) · [完整命令、冻结源及设备 trace](../../results/raw/attention-prefill/micro-blockm32/attempt.tar.gz)
+
+| KV token | 基线事件 ms | blockm32 事件 ms | 基线 / 候选 | 基线 / 候选 Kineto ms |
+|---:|---:|---:|---:|---:|
+| 2,048 | 34.88 | 31.42 | 1.110× | 34.76 / 31.53 |
+| 8,192 | 233.50 | 198.47 | 1.177× | 233.77 / 197.92 |
+| 32,768 | 1,030.26 | 870.40 | 1.184× | 1,028.96 / 868.73 |
+
+短 Prefill 的结果方向相反。Q=17、KV=257 的事件中位数从 502.83 增至 769.45 µs，Q 长度 1/33/17 的混排从 557.53 增至 775.17 µs。两例独立设备核耗时也随之上升。当前分支覆盖这些短输入，实际请求耗时取决于调度器切出的 query 长度和各层所占时间。[短形状、触发分支与逐轮计时](../../results/raw/attention-prefill/micro-blockm32/smoke.json) · [全部结果复核](../../results/raw/attention-prefill/micro-blockm32/verification.json)
+
+`blockm32_q2048` 在同卡通过 8/8 项。前述短尾、混排及其他五个回退用例的 kernel hash、网格和启动参数均与基线一致。短尾事件中位数为 497.71 / 503.89 µs，混排为 558.59 / 562.77 µs（基线 / 候选）。Q=2048、KV=2048 触发 `BLOCK_M=32`，事件从 34.89 降至 31.53 ms，独立设备核从 34.95 降至 31.37 ms。八组两臂输出逐元素相同。窄版只重测这一个长形状，其实际编译指纹与上一轮同形状完全一致；其余两个长形状的设备耗时见上方宽版实测。窄版源码 SHA-256 为 `5890064c5a1c425598c9ff813cb18cc5a5d17579bb27e87076cc5c4fcc6070cf`。[窄版独立测量](../../results/raw/attention-prefill/micro-blockm32-q2048/smoke.json) · [编译指纹与计时复核](../../results/raw/attention-prefill/micro-blockm32-q2048/verification.json) · [本次命令、源码和 trace](../../results/raw/attention-prefill/micro-blockm32-q2048/attempt.tar.gz)
 
 ## 给真实请求排查耗时
 
@@ -54,13 +65,13 @@ python -P kernels/attention_prefill/profile_report.py \
 
 ## 两次真实服务启动，逐轮比较同一条请求
 
-从仓库根目录运行。四卡均空闲、候选已通过单卡正确性和资源检查后，脚本依次启动 31B BF16 TP4 基线与 tile32 候选。服务参数相同，包括模型长度 33,280、chunked Prefill 每步最多 2,048 token、开启前缀缓存。服务默认监听本机端口 18423，可通过 `C500_ATTN_SERVING_PORT` 指定空闲端口。[启动脚本](run_serving_compare.sh)
+从仓库根目录运行。四卡均空闲、指定候选已通过单卡正确性和资源检查后，脚本依次启动 31B BF16 TP4 基线与候选。服务第三个参数选择 `tile32`（默认）、`blockm32` 或 `blockm32_q2048`。服务参数相同，包括模型长度 33,280、chunked Prefill 每步最多 2,048 token、开启前缀缓存。服务默认监听本机端口 18423，可通过 `C500_ATTN_SERVING_PORT` 指定空闲端口。[启动脚本](run_serving_compare.sh)
 
 第二个参数选共同的执行模式。`eager` 是本轮长 PD 对照和设备归因使用的模式；`compiled` 使用原短请求基线的 `VLLM_COMPILE` 与 `FULL_AND_PIECEWISE` 策略，按当前最多四条序列捕获 1、2、4 的形状。选择写入 `execution-mode.txt`，两臂实际参数须完全相同。原短基线的上下文为 4096、捕获上限为 8，不能直接把旧数字当作新长输入的对照。候选收益应在共同启用编译和图的配置下重新验证。[历史 TP4 实际配置](../../results/raw/baselines/31b-tp4/stdout.excerpt.txt)
 
 ```bash
 AB_PARENT=$(mktemp -d /data/MetaX-InferLab/runs/attention-serving-XXXXXX)
-bash kernels/attention_prefill/run_serving_compare.sh "$AB_PARENT/ab" compiled > "$AB_PARENT/driver.log" 2>&1
+bash kernels/attention_prefill/run_serving_compare.sh "$AB_PARENT/ab" compiled blockm32_q2048 > "$AB_PARENT/driver.log" 2>&1
 # 如需与本轮 eager 部署对照，另取新目录并将第二个参数改为 eager。
 ```
 

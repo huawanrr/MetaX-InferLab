@@ -1,0 +1,92 @@
+{
+  "artifact_sha256": "d8a2bf793a38ce57be817a77dcbab64dac1d88ed42cb9426ecd1a2fdbc159f69",
+  "source_files_verified_per_arm": 9,
+  "serving_profile_calls_verified": [
+    {
+      "rank": 0,
+      "head_dim": 256,
+      "calls": 500
+    },
+    {
+      "rank": 0,
+      "head_dim": 512,
+      "calls": 100
+    },
+    {
+      "rank": 1,
+      "head_dim": 256,
+      "calls": 500
+    },
+    {
+      "rank": 1,
+      "head_dim": 512,
+      "calls": 100
+    },
+    {
+      "rank": 2,
+      "head_dim": 256,
+      "calls": 500
+    },
+    {
+      "rank": 2,
+      "head_dim": 512,
+      "calls": 100
+    },
+    {
+      "rank": 3,
+      "head_dim": 256,
+      "calls": 500
+    },
+    {
+      "rank": 3,
+      "head_dim": 512,
+      "calls": 100
+    }
+  ],
+  "cpu_layout_check": {
+    "scope": "repo fixture cache_views, synthetic 19 pages, NHD vendor shape/order, torch.full allocation on CPU only",
+    "views": [
+      {
+        "dim": 256,
+        "k_stride": [
+          32768,
+          2048,
+          512,
+          1
+        ],
+        "v_stride": [
+          32768,
+          2048,
+          512,
+          1
+        ],
+        "v_minus_k_offset": 256
+      },
+      {
+        "dim": 512,
+        "k_stride": [
+          32768,
+          1024,
+          1024,
+          1
+        ],
+        "v_stride": [
+          32768,
+          1024,
+          1024,
+          1
+        ],
+        "v_minus_k_offset": 512
+      }
+    ]
+  },
+  "gpu_fixture_completed": [
+    "baseline odd-tail h512"
+  ],
+  "gpu_candidate": "Tile32 raised OutOfResources before first execution",
+  "gpu_window_fixture_completed": false,
+  "long_suite_started": false,
+  "maximum_shared_bytes": 65536,
+  "baseline_shared_bytes": 49152,
+  "candidate_required_shared_bytes": 81920
+}

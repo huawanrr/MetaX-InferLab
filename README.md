@@ -4,7 +4,7 @@
 
 [本轮阶段小结](results/reports/stage-summary.md) · [按计划核对 12 项验收结果](results/reports/acceptance.md) · [从拓扑、KV 到跨卡传输的十幅图](results/reports/figures.md) · [按工作负载查看性能对照](docs/10_performance_analysis.md)
 
-[持续优化记录](results/reports/optimization-log.md)按每轮保留基线、测试命令、现场报错、处理过程和性能结论。下一轮先检查 31B 长输入的真实设备耗时，再验证 Attention 分块候选；已准备的测量工具与尚未取得的 GPU 结果分别标明。
+[持续优化记录](results/reports/optimization-log.md)按每轮保留基线、测试命令、现场报错、处理过程和性能结论。31B 长输入的设备采样中，Attention 占每卡 kernel 活跃时间的 86%–88%。新分块在已测的 2,048-token 长形状上降低约 10%–16% 单层耗时，但短输入变慢，因此服务候选只匹配该长分块；整模型收益另用相同编译配置验证。[设备采样、失败尝试与形状边界](results/reports/attention-prefill.md)
 
 复连后，给 26B-A4B 的每张卡同样的 **64 MiB KV 预算**，同时提交四条真实请求。三轮下来，BF16 共抢占 6 次，重新调度了 1,002 个已算过的位置；将缓存改为 FP8 E4M3 后，抢占和重算都降为零。两种配置都答对 12 个整数问题，完整 96-token 续写有 8 对一致。[逐请求时间线与三组对照](docs/03_scheduler_preemption.md) · [固定权重下的缓存容量与质量](results/reports/kv-dtype-serving.md)
 

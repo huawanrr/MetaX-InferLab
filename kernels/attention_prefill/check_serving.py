@@ -109,21 +109,26 @@ def main():
         try:
             out = Path(tmp)
             args = SimpleNamespace(base=f"http://127.0.0.1:{server.server_port}", timeout=3)
-            for arm, mode in (("baseline", "normal"), ("tile32", "divergent")):
+            for arm, mode in (("baseline", "normal"), ("tile32", "divergent"), ("blockm32", "divergent"),
+                              ("blockm32_q2048", "divergent")):
                 server.counters = dict.fromkeys(SOURCES, 0)
                 server.mode = mode
                 args.arm, args.out = arm, out / arm
                 run(args)
-            paired = SimpleNamespace(baseline=out/"baseline", candidate=out/"tile32", output=out/"compare.json")
-            assert compare(paired) == 0
-            report = json.loads(paired.output.read_bytes())
-            assert not report["all_outputs_exact"] and report["formal_pairs"] == 6
-            assert len(report["pairs"]) == 8
-            for pair in report["pairs"]:
-                n, repeat = pair["inputs"], pair["repeat"]
-                assert pair["prompt_ids_sha256"] == ids_hash(fixture(vocab, n, repeat))
-                assert pair["first_different_index"] == (17 if n == INPUTS[0] else None)
-                assert (pair["tpot_ms"]["baseline"] is not None) == (n == 8192)
+            for candidate in ("tile32", "blockm32", "blockm32_q2048"):
+                paired = SimpleNamespace(baseline=out/"baseline", candidate=out/candidate,
+                                         output=out/f"compare-{candidate}.json")
+                assert compare(paired) == 0
+                report = json.loads(paired.output.read_bytes())
+                assert report["candidate_variant"] == candidate
+                assert not report["all_outputs_exact"] and report["formal_pairs"] == 6
+                assert len(report["pairs"]) == 8
+                for pair in report["pairs"]:
+                    n, repeat = pair["inputs"], pair["repeat"]
+                    assert pair["prompt_ids_sha256"] == ids_hash(fixture(vocab, n, repeat))
+                    assert pair["first_different_index"] == (17 if n == INPUTS[0] else None)
+                    assert (pair["tpot_ms"]["baseline"] is not None) == (n == 8192)
+                    assert candidate in pair["wall_ms"] and f"{candidate}_minus_baseline" in pair["wall_ms"]
             for mode in ("truncated", "hit", "http"):
                 args.out = out/mode
                 args.out.mkdir()
@@ -142,7 +147,7 @@ def main():
         finally:
             server.shutdown()
             thread.join()
-    print("PASS: 16 complete streams, 8 raw-SSE pair replays, 3 retained failure cases, 2 release scenarios")
+    print("PASS: 32 complete streams, 24 raw-SSE pair replays, 3 retained failure cases, 2 release scenarios")
 
 
 if __name__ == "__main__":

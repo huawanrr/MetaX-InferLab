@@ -230,8 +230,10 @@ def compare(args):
         raise FileExistsError(args.output)
     dirs = (args.baseline, args.candidate)
     meta = [json.loads((d / "workload.json").read_bytes()) for d in dirs]
-    if [m["arm"] for m in meta] != ["baseline", "tile32"]:
-        raise ValueError("Expected baseline and tile32 arms in that order")
+    candidate = meta[1]["arm"]
+    if meta[0]["arm"] != "baseline" or candidate not in ("tile32", "blockm32", "blockm32_q2048"):
+        raise ValueError("Expected baseline followed by a supported candidate")
+    delta_key = f"{candidate}_minus_baseline"
     for field in ("model", "vocab", "context", "profile", "concurrency", "request_seed",
                   "sampling_temperature", "output_tokens"):
         if meta[0][field] != meta[1][field]:
@@ -251,17 +253,18 @@ def compare(args):
                 "ids_equal": left == right, "text_equal": a["text"] == b["text"], "first_different_index": first,
                 "matching_positions": sum(x == y for x, y in zip(left, right, strict=True))}
         for field in ("ttft_ms", "wall_ms", "tpot_ms", "output_tokens_per_s"):
-            pair[field] = {"baseline": a[field], "tile32": b[field],
-                           "tile32_minus_baseline": None if None in (a[field], b[field]) else b[field]-a[field]}
+            pair[field] = {"baseline": a[field], candidate: b[field],
+                           delta_key: None if None in (a[field], b[field]) else b[field]-a[field]}
         pairs.append(pair)
     for n in INPUTS:
         measured = [p for p in pairs if p["inputs"] == n and p["phase"] == "measured"]
         summary[str(n)] = {f: {arm: median(p[f][arm] for p in measured) for arm in
-                               ("baseline", "tile32", "tile32_minus_baseline")}
+                               ("baseline", candidate, delta_key)}
                            for f in ("ttft_ms", "wall_ms", "tpot_ms", "output_tokens_per_s")
-                           if all(p[f]["tile32_minus_baseline"] is not None for p in measured)}
+                           if all(p[f][delta_key] is not None for p in measured)}
     exact = all(p["ids_equal"] and p["text_equal"] for p in pairs)
-    save(args.output, {"arm_order": [m["arm"] for m in sorted(meta, key=lambda m: m["started_utc"])],
+    save(args.output, {"candidate_variant": candidate,
+         "arm_order": [m["arm"] for m in sorted(meta, key=lambda m: m["started_utc"])],
          "order_design": "one block per arm; time/order effects are not separated", "pairs": pairs,
          "measured_medians": summary, "all_outputs_exact": exact, "formal_pairs": 6, "warmup_pairs": 2})
     # A greedy token divergence is a quality observation. Both requests can
@@ -274,7 +277,7 @@ if __name__ == "__main__":
     sub = parser.add_subparsers(dest="mode", required=True)
     execute = sub.add_parser("run")
     execute.add_argument("--base", required=True)
-    execute.add_argument("--arm", choices=("baseline", "tile32"), required=True)
+    execute.add_argument("--arm", choices=("baseline", "tile32", "blockm32", "blockm32_q2048"), required=True)
     execute.add_argument("--out", type=Path, required=True)
     execute.add_argument("--timeout", type=int, default=600)
     pair = sub.add_parser("compare")

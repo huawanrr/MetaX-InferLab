@@ -1,0 +1,1647 @@
+{
+  "source": {
+    "stock": "992a2bc892e2e2b43fbd3c8163816ccf7e97ced56cb542bd827adb0ddb2df9fa",
+    "candidate": "blockm32",
+    "modules": {
+      "baseline": "940912ee3e65cdd6efd72b327e8be7ffc397eb6bf0db3e8bb78d82d8703d0fb6",
+      "blockm32": "d3a617a9e8f695bf4c8f8722748088788929ada4548e8c67a7a3f939791b53bd"
+    },
+    "sitecustomize": "199917f7a68ffc56c217de54efda877ef42329951766d64704d4f41eac8546d9"
+  },
+  "torch": "2.10.0+metax3.8.2.2",
+  "device": "MetaX C500",
+  "triton": "3.6.0+metax3.8.2.2",
+  "vllm": "0.28.0",
+  "vllm_metax": "0.28.0+g666b8f.d20260929.maca3.8.2.401.torch2.10.0",
+  "kv_backend_sha256": "5be22fc90e847b81526c0179daca68fe7b06a664b98a7aae57615c417d72817b",
+  "shared_memory_limit": 65536,
+  "backend": "vllm_metax.v1.attention.backends.triton_attn:MacaTritonAttentionBackend",
+  "global_kernel_block": 32,
+  "rounds": 8,
+  "calls": 3,
+  "warmup": 3,
+  "cpu_reference_threads": 8,
+  "softmax_scale": 1.0,
+  "seed": 481,
+  "reference_checks": {
+    "atol": 0.025,
+    "rtol": 0.03,
+    "max_relative_l2": 0.02
+  },
+  "event_scope": "elapsed stream time including launch gaps for repeated calls on the same KV",
+  "status": "passed",
+  "cases": [
+    {
+      "name": "odd-tail",
+      "lengths": [
+        257
+      ],
+      "queries": [
+        17
+      ],
+      "head_dim": 512,
+      "query_heads": 8,
+      "kv_heads": 1,
+      "sliding_window": 0,
+      "page": 32,
+      "segmented": false,
+      "kv_view": {
+        "k": {
+          "shape": [
+            19,
+            32,
+            1,
+            512
+          ],
+          "stride": [
+            32768,
+            1024,
+            1024,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "v": {
+          "shape": [
+            19,
+            32,
+            1,
+            512
+          ],
+          "stride": [
+            32768,
+            1024,
+            1024,
+            1
+          ],
+          "storage_offset": 512
+        }
+      },
+      "variants": {
+        "baseline": {
+          "inspection_launches": [
+            {
+              "kernel": "kernel_unified_attention",
+              "grid": [
+                9,
+                1
+              ],
+              "arguments": {
+                "TILE_SIZE": 16,
+                "BLOCK_M": 16,
+                "BLOCK_Q": 2,
+                "BLOCK_SIZE": 32,
+                "IS_3D": false,
+                "USE_TD": false,
+                "HEAD_SIZE": 512,
+                "SLIDING_WINDOW": 0,
+                "num_stages": 1
+              },
+              "compiler": {
+                "shared": 49152,
+                "num_stages": 1,
+                "num_warps": 4,
+                "num_ctas": 1
+              },
+              "compiled_hash": "a4eac822717db7978a6da27b5781c7b7b841010b163f28a259d2cb9a2ef9a6fd",
+              "registers": 256,
+              "spills": 256
+            }
+          ],
+          "event_us_per_call": [
+            523.9466826121012,
+            505.42934735616046,
+            509.5253388086955,
+            499.9680121739705,
+            492.2879934310913,
+            501.3333161671956,
+            504.3199857076009,
+            481.5359910329183
+          ],
+          "nonfinite_elements": 0,
+          "max_absolute_error_vs_cpu": 0.0038089752197265625,
+          "relative_l2_error_vs_cpu": 0.0019567986018955708,
+          "event_median_us": 502.82665093739826,
+          "trace": "traces/odd-tail/baseline.json.gz",
+          "kineto_device_events": [
+            {
+              "name": "kernel_unified_attention",
+              "start_us": 5081152738785.28,
+              "duration_us": 431.872,
+              "stream": 0,
+              "grid": [
+                9,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "registers_per_thread": 256,
+              "shared_memory": 49152
+            }
+          ]
+        },
+        "blockm32": {
+          "inspection_launches": [
+            {
+              "kernel": "kernel_unified_attention",
+              "grid": [
+                5,
+                1
+              ],
+              "arguments": {
+                "TILE_SIZE": 16,
+                "BLOCK_M": 32,
+                "BLOCK_Q": 4,
+                "BLOCK_SIZE": 32,
+                "IS_3D": false,
+                "USE_TD": false,
+                "HEAD_SIZE": 512,
+                "SLIDING_WINDOW": 0,
+                "num_stages": 1
+              },
+              "compiler": {
+                "shared": 65536,
+                "num_stages": 1,
+                "num_warps": 4,
+                "num_ctas": 1
+              },
+              "compiled_hash": "84886ef8dcd8588c5f8fc389b19a9877c889c586eb5c2ed22112304733747e0b",
+              "registers": 256,
+              "spills": 291
+            }
+          ],
+          "event_us_per_call": [
+            766.37864112854,
+            752.5429725646973,
+            777.2160371144613,
+            793.0880387624105,
+            772.5226879119873,
+            777.3866653442383,
+            766.2080128987631,
+            753.3226807912191
+          ],
+          "nonfinite_elements": 0,
+          "max_absolute_error_vs_cpu": 0.0038089752197265625,
+          "relative_l2_error_vs_cpu": 0.0019567986018955708,
+          "event_median_us": 769.4506645202637,
+          "trace": "traces/odd-tail/blockm32.json.gz",
+          "kineto_device_events": [
+            {
+              "name": "kernel_unified_attention",
+              "start_us": 5081152745488.896,
+              "duration_us": 679.424,
+              "stream": 0,
+              "grid": [
+                5,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "registers_per_thread": 256,
+              "shared_memory": 65536
+            }
+          ]
+        }
+      },
+      "max_absolute_difference_between_variants": 0.0,
+      "blockm32_active": true,
+      "round_order": [
+        [
+          "baseline",
+          "blockm32"
+        ],
+        [
+          "baseline",
+          "blockm32"
+        ],
+        [
+          "baseline",
+          "blockm32"
+        ],
+        [
+          "baseline",
+          "blockm32"
+        ],
+        [
+          "blockm32",
+          "baseline"
+        ],
+        [
+          "blockm32",
+          "baseline"
+        ],
+        [
+          "blockm32",
+          "baseline"
+        ],
+        [
+          "blockm32",
+          "baseline"
+        ]
+      ],
+      "status": "pass"
+    },
+    {
+      "name": "ragged-prefill-decode",
+      "lengths": [
+        257,
+        193,
+        68
+      ],
+      "queries": [
+        1,
+        33,
+        17
+      ],
+      "head_dim": 512,
+      "query_heads": 8,
+      "kv_heads": 1,
+      "sliding_window": 0,
+      "page": 32,
+      "segmented": false,
+      "kv_view": {
+        "k": {
+          "shape": [
+            39,
+            32,
+            1,
+            512
+          ],
+          "stride": [
+            32768,
+            1024,
+            1024,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "v": {
+          "shape": [
+            39,
+            32,
+            1,
+            512
+          ],
+          "stride": [
+            32768,
+            1024,
+            1024,
+            1
+          ],
+          "storage_offset": 512
+        }
+      },
+      "variants": {
+        "baseline": {
+          "inspection_launches": [
+            {
+              "kernel": "kernel_unified_attention",
+              "grid": [
+                28,
+                1
+              ],
+              "arguments": {
+                "TILE_SIZE": 16,
+                "BLOCK_M": 16,
+                "BLOCK_Q": 2,
+                "BLOCK_SIZE": 32,
+                "IS_3D": false,
+                "USE_TD": false,
+                "HEAD_SIZE": 512,
+                "SLIDING_WINDOW": 0,
+                "num_stages": 1
+              },
+              "compiler": {
+                "shared": 49152,
+                "num_stages": 1,
+                "num_warps": 4,
+                "num_ctas": 1
+              },
+              "compiled_hash": "5788d36522f8f975aa9276e0d7b51f7c60877771acf9cd919f237614f62fcb20",
+              "registers": 256,
+              "spills": 256
+            }
+          ],
+          "event_us_per_call": [
+            569.0879821777344,
+            557.8240156173706,
+            557.8240156173706,
+            576.3413508733114,
+            552.7040163675944,
+            557.2266578674316,
+            552.4479945500692,
+            544.0853436787924
+          ],
+          "nonfinite_elements": 0,
+          "max_absolute_error_vs_cpu": 0.004604816436767578,
+          "relative_l2_error_vs_cpu": 0.0019401826430112123,
+          "event_median_us": 557.5253367424011,
+          "trace": "traces/ragged-prefill-decode/baseline.json.gz",
+          "kineto_device_events": [
+            {
+              "name": "kernel_unified_attention",
+              "start_us": 5081156926665.472,
+              "duration_us": 467.968,
+              "stream": 0,
+              "grid": [
+                28,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "registers_per_thread": 256,
+              "shared_memory": 49152
+            }
+          ]
+        },
+        "blockm32": {
+          "inspection_launches": [
+            {
+              "kernel": "kernel_unified_attention",
+              "grid": [
+                15,
+                1
+              ],
+              "arguments": {
+                "TILE_SIZE": 16,
+                "BLOCK_M": 32,
+                "BLOCK_Q": 4,
+                "BLOCK_SIZE": 32,
+                "IS_3D": false,
+                "USE_TD": false,
+                "HEAD_SIZE": 512,
+                "SLIDING_WINDOW": 0,
+                "num_stages": 1
+              },
+              "compiler": {
+                "shared": 65536,
+                "num_stages": 1,
+                "num_warps": 4,
+                "num_ctas": 1
+              },
+              "compiled_hash": "e38c4d18c676dd24222d4592e4f3128c47de0cc74516145c99922a40f35ac921",
+              "registers": 256,
+              "spills": 291
+            }
+          ],
+          "event_us_per_call": [
+            776.7893473307291,
+            780.2026271820068,
+            784.4693660736084,
+            771.5840339660645,
+            773.8880316416422,
+            776.4480113983154,
+            757.5039863586426,
+            767.1466668446859
+          ],
+          "nonfinite_elements": 0,
+          "max_absolute_error_vs_cpu": 0.004604816436767578,
+          "relative_l2_error_vs_cpu": 0.0019401826430112123,
+          "event_median_us": 775.1680215199788,
+          "trace": "traces/ragged-prefill-decode/blockm32.json.gz",
+          "kineto_device_events": [
+            {
+              "name": "kernel_unified_attention",
+              "start_us": 5081156932071.168,
+              "duration_us": 672.0,
+              "stream": 0,
+              "grid": [
+                15,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "registers_per_thread": 256,
+              "shared_memory": 65536
+            }
+          ]
+        }
+      },
+      "max_absolute_difference_between_variants": 0.0,
+      "blockm32_active": true,
+      "round_order": [
+        [
+          "baseline",
+          "blockm32"
+        ],
+        [
+          "baseline",
+          "blockm32"
+        ],
+        [
+          "baseline",
+          "blockm32"
+        ],
+        [
+          "baseline",
+          "blockm32"
+        ],
+        [
+          "blockm32",
+          "baseline"
+        ],
+        [
+          "blockm32",
+          "baseline"
+        ],
+        [
+          "blockm32",
+          "baseline"
+        ],
+        [
+          "blockm32",
+          "baseline"
+        ]
+      ],
+      "status": "pass"
+    },
+    {
+      "name": "smaller-kernel-page",
+      "lengths": [
+        257
+      ],
+      "queries": [
+        17
+      ],
+      "head_dim": 512,
+      "query_heads": 8,
+      "kv_heads": 1,
+      "sliding_window": 0,
+      "page": 16,
+      "segmented": false,
+      "kv_view": {
+        "k": {
+          "shape": [
+            35,
+            16,
+            1,
+            512
+          ],
+          "stride": [
+            16384,
+            1024,
+            1024,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "v": {
+          "shape": [
+            35,
+            16,
+            1,
+            512
+          ],
+          "stride": [
+            16384,
+            1024,
+            1024,
+            1
+          ],
+          "storage_offset": 512
+        }
+      },
+      "variants": {
+        "baseline": {
+          "inspection_launches": [
+            {
+              "kernel": "kernel_unified_attention",
+              "grid": [
+                9,
+                1
+              ],
+              "arguments": {
+                "TILE_SIZE": 16,
+                "BLOCK_M": 16,
+                "BLOCK_Q": 2,
+                "BLOCK_SIZE": 16,
+                "IS_3D": false,
+                "USE_TD": false,
+                "HEAD_SIZE": 512,
+                "SLIDING_WINDOW": 0,
+                "num_stages": 1
+              },
+              "compiler": {
+                "shared": 49152,
+                "num_stages": 1,
+                "num_warps": 4,
+                "num_ctas": 1
+              },
+              "compiled_hash": "94f04563dc2a898ee5a8ca59f2dd34a4293240133fc63734cbcb9ed09be254d4",
+              "registers": 256,
+              "spills": 278
+            }
+          ],
+          "event_us_per_call": [
+            718.6773618062338,
+            722.6880391438802,
+            708.7786992390951,
+            692.2240257263184,
+            698.7093289693197,
+            701.5253702799479,
+            686.2506866455078,
+            680.1066398620605
+          ],
+          "nonfinite_elements": 0,
+          "max_absolute_error_vs_cpu": 0.0038089752197265625,
+          "relative_l2_error_vs_cpu": 0.0019567986018955708,
+          "event_median_us": 700.1173496246338,
+          "trace": "traces/smaller-kernel-page/baseline.json.gz",
+          "kineto_device_events": [
+            {
+              "name": "kernel_unified_attention",
+              "start_us": 5081157074617.344,
+              "duration_us": 613.376,
+              "stream": 0,
+              "grid": [
+                9,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "registers_per_thread": 256,
+              "shared_memory": 49152
+            }
+          ]
+        },
+        "blockm32": {
+          "inspection_launches": [
+            {
+              "kernel": "kernel_unified_attention",
+              "grid": [
+                9,
+                1
+              ],
+              "arguments": {
+                "TILE_SIZE": 16,
+                "BLOCK_M": 16,
+                "BLOCK_Q": 2,
+                "BLOCK_SIZE": 16,
+                "IS_3D": false,
+                "USE_TD": false,
+                "HEAD_SIZE": 512,
+                "SLIDING_WINDOW": 0,
+                "num_stages": 1
+              },
+              "compiler": {
+                "shared": 49152,
+                "num_stages": 1,
+                "num_warps": 4,
+                "num_ctas": 1
+              },
+              "compiled_hash": "94f04563dc2a898ee5a8ca59f2dd34a4293240133fc63734cbcb9ed09be254d4",
+              "registers": 256,
+              "spills": 278
+            }
+          ],
+          "event_us_per_call": [
+            724.4799931844076,
+            713.813304901123,
+            704.4266859690348,
+            688.7253125508627,
+            694.271961847941,
+            720.4693158467611,
+            699.5626290639242,
+            688.7253125508627
+          ],
+          "nonfinite_elements": 0,
+          "max_absolute_error_vs_cpu": 0.0038089752197265625,
+          "relative_l2_error_vs_cpu": 0.0019567986018955708,
+          "event_median_us": 701.9946575164795,
+          "trace": "traces/smaller-kernel-page/blockm32.json.gz",
+          "kineto_device_events": [
+            {
+              "name": "kernel_unified_attention",
+              "start_us": 5081157080014.848,
+              "duration_us": 642.048,
+              "stream": 0,
+              "grid": [
+                9,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "registers_per_thread": 256,
+              "shared_memory": 49152
+            }
+          ]
+        }
+      },
+      "max_absolute_difference_between_variants": 0.0,
+      "blockm32_active": false,
+      "round_order": [
+        [
+          "baseline",
+          "blockm32"
+        ],
+        [
+          "baseline",
+          "blockm32"
+        ],
+        [
+          "baseline",
+          "blockm32"
+        ],
+        [
+          "baseline",
+          "blockm32"
+        ],
+        [
+          "blockm32",
+          "baseline"
+        ],
+        [
+          "blockm32",
+          "baseline"
+        ],
+        [
+          "blockm32",
+          "baseline"
+        ],
+        [
+          "blockm32",
+          "baseline"
+        ]
+      ],
+      "status": "pass"
+    },
+    {
+      "name": "global-decode-2d",
+      "lengths": [
+        257
+      ],
+      "queries": [
+        1
+      ],
+      "head_dim": 512,
+      "query_heads": 8,
+      "kv_heads": 1,
+      "sliding_window": 0,
+      "page": 32,
+      "segmented": false,
+      "kv_view": {
+        "k": {
+          "shape": [
+            19,
+            32,
+            1,
+            512
+          ],
+          "stride": [
+            32768,
+            1024,
+            1024,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "v": {
+          "shape": [
+            19,
+            32,
+            1,
+            512
+          ],
+          "stride": [
+            32768,
+            1024,
+            1024,
+            1
+          ],
+          "storage_offset": 512
+        }
+      },
+      "variants": {
+        "baseline": {
+          "inspection_launches": [
+            {
+              "kernel": "kernel_unified_attention",
+              "grid": [
+                1,
+                1
+              ],
+              "arguments": {
+                "TILE_SIZE": 16,
+                "BLOCK_M": 16,
+                "BLOCK_Q": 2,
+                "BLOCK_SIZE": 32,
+                "IS_3D": false,
+                "USE_TD": false,
+                "HEAD_SIZE": 512,
+                "SLIDING_WINDOW": 0,
+                "num_stages": 1
+              },
+              "compiler": {
+                "shared": 49152,
+                "num_stages": 1,
+                "num_warps": 4,
+                "num_ctas": 1
+              },
+              "compiled_hash": "a4eac822717db7978a6da27b5781c7b7b841010b163f28a259d2cb9a2ef9a6fd",
+              "registers": 256,
+              "spills": 256
+            }
+          ],
+          "event_us_per_call": [
+            522.7520068486532,
+            514.5599842071533,
+            500.8213520050049,
+            499.88265832265216,
+            492.8853511810303,
+            500.05332628885907,
+            494.5919911066691,
+            488.6186520258586
+          ],
+          "nonfinite_elements": 0,
+          "max_absolute_error_vs_cpu": 0.002924680709838867,
+          "relative_l2_error_vs_cpu": 0.0019043247448280454,
+          "event_median_us": 499.9679923057556,
+          "trace": "traces/global-decode-2d/baseline.json.gz",
+          "kineto_device_events": [
+            {
+              "name": "kernel_unified_attention",
+              "start_us": 5081157158672.128,
+              "duration_us": 412.416,
+              "stream": 0,
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "registers_per_thread": 256,
+              "shared_memory": 49152
+            }
+          ]
+        },
+        "blockm32": {
+          "inspection_launches": [
+            {
+              "kernel": "kernel_unified_attention",
+              "grid": [
+                1,
+                1
+              ],
+              "arguments": {
+                "TILE_SIZE": 16,
+                "BLOCK_M": 16,
+                "BLOCK_Q": 2,
+                "BLOCK_SIZE": 32,
+                "IS_3D": false,
+                "USE_TD": false,
+                "HEAD_SIZE": 512,
+                "SLIDING_WINDOW": 0,
+                "num_stages": 1
+              },
+              "compiler": {
+                "shared": 49152,
+                "num_stages": 1,
+                "num_warps": 4,
+                "num_ctas": 1
+              },
+              "compiled_hash": "a4eac822717db7978a6da27b5781c7b7b841010b163f28a259d2cb9a2ef9a6fd",
+              "registers": 256,
+              "spills": 256
+            }
+          ],
+          "event_us_per_call": [
+            495.36001682281494,
+            520.7893451054891,
+            519.5093154907227,
+            499.54132239023846,
+            502.27200984954834,
+            490.24001757303876,
+            498.85865052541095,
+            501.9306739171346
+          ],
+          "nonfinite_elements": 0,
+          "max_absolute_error_vs_cpu": 0.002924680709838867,
+          "relative_l2_error_vs_cpu": 0.0019043247448280454,
+          "event_median_us": 500.7359981536865,
+          "trace": "traces/global-decode-2d/blockm32.json.gz",
+          "kineto_device_events": [
+            {
+              "name": "kernel_unified_attention",
+              "start_us": 5081157164273.664,
+              "duration_us": 440.32,
+              "stream": 0,
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "registers_per_thread": 256,
+              "shared_memory": 49152
+            }
+          ]
+        }
+      },
+      "max_absolute_difference_between_variants": 0.0,
+      "blockm32_active": false,
+      "round_order": [
+        [
+          "baseline",
+          "blockm32"
+        ],
+        [
+          "baseline",
+          "blockm32"
+        ],
+        [
+          "baseline",
+          "blockm32"
+        ],
+        [
+          "baseline",
+          "blockm32"
+        ],
+        [
+          "blockm32",
+          "baseline"
+        ],
+        [
+          "blockm32",
+          "baseline"
+        ],
+        [
+          "blockm32",
+          "baseline"
+        ],
+        [
+          "blockm32",
+          "baseline"
+        ]
+      ],
+      "status": "pass"
+    },
+    {
+      "name": "global-decode-segmented",
+      "lengths": [
+        257
+      ],
+      "queries": [
+        1
+      ],
+      "head_dim": 512,
+      "query_heads": 8,
+      "kv_heads": 1,
+      "sliding_window": 0,
+      "page": 32,
+      "segmented": true,
+      "kv_view": {
+        "k": {
+          "shape": [
+            19,
+            32,
+            1,
+            512
+          ],
+          "stride": [
+            32768,
+            1024,
+            1024,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "v": {
+          "shape": [
+            19,
+            32,
+            1,
+            512
+          ],
+          "stride": [
+            32768,
+            1024,
+            1024,
+            1
+          ],
+          "storage_offset": 512
+        }
+      },
+      "variants": {
+        "baseline": {
+          "inspection_launches": [
+            {
+              "kernel": "kernel_unified_attention",
+              "grid": [
+                1,
+                1,
+                4
+              ],
+              "arguments": {
+                "TILE_SIZE": 16,
+                "BLOCK_M": 16,
+                "BLOCK_Q": 2,
+                "BLOCK_SIZE": 32,
+                "IS_3D": true,
+                "USE_TD": false,
+                "HEAD_SIZE": 512,
+                "SLIDING_WINDOW": 0,
+                "num_stages": 1
+              },
+              "compiler": {
+                "shared": 49152,
+                "num_stages": 1,
+                "num_warps": 4,
+                "num_ctas": 1
+              },
+              "compiled_hash": "a1ea8f8d11707dafafed3e866d9586970ec26291085fdf1c0590586bd926ab02",
+              "registers": 256,
+              "spills": 256
+            },
+            {
+              "kernel": "reduce_segments",
+              "grid": [
+                1,
+                8
+              ],
+              "arguments": {
+                "TILE_SIZE": 16,
+                "BLOCK_Q": 2,
+                "HEAD_SIZE": 512
+              },
+              "compiler": {
+                "shared": 4096,
+                "num_stages": 3,
+                "num_warps": 4,
+                "num_ctas": 1
+              },
+              "compiled_hash": "4d5e4d1c9006ded5ce3045225f98f9dffde8d30b7bcf0950166e0d98e494f95d",
+              "registers": 30,
+              "spills": 0
+            }
+          ],
+          "event_us_per_call": [
+            427.2640148798625,
+            391.0826841990153,
+            394.1546678543091,
+            386.0479990641276,
+            411.0506772994995,
+            384.768009185791,
+            384.8533233006795,
+            377.00267632802326
+          ],
+          "nonfinite_elements": 0,
+          "max_absolute_error_vs_cpu": 0.002924680709838867,
+          "relative_l2_error_vs_cpu": 0.0018017574911937118,
+          "event_median_us": 388.56534163157147,
+          "trace": "traces/global-decode-segmented/baseline.json.gz",
+          "kineto_device_events": [
+            {
+              "name": "kernel_unified_attention",
+              "start_us": 5081160164851.456,
+              "duration_us": 201.728,
+              "stream": 0,
+              "grid": [
+                1,
+                1,
+                4
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "registers_per_thread": 256,
+              "shared_memory": 49152
+            },
+            {
+              "name": "reduce_segments",
+              "start_us": 5081160165055.488,
+              "duration_us": 4.608,
+              "stream": 0,
+              "grid": [
+                1,
+                8,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "registers_per_thread": 30,
+              "shared_memory": 4096
+            }
+          ]
+        },
+        "blockm32": {
+          "inspection_launches": [
+            {
+              "kernel": "kernel_unified_attention",
+              "grid": [
+                1,
+                1,
+                4
+              ],
+              "arguments": {
+                "TILE_SIZE": 16,
+                "BLOCK_M": 16,
+                "BLOCK_Q": 2,
+                "BLOCK_SIZE": 32,
+                "IS_3D": true,
+                "USE_TD": false,
+                "HEAD_SIZE": 512,
+                "SLIDING_WINDOW": 0,
+                "num_stages": 1
+              },
+              "compiler": {
+                "shared": 49152,
+                "num_stages": 1,
+                "num_warps": 4,
+                "num_ctas": 1
+              },
+              "compiled_hash": "a1ea8f8d11707dafafed3e866d9586970ec26291085fdf1c0590586bd926ab02",
+              "registers": 256,
+              "spills": 256
+            },
+            {
+              "kernel": "reduce_segments",
+              "grid": [
+                1,
+                8
+              ],
+              "arguments": {
+                "TILE_SIZE": 16,
+                "BLOCK_Q": 2,
+                "HEAD_SIZE": 512
+              },
+              "compiler": {
+                "shared": 4096,
+                "num_stages": 3,
+                "num_warps": 4,
+                "num_ctas": 1
+              },
+              "compiled_hash": "4d5e4d1c9006ded5ce3045225f98f9dffde8d30b7bcf0950166e0d98e494f95d",
+              "registers": 30,
+              "spills": 0
+            }
+          ],
+          "event_us_per_call": [
+            416.1706765492757,
+            395.00800768534344,
+            398.16534519195557,
+            401.23732884724933,
+            389.29065068562824,
+            394.49600378672284,
+            393.72801780700684,
+            392.959992090861
+          ],
+          "nonfinite_elements": 0,
+          "max_absolute_error_vs_cpu": 0.002924680709838867,
+          "relative_l2_error_vs_cpu": 0.0018017574911937118,
+          "event_median_us": 394.75200573603314,
+          "trace": "traces/global-decode-segmented/blockm32.json.gz",
+          "kineto_device_events": [
+            {
+              "name": "kernel_unified_attention",
+              "start_us": 5081160171865.6,
+              "duration_us": 197.888,
+              "stream": 0,
+              "grid": [
+                1,
+                1,
+                4
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "registers_per_thread": 256,
+              "shared_memory": 49152
+            },
+            {
+              "name": "reduce_segments",
+              "start_us": 5081160172065.792,
+              "duration_us": 4.864,
+              "stream": 0,
+              "grid": [
+                1,
+                8,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "registers_per_thread": 30,
+              "shared_memory": 4096
+            }
+          ]
+        }
+      },
+      "max_absolute_difference_between_variants": 0.0,
+      "blockm32_active": false,
+      "round_order": [
+        [
+          "baseline",
+          "blockm32"
+        ],
+        [
+          "baseline",
+          "blockm32"
+        ],
+        [
+          "baseline",
+          "blockm32"
+        ],
+        [
+          "baseline",
+          "blockm32"
+        ],
+        [
+          "blockm32",
+          "baseline"
+        ],
+        [
+          "blockm32",
+          "baseline"
+        ],
+        [
+          "blockm32",
+          "baseline"
+        ],
+        [
+          "blockm32",
+          "baseline"
+        ]
+      ],
+      "status": "pass"
+    },
+    {
+      "name": "31b-windowed",
+      "lengths": [
+        1041
+      ],
+      "queries": [
+        33
+      ],
+      "head_dim": 256,
+      "query_heads": 8,
+      "kv_heads": 4,
+      "sliding_window": 1024,
+      "page": 16,
+      "segmented": false,
+      "kv_view": {
+        "k": {
+          "shape": [
+            133,
+            16,
+            4,
+            256
+          ],
+          "stride": [
+            32768,
+            2048,
+            512,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "v": {
+          "shape": [
+            133,
+            16,
+            4,
+            256
+          ],
+          "stride": [
+            32768,
+            2048,
+            512,
+            1
+          ],
+          "storage_offset": 256
+        }
+      },
+      "variants": {
+        "baseline": {
+          "inspection_launches": [
+            {
+              "kernel": "kernel_unified_attention",
+              "grid": [
+                5,
+                4
+              ],
+              "arguments": {
+                "TILE_SIZE": 32,
+                "BLOCK_M": 16,
+                "BLOCK_Q": 8,
+                "BLOCK_SIZE": 16,
+                "IS_3D": false,
+                "USE_TD": false,
+                "HEAD_SIZE": 256,
+                "SLIDING_WINDOW": 1024
+              },
+              "compiler": {
+                "shared": 58368,
+                "num_stages": 3,
+                "num_warps": 4,
+                "num_ctas": 1
+              },
+              "compiled_hash": "6dc7983b4a8d6b94cf2865033a2ee6e152e454b09f93ca13f2f2374b67612f3a",
+              "registers": 256,
+              "spills": 561
+            }
+          ],
+          "event_us_per_call": [
+            1756.9279670715332,
+            1739.6052678426106,
+            1754.7094027201335,
+            1738.0693753560383,
+            1714.0053113301594,
+            1720.5759684244792,
+            1710.250695546468,
+            1712.6399676005046
+          ],
+          "nonfinite_elements": 0,
+          "max_absolute_error_vs_cpu": 0.0010393261909484863,
+          "relative_l2_error_vs_cpu": 0.002226746641099453,
+          "event_median_us": 1729.3226718902588,
+          "trace": "traces/31b-windowed/baseline.json.gz",
+          "kineto_device_events": [
+            {
+              "name": "kernel_unified_attention",
+              "start_us": 5081163209489.664,
+              "duration_us": 1665.536,
+              "stream": 0,
+              "grid": [
+                5,
+                4,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "registers_per_thread": 256,
+              "shared_memory": 58368
+            }
+          ]
+        },
+        "blockm32": {
+          "inspection_launches": [
+            {
+              "kernel": "kernel_unified_attention",
+              "grid": [
+                5,
+                4
+              ],
+              "arguments": {
+                "TILE_SIZE": 32,
+                "BLOCK_M": 16,
+                "BLOCK_Q": 8,
+                "BLOCK_SIZE": 16,
+                "IS_3D": false,
+                "USE_TD": false,
+                "HEAD_SIZE": 256,
+                "SLIDING_WINDOW": 1024
+              },
+              "compiler": {
+                "shared": 58368,
+                "num_stages": 3,
+                "num_warps": 4,
+                "num_ctas": 1
+              },
+              "compiled_hash": "6dc7983b4a8d6b94cf2865033a2ee6e152e454b09f93ca13f2f2374b67612f3a",
+              "registers": 256,
+              "spills": 561
+            }
+          ],
+          "event_us_per_call": [
+            1741.909344991048,
+            1738.3252779642742,
+            1750.186602274577,
+            1735.5945905049641,
+            1728.8533846537273,
+            1713.4933471679688,
+            1709.9092801411946,
+            1713.4079933166504
+          ],
+          "nonfinite_elements": 0,
+          "max_absolute_error_vs_cpu": 0.0010393261909484863,
+          "relative_l2_error_vs_cpu": 0.002226746641099453,
+          "event_median_us": 1732.2239875793457,
+          "trace": "traces/31b-windowed/blockm32.json.gz",
+          "kineto_device_events": [
+            {
+              "name": "kernel_unified_attention",
+              "start_us": 5081163215239.424,
+              "duration_us": 1667.072,
+              "stream": 0,
+              "grid": [
+                5,
+                4,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "registers_per_thread": 256,
+              "shared_memory": 58368
+            }
+          ]
+        }
+      },
+      "max_absolute_difference_between_variants": 0.0,
+      "blockm32_active": false,
+      "round_order": [
+        [
+          "baseline",
+          "blockm32"
+        ],
+        [
+          "baseline",
+          "blockm32"
+        ],
+        [
+          "baseline",
+          "blockm32"
+        ],
+        [
+          "baseline",
+          "blockm32"
+        ],
+        [
+          "blockm32",
+          "baseline"
+        ],
+        [
+          "blockm32",
+          "baseline"
+        ],
+        [
+          "blockm32",
+          "baseline"
+        ],
+        [
+          "blockm32",
+          "baseline"
+        ]
+      ],
+      "status": "pass"
+    },
+    {
+      "name": "windowed-512-fallback",
+      "lengths": [
+        257
+      ],
+      "queries": [
+        17
+      ],
+      "head_dim": 512,
+      "query_heads": 8,
+      "kv_heads": 1,
+      "sliding_window": 48,
+      "page": 32,
+      "segmented": false,
+      "kv_view": {
+        "k": {
+          "shape": [
+            19,
+            32,
+            1,
+            512
+          ],
+          "stride": [
+            32768,
+            1024,
+            1024,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "v": {
+          "shape": [
+            19,
+            32,
+            1,
+            512
+          ],
+          "stride": [
+            32768,
+            1024,
+            1024,
+            1
+          ],
+          "storage_offset": 512
+        }
+      },
+      "variants": {
+        "baseline": {
+          "inspection_launches": [
+            {
+              "kernel": "kernel_unified_attention",
+              "grid": [
+                9,
+                1
+              ],
+              "arguments": {
+                "TILE_SIZE": 16,
+                "BLOCK_M": 16,
+                "BLOCK_Q": 2,
+                "BLOCK_SIZE": 32,
+                "IS_3D": false,
+                "USE_TD": false,
+                "HEAD_SIZE": 512,
+                "SLIDING_WINDOW": 48,
+                "num_stages": 1
+              },
+              "compiler": {
+                "shared": 33280,
+                "num_stages": 1,
+                "num_warps": 4,
+                "num_ctas": 1
+              },
+              "compiled_hash": "80f65a7414556ad7ec3832a4231909ee188a4dfa6ba7f6fc84e5a853b954c227",
+              "registers": 256,
+              "spills": 263
+            }
+          ],
+          "event_us_per_call": [
+            308.82134040196735,
+            286.9759996732076,
+            289.10932938257855,
+            282.53867228825885,
+            281.68533245722455,
+            280.2346746126811,
+            281.0879945755005,
+            283.05067618687946
+          ],
+          "nonfinite_elements": 0,
+          "max_absolute_error_vs_cpu": 0.004192471504211426,
+          "relative_l2_error_vs_cpu": 0.001913557993248105,
+          "event_median_us": 282.79467423756915,
+          "trace": "traces/windowed-512-fallback/baseline.json.gz",
+          "kineto_device_events": [
+            {
+              "name": "kernel_unified_attention",
+              "start_us": 5081165221491.712,
+              "duration_us": 112.896,
+              "stream": 0,
+              "grid": [
+                9,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "registers_per_thread": 256,
+              "shared_memory": 33280
+            }
+          ]
+        },
+        "blockm32": {
+          "inspection_launches": [
+            {
+              "kernel": "kernel_unified_attention",
+              "grid": [
+                9,
+                1
+              ],
+              "arguments": {
+                "TILE_SIZE": 16,
+                "BLOCK_M": 16,
+                "BLOCK_Q": 2,
+                "BLOCK_SIZE": 32,
+                "IS_3D": false,
+                "USE_TD": false,
+                "HEAD_SIZE": 512,
+                "SLIDING_WINDOW": 48,
+                "num_stages": 1
+              },
+              "compiler": {
+                "shared": 33280,
+                "num_stages": 1,
+                "num_warps": 4,
+                "num_ctas": 1
+              },
+              "compiled_hash": "80f65a7414556ad7ec3832a4231909ee188a4dfa6ba7f6fc84e5a853b954c227",
+              "registers": 256,
+              "spills": 263
+            }
+          ],
+          "event_us_per_call": [
+            293.5466567675273,
+            289.2799973487854,
+            287.57333755493164,
+            292.86400477091473,
+            296.36265834172565,
+            290.13333717981976,
+            296.27732435862225,
+            288.42665751775104
+          ],
+          "nonfinite_elements": 0,
+          "max_absolute_error_vs_cpu": 0.004192471504211426,
+          "relative_l2_error_vs_cpu": 0.001913557993248105,
+          "event_median_us": 291.49867097536725,
+          "trace": "traces/windowed-512-fallback/blockm32.json.gz",
+          "kineto_device_events": [
+            {
+              "name": "kernel_unified_attention",
+              "start_us": 5081165227433.472,
+              "duration_us": 111.872,
+              "stream": 0,
+              "grid": [
+                9,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "registers_per_thread": 256,
+              "shared_memory": 33280
+            }
+          ]
+        }
+      },
+      "max_absolute_difference_between_variants": 0.0,
+      "blockm32_active": false,
+      "round_order": [
+        [
+          "baseline",
+          "blockm32"
+        ],
+        [
+          "baseline",
+          "blockm32"
+        ],
+        [
+          "baseline",
+          "blockm32"
+        ],
+        [
+          "baseline",
+          "blockm32"
+        ],
+        [
+          "blockm32",
+          "baseline"
+        ],
+        [
+          "blockm32",
+          "baseline"
+        ],
+        [
+          "blockm32",
+          "baseline"
+        ],
+        [
+          "blockm32",
+          "baseline"
+        ]
+      ],
+      "status": "pass"
+    }
+  ],
+  "blockm32_activated_cases": [
+    "odd-tail",
+    "ragged-prefill-decode"
+  ]
+}
