@@ -1,0 +1,54 @@
+{
+  "source": "https://huggingface.co/datasets/Salesforce/wikitext/resolve/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1/test-00000-of-00001.parquet",
+  "revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+  "parquet_sha256": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91",
+  "tokenizer_sha256": "cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f",
+  "tokenizers_version": "0.23.2",
+  "special_tokens_added": false,
+  "documents": [
+    {
+      "sample": 0,
+      "article_rows": [
+        32,
+        116
+      ],
+      "article_tokens": 5191,
+      "article_sha256": "9d7a72047bcfaf7c9f66736c75d8c5abcbca0b4a3bdd1bd456d011e202d49c40",
+      "offset": 547,
+      "input_sha256": "0e0bd5765c539bc3aba8001113b6aa260420015970d2baa17a73ca710709df29"
+    },
+    {
+      "sample": 5,
+      "article_rows": [
+        1319,
+        1382
+      ],
+      "article_tokens": 4979,
+      "article_sha256": "0559282f8e32c3ed64a705dcfe22afdeeaad51a324fb0db5ed2bad46bacad95a",
+      "offset": 441,
+      "input_sha256": "b4c658c1dd20eca41f7925158c273d485bca6435c41d91e93133854b56701a88"
+    },
+    {
+      "sample": 9,
+      "article_rows": [
+        2594,
+        2726
+      ],
+      "article_tokens": 15754,
+      "article_sha256": "e4eb2a75df34c491fef1982b510bb205cb9e01d6e292897e90f4d9cf8d5f2cd7",
+      "offset": 5829,
+      "input_sha256": "c31a9d4d7b8d2b290427a4d6d37f820c8405042706610ea8e43dc3c4e38e58fb"
+    },
+    {
+      "sample": 14,
+      "article_rows": [
+        3884,
+        4011
+      ],
+      "article_tokens": 7636,
+      "article_sha256": "10c0ba3c08bb4b0c66cabb987f4d7418f50bc599aa91ecd51709543c0ec45b4b",
+      "offset": 1770,
+      "input_sha256": "ad54939b90439b445ffa707f62a3e6656bcfa51744ee15252e3959c6ea5f5791"
+    }
+  ]
+}

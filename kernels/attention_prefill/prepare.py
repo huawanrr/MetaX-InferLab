@@ -10,12 +10,13 @@ from shutil import copyfile
 STOCK_SHA = "992a2bc892e2e2b43fbd3c8163816ccf7e97ced56cb542bd827adb0ddb2df9fa"
 COMPAT_SHA = "940912ee3e65cdd6efd72b327e8be7ffc397eb6bf0db3e8bb78d82d8703d0fb6"
 MODULE = "triton_unified_attention.py"
-CANDIDATES = ("tile32", "blockm32", "blockm32_q2048", "pvacc_q2048")
+CANDIDATES = ("tile32", "blockm32", "blockm32_q2048", "pvacc_q2048", "warps8_q2048")
 HASHES = {"compat_tile16": COMPAT_SHA,
           "tile32": "adba04553c166f57b2750574070fdd4c1f47ce3e0a3a2ddc1499e3fd11890b01",
           "blockm32": "d3a617a9e8f695bf4c8f8722748088788929ada4548e8c67a7a3f939791b53bd",
           "blockm32_q2048": "5890064c5a1c425598c9ff813cb18cc5a5d17579bb27e87076cc5c4fcc6070cf",
-          "pvacc_q2048": "591e23ce7516a3f4a64bd1520d41f894256eeed359f418e57008aa0745274189"}
+          "pvacc_q2048": "591e23ce7516a3f4a64bd1520d41f894256eeed359f418e57008aa0745274189",
+          "warps8_q2048": "d3e60b5b8fdf9002e5ed6f9cdf08950b5253c5a0ae5083f7174af5a8a2e2063b"}
 ANCHOR = "    launch_kwargs: dict[str, int] = {}\n"
 COMPAT = """    # C500: keep the 512-wide BF16 attention tiles within 64 KiB.
     if head_size == 512 and q.element_size() == 2:
@@ -55,6 +56,12 @@ def candidate_source(baseline, name):
         if name == "blockm32_q2048":
             branch = branch.replace("max_seqlen_q > 1", "max_seqlen_q == 2048")
         return baseline.replace(anchor, "\n" + branch + BLOCK_Q_LINE)
+    if name == "warps8_q2048":
+        if sha(baseline.encode()) != HASHES["blockm32_q2048"]:
+            raise ValueError("Eight warps require the exact Q2048 BLOCK_M32 control")
+        if baseline.count(COMPAT) != 1:
+            raise ValueError("Ambiguous compatibility launch configuration")
+        return baseline.replace(COMPAT, COMPAT + "        if long_global:\n            launch_num_warps = 8\n")
     if name == "pvacc_q2048":
         if sha(baseline.encode()) != HASHES["blockm32_q2048"]:
             raise ValueError("PV accumulation requires the exact Q2048 BLOCK_M32 control")
@@ -81,7 +88,7 @@ def sha(data):
 
 
 def baseline_variant(candidate):
-    return "blockm32_q2048" if candidate == "pvacc_q2048" else "compat_tile16"
+    return "blockm32_q2048" if candidate in ("pvacc_q2048", "warps8_q2048") else "compat_tile16"
 
 
 def verify_modules(directory, candidate):

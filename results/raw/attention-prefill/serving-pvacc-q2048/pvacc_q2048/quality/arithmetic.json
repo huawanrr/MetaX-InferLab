@@ -1,0 +1,97 @@
+{
+  "id": "arithmetic",
+  "prompt": "Calculate 37 times 14. Reply with just the integer.",
+  "answer": "518",
+  "prompt_ids": [
+    2,
+    105,
+    2364,
+    107,
+    50702,
+    236743,
+    236800,
+    236832,
+    2782,
+    236743,
+    236770,
+    236812,
+    236761,
+    24181,
+    607,
+    1164,
+    506,
+    11995,
+    236761,
+    106,
+    107,
+    105,
+    4368,
+    107,
+    100,
+    45518,
+    107,
+    101
+  ],
+  "target_ids": [
+    236810,
+    236770,
+    236828
+  ],
+  "max_tokens": 64,
+  "generated_ids": [
+    236810,
+    236770,
+    236828,
+    106
+  ],
+  "usage": {
+    "prompt_tokens": 28,
+    "total_tokens": 32,
+    "completion_tokens": 4,
+    "prompt_tokens_details": null,
+    "completion_tokens_details": null
+  },
+  "text": "518",
+  "finish_reason": "stop",
+  "stop_reason": 106,
+  "generation_logprobs": [
+    -1.1920922133867862e-06,
+    0.0,
+    0.0,
+    -1.1920928244535389e-07
+  ],
+  "top_logprobs": [
+    {
+      "token_id:236810": -1.1920922133867862e-06,
+      "token_id:236743": -15.812500953674316
+    },
+    {
+      "token_id:236770": 0.0,
+      "token_id:236778": -20.25
+    },
+    {
+      "token_id:236828": 0.0,
+      "token_id:103746": -19.125
+    },
+    {
+      "token_id:106": -1.1920928244535389e-07,
+      "token_id:1340": -17.125
+    }
+  ],
+  "grade": {
+    "strict_text_match": true,
+    "normalized_match": true,
+    "correct_slots": 1,
+    "gold_slots": 1,
+    "output_slots": 1
+  },
+  "teacher": {
+    "available": true,
+    "answer_start_index": 28,
+    "target_logprobs": [
+      -1.1920922133867862e-06,
+      0.0,
+      0.0
+    ]
+  }
+}

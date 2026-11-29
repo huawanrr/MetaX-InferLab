@@ -1,0 +1,2 @@
+PYTHONFAULTHANDLER=1
+VLLM_SERVER_DEV_MODE=1 (set by run_serving_compare.sh)

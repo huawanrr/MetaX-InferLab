@@ -85,4 +85,21 @@ python -c 'import json, sys; a, b = (json.load(open(p, encoding="utf-8")) for p 
 
 固定 Q 长 2,048，KV 长 2K、8K、32K 时，控制 / 候选的单卡 stream event 中位耗时分别为 **31.461 / 19.878、198.693 / 124.968、870.739 / 549.119 毫秒**，对应 1.583×、1.590×、1.586×。9 个冒烟用例及 3 个长形状通过预设 FP32 参考标准（绝对容差 0.025、相对容差 0.03、相对 L2 上限 0.02）。改变累加顺序会改变舍入。32K 的 8,388,608 个 BF16 输出中有 39,894 个与控制组不同，最大绝对差 0.00048828125；两臂相对 FP32 的 L2 误差为 0.002238746 和 0.002238767。七个回退用例逐元素相同。[逐轮计时与误差](../raw/attention-prefill/micro-pvacc-q2048/long.json) · [运行命令与数值验收](../raw/attention-prefill/micro-pvacc-q2048/README.md)
 
-上述加速比对应单卡算子。PV 的整模型服务性能及长文本质量仍待验证。计划另用四篇各 4,096 token 的自然文本检查 1,024 个固定参考位置，并比较四段各 64 token 的贪心续写，记录测试位置所属的 Prefill 分块。
+## 第二轮四卡服务，PV 提速伴随长文质量变化
+
+**维持窄 M32 作为服务基线，PV 保留为实验候选。** 在相同输入上，PV 把 32K 的首 token 中位时间从 97.164 秒降至 70.775 秒。四篇自然文本的 1,024 个固定参考位置上，PV 给真实后续 token 的平均负对数似然由 7.191674 增至 7.282900 nats/token，四篇的贪心续写均出现分叉。[独立性能复算](../raw/attention-prefill/serving-pvacc-q2048/independent-replay.json) · [长文逐位置得分](../raw/attention-prefill/serving-pvacc-q2048/long-quality-scalar-comparison.json)
+
+本轮先运行 PV，再重新启动窄 M32，均为同一台四卡 C500、31B TP4、compiled 模式、2,048-token Prefill 分块、并发 1。两臂四个 worker 均记录了预期的模块 SHA，均完成 mixed PIECEWISE 和 decode FULL 图捕获。每种长度用同一批固定输入，生成 128 个 token，各预热一次，再测三次。下表降幅按两臂**各自三次耗时的中位数之比**计算；另一个统计量是每对差值的中位数，8K 和 32K 的 TTFT 分别缩短 1.665 和 26.400 秒。运行顺序固定，时间和顺序效应尚未拆开。[实际启动与运行配置](../raw/attention-prefill/serving-pvacc-q2048/runtime-pair.json) · [逐轮结果](../raw/attention-prefill/serving-pvacc-q2048/performance-compare.json)
+
+| 输入 / 生成 | 窄 M32 TTFT | PV TTFT | 降幅 | 窄 M32 墙钟 | PV 墙钟 | 降幅 | 窄 M32 → PV TPOT |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 8K / 128 | 10.750 s | 9.073 s | 15.60% | 18.952 s | 17.299 s | 8.72% | 64.665 → 64.781 ms |
+| 32K / 128 | 97.164 s | 70.775 s | 27.16% | 113.404 s | 87.004 s | 23.28% | 127.789 → 127.770 ms |
+
+SSE 中每个生成 token 单独到达，16 条请求的墙钟终点与实际 `[DONE]` 到达最多相隔 0.0084 毫秒。每臂累计 163,840 个输入 token 由本地计算，逐请求前缀命中和外部 KV 均为 0。两组预热的输出 ID 相同，六组正式配对中有两组相同、四组分叉。因此完整请求耗时也包含各自实际生成序列的解码；TTFT 的比较使用相同提示。两臂分别在 09:00:39 和 09:13:12 UTC 完成回收。[计时、逐行 SSE 与可执行复算](../raw/attention-prefill/serving-pvacc-q2048/README.md) · [PV 回收](../raw/attention-prefill/serving-pvacc-q2048/pvacc_q2048/release.json) · [窄 M32 回收](../raw/attention-prefill/serving-pvacc-q2048/baseline/release.json)
+
+固定八题均答对 7/8，两臂同错 `follow`，八个自由生成答案的 token ID 均一致。220 个参考答案位置中有 187 个对数概率完全一致，平均 NLL 从 0.065164 升至 0.069820 nats/token。[八题答案与参考概率](../raw/attention-prefill/serving-pvacc-q2048/quality-compare.json)
+
+长文实验固定四篇 WikiText-2 文章，各取 4,096 个输入 token。每个 2,048-token 分块的最后 128 个位置用相同正确续文打分，每篇合计 256 个位置。两块的平均 NLL 增量分别为 +0.082605 与 +0.099846 nats/token；四篇分别计算的平均增量也均为正。1,024 个位置的平均绝对差为 **0.351502**，P99 为 3.187620，最大为 **9.643860**。四段 64-token 贪心续写分别在从零计数的第 46、9、1、47 个位置首次分叉。这些数据覆盖指定四篇及相应窗口；固定问答得分相同不足以据此将候选提升为默认配置。[固定语料、窗口与重建命令](../raw/attention-prefill/serving-pvacc-q2048/README.md) · [逐篇与逐块统计](../raw/attention-prefill/serving-pvacc-q2048/long-quality-scalar-comparison.json)
+
+观察器只在每条长文质量请求前后启停。四篇合计，PV 的四个 rank 在 320 次全局注意力目标 launch 上均记录 PV 开关启用，1,600 次窗口注意力 launch 均关闭；控制组的 320 次目标 launch 中没有该参数。每篇、每卡、每块均覆盖十个不同的全局层。此处的 CPU 侧 launch 记录验证了测分位置所在分块走到目标分支。性能请求的 TTFT、TPOT 和墙钟来自客户端，未采集同步设备 trace。重放全部私有历史 HTTP 和计数器后得到与现场逐字节相同的原始长文比较，公开文件可重算逐位置 NLL 的统计量。[逐请求观察回执及原件 SHA](../raw/attention-prefill/serving-pvacc-q2048/artifact-manifest.json) · [公开标量复算](../raw/attention-prefill/serving-pvacc-q2048/check_wikitext_scalars.py)

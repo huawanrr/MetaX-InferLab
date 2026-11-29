@@ -64,7 +64,13 @@ CUDA_VISIBLE_DEVICES=0 bash kernels/attention_prefill/run_benchmark.sh "$block_r
 
 ### 第二轮单卡优化，直接累加 PV
 
-用已经过四卡服务验证的窄 M32 守卫作控制，保持分块和 launch 参数，将重标定后的旧 FP32 输出作为 PV 矩阵乘的累加初值。固定 Q=2,048 时，2K/8K/32K 三组单卡加速比分别为 1.583×、1.590×、1.586×；32K 单次调用中位耗时从 870.739 降至 549.119 毫秒。12 个测试用例通过 FP32 参考容差，32K 形状有 39,894 个 BF16 输出元素与控制不同。真实 IR 显示 PV 从零初值改用旧累加值，编译元数据的每线程静态私有内存从 1,164 降至 1,072 字节。缺少动态 spill 和流量计数，暂不能据此解释全部加速。首次 SSH 复用在命令分发前失效，重新连接后成功运行单卡微基准。下一步在相同服务配置下测量请求时间，并用覆盖完整 Prefill 分块的自然文本检查质量。[实际命令、报错与完整原件](../raw/attention-prefill/micro-pvacc-q2048/README.md) · [编译证据与数值边界](attention-prefill.md#第二轮单卡实验改变-pv-的累加顺序)
+用已经过四卡服务验证的窄 M32 守卫作控制，保持分块和 launch 参数，将重标定后的旧 FP32 输出作为 PV 矩阵乘的累加初值。固定 Q=2,048 时，2K/8K/32K 三组单卡加速比分别为 1.583×、1.590×、1.586×；32K 单次调用中位耗时从 870.739 降至 549.119 毫秒。12 个测试用例通过 FP32 参考容差，32K 形状有 39,894 个 BF16 输出元素与控制不同。真实 IR 显示 PV 从零初值改用旧累加值，编译元数据的每线程静态私有内存从 1,164 降至 1,072 字节。缺少动态 spill 和流量计数，暂不能据此解释全部加速。首次 SSH 复用在命令分发前失效，重新连接后成功运行单卡微基准。随后用同配置服务复验，并加入自然文本覆盖完整 Prefill 分块。[实际命令、报错与完整原件](../raw/attention-prefill/micro-pvacc-q2048/README.md) · [编译证据与数值边界](attention-prefill.md#第二轮单卡实验改变-pv-的累加顺序)
+
+### 第二轮四卡验证，保留窄 M32 基线
+
+执行 `run_serving_compare.sh "$scratch/run" compiled pvacc_q2048 candidate-first "$scratch/samples.json"`，数据和模型校验、环境变量及完整命令见原件说明。先 PV，后窄 M32；两臂共 16 次性能请求，32K 首 token 中位耗时从 97.164 降至 70.775 秒（−27.16%），墙钟从 113.404 降至 87.004 秒（−23.28%）；8K 对应降幅为 15.60% 和 8.72%。两端缓存命中为零，正式六对输入中有四对的输出 token 出现分叉。[实际命令与固定输入](../raw/attention-prefill/serving-pvacc-q2048/README.md) · [逐轮独立 SSE 复算](../raw/attention-prefill/serving-pvacc-q2048/independent-replay.json)
+
+固定八题均为 7/8，220 个参考位置的平均 NLL 从 0.065164 升至 0.069820。另用四篇各 4,096 token 的同一自然文本逐位置打分，1,024 个位置的平均 NLL 从 7.191674 升至 7.282900 nats/token，平均绝对变化 0.351502，最大 9.643860。四段贪心输出均分叉。每条自然文本的两个完整分块均有四卡实际目标 launch 回执。保留窄 M32 作为服务基线；PV 的速度收益和长文质量代价共同记入候选记录。两臂均已正常回收。[长文标量与分叉](../raw/attention-prefill/serving-pvacc-q2048/long-quality-scalar-comparison.json) · [专题与测量范围](attention-prefill.md#第二轮四卡服务pv-提速伴随长文质量变化)
 
 ### 专家 GEMM 的下一步边界
 

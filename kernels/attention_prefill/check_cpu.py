@@ -24,6 +24,9 @@ def main():
     parser.add_argument("--candidate", choices=CANDIDATES, default="tile32")
     args = parser.parse_args()
     verify_modules(args.modules, args.candidate)
+    if args.candidate == "warps8_q2048":
+        from check_warps import audit
+        audit(args.modules)
     if args.candidate == "pvacc_q2048":
         audit = Path(__file__).resolve().parents[2] / "results/raw/attention-prefill/pv-acc-analysis/check_proposal.py"
         subprocess.run([sys.executable, "-P", str(audit), str(args.modules / "baseline" / MODULE),
@@ -59,7 +62,7 @@ def main():
                {"use_rswa": True}, {"chunk_lookback": 3}, {"use_alibi_slopes": True}, {"use_qq_bias": True},
                {"sinks": bf}, {"softcap": 30.0}, {"output_scale": bf}, {"softmax_scale": 0.125},
                {"out": bf.float()}, {"k": bf.float()}, {"v": bf.float()}, {"q": bf.half()}, {"head_size": 256}]
-    if args.candidate in ("blockm32_q2048", "pvacc_q2048"):
+    if args.candidate in ("blockm32_q2048", "pvacc_q2048", "warps8_q2048"):
         toggles.extend({"max_seqlen_q": n} for n in (17, 33, 2047, 2049))
     for change in toggles:
         state = dict(base, **change)

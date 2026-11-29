@@ -1,0 +1,33 @@
+{
+  "model": "gemma-4-31B-it",
+  "arm": "blockm32_q2048",
+  "requests": [
+    {
+      "sample": 0,
+      "request_id": "longq-c34a81e4cdbc478396cb9162e89a7d02"
+    },
+    {
+      "sample": 5,
+      "request_id": "longq-3e3c87e188b64e0188487ef28b81157d"
+    },
+    {
+      "sample": 9,
+      "request_id": "longq-2fccf2e225eb45469b9965730356c834"
+    },
+    {
+      "sample": 14,
+      "request_id": "longq-c932b69a3bd5433b9655cade816302de"
+    }
+  ],
+  "target_positions": [
+    [
+      1920,
+      2048
+    ],
+    [
+      3968,
+      4096
+    ]
+  ],
+  "coverage": "Each request is bracketed by independent four-rank observer RPCs. The two full Prefill chunks each require ten distinct global layers per rank with the expected terminal launch flag."
+}

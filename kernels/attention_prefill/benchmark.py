@@ -142,7 +142,7 @@ def run_case(case, modules, backend, args, row):
     for variant, module in modules.items():
         data = row["variants"][variant] = {"inspection_launches": [], "event_us_per_call": []}
         calls[variant]["out"].fill_(float("nan"))
-        inspect_launch(module, calls[variant], data["inspection_launches"], args.candidate == "pvacc_q2048")
+        inspect_launch(module, calls[variant], data["inspection_launches"], args.candidate in ("pvacc_q2048", "warps8_q2048"))
         actual = calls[variant]["out"].cpu().float()
         data["nonfinite_elements"] = int((~actual.isfinite()).sum())
         if data["nonfinite_elements"]:
@@ -160,12 +160,24 @@ def run_case(case, modules, backend, args, row):
     if not first or not second or first[0]["kernel"] != "kernel_unified_attention":
         raise ValueError("Missing launch metadata")
     active = dim == 512 and heads == 1 and max(queries) > 1 and window == 0 and page == 32
-    if args.candidate in ("blockm32_q2048", "pvacc_q2048"):
+    if args.candidate in ("blockm32_q2048", "pvacc_q2048", "warps8_q2048"):
         active = active and max(queries) == 2048
     for i, (a, b) in enumerate(zip(first, second, strict=True)):
         expected_args = dict(a["arguments"])
         expected_grid = a["grid"]
-        if args.candidate == "pvacc_q2048":
+        if args.candidate == "warps8_q2048":
+            old = a["full_launch"]
+            expected_launch = dict(old)
+            if active and i == 0:
+                assert a["compiler"]["num_warps"] == 4
+                assert (old["BLOCK_M"], old["BLOCK_Q"], old["TILE_SIZE"], old["num_stages"]) == (32, 4, 16, 1)
+                expected_args["num_warps"] = 8
+                expected_launch["num_warps"] = 8
+            assert b["full_launch"] == expected_launch
+            assert b["compiler"]["num_warps"] == (8 if active and i == 0 else a["compiler"]["num_warps"])
+            for key in ("num_stages", "num_ctas"):
+                assert a["compiler"][key] == b["compiler"][key]
+        elif args.candidate == "pvacc_q2048":
             old = a["full_launch"]
             new = dict(b["full_launch"])
             if i == 0:
@@ -188,13 +200,25 @@ def run_case(case, modules, backend, args, row):
         assert b["arguments"] == expected_args and b["grid"] == expected_grid and a["kernel"] == b["kernel"]
     if segmented and len(first) != 2:
         raise ValueError("The requested segmented decode was not observed")
-    if not active:
-        assert torch.equal(calls["baseline"]["out"], calls[args.candidate]["out"])
     output_diff = calls["baseline"]["out"].float() - calls[args.candidate]["out"].float()
     row["max_absolute_difference_between_variants"] = output_diff.abs().max().item()
+    row["different_output_elements_between_variants"] = output_diff.count_nonzero().item()
+    if args.candidate == "warps8_q2048":
+        # Numeric equality treats signed zeros as equal; this gate compares all BF16 bits.
+        bits_differ = (calls["baseline"]["out"].contiguous().view(torch.int16) !=
+                       calls[args.candidate]["out"].contiguous().view(torch.int16))
+        row["different_output_bitpatterns_between_variants"] = bits_differ.count_nonzero().item()
+        if row["different_output_bitpatterns_between_variants"]:
+            row["first_different_bitpattern_index"] = bits_differ.nonzero()[0].tolist()
+            raise ValueError(f"{args.candidate} failed the exact BF16 output gate: "
+                             f"{row['different_output_bitpatterns_between_variants']} bit patterns differ")
+        del bits_differ
+    elif not active:
+        assert torch.equal(calls["baseline"]["out"], calls[args.candidate]["out"])
     if args.candidate == "pvacc_q2048":
-        row["different_output_elements_between_variants"] = output_diff.count_nonzero().item()
         row["pvacc_q2048_active"] = second[0]["arguments"]["PV_ACCUMULATE"]
+    elif args.candidate == "warps8_q2048":
+        row["warps8_q2048_active"] = second[0]["compiler"]["num_warps"] != first[0]["compiler"]["num_warps"]
     else:
         changed_arg = "TILE_SIZE" if args.candidate == "tile32" else "BLOCK_M"
         row[f"{args.candidate}_active"] = second[0]["arguments"][changed_arg] != first[0]["arguments"][changed_arg]
@@ -294,7 +318,7 @@ def main():
             ("31b-windowed", [1041], [33], 256, 4, 1024, 16, False),
             ("windowed-512-fallback", [257], [17], 512, 1, 48, page, False),
         ]
-        if args.candidate in ("blockm32_q2048", "pvacc_q2048") and args.suite == "smoke":
+        if args.candidate in ("blockm32_q2048", "pvacc_q2048", "warps8_q2048") and args.suite == "smoke":
             cases.append(("q2048-kv2048", [2048], [2048], 512, 1, 0, page, False))
         if args.candidate == "pvacc_q2048" and page == 32:
             cases.append(("pv-cancellation-q2048", [2048], [2048], 512, 1, 0, page, False))

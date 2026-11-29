@@ -1,0 +1,2 @@
+/data/MetaX-InferLab/runs/attention-pv-serving-igyoY8/run/pvacc_q2048/server server=123621 port=18423
+/data/MetaX-InferLab/runs/attention-pv-serving-igyoY8/run/baseline/server server=135066 port=18423

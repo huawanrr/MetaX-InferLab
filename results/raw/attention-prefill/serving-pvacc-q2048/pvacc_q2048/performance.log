@@ -1,0 +1,8 @@
+i8192-r0: TTFT=14476.81 ms, wall=22724.79 ms
+i8192-r1: TTFT=9073.29 ms, wall=17299.24 ms
+i8192-r2: TTFT=9056.58 ms, wall=17288.10 ms
+i8192-r3: TTFT=9087.25 ms, wall=17314.47 ms
+i32768-r0: TTFT=70807.35 ms, wall=87065.38 ms
+i32768-r1: TTFT=70774.68 ms, wall=87006.21 ms
+i32768-r2: TTFT=70807.16 ms, wall=87003.88 ms
+i32768-r3: TTFT=70688.06 ms, wall=86914.90 ms
