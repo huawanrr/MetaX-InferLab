@@ -1,0 +1,87 @@
+{
+  "case": "32768:512:4",
+  "phase": "warmup",
+  "snapshot_utc": "2026-11-29T06:11:12.679299+00:00",
+  "from_experiment": "31b-long-pd-mGK5Uj/pd",
+  "source_snapshot_sha256": {
+    "native-timeout-warmup.json": "3ccd516a4bc7089666175ffb39c2ff31a60b76dde8094fe43afbb46d6ea4680c",
+    "native-timeout-provenance.json": "9bf825f2eac17cdce6894cca1ece285e2ed2a5f505d9c658975590c5c8c97bc4"
+  },
+  "prefill_and_decode_events": {
+    "prefill": [
+      {
+        "role": "prefill",
+        "worker_rank": 1,
+        "request_hash": "385ef1412caf8559",
+        "server_log_time": "11-29 14:08:10",
+        "source_line": 1286
+      },
+      {
+        "role": "prefill",
+        "worker_rank": 0,
+        "request_hash": "385ef1412caf8559",
+        "server_log_time": "11-29 14:08:10",
+        "source_line": 1286
+      },
+      {
+        "role": "prefill",
+        "worker_rank": 1,
+        "request_hash": "c839d942442f806b",
+        "server_log_time": "11-29 14:08:10",
+        "source_line": 1286
+      },
+      {
+        "role": "prefill",
+        "worker_rank": 0,
+        "request_hash": "c839d942442f806b",
+        "server_log_time": "11-29 14:08:10",
+        "source_line": 1286
+      }
+    ],
+    "decode": [
+      {
+        "role": "decode",
+        "worker_rank": 1,
+        "request_hash": "385ef1412caf8559",
+        "server_log_time": "11-29 14:08:10",
+        "source_line": 1899
+      },
+      {
+        "role": "decode",
+        "worker_rank": 0,
+        "request_hash": "385ef1412caf8559",
+        "server_log_time": "11-29 14:08:10",
+        "source_line": 1899
+      },
+      {
+        "role": "decode",
+        "worker_rank": 1,
+        "request_hash": "c839d942442f806b",
+        "server_log_time": "11-29 14:08:10",
+        "source_line": 1899
+      },
+      {
+        "role": "decode",
+        "worker_rank": 0,
+        "request_hash": "c839d942442f806b",
+        "server_log_time": "11-29 14:08:10",
+        "source_line": 1899
+      }
+    ]
+  },
+  "matching_request_rank_pairs": 4,
+  "distinct_failed_requests": 2,
+  "decoder_snapshot": {
+    "running": 0.0,
+    "waiting": 2.0,
+    "error_finishes_total": 0.0
+  },
+  "native_expiry_seconds": [
+    480
+  ],
+  "timeout_environment_unset_process_count": 8,
+  "configured_decode_failure_policy": "fail",
+  "policy_evidence": "Decode server non-default args: KVTransferConfig(..., kv_role='kv_consumer', ..., kv_load_failure_policy='fail')",
+  "proxy_sha256": "f8dd08a4548c2b32464e5dab67aa2a5d8925f5e9caed6403c83e888f509fdd51",
+  "installed_mooncake_sha256_at_incident": "ebc0299dd6630032ed4b6897bf1bb2166b04a1379811527f0c74567092beb59a"
+}

@@ -1,0 +1,226 @@
+{
+  "scope": "Read-only audit of the BF16 Gemma 4 26B-A4B IT expert branch. Existing EP2 and EP4 profiles each contain two 15-input/2-output requests plus cooperating steps.",
+  "packages": {
+    "vllm": "0.28.0",
+    "vllm-metax": "0.28.0+g666b8f.d20260929.maca3.8.2.401.torch2.10.0",
+    "torch": "2.10.0+metax3.8.2.2",
+    "mcoplib": "0.4.13+gcdc10b7.maca3.8.2.6.torch2.10"
+  },
+  "installed_source_files_relative_to_site_packages": {
+    "vllm/model_executor/models/gemma4.py": {
+      "sha256": "6074e4a2f0c40a5bb28d101060fb4fe64f11ac6ee0cb6f524a9bb3deaceab797",
+      "lines": {
+        "357": "top_k=config.top_k_experts,",
+        "368": "activation=\"gelu_tanh\",",
+        "716": "hidden_states = self.mlp(hidden_states)",
+        "723": "hidden_states_2 = self.moe(hidden_states_2, router_logits)"
+      }
+    },
+    "vllm_metax/model_executor/layers/fused_moe/oracle/unquantized.py": {
+      "sha256": "88d0a6315e1cc8f769b8f931ec69a0e6a16c8de9b461abbccb3efe257f0bf911",
+      "lines": {
+        "36": "if backend == UnquantizedMoeBackend.TRITON:",
+        "37": "TritonExperts = get_triton_experts_cls()",
+        "38": "return [TritonExperts]"
+      }
+    },
+    "vllm_metax/utils/fused_moe.py": {
+      "sha256": "499499daad0579484e42682121b6af0e8e18003d21056c2f2eacb60c58d3618b",
+      "lines": {
+        "24": "if mx_envs.USE_VLLM_TRITON_EXPERT:",
+        "28": "return vllm_TritonExperts",
+        "29": "return mx_TritonExperts"
+      }
+    },
+    "vllm_metax/model_executor/layers/fused_moe/experts/triton_moe.py": {
+      "sha256": "56f992a578566afca786a55839c9ea99a9ae38943a7b6f73915498127a5e71b7",
+      "lines": {
+        "89": "class TritonExperts(LoRAExpertsMixin, mk.FusedMoEExpertsModular):",
+        "285": "assert hidden_states.is_contiguous(), \"Hidden_states must be contiguous\"",
+        "287": "assert w1.stride(-1) == 1, \"Stride of last dimension must be 1\"",
+        "288": "assert w2.stride(-1) == 1, \"Stride of last dimension must be 1\"",
+        "363": "intermediate_cache1 = _resize_cache(workspace2, (num_tokens, top_k_num, N))",
+        "366": "workspace13, (num_tokens * top_k_num, cache2_dim)",
+        "368": "intermediate_cache3 = _resize_cache(workspace2, (num_tokens, top_k_num, K))",
+        "392": ") = _prepare_expert_assignment(",
+        "447": "invoke_fused_moe_triton_kernel(",
+        "449": "w1,",
+        "615": "invoke_fused_moe_triton_kernel(",
+        "617": "w2,",
+        "688": "self.moe_sum(intermediate_cache3, output)"
+      }
+    },
+    "vllm_metax/model_executor/layers/fused_moe/fused_moe.py": {
+      "sha256": "e7515792d4b36cf9b3382d4817f2cdaa813d51868c0749d97e9be26eb11186f0",
+      "lines": {
+        "898": "def invoke_fused_moe_triton_kernel(",
+        "1055": "and B.dtype == torch.bfloat16",
+        "1057": "and A_scale is None",
+        "1059": "and mx_envs.MACA_VLLM_ENABLE_MCTLASS_FUSED_MOE",
+        "1060": "and mx_envs.MACA_VLLM_ENABLE_MCTLASS_PYTHON_API",
+        "1062": "mctlass_ops.cutlass_moe_mm_bf16(",
+        "2048": "sorted_token_ids, expert_ids, num_tokens_post_padded = moe_align_block_size("
+      }
+    },
+    "vllm/model_executor/layers/fused_moe/prepare_finalize/deepep_ht.py": {
+      "sha256": "465cdf1d6cee91b2ee8c2e43abbea6e8408976e3048c10f44c089f34b415bc60",
+      "lines": {
+        "152": "expert_num_tokens_per_expert_list,",
+        "166": "expert_alignment=1,",
+        "227": "expert_topk_ids = torch.where(",
+        "229": "num_experts - 1 if self.rank_expert_offset == 0 else 0,",
+        "230": "expert_topk_ids + self.rank_expert_offset,",
+        "236": "expert_tokens_meta = mk.ExpertTokensMetadata.make_from_list(",
+        "237": "expert_num_tokens_per_expert_list, device=expert_x.device"
+      }
+    },
+    "vllm/model_executor/layers/fused_moe/modular_kernel.py": {
+      "sha256": "cd1815f8bdd779ac6e377bf498e05c9565b2af0df2442c5f4f254b36ef783491",
+      "lines": {
+        "102": "expert_num_tokens: torch.Tensor",
+        "103": "expert_num_tokens_cpu: torch.Tensor | None",
+        "109": "expert_num_tokens_cpu = torch.tensor(",
+        "110": "expert_num_tokens_list, device=\"cpu\", dtype=torch.int32",
+        "114": "expert_num_tokens_cpu=expert_num_tokens_cpu,"
+      }
+    },
+    "vllm/model_executor/layers/fused_moe/config.py": {
+      "sha256": "036633db18b77a1923ec36585a65b37353cb051421cac4e388704b076bda203c",
+      "lines": {
+        "1217": "tp_size, tp_rank = FusedMoEParallelConfig.flatten_tp_across_dp_and_pcp(",
+        "1240": "ep_size = tp_size",
+        "1243": "tp_size=1,"
+      }
+    },
+    "vllm/model_executor/layers/fused_moe/unquantized_fused_moe_method.py": {
+      "sha256": "90ad4fcc5727f35bd3bd36276c4e3a5a1fb5f0ee2027c9b20f2953f3f25b2650",
+      "lines": {
+        "65": "w13_up_dim = 2 * intermediate_size_per_partition",
+        "71": "num_experts,",
+        "72": "w13_up_dim,",
+        "73": "hidden_size,",
+        "90": "num_experts,",
+        "91": "hidden_size,",
+        "92": "intermediate_size_per_partition,"
+      }
+    }
+  },
+  "evidence": {
+    "wrapper": "The saved engine log identifies TritonExperts. The MetaX backend selection code has a debugging switch for upstream TritonExperts. The actual device traces below identify the MCTlass BF16 GEMM implementation.",
+    "workload": "TP2 x DP2 + EP4 has 128 global experts, 32 local experts per EP rank and expert TP size 1. M denotes received activation rows; top-k is 8. Multiple valid expert assignments may refer to one input row.",
+    "shapes": "X[M,2816], W13[E_local,1408,2816] → [M,8,1408], GELU-tanh gate × up → [M*8,704], W2[E_local,2816,704] → [M,8,2816], weighted expert reduction → [M,2816]. These are the BF16 logical shapes derived from the frozen configuration and code, not captured tensor dumps.",
+    "valid_rows": "DeepEP HT dispatch uses expert_alignment=1. Its returned per-local-expert list is retained as expert_tokens_meta.expert_num_tokens_cpu, an existing CPU int32 tensor. Observe this on the receiving rank per layer and execution step. Returned -1 top-k slots are rewritten to nonlocal placeholders, so a histogram of rewritten IDs alone is unsafe.",
+    "alignment": "sorted_token_ids, expert_ids and num_tokens_post_padded describe the subsequent GEMM block alignment. Record padded slots separately from valid routed rows.",
+    "microbenchmark": "The saved 8-expert batched GEMM uses equal expert counts, pregrouped contiguous activations and one 2816→704 projection. It excludes gate/up fusion, the down projection, active-weight addressing, permutation and weighted reduction.",
+    "limits": "The saved traces contain kernel events but no per-step expert row vectors or routing tensor contents. Device-symbol totals include cooperating steps. Per-rank percentages cannot be added to infer end-to-end time or extrapolated to long prompts.",
+    "references": {
+      "model": "configs/models/gemma-4-26B-A4B-it/config.json",
+      "engine": "results/raw/kernels-20261128/gemma/engine.txt",
+      "existing_microbenchmark": "kernels/benchmark.py:48-69",
+      "trace_analysis": "tools/trace_analyzer/moe.py:75-85, 132-164"
+    }
+  },
+  "method": {
+    "selection": "On each rank, take complete events with cat=kernel, ph=X and a recorded duration. For the numerator use the actual device symbol stem MacaGemmMoe in the mctlass namespace; match event counts and all reported microsecond quantities against the original expert_gemm summaries.",
+    "expert_fraction_of_active": "100 × union duration of expert device intervals / union duration of all device kernel intervals on the same rank",
+    "expert_fraction_of_span": "100 × same numerator / (latest device kernel end - earliest device kernel start) on the same rank; the span includes gaps between kernels and excludes time before the first and after the last kernel",
+    "sha256": "archive_sha256 is calculated from the compressed compact trace in this repository. full_trace_sha256_from_original_summary is the stored digest of the original full input trace and is a different file.",
+    "read_only_commands": [
+      "python -c \"import sysconfig; print(sysconfig.get_paths()['purelib'])\"",
+      "grep -R -n --include='*.py' -E 'class TritonExperts|def get_triton_experts_cls|cutlass_moe_mm_bf16|expert_num_tokens_per_expert_list' vllm vllm_metax (from site-packages)",
+      "Read the listed lines as UTF-8 and compute hashlib.sha256(Path(file).read_bytes()).hexdigest() for each installed source. Read the archived .json.gz files via tools.trace_analyzer.moe.events; use union_us on the selected device intervals. No service start or device execution."
+    ]
+  },
+  "recomputed_from_archives": [
+    {
+      "path": "results/raw/moe-profile/ep2/dp0_pp0_tp0_dcp0_ep0.json.gz",
+      "archive_sha256": "9fa5bda552e63068bcad5a94ee71188254fc9ead867f90cacf72cdab769045f5",
+      "full_trace_sha256_from_original_summary": "75e6d4e7d34344b1b41914495e0b266f5dcccc9a515d7f7ca22f5d691d040b8b",
+      "profile": "ep2",
+      "ep_rank": 0,
+      "all_device_kernels": 10008,
+      "expert_device_kernels": 420,
+      "distinct_MacaGemmMoe_symbols": 2,
+      "expert_union_us": 20430.588,
+      "all_kernel_active_union_us": 128800.37,
+      "first_to_last_kernel_span_us": 817459.2,
+      "expert_percent_of_active": 15.862,
+      "expert_percent_of_span": 2.499
+    },
+    {
+      "path": "results/raw/moe-profile/ep2/dp1_pp0_tp0_dcp0_ep1.json.gz",
+      "archive_sha256": "6ed08de553b7b6a1045c4468290f9d10836e42a10270c948f07d89e3d791b752",
+      "full_trace_sha256_from_original_summary": "05fb141b2af8b3cc4d3c205bd0e337c2ea8c4f0214fb204adabbf4b2f2e93869",
+      "profile": "ep2",
+      "ep_rank": 1,
+      "all_device_kernels": 9999,
+      "expert_device_kernels": 418,
+      "distinct_MacaGemmMoe_symbols": 2,
+      "expert_union_us": 19768.063,
+      "all_kernel_active_union_us": 219457.593,
+      "first_to_last_kernel_span_us": 817309.44,
+      "expert_percent_of_active": 9.008,
+      "expert_percent_of_span": 2.419
+    },
+    {
+      "path": "results/raw/moe-profile/ep4/dp0_pp0_tp0_dcp0_ep0.json.gz",
+      "archive_sha256": "8b7438b988c9ae475e6c3945cf7cd7190d298afe344ae5c919f7156e4a3a0fd0",
+      "full_trace_sha256_from_original_summary": "1e5f43f85660b63d2e0d28ea2066829e8c4a8b7078edaaecadbb15f34476581b",
+      "profile": "ep4",
+      "ep_rank": 0,
+      "all_device_kernels": 8958,
+      "expert_device_kernels": 358,
+      "distinct_MacaGemmMoe_symbols": 2,
+      "expert_union_us": 12899.841,
+      "all_kernel_active_union_us": 255202.519,
+      "first_to_last_kernel_span_us": 859737.088,
+      "expert_percent_of_active": 5.055,
+      "expert_percent_of_span": 1.5
+    },
+    {
+      "path": "results/raw/moe-profile/ep4/dp0_pp0_tp1_dcp0_ep1.json.gz",
+      "archive_sha256": "a7f7d775ea501dafb79a7faf06e84f12d872389f8a1867f57bfedd365dcb8506",
+      "full_trace_sha256_from_original_summary": "d7da44b0094751a22afd2225b62fcf08a87ebf52cdc0cf01b36697d1959a4153",
+      "profile": "ep4",
+      "ep_rank": 1,
+      "all_device_kernels": 8949,
+      "expert_device_kernels": 356,
+      "distinct_MacaGemmMoe_symbols": 2,
+      "expert_union_us": 12877.562,
+      "all_kernel_active_union_us": 312817.748,
+      "first_to_last_kernel_span_us": 860598.272,
+      "expert_percent_of_active": 4.117,
+      "expert_percent_of_span": 1.496
+    },
+    {
+      "path": "results/raw/moe-profile/ep4/dp1_pp0_tp0_dcp0_ep2.json.gz",
+      "archive_sha256": "792be0222039f4e289981f2adaa1fbbd8bc8dca779a77910eb4a31426cfbc243",
+      "full_trace_sha256_from_original_summary": "e82b42f8886a78a7db9cf40541f6af95a73340dbdb5352cd823a6b20be03cdb9",
+      "profile": "ep4",
+      "ep_rank": 2,
+      "all_device_kernels": 8958,
+      "expert_device_kernels": 358,
+      "distinct_MacaGemmMoe_symbols": 2,
+      "expert_union_us": 12683.254,
+      "all_kernel_active_union_us": 337879.242,
+      "first_to_last_kernel_span_us": 861598.464,
+      "expert_percent_of_active": 3.754,
+      "expert_percent_of_span": 1.472
+    },
+    {
+      "path": "results/raw/moe-profile/ep4/dp1_pp0_tp1_dcp0_ep3.json.gz",
+      "archive_sha256": "1309a2eaa94cc94b256dcd568d4fca3d79aad65f5a7ad1b71e91f847205c2cff",
+      "full_trace_sha256_from_original_summary": "ca0a776492e02038096eb56fc739ba2495a9df91d1dcd5a0dd9f80b61219674b",
+      "profile": "ep4",
+      "ep_rank": 3,
+      "all_device_kernels": 8958,
+      "expert_device_kernels": 358,
+      "distinct_MacaGemmMoe_symbols": 2,
+      "expert_union_us": 12323.576,
+      "all_kernel_active_union_us": 225703.699,
+      "first_to_last_kernel_span_us": 861713.664,
+      "expert_percent_of_active": 5.46,
+      "expert_percent_of_span": 1.43
+    }
+  ]
+}

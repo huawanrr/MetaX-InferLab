@@ -1,0 +1,159 @@
+{
+  "execution": "CPU, installed AST method bodies with mocked state and queues; no vLLM import",
+  "source_sha256": {
+    "distributed/kv_transfer/kv_connector/v1/mooncake/mooncake_connector.py": "ebc0299dd6630032ed4b6897bf1bb2166b04a1379811527f0c74567092beb59a",
+    "distributed/kv_transfer/kv_connector/v1/base.py": "c4dcdf1a86896ef10e668b3656bfe1537679f91ac7083e4122a7204a4abef3ab",
+    "distributed/kv_transfer/kv_connector/v1/nixl/base_worker.py": "4860f51b6ac3301c243794b7626b5536f6b0ec41204e426ee6b61bc0e1d0bdb7",
+    "distributed/kv_transfer/kv_connector/utils.py": "d13b26e939ebc289ae5fedd4c504823e074927a9e5be6c33bc8d4e9c86b5a179",
+    "v1/core/sched/scheduler.py": "4b79ab760c3864af6838d555c01335deea3aac97c9be2be415fa0e5dab32f07e",
+    "config/kv_transfer.py": "64bde41204a5eea02cf2bb886e3479de90d5aab238e0d8a50de488d27edae4be",
+    "v1/worker/kv_connector_model_runner_mixin.py": "4b3d86125114857a6af0e60b2f37a338f75df497967b8416b719bb0a2af24c09",
+    "v1/worker/gpu/kv_connector.py": "b698dcbe1815e9dcffef10dd64dad07d30533eb4c04c641bb2fb2f7b6f98902b",
+    "v1/outputs.py": "1d255ca30fa2db85ce80033e0d38ce7faecbff794a42899bc84bd420d2a68f39",
+    "distributed/kv_transfer/kv_connector/v1/nixl/connector.py": "b4d632ade1e3c6f49a09dce3d9877e5e71e4fb30ce751bd930f7fee2147f58fd",
+    "v1/engine/core.py": "f4b1e07b6d91fac1549bc74a5c804e5a88793d663b5dc045c9e455db6550f5ad"
+  },
+  "inspected_method_lines": {
+    "MooncakeConnectorWorker.process_pulling_result": [
+      1881,
+      1903
+    ],
+    "MooncakeConnectorWorker.fetch_finished_recving_reqs": [
+      1746,
+      1749
+    ],
+    "KVConnectorBase_V1.get_block_ids_with_load_errors": [
+      396,
+      414
+    ],
+    "NixlBaseConnectorWorker._handle_failed_transfer": [
+      2271,
+      2287
+    ],
+    "NixlBaseConnectorWorker.get_block_ids_with_load_errors": [
+      2519,
+      2533
+    ],
+    "KVOutputAggregator.aggregate": [
+      69,
+      174
+    ],
+    "Scheduler._try_promote_blocked_waiting_request": [
+      2766,
+      2800
+    ],
+    "Scheduler._update_waiting_for_remote_kv": [
+      2723,
+      2764
+    ],
+    "Scheduler._update_requests_with_invalid_blocks": [
+      2831,
+      2932
+    ]
+  },
+  "observations": {
+    "inherited_invalid_block_ids": [],
+    "moon_responses": {
+      "ok_1_of_1": {
+        "pending_parts": 0,
+        "finished_recv": [
+          "r"
+        ],
+        "failed_recv_counter_calls": 0
+      },
+      "error_1_of_1": {
+        "pending_parts": 1,
+        "finished_recv": [],
+        "failed_recv_counter_calls": 0
+      },
+      "ok_then_error_2_parts": {
+        "pending_parts": 1,
+        "finished_recv": [],
+        "failed_recv_counter_calls": 0
+      },
+      "ok_then_ok_2_parts": {
+        "pending_parts": 0,
+        "finished_recv": [
+          "r"
+        ],
+        "failed_recv_counter_calls": 0
+      }
+    },
+    "nixl_failed_transfer": {
+      "False": {
+        "failed_request_queue": "r",
+        "invalid_blocks": [
+          10,
+          11
+        ]
+      },
+      "True": {
+        "failed_request_queue": "r",
+        "invalid_blocks": []
+      }
+    },
+    "tp2_aggregation": {
+      "0_terminal_0_invalid": {
+        "finished_recv": [],
+        "invalid_blocks": []
+      },
+      "1_terminal_0_invalid": {
+        "finished_recv": [],
+        "invalid_blocks": []
+      },
+      "2_terminal_0_invalid": {
+        "finished_recv": [
+          "r"
+        ],
+        "invalid_blocks": []
+      },
+      "1_terminal_1_invalid": {
+        "finished_recv": [],
+        "invalid_blocks": [
+          11
+        ]
+      }
+    },
+    "scheduler": {
+      "no_signal": {
+        "promoted": false,
+        "status": "waiting_remote",
+        "computed_after": 32,
+        "cache_blocks_calls": 0,
+        "free_calls": 0
+      },
+      "only_marked_failed": {
+        "promoted": false,
+        "status": "waiting_remote",
+        "computed_after": 0,
+        "cache_blocks_calls": 0,
+        "free_calls": 0
+      },
+      "only_marked_finished": {
+        "promoted": true,
+        "status": "waiting",
+        "computed_after": 31,
+        "cache_blocks_calls": 1,
+        "free_calls": 0
+      },
+      "invalid_and_finished": {
+        "promoted": true,
+        "status": "waiting",
+        "computed_after": 0,
+        "cache_blocks_calls": 0,
+        "free_calls": 1
+      }
+    },
+    "scheduler_invalid_block_lookup": {
+      "1": {
+        "affected": [
+          "r"
+        ],
+        "computed_after": 16
+      },
+      "2": {
+        "error": "ValueError: too many values to unpack (expected 1)"
+      }
+    }
+  }
+}

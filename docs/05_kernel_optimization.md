@@ -58,7 +58,7 @@ MCPTI API 18 的 `mcptiProfilerInitialize` 在本机成功。无负载枚举返�
 | 128 | 504.56 µs | 483.58 µs | 40.31 µs | 100.73 TFLOP/s |
 | 1024 | 750.34 µs | 728.10 µs | 178.92 µs | 181.54 TFLOP/s |
 
-预转置 KN 只改权重布局，表中不含一次性转换成本。另一次比较固定 NK 权重和激活布局，把连续激活视作 `[专家, 行, K]` 后调用 strided batched GEMM。以 128 行组为例，4 次官方调用留下 32 条 GEMM kernel 记录，等长分支留下 4 条；两者均覆盖同样的 32 个矩阵积。加速来自这个等长特例，真实 Gemma 服务用的是 TritonExperts，且路由决定的行数会动态变化。[官方 trace](../results/raw/kernels-20261128/gmm128_batched/mcoplib_nk.trace.json) · [等长分支 trace](../results/raw/kernels-20261128/gmm128_batched/balanced_bmm_nk.trace.json) · [模型使用的后端](../results/raw/kernels-20261128/gemma/engine.txt)
+预转置 KN 只改权重布局，表中不含一次性转换成本。另一次比较固定 NK 权重和激活布局，把连续激活视作 `[专家, 行, K]` 后调用 strided batched GEMM。以 128 行组为例，4 次官方调用留下 32 条 GEMM kernel 记录，等长分支留下 4 条；两者均覆盖同样的 32 个矩阵积。这个加速依赖各专家行数相等。实际 26B 服务由 `TritonExperts` 调度专家计算，BF16 的 EP2、EP4 设备 trace 记录到 MCTlass 的 `MacaGemmMoe` 内核。每个专家的有效行数由路由决定，现有 trace 没有逐专家行数记录。[官方 trace](../results/raw/kernels-20261128/gmm128_batched/mcoplib_nk.trace.json) · [等长分支 trace](../results/raw/kernels-20261128/gmm128_batched/balanced_bmm_nk.trace.json) · [模型使用的后端](../results/raw/kernels-20261128/gemma/engine.txt) · [源码与设备符号审计](../results/raw/moe-profile/expert-path-audit.json) · [模型内专家路由与通信](07_moe_trace.md)
 
 用同卡 BF16 的 8192³ GEMM 得到 226.94 TFLOP/s，用一次 128 MiB 输入到同尺寸输出的连续拷贝得到 1.231 TB/s（读写合计）。经验转折点为 184.3 FLOP/byte。按激活、权重和输出各搬运一次估算，两种负载的算术强度分别为 104.3、363.4 FLOP/byte。后者位于经验 Roofline 的计算平台区，等长分支达到同卡大矩阵乘参考值的 **80.0%**；小规模官方分组调用则明显落在经验上界下方。分母来自本机实测，厂商额定峰值 MFU 仍待同板卡规格校准。[校准原始记录](../results/raw/kernels-20261128/roofline/calibration.json) · [校准方法](../tools/profiler/calibrate.py)
 

@@ -14,6 +14,7 @@ run=$(cd "$run" && pwd)
 export C500_ATTENTION_OVERRIDE_DIR="$run/modules/baseline"
 export C500_PYTHON_DEPS="$here" INFERLAB_ATTN_PROFILE_DIR="$run/attention-calls"
 export C500_MAX_MODEL_LEN=33280 C500_MAX_NUM_SEQS=4 C500_GPU_MEM_FRACTION=0.85
+export C500_ENABLE_MULTIMODAL=0
 port=${C500_ATTENTION_PROFILE_PORT:-18421}
 finish() {
     status=$?
