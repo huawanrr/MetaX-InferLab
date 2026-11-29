@@ -1,0 +1,4 @@
+{
+  "swapped_control": "Manifest disagrees with the frozen source or requested comparison",
+  "wrong_module": "Prepared module differs from the expected source hash"
+}

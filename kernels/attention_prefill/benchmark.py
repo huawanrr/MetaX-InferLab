@@ -19,24 +19,14 @@ import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from fixtures import make_inputs
-from prepare import CANDIDATES, COMPAT_SHA, MODULE, STOCK_SHA, candidate_source
+from prepare import CANDIDATES, MODULE, verify_modules
 
 
 def load_variants(directory, candidate):
-    manifest = json.loads((directory / "manifest.json").read_text())
-    if manifest["stock"] != STOCK_SHA or manifest["modules"]["baseline"] != COMPAT_SHA:
-        raise ValueError("Wrong generated baseline")
-    baseline = (directory / "baseline" / MODULE).read_bytes()
-    if manifest.get("candidate", "tile32") != candidate or set(manifest["modules"]) != {"baseline", candidate}:
-        raise ValueError("The generated modules and requested candidate differ")
-    expected_candidate = candidate_source(baseline.decode(), candidate).encode()
-    if manifest["modules"][candidate] != hashlib.sha256(expected_candidate).hexdigest():
-        raise ValueError("The generated candidate and this checkout use different selectors")
+    manifest = verify_modules(directory, candidate)
     modules = {}
     for name in ("baseline", candidate):
         path = directory / name / MODULE
-        if hashlib.sha256(path.read_bytes()).hexdigest() != manifest["modules"][name]:
-            raise ValueError(f"Module changed after preparation: {path}")
         spec = util.spec_from_file_location(f"inferlab_{name}_unified_attention", path)
         obj = util.module_from_spec(spec)
         sys.modules[spec.name] = obj
@@ -47,18 +37,29 @@ def load_variants(directory, candidate):
 
 class LaunchObserver:
     """Observe only the separate inspection call. Timed calls use the real JITFunction."""
-    def __init__(self, original, name, records):
+    def __init__(self, original, name, records, tensor_roles=None):
         self.original = original
         self.name = name
         self.records = records
+        self.tensor_roles = tensor_roles
 
     def __getitem__(self, grid):
         launch = self.original[grid]
         def capture(*args, **kwargs):
             keys = ("TILE_SIZE", "BLOCK_M", "BLOCK_Q", "BLOCK_SIZE", "IS_3D", "USE_TD",
-                    "HEAD_SIZE", "SLIDING_WINDOW", "num_stages", "num_warps")
+                    "HEAD_SIZE", "SLIDING_WINDOW", "num_stages", "num_warps", "PV_ACCUMULATE")
             event = {"kernel": self.name, "grid": list(grid),
                      "arguments": {k: kwargs[k] for k in keys if k in kwargs}}
+            if self.tensor_roles is not None:
+                if args:
+                    raise ValueError("Unexpected positional argument in frozen PV launch")
+                def describe(value):
+                    if torch.is_tensor(value):
+                        return {"tensor_roles": self.tensor_roles[id(value)], "shape": list(value.shape),
+                                "stride": list(value.stride()), "offset": value.storage_offset(),
+                                "dtype": str(value.dtype)}
+                    return value if value is None or isinstance(value, (bool, int, float, str)) else str(value)
+                event["full_launch"] = {k: describe(v) for k, v in kwargs.items()}
             self.records.append(event)
             compiled = launch(*args, **kwargs)
             meta = getattr(compiled, "metadata", None)
@@ -71,11 +72,17 @@ class LaunchObserver:
         return capture
 
 
-def inspect_launch(module, kwargs, records):
+def inspect_launch(module, kwargs, records, compare_all=False):
     saved = {k: getattr(module, k) for k in ("kernel_unified_attention", "reduce_segments")}
     try:
+        roles = None
+        if compare_all:
+            roles = {}
+            for key, value in kwargs.items():
+                if torch.is_tensor(value):
+                    roles.setdefault(id(value), []).append(key)
         for name, obj in saved.items():
-            setattr(module, name, LaunchObserver(obj, name, records))
+            setattr(module, name, LaunchObserver(obj, name, records, roles))
         module.unified_attention(**kwargs)
         torch.cuda.synchronize()
     finally:
@@ -114,6 +121,9 @@ def run_case(case, modules, backend, args, row):
     row.update(name=name, lengths=lengths, queries=queries, head_dim=dim, query_heads=8,
                kv_heads=heads, sliding_window=window, page=page, segmented=segmented)
     common, expected = make_inputs(lengths, queries, dim, heads, window, page, backend, segmented)
+    if name == "pv-cancellation-q2048":
+        from pv_cancellation import cancellation_input
+        expected = cancellation_input(common)
     row["kv_view"] = {key: {"shape": list(common[key].shape), "stride": list(common[key].stride()),
                             "storage_offset": common[key].storage_offset()} for key in ("k", "v")}
     # The four-KV-head window layers distinguish NHD from HND unambiguously.
@@ -132,7 +142,7 @@ def run_case(case, modules, backend, args, row):
     for variant, module in modules.items():
         data = row["variants"][variant] = {"inspection_launches": [], "event_us_per_call": []}
         calls[variant]["out"].fill_(float("nan"))
-        inspect_launch(module, calls[variant], data["inspection_launches"])
+        inspect_launch(module, calls[variant], data["inspection_launches"], args.candidate == "pvacc_q2048")
         actual = calls[variant]["out"].cpu().float()
         data["nonfinite_elements"] = int((~actual.isfinite()).sum())
         if data["nonfinite_elements"]:
@@ -140,6 +150,9 @@ def run_case(case, modules, backend, args, row):
         difference = actual - expected
         data["max_absolute_error_vs_cpu"] = difference.abs().max().item()
         data["relative_l2_error_vs_cpu"] = (difference.norm() / expected.norm().clamp_min(1e-30)).item()
+        if args.candidate == "pvacc_q2048":
+            quantiles = torch.quantile(difference.abs().flatten(), torch.tensor([0.5, 0.95, 0.99, 0.999]))
+            data["absolute_error_quantiles_vs_cpu"] = dict(zip(("p50", "p95", "p99", "p99.9"), quantiles.tolist()))
         torch.testing.assert_close(actual, expected, rtol=0.03, atol=0.025)
         if data["relative_l2_error_vs_cpu"] > 0.02:
             raise ValueError(f"{variant} relative L2 error {data['relative_l2_error_vs_cpu']:.6g} exceeds 0.02")
@@ -147,12 +160,23 @@ def run_case(case, modules, backend, args, row):
     if not first or not second or first[0]["kernel"] != "kernel_unified_attention":
         raise ValueError("Missing launch metadata")
     active = dim == 512 and heads == 1 and max(queries) > 1 and window == 0 and page == 32
-    if args.candidate == "blockm32_q2048":
+    if args.candidate in ("blockm32_q2048", "pvacc_q2048"):
         active = active and max(queries) == 2048
     for i, (a, b) in enumerate(zip(first, second, strict=True)):
         expected_args = dict(a["arguments"])
         expected_grid = a["grid"]
-        if active and i == 0:
+        if args.candidate == "pvacc_q2048":
+            old = a["full_launch"]
+            new = dict(b["full_launch"])
+            if i == 0:
+                assert new.pop("PV_ACCUMULATE") is active and "PV_ACCUMULATE" not in old
+                expected_args["PV_ACCUMULATE"] = active
+                if active:
+                    assert (old["BLOCK_M"], old["BLOCK_Q"], old["TILE_SIZE"], old["num_stages"]) == (32, 4, 16, 1)
+            assert old == new
+            for key in ("num_warps", "num_stages", "num_ctas"):
+                assert a["compiler"][key] == b["compiler"][key]
+        elif active and i == 0:
             assert expected_args["TILE_SIZE"] == 16 and expected_args["num_stages"] == 1
             if args.candidate == "tile32":
                 expected_args["TILE_SIZE"] = 32
@@ -166,10 +190,15 @@ def run_case(case, modules, backend, args, row):
         raise ValueError("The requested segmented decode was not observed")
     if not active:
         assert torch.equal(calls["baseline"]["out"], calls[args.candidate]["out"])
-    row["max_absolute_difference_between_variants"] = (
-        calls["baseline"]["out"].float() - calls[args.candidate]["out"].float()).abs().max().item()
-    changed_arg = "TILE_SIZE" if args.candidate == "tile32" else "BLOCK_M"
-    row[f"{args.candidate}_active"] = second[0]["arguments"][changed_arg] != first[0]["arguments"][changed_arg]
+    output_diff = calls["baseline"]["out"].float() - calls[args.candidate]["out"].float()
+    row["max_absolute_difference_between_variants"] = output_diff.abs().max().item()
+    if args.candidate == "pvacc_q2048":
+        row["different_output_elements_between_variants"] = output_diff.count_nonzero().item()
+        row["pvacc_q2048_active"] = second[0]["arguments"]["PV_ACCUMULATE"]
+    else:
+        changed_arg = "TILE_SIZE" if args.candidate == "tile32" else "BLOCK_M"
+        row[f"{args.candidate}_active"] = second[0]["arguments"][changed_arg] != first[0]["arguments"][changed_arg]
+    del output_diff
     for variant, module in modules.items():
         for _ in range(args.warmup):
             module.unified_attention(**calls[variant])
@@ -265,8 +294,10 @@ def main():
             ("31b-windowed", [1041], [33], 256, 4, 1024, 16, False),
             ("windowed-512-fallback", [257], [17], 512, 1, 48, page, False),
         ]
-        if args.candidate == "blockm32_q2048" and args.suite == "smoke":
+        if args.candidate in ("blockm32_q2048", "pvacc_q2048") and args.suite == "smoke":
             cases.append(("q2048-kv2048", [2048], [2048], 512, 1, 0, page, False))
+        if args.candidate == "pvacc_q2048" and page == 32:
+            cases.append(("pv-cancellation-q2048", [2048], [2048], 512, 1, 0, page, False))
     if args.suite in ("long", "all"):
         cases.extend((f"q2048-kv{n}", [n], [2048], 512, 1, 0, page, False)
                      for n in (2048, 8192, 32768))

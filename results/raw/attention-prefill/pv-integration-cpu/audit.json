@@ -1,0 +1,333 @@
+{
+  "generated_modules": {
+    "default": {
+      "baseline": "940912ee3e65cdd6efd72b327e8be7ffc397eb6bf0db3e8bb78d82d8703d0fb6",
+      "tile32": "adba04553c166f57b2750574070fdd4c1f47ce3e0a3a2ddc1499e3fd11890b01"
+    },
+    "tile32": {
+      "baseline": "940912ee3e65cdd6efd72b327e8be7ffc397eb6bf0db3e8bb78d82d8703d0fb6",
+      "tile32": "adba04553c166f57b2750574070fdd4c1f47ce3e0a3a2ddc1499e3fd11890b01"
+    },
+    "blockm32": {
+      "baseline": "940912ee3e65cdd6efd72b327e8be7ffc397eb6bf0db3e8bb78d82d8703d0fb6",
+      "blockm32": "d3a617a9e8f695bf4c8f8722748088788929ada4548e8c67a7a3f939791b53bd"
+    },
+    "blockm32_q2048": {
+      "baseline": "940912ee3e65cdd6efd72b327e8be7ffc397eb6bf0db3e8bb78d82d8703d0fb6",
+      "blockm32_q2048": "5890064c5a1c425598c9ff813cb18cc5a5d17579bb27e87076cc5c4fcc6070cf"
+    },
+    "pvacc_q2048": {
+      "baseline": "5890064c5a1c425598c9ff813cb18cc5a5d17579bb27e87076cc5c4fcc6070cf",
+      "pvacc_q2048": "591e23ce7516a3f4a64bd1520d41f894256eeed359f418e57008aa0745274189"
+    }
+  },
+  "control_dir_name": "baseline",
+  "full_wrapper_only_difference": "new PV_ACCUMULATE kwarg, old launch grids, inputs, pointer identities and other kwargs identical",
+  "cpu_cases": [
+    {
+      "case": "q[1]",
+      "pv_accumulate": false,
+      "grid": [
+        1,
+        1
+      ]
+    },
+    {
+      "case": "q[2]",
+      "pv_accumulate": false,
+      "grid": [
+        2,
+        1
+      ]
+    },
+    {
+      "case": "q[17]",
+      "pv_accumulate": false,
+      "grid": [
+        9,
+        1
+      ]
+    },
+    {
+      "case": "q[2047]",
+      "pv_accumulate": false,
+      "grid": [
+        1024,
+        1
+      ]
+    },
+    {
+      "case": "q[2048] kv[2048]",
+      "pv_accumulate": true,
+      "grid": [
+        513,
+        1
+      ]
+    },
+    {
+      "case": "q[2048] kv[8192]",
+      "pv_accumulate": true,
+      "grid": [
+        513,
+        1
+      ]
+    },
+    {
+      "case": "q[2048] kv[32768]",
+      "pv_accumulate": true,
+      "grid": [
+        513,
+        1
+      ]
+    },
+    {
+      "case": "q[2049]",
+      "pv_accumulate": false,
+      "grid": [
+        1025,
+        1
+      ]
+    },
+    {
+      "case": "q[1, 7, 17]",
+      "pv_accumulate": false,
+      "grid": [
+        15,
+        1
+      ]
+    },
+    {
+      "case": "q[1024, 1024]",
+      "pv_accumulate": false,
+      "grid": [
+        1026,
+        1
+      ]
+    },
+    {
+      "case": "q[1, 2047]",
+      "pv_accumulate": false,
+      "grid": [
+        1026,
+        1
+      ]
+    },
+    {
+      "case": "q[1, 2048]",
+      "pv_accumulate": true,
+      "grid": [
+        514,
+        1
+      ]
+    },
+    {
+      "case": "q[2048, 1]",
+      "pv_accumulate": true,
+      "grid": [
+        514,
+        1
+      ]
+    },
+    {
+      "case": "q[2048, 2048]",
+      "pv_accumulate": true,
+      "grid": [
+        1026,
+        1
+      ]
+    },
+    {
+      "case": "q[2047, 2049]",
+      "pv_accumulate": false,
+      "grid": [
+        2050,
+        1
+      ]
+    },
+    {
+      "case": "q[1, 3, 33, 2048]",
+      "pv_accumulate": true,
+      "grid": [
+        525,
+        1
+      ]
+    },
+    {
+      "case": "q[2049, 1]",
+      "pv_accumulate": false,
+      "grid": [
+        1027,
+        1
+      ]
+    },
+    {
+      "case": "page16",
+      "pv_accumulate": false,
+      "grid": [
+        1025,
+        1
+      ]
+    },
+    {
+      "case": "3d",
+      "pv_accumulate": false,
+      "grid": [
+        4,
+        1,
+        16
+      ]
+    },
+    {
+      "case": "SW256",
+      "pv_accumulate": false,
+      "grid": [
+        257,
+        4
+      ]
+    },
+    {
+      "case": "window512",
+      "pv_accumulate": false,
+      "grid": [
+        1025,
+        1
+      ]
+    },
+    {
+      "case": "k4",
+      "pv_accumulate": false,
+      "grid": [
+        257,
+        4
+      ]
+    },
+    {
+      "case": "q4",
+      "pv_accumulate": false,
+      "grid": [
+        513,
+        1
+      ]
+    },
+    {
+      "case": "td",
+      "pv_accumulate": false,
+      "grid": [
+        1025,
+        1
+      ]
+    },
+    {
+      "case": "fp8",
+      "pv_accumulate": false,
+      "grid": [
+        1025,
+        1
+      ]
+    },
+    {
+      "case": "fp8_pt",
+      "pv_accumulate": false,
+      "grid": [
+        1025,
+        1
+      ]
+    },
+    {
+      "case": "nocausal",
+      "pv_accumulate": false,
+      "grid": [
+        1025,
+        1
+      ]
+    },
+    {
+      "case": "vector_causal",
+      "pv_accumulate": false,
+      "grid": [
+        1025,
+        1
+      ]
+    },
+    {
+      "case": "mm",
+      "pv_accumulate": false,
+      "grid": [
+        1025,
+        1
+      ]
+    },
+    {
+      "case": "softcap",
+      "pv_accumulate": false,
+      "grid": [
+        1025,
+        1
+      ]
+    },
+    {
+      "case": "qq",
+      "pv_accumulate": false,
+      "grid": [
+        1025,
+        1
+      ]
+    },
+    {
+      "case": "sinks",
+      "pv_accumulate": false,
+      "grid": [
+        1025,
+        1
+      ]
+    },
+    {
+      "case": "outscale",
+      "pv_accumulate": false,
+      "grid": [
+        1025,
+        1
+      ]
+    },
+    {
+      "case": "scale",
+      "pv_accumulate": false,
+      "grid": [
+        1025,
+        1
+      ]
+    },
+    {
+      "case": "alibi",
+      "pv_accumulate": false,
+      "grid": [
+        1025,
+        1
+      ]
+    },
+    {
+      "case": "rswa",
+      "pv_accumulate": false,
+      "grid": [
+        1025,
+        1
+      ]
+    },
+    {
+      "case": "fp16_q",
+      "pv_accumulate": false,
+      "grid": [
+        1025,
+        1
+      ]
+    },
+    {
+      "case": "fp32_out",
+      "pv_accumulate": false,
+      "grid": [
+        1025,
+        1
+      ]
+    }
+  ]
+}

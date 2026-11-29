@@ -3,12 +3,12 @@
 set -Eeuo pipefail
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 repo=$(cd "$here/../.." && pwd)
-run=${1:?Usage: run_benchmark.sh NEW_DIRECTORY GLOBAL_KERNEL_BLOCK [tile32|blockm32|blockm32_q2048] [smoke|smoke-long]}
+run=${1:?Usage: run_benchmark.sh NEW_DIRECTORY GLOBAL_KERNEL_BLOCK [tile32|blockm32|blockm32_q2048|pvacc_q2048] [smoke|smoke-long]}
 block=${2:?Provide the global kernel page length observed by the real worker}
 candidate=${3:-tile32}
 suite=${4:-smoke-long}
 [[ $# -le 4 && ( $block == 16 || $block == 32 ) && ( $suite == smoke || $suite == smoke-long ) ]] || exit 2
-[[ $candidate == tile32 || $candidate == blockm32 || $candidate == blockm32_q2048 ]] || exit 2
+[[ $candidate == tile32 || $candidate == blockm32 || $candidate == blockm32_q2048 || $candidate == pvacc_q2048 ]] || exit 2
 export CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES:-0}
 [[ $CUDA_VISIBLE_DEVICES =~ ^[0-9]+$ ]] || { echo 'Select one physical GPU index' >&2; exit 2; }
 # The observed TP4 cache has slot and singleton KV-head strides both 1024.
@@ -32,6 +32,11 @@ for key in MACA_PATH MACA_CLANG_PATH PATH LD_LIBRARY_PATH LIBRARY_PATH CUDA_VISI
 done
 files=(kernels/attention_prefill/{run_benchmark.sh,prepare.py,check_cpu.py,benchmark.py,fixtures.py,profile_report.py}
        scripts/c500_triton_attention/sitecustomize.py tests/kernels/paged_kv.py tools/trace_analyzer/moe.py)
+if [[ $candidate == pvacc_q2048 ]]; then
+    files+=(kernels/attention_prefill/pv_cancellation.py
+            results/raw/attention-prefill/pv-acc-analysis/check_proposal.py
+            results/raw/attention-prefill/micro-blockm32-q2048/independent-cpu/{compare_wrappers.py,kv-blockm-independent.py})
+fi
 (cd "$repo" && cp --parents "${files[@]}" "$run/source")
 (cd "$run/source" && sha256sum "${files[@]}") > "$run/source.sha256"
 code="$run/source/kernels/attention_prefill"

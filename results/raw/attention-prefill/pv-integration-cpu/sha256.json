@@ -1,0 +1,39 @@
+{
+  "path_base": "repository root",
+  "hash_algorithm": "SHA256 of the exact file bytes",
+  "stock_triton_unified_attention_sha256": "992a2bc892e2e2b43fbd3c8163816ccf7e97ced56cb542bd827adb0ddb2df9fa",
+  "source_files": {
+    "kernels/attention_prefill/prepare.py": "092106e8b2404fa9c6c6765ea0fd70da0e27aa052157bfd1cf7773402307b1a6",
+    "kernels/attention_prefill/benchmark.py": "105c0e5bb2d1fcc5b39aa3282d46603a35631485d8a48f4bed38049d2000669e",
+    "results/raw/attention-prefill/micro-blockm32-q2048/independent-cpu/compare_wrappers.py": "04f00b7e1881907b68da6c6a78b4d56d48c2b736ca7a3269fbe6bb526f72691f",
+    "results/raw/attention-prefill/micro-blockm32-q2048/independent-cpu/kv-blockm-independent.py": "916ac5c741ce93733d878696b2e1fd4ef28221bb07696b25bcee96de62cb08a4"
+  },
+  "audit_files": {
+    "results/raw/attention-prefill/pv-integration-cpu/reproduce.py": "27dd7ffc10370776cc910d558aacd5ae55817d88ba860afb22ec7705c1825403",
+    "results/raw/attention-prefill/pv-integration-cpu/audit.json": "6428ee49f9a36c326baccdf371798d6a0d6d490d46879b6a953fdd80d88fc256",
+    "results/raw/attention-prefill/pv-integration-cpu/integrated-observer.json": "d8be1f208296d96a16caa85380d02d8f005df686ab0c6732759887b606e214c5",
+    "results/raw/attention-prefill/pv-integration-cpu/tamper.json": "b9201441d4b995512c37e4253b5874f1d678c006975a27b16dff5c6f3f6854a1"
+  },
+  "generated_modules": {
+    "default": {
+      "baseline": "940912ee3e65cdd6efd72b327e8be7ffc397eb6bf0db3e8bb78d82d8703d0fb6",
+      "tile32": "adba04553c166f57b2750574070fdd4c1f47ce3e0a3a2ddc1499e3fd11890b01"
+    },
+    "tile32": {
+      "baseline": "940912ee3e65cdd6efd72b327e8be7ffc397eb6bf0db3e8bb78d82d8703d0fb6",
+      "tile32": "adba04553c166f57b2750574070fdd4c1f47ce3e0a3a2ddc1499e3fd11890b01"
+    },
+    "blockm32": {
+      "baseline": "940912ee3e65cdd6efd72b327e8be7ffc397eb6bf0db3e8bb78d82d8703d0fb6",
+      "blockm32": "d3a617a9e8f695bf4c8f8722748088788929ada4548e8c67a7a3f939791b53bd"
+    },
+    "blockm32_q2048": {
+      "baseline": "940912ee3e65cdd6efd72b327e8be7ffc397eb6bf0db3e8bb78d82d8703d0fb6",
+      "blockm32_q2048": "5890064c5a1c425598c9ff813cb18cc5a5d17579bb27e87076cc5c4fcc6070cf"
+    },
+    "pvacc_q2048": {
+      "baseline": "5890064c5a1c425598c9ff813cb18cc5a5d17579bb27e87076cc5c4fcc6070cf",
+      "pvacc_q2048": "591e23ce7516a3f4a64bd1520d41f894256eeed359f418e57008aa0745274189"
+    }
+  }
+}

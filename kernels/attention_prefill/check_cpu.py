@@ -5,6 +5,7 @@ import gzip
 from itertools import product
 import json
 from pathlib import Path
+import subprocess
 import sys
 import tempfile
 from types import SimpleNamespace
@@ -13,7 +14,7 @@ import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from fixtures import reference
-from prepare import CANDIDATES, MODULE
+from prepare import CANDIDATES, MODULE, verify_modules
 from profile_report import analyze
 
 
@@ -22,6 +23,25 @@ def main():
     parser.add_argument("--modules", type=Path, required=True)
     parser.add_argument("--candidate", choices=CANDIDATES, default="tile32")
     args = parser.parse_args()
+    verify_modules(args.modules, args.candidate)
+    if args.candidate == "pvacc_q2048":
+        audit = Path(__file__).resolve().parents[2] / "results/raw/attention-prefill/pv-acc-analysis/check_proposal.py"
+        subprocess.run([sys.executable, "-P", str(audit), str(args.modules / "baseline" / MODULE),
+                        str(args.modules / args.candidate / MODULE)], check=True)
+        from pv_cancellation import cancellation_input
+        torch.set_num_threads(1)
+        pages = torch.arange(63, -1, -1)
+        cache = torch.zeros((64, 32, 1, 1024), dtype=torch.bfloat16)
+        k, v = cache.split(512, dim=-1)
+        q = torch.zeros((2048, 8, 512), dtype=torch.bfloat16)
+        gold = cancellation_input({"q": q, "k": k, "v": v, "block_table": pages[None, :]})
+        keys = k[pages, :, 0].reshape(2048, 512).double()
+        vals = v[pages, :, 0].reshape(2048, 512).double()
+        for row in (0, 15, 16, 31, 32, 1023, 1024, 1039, 2047):
+            weights = (keys[:row + 1] @ q[row, 0].double()).softmax(dim=0)
+            direct = weights @ vals[:row + 1]
+            torch.testing.assert_close(gold[row, 0].double(), direct, rtol=1e-5, atol=1e-6)
+        print("9 directed Q2048 boundaries matched explicit FP64 softmax")
     tree = ast.parse((args.modules / args.candidate / MODULE).read_bytes())
     branch = next(n for n in ast.walk(tree) if isinstance(n, ast.If) and
                   any(isinstance(s, ast.Assign) and ast.unparse(s.targets[0]) == "long_global" for s in n.body))
@@ -39,7 +59,7 @@ def main():
                {"use_rswa": True}, {"chunk_lookback": 3}, {"use_alibi_slopes": True}, {"use_qq_bias": True},
                {"sinks": bf}, {"softcap": 30.0}, {"output_scale": bf}, {"softmax_scale": 0.125},
                {"out": bf.float()}, {"k": bf.float()}, {"v": bf.float()}, {"q": bf.half()}, {"head_size": 256}]
-    if args.candidate == "blockm32_q2048":
+    if args.candidate in ("blockm32_q2048", "pvacc_q2048"):
         toggles.extend({"max_seqlen_q": n} for n in (17, 33, 2047, 2049))
     for change in toggles:
         state = dict(base, **change)
