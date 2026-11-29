@@ -1,0 +1,1156 @@
+{
+  "run_status": 0,
+  "source": {
+    "stock": "992a2bc892e2e2b43fbd3c8163816ccf7e97ced56cb542bd827adb0ddb2df9fa",
+    "candidate": "pvacc_q2048",
+    "baseline_variant": "blockm32_q2048",
+    "modules": {
+      "baseline": "5890064c5a1c425598c9ff813cb18cc5a5d17579bb27e87076cc5c4fcc6070cf",
+      "pvacc_q2048": "591e23ce7516a3f4a64bd1520d41f894256eeed359f418e57008aa0745274189"
+    },
+    "sitecustomize": "199917f7a68ffc56c217de54efda877ef42329951766d64704d4f41eac8546d9"
+  },
+  "attempt_archive_sha256": "8407ac272737117dd904eccf5d760d7ce47a9625d867b8b6f9d9d2af253426b5",
+  "cases": [
+    {
+      "suite": "smoke",
+      "case": "odd-tail",
+      "status": "pass",
+      "activated": false,
+      "arms": {
+        "baseline": {
+          "hash": "a4eac822717db7978a6da27b5781c7b7b841010b163f28a259d2cb9a2ef9a6fd",
+          "grid": [
+            9,
+            1
+          ],
+          "args": {
+            "TILE_SIZE": 16,
+            "BLOCK_M": 16,
+            "BLOCK_Q": 2,
+            "BLOCK_SIZE": 32,
+            "IS_3D": false,
+            "USE_TD": false,
+            "HEAD_SIZE": 512,
+            "SLIDING_WINDOW": 0,
+            "num_stages": 1
+          },
+          "resource": {
+            "shared": 49152,
+            "num_stages": 1,
+            "num_warps": 4,
+            "num_ctas": 1
+          },
+          "registers": 256,
+          "private_words_4B": 256,
+          "relative_l2_error_vs_cpu": 0.0019567986018955708,
+          "max_absolute_error_vs_cpu": 0.0038089752197265625,
+          "absolute_error_quantiles_vs_cpu": {
+            "p50": 0.00017081387341022491,
+            "p95": 0.0006415513344109058,
+            "p99": 0.0009895600378513336,
+            "p99.9": 0.0017737415619194508
+          },
+          "nonfinite_elements": 0,
+          "event_median_us": 449.28000370661414,
+          "event_range_us": [
+            436.22398376464844,
+            459.77600415547687
+          ],
+          "device_kernel_us": 417.28
+        },
+        "pvacc_q2048": {
+          "hash": "10b23be92838630c10dabd9efa7313e9cf0385af0ed9c59781debfc17aa9dbd6",
+          "grid": [
+            9,
+            1
+          ],
+          "args": {
+            "TILE_SIZE": 16,
+            "BLOCK_M": 16,
+            "BLOCK_Q": 2,
+            "BLOCK_SIZE": 32,
+            "IS_3D": false,
+            "USE_TD": false,
+            "HEAD_SIZE": 512,
+            "SLIDING_WINDOW": 0,
+            "num_stages": 1,
+            "PV_ACCUMULATE": false
+          },
+          "resource": {
+            "shared": 49152,
+            "num_stages": 1,
+            "num_warps": 4,
+            "num_ctas": 1
+          },
+          "registers": 256,
+          "private_words_4B": 256,
+          "relative_l2_error_vs_cpu": 0.0019567986018955708,
+          "max_absolute_error_vs_cpu": 0.0038089752197265625,
+          "absolute_error_quantiles_vs_cpu": {
+            "p50": 0.00017081387341022491,
+            "p95": 0.0006415513344109058,
+            "p99": 0.0009895600378513336,
+            "p99.9": 0.0017737415619194508
+          },
+          "nonfinite_elements": 0,
+          "event_median_us": 446.7200040817261,
+          "event_range_us": [
+            442.1120087305705,
+            461.4826838175456
+          ],
+          "device_kernel_us": 416.768
+        }
+      },
+      "different_output_elements": 0,
+      "max_abs_between_arms": 0.0,
+      "stream_ratio": 1.0057306581337238,
+      "device_kernel_ratio": 1.0012285012285012
+    },
+    {
+      "suite": "smoke",
+      "case": "ragged-prefill-decode",
+      "status": "pass",
+      "activated": false,
+      "arms": {
+        "baseline": {
+          "hash": "5788d36522f8f975aa9276e0d7b51f7c60877771acf9cd919f237614f62fcb20",
+          "grid": [
+            28,
+            1
+          ],
+          "args": {
+            "TILE_SIZE": 16,
+            "BLOCK_M": 16,
+            "BLOCK_Q": 2,
+            "BLOCK_SIZE": 32,
+            "IS_3D": false,
+            "USE_TD": false,
+            "HEAD_SIZE": 512,
+            "SLIDING_WINDOW": 0,
+            "num_stages": 1
+          },
+          "resource": {
+            "shared": 49152,
+            "num_stages": 1,
+            "num_warps": 4,
+            "num_ctas": 1
+          },
+          "registers": 256,
+          "private_words_4B": 256,
+          "relative_l2_error_vs_cpu": 0.0019401826430112123,
+          "max_absolute_error_vs_cpu": 0.004604816436767578,
+          "absolute_error_quantiles_vs_cpu": {
+            "p50": 0.00021840538829565048,
+            "p95": 0.0008643940091133118,
+            "p99": 0.0013750563375651836,
+            "p99.9": 0.0021218331530690193
+          },
+          "nonfinite_elements": 0,
+          "event_median_us": 537.3013416926066,
+          "event_range_us": [
+            527.9573202133179,
+            551.5093406041464
+          ],
+          "device_kernel_us": 475.136
+        },
+        "pvacc_q2048": {
+          "hash": "2bb3a61c3b64c069b4733be8e0ef3c74f5b545225a43ced191491c14036bc709",
+          "grid": [
+            28,
+            1
+          ],
+          "args": {
+            "TILE_SIZE": 16,
+            "BLOCK_M": 16,
+            "BLOCK_Q": 2,
+            "BLOCK_SIZE": 32,
+            "IS_3D": false,
+            "USE_TD": false,
+            "HEAD_SIZE": 512,
+            "SLIDING_WINDOW": 0,
+            "num_stages": 1,
+            "PV_ACCUMULATE": false
+          },
+          "resource": {
+            "shared": 49152,
+            "num_stages": 1,
+            "num_warps": 4,
+            "num_ctas": 1
+          },
+          "registers": 256,
+          "private_words_4B": 256,
+          "relative_l2_error_vs_cpu": 0.0019401826430112123,
+          "max_absolute_error_vs_cpu": 0.004604816436767578,
+          "absolute_error_quantiles_vs_cpu": {
+            "p50": 0.00021840538829565048,
+            "p95": 0.0008643940091133118,
+            "p99": 0.0013750563375651836,
+            "p99.9": 0.0021218331530690193
+          },
+          "nonfinite_elements": 0,
+          "event_median_us": 533.1199963887533,
+          "event_range_us": [
+            527.786652247111,
+            546.3893413543701
+          ],
+          "device_kernel_us": 472.064
+        }
+      },
+      "different_output_elements": 0,
+      "max_abs_between_arms": 0.0,
+      "stream_ratio": 1.0078431597617363,
+      "device_kernel_ratio": 1.0065075921908895
+    },
+    {
+      "suite": "smoke",
+      "case": "smaller-kernel-page",
+      "status": "pass",
+      "activated": false,
+      "arms": {
+        "baseline": {
+          "hash": "94f04563dc2a898ee5a8ca59f2dd34a4293240133fc63734cbcb9ed09be254d4",
+          "grid": [
+            9,
+            1
+          ],
+          "args": {
+            "TILE_SIZE": 16,
+            "BLOCK_M": 16,
+            "BLOCK_Q": 2,
+            "BLOCK_SIZE": 16,
+            "IS_3D": false,
+            "USE_TD": false,
+            "HEAD_SIZE": 512,
+            "SLIDING_WINDOW": 0,
+            "num_stages": 1
+          },
+          "resource": {
+            "shared": 49152,
+            "num_stages": 1,
+            "num_warps": 4,
+            "num_ctas": 1
+          },
+          "registers": 256,
+          "private_words_4B": 278,
+          "relative_l2_error_vs_cpu": 0.0019567986018955708,
+          "max_absolute_error_vs_cpu": 0.0038089752197265625,
+          "absolute_error_quantiles_vs_cpu": {
+            "p50": 0.00017081387341022491,
+            "p95": 0.0006415513344109058,
+            "p99": 0.0009895600378513336,
+            "p99.9": 0.0017737415619194508
+          },
+          "nonfinite_elements": 0,
+          "event_median_us": 703.6586602528889,
+          "event_range_us": [
+            684.0319633483887,
+            712.7892971038818
+          ],
+          "device_kernel_us": 609.28
+        },
+        "pvacc_q2048": {
+          "hash": "7dad600ed4de76cddb5ee99073bea952b554a3ed78ac58c09f94afb77b1bf2f9",
+          "grid": [
+            9,
+            1
+          ],
+          "args": {
+            "TILE_SIZE": 16,
+            "BLOCK_M": 16,
+            "BLOCK_Q": 2,
+            "BLOCK_SIZE": 16,
+            "IS_3D": false,
+            "USE_TD": false,
+            "HEAD_SIZE": 512,
+            "SLIDING_WINDOW": 0,
+            "num_stages": 1,
+            "PV_ACCUMULATE": false
+          },
+          "resource": {
+            "shared": 49152,
+            "num_stages": 1,
+            "num_warps": 4,
+            "num_ctas": 1
+          },
+          "registers": 256,
+          "private_words_4B": 278,
+          "relative_l2_error_vs_cpu": 0.0019567986018955708,
+          "max_absolute_error_vs_cpu": 0.0038089752197265625,
+          "absolute_error_quantiles_vs_cpu": {
+            "p50": 0.00017081387341022491,
+            "p95": 0.0006415513344109058,
+            "p99": 0.0009895600378513336,
+            "p99.9": 0.0017737415619194508
+          },
+          "nonfinite_elements": 0,
+          "event_median_us": 693.717360496521,
+          "event_range_us": [
+            684.117317199707,
+            714.5813306172689
+          ],
+          "device_kernel_us": 610.304
+        }
+      },
+      "different_output_elements": 0,
+      "max_abs_between_arms": 0.0,
+      "stream_ratio": 1.0143304756698788,
+      "device_kernel_ratio": 0.9983221476510067
+    },
+    {
+      "suite": "smoke",
+      "case": "global-decode-2d",
+      "status": "pass",
+      "activated": false,
+      "arms": {
+        "baseline": {
+          "hash": "a4eac822717db7978a6da27b5781c7b7b841010b163f28a259d2cb9a2ef9a6fd",
+          "grid": [
+            1,
+            1
+          ],
+          "args": {
+            "TILE_SIZE": 16,
+            "BLOCK_M": 16,
+            "BLOCK_Q": 2,
+            "BLOCK_SIZE": 32,
+            "IS_3D": false,
+            "USE_TD": false,
+            "HEAD_SIZE": 512,
+            "SLIDING_WINDOW": 0,
+            "num_stages": 1
+          },
+          "resource": {
+            "shared": 49152,
+            "num_stages": 1,
+            "num_warps": 4,
+            "num_ctas": 1
+          },
+          "registers": 256,
+          "private_words_4B": 256,
+          "relative_l2_error_vs_cpu": 0.0019043247448280454,
+          "max_absolute_error_vs_cpu": 0.002924680709838867,
+          "absolute_error_quantiles_vs_cpu": {
+            "p50": 0.0001831352710723877,
+            "p95": 0.0007726103067398071,
+            "p99": 0.0011387126287445426,
+            "p99.9": 0.0018788713496178389
+          },
+          "nonfinite_elements": 0,
+          "event_median_us": 483.62666368484497,
+          "event_range_us": [
+            468.56534481048584,
+            490.58131376902264
+          ],
+          "device_kernel_us": 411.136
+        },
+        "pvacc_q2048": {
+          "hash": "10b23be92838630c10dabd9efa7313e9cf0385af0ed9c59781debfc17aa9dbd6",
+          "grid": [
+            1,
+            1
+          ],
+          "args": {
+            "TILE_SIZE": 16,
+            "BLOCK_M": 16,
+            "BLOCK_Q": 2,
+            "BLOCK_SIZE": 32,
+            "IS_3D": false,
+            "USE_TD": false,
+            "HEAD_SIZE": 512,
+            "SLIDING_WINDOW": 0,
+            "num_stages": 1,
+            "PV_ACCUMULATE": false
+          },
+          "resource": {
+            "shared": 49152,
+            "num_stages": 1,
+            "num_warps": 4,
+            "num_ctas": 1
+          },
+          "registers": 256,
+          "private_words_4B": 256,
+          "relative_l2_error_vs_cpu": 0.0019043247448280454,
+          "max_absolute_error_vs_cpu": 0.002924680709838867,
+          "absolute_error_quantiles_vs_cpu": {
+            "p50": 0.0001831352710723877,
+            "p95": 0.0007726103067398071,
+            "p99": 0.0011387126287445426,
+            "p99.9": 0.0018788713496178389
+          },
+          "nonfinite_elements": 0,
+          "event_median_us": 486.570676167806,
+          "event_range_us": [
+            477.78133551279706,
+            494.4213231404622
+          ],
+          "device_kernel_us": 439.808
+        }
+      },
+      "different_output_elements": 0,
+      "max_abs_between_arms": 0.0,
+      "stream_ratio": 0.9939494658696906,
+      "device_kernel_ratio": 0.9348079161816066
+    },
+    {
+      "suite": "smoke",
+      "case": "global-decode-segmented",
+      "status": "pass",
+      "activated": false,
+      "arms": {
+        "baseline": {
+          "hash": "a1ea8f8d11707dafafed3e866d9586970ec26291085fdf1c0590586bd926ab02",
+          "grid": [
+            1,
+            1,
+            4
+          ],
+          "args": {
+            "TILE_SIZE": 16,
+            "BLOCK_M": 16,
+            "BLOCK_Q": 2,
+            "BLOCK_SIZE": 32,
+            "IS_3D": true,
+            "USE_TD": false,
+            "HEAD_SIZE": 512,
+            "SLIDING_WINDOW": 0,
+            "num_stages": 1
+          },
+          "resource": {
+            "shared": 49152,
+            "num_stages": 1,
+            "num_warps": 4,
+            "num_ctas": 1
+          },
+          "registers": 256,
+          "private_words_4B": 256,
+          "relative_l2_error_vs_cpu": 0.0018017574911937118,
+          "max_absolute_error_vs_cpu": 0.002924680709838867,
+          "absolute_error_quantiles_vs_cpu": {
+            "p50": 0.00017406977713108063,
+            "p95": 0.000738970935344696,
+            "p99": 0.0010370418895035982,
+            "p99.9": 0.0016723328735679388
+          },
+          "nonfinite_elements": 0,
+          "event_median_us": 394.53866084416705,
+          "event_range_us": [
+            361.38665676116943,
+            427.0933469136556
+          ],
+          "device_kernel_us": 206.592
+        },
+        "pvacc_q2048": {
+          "hash": "c392ad3e62f9cebd457ec444bec462794a7c04a374debd5a6bce6a432d37dd6d",
+          "grid": [
+            1,
+            1,
+            4
+          ],
+          "args": {
+            "TILE_SIZE": 16,
+            "BLOCK_M": 16,
+            "BLOCK_Q": 2,
+            "BLOCK_SIZE": 32,
+            "IS_3D": true,
+            "USE_TD": false,
+            "HEAD_SIZE": 512,
+            "SLIDING_WINDOW": 0,
+            "num_stages": 1,
+            "PV_ACCUMULATE": false
+          },
+          "resource": {
+            "shared": 49152,
+            "num_stages": 1,
+            "num_warps": 4,
+            "num_ctas": 1
+          },
+          "registers": 256,
+          "private_words_4B": 256,
+          "relative_l2_error_vs_cpu": 0.0018017574911937118,
+          "max_absolute_error_vs_cpu": 0.002924680709838867,
+          "absolute_error_quantiles_vs_cpu": {
+            "p50": 0.00017406977713108063,
+            "p95": 0.000738970935344696,
+            "p99": 0.0010370418895035982,
+            "p99.9": 0.0016723328735679388
+          },
+          "nonfinite_elements": 0,
+          "event_median_us": 395.8186705907186,
+          "event_range_us": [
+            357.80266920725506,
+            425.72800318400067
+          ],
+          "device_kernel_us": 206.592
+        }
+      },
+      "different_output_elements": 0,
+      "max_abs_between_arms": 0.0,
+      "stream_ratio": 0.9967661713768042,
+      "device_kernel_ratio": 1.0
+    },
+    {
+      "suite": "smoke",
+      "case": "31b-windowed",
+      "status": "pass",
+      "activated": false,
+      "arms": {
+        "baseline": {
+          "hash": "6dc7983b4a8d6b94cf2865033a2ee6e152e454b09f93ca13f2f2374b67612f3a",
+          "grid": [
+            5,
+            4
+          ],
+          "args": {
+            "TILE_SIZE": 32,
+            "BLOCK_M": 16,
+            "BLOCK_Q": 8,
+            "BLOCK_SIZE": 16,
+            "IS_3D": false,
+            "USE_TD": false,
+            "HEAD_SIZE": 256,
+            "SLIDING_WINDOW": 1024
+          },
+          "resource": {
+            "shared": 58368,
+            "num_stages": 3,
+            "num_warps": 4,
+            "num_ctas": 1
+          },
+          "registers": 256,
+          "private_words_4B": 561,
+          "relative_l2_error_vs_cpu": 0.002226746641099453,
+          "max_absolute_error_vs_cpu": 0.0010393261909484863,
+          "absolute_error_quantiles_vs_cpu": {
+            "p50": 7.063569501042366e-05,
+            "p95": 0.00022949895355850458,
+            "p99": 0.00032784754876047373,
+            "p99.9": 0.0004934398457407951
+          },
+          "nonfinite_elements": 0,
+          "event_median_us": 1722.4533557891846,
+          "event_range_us": [
+            1700.6932894388835,
+            1748.0533917744954
+          ],
+          "device_kernel_us": 1654.016
+        },
+        "pvacc_q2048": {
+          "hash": "b88e81beb9c525e32768cabcdf1734feccc644151a6cd4d41ae8e257613f159d",
+          "grid": [
+            5,
+            4
+          ],
+          "args": {
+            "TILE_SIZE": 32,
+            "BLOCK_M": 16,
+            "BLOCK_Q": 8,
+            "BLOCK_SIZE": 16,
+            "IS_3D": false,
+            "USE_TD": false,
+            "HEAD_SIZE": 256,
+            "SLIDING_WINDOW": 1024,
+            "PV_ACCUMULATE": false
+          },
+          "resource": {
+            "shared": 58368,
+            "num_stages": 3,
+            "num_warps": 4,
+            "num_ctas": 1
+          },
+          "registers": 256,
+          "private_words_4B": 561,
+          "relative_l2_error_vs_cpu": 0.002226746641099453,
+          "max_absolute_error_vs_cpu": 0.0010393261909484863,
+          "absolute_error_quantiles_vs_cpu": {
+            "p50": 7.063569501042366e-05,
+            "p95": 0.00022949895355850458,
+            "p99": 0.00032784754876047373,
+            "p99.9": 0.0004934398457407951
+          },
+          "nonfinite_elements": 0,
+          "event_median_us": 1729.7919591267905,
+          "event_range_us": [
+            1713.4079933166504,
+            1741.653283437093
+          ],
+          "device_kernel_us": 1661.44
+        }
+      },
+      "different_output_elements": 0,
+      "max_abs_between_arms": 0.0,
+      "stream_ratio": 0.9957575225743849,
+      "device_kernel_ratio": 0.9955315870570108
+    },
+    {
+      "suite": "smoke",
+      "case": "windowed-512-fallback",
+      "status": "pass",
+      "activated": false,
+      "arms": {
+        "baseline": {
+          "hash": "80f65a7414556ad7ec3832a4231909ee188a4dfa6ba7f6fc84e5a853b954c227",
+          "grid": [
+            9,
+            1
+          ],
+          "args": {
+            "TILE_SIZE": 16,
+            "BLOCK_M": 16,
+            "BLOCK_Q": 2,
+            "BLOCK_SIZE": 32,
+            "IS_3D": false,
+            "USE_TD": false,
+            "HEAD_SIZE": 512,
+            "SLIDING_WINDOW": 48,
+            "num_stages": 1
+          },
+          "resource": {
+            "shared": 33280,
+            "num_stages": 1,
+            "num_warps": 4,
+            "num_ctas": 1
+          },
+          "registers": 256,
+          "private_words_4B": 263,
+          "relative_l2_error_vs_cpu": 0.001913557993248105,
+          "max_absolute_error_vs_cpu": 0.004192471504211426,
+          "absolute_error_quantiles_vs_cpu": {
+            "p50": 0.0002967827022075653,
+            "p95": 0.0011577210389077663,
+            "p99": 0.0018353797495365143,
+            "p99.9": 0.0027041714638471603
+          },
+          "nonfinite_elements": 0,
+          "event_median_us": 251.22132897377014,
+          "event_range_us": [
+            237.82400290171304,
+            283.4773262341817
+          ],
+          "device_kernel_us": 112.64
+        },
+        "pvacc_q2048": {
+          "hash": "ee97d96fdf5e0fa974151390593f1e2b37c10f9681398a6d4465569445e3f0bd",
+          "grid": [
+            9,
+            1
+          ],
+          "args": {
+            "TILE_SIZE": 16,
+            "BLOCK_M": 16,
+            "BLOCK_Q": 2,
+            "BLOCK_SIZE": 32,
+            "IS_3D": false,
+            "USE_TD": false,
+            "HEAD_SIZE": 512,
+            "SLIDING_WINDOW": 48,
+            "num_stages": 1,
+            "PV_ACCUMULATE": false
+          },
+          "resource": {
+            "shared": 33280,
+            "num_stages": 1,
+            "num_warps": 4,
+            "num_ctas": 1
+          },
+          "registers": 256,
+          "private_words_4B": 263,
+          "relative_l2_error_vs_cpu": 0.001913557993248105,
+          "max_absolute_error_vs_cpu": 0.004192471504211426,
+          "absolute_error_quantiles_vs_cpu": {
+            "p50": 0.0002967827022075653,
+            "p95": 0.0011577210389077663,
+            "p99": 0.0018353797495365143,
+            "p99.9": 0.0027041714638471603
+          },
+          "nonfinite_elements": 0,
+          "event_median_us": 242.64533321062723,
+          "event_range_us": [
+            238.1653388341268,
+            269.6533401807149
+          ],
+          "device_kernel_us": 112.896
+        }
+      },
+      "different_output_elements": 0,
+      "max_abs_between_arms": 0.0,
+      "stream_ratio": 1.035343749041728,
+      "device_kernel_ratio": 0.9977324263038548
+    },
+    {
+      "suite": "smoke",
+      "case": "q2048-kv2048",
+      "status": "pass",
+      "activated": true,
+      "arms": {
+        "baseline": {
+          "hash": "4ee44c27458e51f70b1c467e86d51d78e42a419f9fee6ba89f072c2c372873e4",
+          "grid": [
+            513,
+            1
+          ],
+          "args": {
+            "TILE_SIZE": 16,
+            "BLOCK_M": 32,
+            "BLOCK_Q": 4,
+            "BLOCK_SIZE": 32,
+            "IS_3D": false,
+            "USE_TD": false,
+            "HEAD_SIZE": 512,
+            "SLIDING_WINDOW": 0,
+            "num_stages": 1
+          },
+          "resource": {
+            "shared": 65536,
+            "num_stages": 1,
+            "num_warps": 4,
+            "num_ctas": 1
+          },
+          "registers": 256,
+          "private_words_4B": 291,
+          "relative_l2_error_vs_cpu": 0.001928093726746738,
+          "max_absolute_error_vs_cpu": 0.008342742919921875,
+          "absolute_error_quantiles_vs_cpu": {
+            "p50": 0.00010578334331512451,
+            "p95": 0.00046782195568084717,
+            "p99": 0.000905841588973999,
+            "p99.9": 0.0019634366035461426
+          },
+          "nonfinite_elements": 0,
+          "event_median_us": 31416.19110107422,
+          "event_range_us": [
+            31238.40077718099,
+            31643.903096516926
+          ],
+          "device_kernel_us": 31266.56
+        },
+        "pvacc_q2048": {
+          "hash": "44e305f8aa6bcb2ea2474f3ea85c4aa366667848dc2434e0e383307214914839",
+          "grid": [
+            513,
+            1
+          ],
+          "args": {
+            "TILE_SIZE": 16,
+            "BLOCK_M": 32,
+            "BLOCK_Q": 4,
+            "BLOCK_SIZE": 32,
+            "IS_3D": false,
+            "USE_TD": false,
+            "HEAD_SIZE": 512,
+            "SLIDING_WINDOW": 0,
+            "num_stages": 1,
+            "PV_ACCUMULATE": true
+          },
+          "resource": {
+            "shared": 65536,
+            "num_stages": 1,
+            "num_warps": 4,
+            "num_ctas": 1
+          },
+          "registers": 256,
+          "private_words_4B": 268,
+          "relative_l2_error_vs_cpu": 0.0019281012937426567,
+          "max_absolute_error_vs_cpu": 0.008342742919921875,
+          "absolute_error_quantiles_vs_cpu": {
+            "p50": 0.00010578334331512451,
+            "p95": 0.0004678182303905487,
+            "p99": 0.0009058713912963867,
+            "p99.9": 0.0019634366035461426
+          },
+          "nonfinite_elements": 0,
+          "event_median_us": 19877.034505208332,
+          "event_range_us": [
+            19728.981018066406,
+            19927.893320719402
+          ],
+          "device_kernel_us": 19818.24
+        }
+      },
+      "different_output_elements": 3470,
+      "max_abs_between_arms": 0.001953125,
+      "stream_ratio": 1.580527069711647,
+      "device_kernel_ratio": 1.5776658270361041
+    },
+    {
+      "suite": "smoke",
+      "case": "pv-cancellation-q2048",
+      "status": "pass",
+      "activated": true,
+      "arms": {
+        "baseline": {
+          "hash": "4ee44c27458e51f70b1c467e86d51d78e42a419f9fee6ba89f072c2c372873e4",
+          "grid": [
+            513,
+            1
+          ],
+          "args": {
+            "TILE_SIZE": 16,
+            "BLOCK_M": 32,
+            "BLOCK_Q": 4,
+            "BLOCK_SIZE": 32,
+            "IS_3D": false,
+            "USE_TD": false,
+            "HEAD_SIZE": 512,
+            "SLIDING_WINDOW": 0,
+            "num_stages": 1
+          },
+          "resource": {
+            "shared": 65536,
+            "num_stages": 1,
+            "num_warps": 4,
+            "num_ctas": 1
+          },
+          "registers": 256,
+          "private_words_4B": 291,
+          "relative_l2_error_vs_cpu": 0.0008383453241549432,
+          "max_absolute_error_vs_cpu": 0.0013021230697631836,
+          "absolute_error_quantiles_vs_cpu": {
+            "p50": 1.1440832167863846e-05,
+            "p95": 6.370991468429565e-05,
+            "p99": 0.00011616945266723633,
+            "p99.9": 0.0004557669162750244
+          },
+          "nonfinite_elements": 0,
+          "event_median_us": 31429.2475382487,
+          "event_range_us": [
+            31296.340942382812,
+            31576.746622721355
+          ],
+          "device_kernel_us": 31442.944
+        },
+        "pvacc_q2048": {
+          "hash": "44e305f8aa6bcb2ea2474f3ea85c4aa366667848dc2434e0e383307214914839",
+          "grid": [
+            513,
+            1
+          ],
+          "args": {
+            "TILE_SIZE": 16,
+            "BLOCK_M": 32,
+            "BLOCK_Q": 4,
+            "BLOCK_SIZE": 32,
+            "IS_3D": false,
+            "USE_TD": false,
+            "HEAD_SIZE": 512,
+            "SLIDING_WINDOW": 0,
+            "num_stages": 1,
+            "PV_ACCUMULATE": true
+          },
+          "resource": {
+            "shared": 65536,
+            "num_stages": 1,
+            "num_warps": 4,
+            "num_ctas": 1
+          },
+          "registers": 256,
+          "private_words_4B": 268,
+          "relative_l2_error_vs_cpu": 0.0008383453241549432,
+          "max_absolute_error_vs_cpu": 0.0013021230697631836,
+          "absolute_error_quantiles_vs_cpu": {
+            "p50": 1.1440832167863846e-05,
+            "p95": 6.370991468429565e-05,
+            "p99": 0.00011616945266723633,
+            "p99.9": 0.0004557669162750244
+          },
+          "nonfinite_elements": 0,
+          "event_median_us": 19833.770751953125,
+          "event_range_us": [
+            19794.347127278645,
+            19914.496103922527
+          ],
+          "device_kernel_us": 19925.248
+        }
+      },
+      "different_output_elements": 7168,
+      "max_abs_between_arms": 1.9073486328125e-06,
+      "stream_ratio": 1.5846329944674646,
+      "device_kernel_ratio": 1.5780453021212082
+    },
+    {
+      "suite": "long",
+      "case": "q2048-kv2048",
+      "status": "pass",
+      "activated": true,
+      "arms": {
+        "baseline": {
+          "hash": "4ee44c27458e51f70b1c467e86d51d78e42a419f9fee6ba89f072c2c372873e4",
+          "grid": [
+            513,
+            1
+          ],
+          "args": {
+            "TILE_SIZE": 16,
+            "BLOCK_M": 32,
+            "BLOCK_Q": 4,
+            "BLOCK_SIZE": 32,
+            "IS_3D": false,
+            "USE_TD": false,
+            "HEAD_SIZE": 512,
+            "SLIDING_WINDOW": 0,
+            "num_stages": 1
+          },
+          "resource": {
+            "shared": 65536,
+            "num_stages": 1,
+            "num_warps": 4,
+            "num_ctas": 1
+          },
+          "registers": 256,
+          "private_words_4B": 291,
+          "relative_l2_error_vs_cpu": 0.001928093726746738,
+          "max_absolute_error_vs_cpu": 0.008342742919921875,
+          "absolute_error_quantiles_vs_cpu": {
+            "p50": 0.00010578334331512451,
+            "p95": 0.00046782195568084717,
+            "p99": 0.000905841588973999,
+            "p99.9": 0.0019634366035461426
+          },
+          "nonfinite_elements": 0,
+          "event_median_us": 31461.289723714195,
+          "event_range_us": [
+            31220.225016276043,
+            31559.33888753255
+          ],
+          "device_kernel_us": 31535.104
+        },
+        "pvacc_q2048": {
+          "hash": "44e305f8aa6bcb2ea2474f3ea85c4aa366667848dc2434e0e383307214914839",
+          "grid": [
+            513,
+            1
+          ],
+          "args": {
+            "TILE_SIZE": 16,
+            "BLOCK_M": 32,
+            "BLOCK_Q": 4,
+            "BLOCK_SIZE": 32,
+            "IS_3D": false,
+            "USE_TD": false,
+            "HEAD_SIZE": 512,
+            "SLIDING_WINDOW": 0,
+            "num_stages": 1,
+            "PV_ACCUMULATE": true
+          },
+          "resource": {
+            "shared": 65536,
+            "num_stages": 1,
+            "num_warps": 4,
+            "num_ctas": 1
+          },
+          "registers": 256,
+          "private_words_4B": 268,
+          "relative_l2_error_vs_cpu": 0.0019281012937426567,
+          "max_absolute_error_vs_cpu": 0.008342742919921875,
+          "absolute_error_quantiles_vs_cpu": {
+            "p50": 0.00010578334331512451,
+            "p95": 0.0004678182303905487,
+            "p99": 0.0009058713912963867,
+            "p99.9": 0.0019634366035461426
+          },
+          "nonfinite_elements": 0,
+          "event_median_us": 19878.357569376625,
+          "event_range_us": [
+            19794.85829671224,
+            19919.701894124348
+          ],
+          "device_kernel_us": 19984.128
+        }
+      },
+      "different_output_elements": 3470,
+      "max_abs_between_arms": 0.001953125,
+      "stream_ratio": 1.5826906027780445,
+      "device_kernel_ratio": 1.5780075067573625
+    },
+    {
+      "suite": "long",
+      "case": "q2048-kv8192",
+      "status": "pass",
+      "activated": true,
+      "arms": {
+        "baseline": {
+          "hash": "4ee44c27458e51f70b1c467e86d51d78e42a419f9fee6ba89f072c2c372873e4",
+          "grid": [
+            513,
+            1
+          ],
+          "args": {
+            "TILE_SIZE": 16,
+            "BLOCK_M": 32,
+            "BLOCK_Q": 4,
+            "BLOCK_SIZE": 32,
+            "IS_3D": false,
+            "USE_TD": false,
+            "HEAD_SIZE": 512,
+            "SLIDING_WINDOW": 0,
+            "num_stages": 1
+          },
+          "resource": {
+            "shared": 65536,
+            "num_stages": 1,
+            "num_warps": 4,
+            "num_ctas": 1
+          },
+          "registers": 256,
+          "private_words_4B": 291,
+          "relative_l2_error_vs_cpu": 0.002172797219827771,
+          "max_absolute_error_vs_cpu": 0.0017650127410888672,
+          "absolute_error_quantiles_vs_cpu": {
+            "p50": 4.189833998680115e-05,
+            "p95": 0.00014029443264007568,
+            "p99": 0.00021089613437652588,
+            "p99.9": 0.0002976730465888977
+          },
+          "nonfinite_elements": 0,
+          "event_median_us": 198692.69816080728,
+          "event_range_us": [
+            198240.8447265625,
+            198971.5576171875
+          ],
+          "device_kernel_us": 198798.848
+        },
+        "pvacc_q2048": {
+          "hash": "44e305f8aa6bcb2ea2474f3ea85c4aa366667848dc2434e0e383307214914839",
+          "grid": [
+            513,
+            1
+          ],
+          "args": {
+            "TILE_SIZE": 16,
+            "BLOCK_M": 32,
+            "BLOCK_Q": 4,
+            "BLOCK_SIZE": 32,
+            "IS_3D": false,
+            "USE_TD": false,
+            "HEAD_SIZE": 512,
+            "SLIDING_WINDOW": 0,
+            "num_stages": 1,
+            "PV_ACCUMULATE": true
+          },
+          "resource": {
+            "shared": 65536,
+            "num_stages": 1,
+            "num_warps": 4,
+            "num_ctas": 1
+          },
+          "registers": 256,
+          "private_words_4B": 268,
+          "relative_l2_error_vs_cpu": 0.002172816777601838,
+          "max_absolute_error_vs_cpu": 0.0017650127410888672,
+          "absolute_error_quantiles_vs_cpu": {
+            "p50": 4.189833998680115e-05,
+            "p95": 0.0001402953639626503,
+            "p99": 0.00021089613437652588,
+            "p99.9": 0.0002977028489112854
+          },
+          "nonfinite_elements": 0,
+          "event_median_us": 124968.06335449219,
+          "event_range_us": [
+            124660.73608398438,
+            125071.7061360677
+          ],
+          "device_kernel_us": 124615.424
+        }
+      },
+      "different_output_elements": 14642,
+      "max_abs_between_arms": 0.0009765625,
+      "stream_ratio": 1.5899478060821284,
+      "device_kernel_ratio": 1.5952988933376337
+    },
+    {
+      "suite": "long",
+      "case": "q2048-kv32768",
+      "status": "pass",
+      "activated": true,
+      "arms": {
+        "baseline": {
+          "hash": "4ee44c27458e51f70b1c467e86d51d78e42a419f9fee6ba89f072c2c372873e4",
+          "grid": [
+            513,
+            1
+          ],
+          "args": {
+            "TILE_SIZE": 16,
+            "BLOCK_M": 32,
+            "BLOCK_Q": 4,
+            "BLOCK_SIZE": 32,
+            "IS_3D": false,
+            "USE_TD": false,
+            "HEAD_SIZE": 512,
+            "SLIDING_WINDOW": 0,
+            "num_stages": 1
+          },
+          "resource": {
+            "shared": 65536,
+            "num_stages": 1,
+            "num_warps": 4,
+            "num_ctas": 1
+          },
+          "registers": 256,
+          "private_words_4B": 291,
+          "relative_l2_error_vs_cpu": 0.002238746266812086,
+          "max_absolute_error_vs_cpu": 0.0005280673503875732,
+          "absolute_error_quantiles_vs_cpu": {
+            "p50": 2.099492121487856e-05,
+            "p95": 6.862916052341461e-05,
+            "p99": 0.00010123476386070251,
+            "p99.9": 0.00014282576739788055
+          },
+          "nonfinite_elements": 0,
+          "event_median_us": 870738.9729817708,
+          "event_range_us": [
+            870434.814453125,
+            871186.6048177084
+          ],
+          "device_kernel_us": 870248.448
+        },
+        "pvacc_q2048": {
+          "hash": "44e305f8aa6bcb2ea2474f3ea85c4aa366667848dc2434e0e383307214914839",
+          "grid": [
+            513,
+            1
+          ],
+          "args": {
+            "TILE_SIZE": 16,
+            "BLOCK_M": 32,
+            "BLOCK_Q": 4,
+            "BLOCK_SIZE": 32,
+            "IS_3D": false,
+            "USE_TD": false,
+            "HEAD_SIZE": 512,
+            "SLIDING_WINDOW": 0,
+            "num_stages": 1,
+            "PV_ACCUMULATE": true
+          },
+          "resource": {
+            "shared": 65536,
+            "num_stages": 1,
+            "num_warps": 4,
+            "num_ctas": 1
+          },
+          "registers": 256,
+          "private_words_4B": 268,
+          "relative_l2_error_vs_cpu": 0.0022387674544006586,
+          "max_absolute_error_vs_cpu": 0.0005280673503875732,
+          "absolute_error_quantiles_vs_cpu": {
+            "p50": 2.0995736122131348e-05,
+            "p95": 6.862729787826538e-05,
+            "p99": 0.0001012459397315979,
+            "p99.9": 0.00014284253120422363
+          },
+          "nonfinite_elements": 0,
+          "event_median_us": 549119.3033854166,
+          "event_range_us": [
+            548662.353515625,
+            549323.6897786459
+          ],
+          "device_kernel_us": 549075.2
+        }
+      },
+      "different_output_elements": 39894,
+      "max_abs_between_arms": 0.00048828125,
+      "stream_ratio": 1.5857008989003165,
+      "device_kernel_ratio": 1.5849349014488363
+    }
+  ]
+}

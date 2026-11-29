@@ -53,6 +53,8 @@ blockm32 通过 7 个 smoke 和 3 个长形状。5 个用例实际切换参数�
 
 `blockm32_q2048` 在同卡通过 8/8 项。前述短尾、混排及其他五个回退用例的 kernel hash、网格和启动参数均与基线一致。短尾事件中位数为 497.71 / 503.89 µs，混排为 558.59 / 562.77 µs（基线 / 候选）。Q=2048、KV=2048 触发 `BLOCK_M=32`，事件从 34.89 降至 31.53 ms，独立设备核从 34.95 降至 31.37 ms。八组两臂输出逐元素相同。窄版只重测这一个长形状，其实际编译指纹与上一轮同形状完全一致；其余两个长形状的设备耗时见上方宽版实测。窄版源码 SHA-256 为 `5890064c5a1c425598c9ff813cb18cc5a5d17579bb27e87076cc5c4fcc6070cf`。[窄版独立测量](../../results/raw/attention-prefill/micro-blockm32-q2048/smoke.json) · [编译指纹与计时复核](../../results/raw/attention-prefill/micro-blockm32-q2048/verification.json) · [本次命令、源码和 trace](../../results/raw/attention-prefill/micro-blockm32-q2048/attempt.tar.gz)
 
+在相同的窄版 M32 基线上，`pvacc_q2048` 通过 9 个冒烟和 3 个长形状。Q=2048 时，2K、8K、32K 的单层事件耗时分别加速 1.583×、1.590×、1.586×。32K 的八轮中位数从 870.739 降至 549.119 ms；两臂有 39,894 / 8,388,608 个 BF16 输出不同，相对 CPU FP32 的 L2 误差分别为 0.002238746 和 0.002238767。实测编译产物确认 PV 的 MMA 使用重标定后的初值，每线程静态私有内存从 1,164 降至 1,072 字节。[PV 数据、误差和复现命令](../../results/raw/attention-prefill/micro-pvacc-q2048/README.md)
+
 ## 给真实请求排查耗时
 
 只在独立 TP4 采样服务的 `C500_PYTHON_DEPS` 中加入本目录，设置 `INFERLAB_ATTN_PROFILE_DIR="$RUN/attention-calls"`，启动时指定 `--worker-cls profile_worker.PrefillProfileWorker` 和 torch profiler 的输出目录。保持当前运行参数，包括模型长度 33,280、每步 2,048 token、TP4 和 eager。服务就绪并完成预热后，打开 `/start_profile`，发送一个固定 8192:2 请求，再调用 `/stop_profile`。每个 rank 的安装清单和逐调用记录带有源码 SHA、层名、Q/K/V 视图和 host 标记。回调仅访问 tensor 元数据，整次请求的性能对照使用单独启动的无观察器服务。

@@ -1,0 +1,299 @@
+{
+  "candidate_variant": "blockm32_q2048",
+  "arm_order": [
+    "baseline",
+    "blockm32_q2048"
+  ],
+  "order_design": "one block per arm; time/order effects are not separated",
+  "pairs": [
+    {
+      "inputs": 8192,
+      "repeat": 0,
+      "phase": "warmup",
+      "prompt_ids_sha256": "27b5e130d8744d4770429df41bd290170ebf7f256f5e9cbe3662f40ed575caec",
+      "ids_equal": true,
+      "text_equal": true,
+      "first_different_index": null,
+      "matching_positions": 128,
+      "ttft_ms": {
+        "baseline": 16842.963918,
+        "blockm32_q2048": 12845.622394,
+        "blockm32_q2048_minus_baseline": -3997.3415240000013
+      },
+      "wall_ms": {
+        "baseline": 25061.634885,
+        "blockm32_q2048": 21061.109258,
+        "blockm32_q2048_minus_baseline": -4000.525626999999
+      },
+      "tpot_ms": {
+        "baseline": 64.71329314173227,
+        "blockm32_q2048": 64.68856040157482,
+        "blockm32_q2048_minus_baseline": -0.024732740157446642
+      },
+      "output_tokens_per_s": {
+        "baseline": 5.1074082192702885,
+        "blockm32_q2048": 6.077552631819692,
+        "blockm32_q2048_minus_baseline": 0.9701444125494039
+      }
+    },
+    {
+      "inputs": 8192,
+      "repeat": 1,
+      "phase": "measured",
+      "prompt_ids_sha256": "2661374294ef687bfad27fccb3d3ce882c97496cb768d97a2345ed2db1db3afb",
+      "ids_equal": true,
+      "text_equal": true,
+      "first_different_index": null,
+      "matching_positions": 128,
+      "ttft_ms": {
+        "baseline": 11514.350137,
+        "blockm32_q2048": 10768.419765,
+        "blockm32_q2048_minus_baseline": -745.9303719999989
+      },
+      "wall_ms": {
+        "baseline": 19717.453518,
+        "blockm32_q2048": 18986.648171,
+        "blockm32_q2048_minus_baseline": -730.8053469999977
+      },
+      "tpot_ms": {
+        "baseline": 64.59082567716537,
+        "blockm32_q2048": 64.70994392913384,
+        "blockm32_q2048_minus_baseline": 0.11911825196847303
+      },
+      "output_tokens_per_s": {
+        "baseline": 6.491710498171035,
+        "blockm32_q2048": 6.741579600948513,
+        "blockm32_q2048_minus_baseline": 0.24986910277747754
+      }
+    },
+    {
+      "inputs": 8192,
+      "repeat": 2,
+      "phase": "measured",
+      "prompt_ids_sha256": "529cf3fd7578ba0839f10774368ce061b7655f2ee8814c1d232b33122afdb768",
+      "ids_equal": true,
+      "text_equal": true,
+      "first_different_index": null,
+      "matching_positions": 128,
+      "ttft_ms": {
+        "baseline": 11491.83979,
+        "blockm32_q2048": 10748.258223,
+        "blockm32_q2048_minus_baseline": -743.5815669999993
+      },
+      "wall_ms": {
+        "baseline": 19698.697158,
+        "blockm32_q2048": 18960.011871,
+        "blockm32_q2048_minus_baseline": -738.6852870000002
+      },
+      "tpot_ms": {
+        "baseline": 64.62041668503939,
+        "blockm32_q2048": 64.65888322834645,
+        "blockm32_q2048_minus_baseline": 0.03846654330706656
+      },
+      "output_tokens_per_s": {
+        "baseline": 6.497891661226787,
+        "blockm32_q2048": 6.751050625436605,
+        "blockm32_q2048_minus_baseline": 0.25315896420981776
+      }
+    },
+    {
+      "inputs": 8192,
+      "repeat": 3,
+      "phase": "measured",
+      "prompt_ids_sha256": "e4afce34ef6156771ddcd2e3a5b40475195d3da04a3cbf9555e75a3a32f91817",
+      "ids_equal": true,
+      "text_equal": true,
+      "first_different_index": null,
+      "matching_positions": 128,
+      "ttft_ms": {
+        "baseline": 11497.028331,
+        "blockm32_q2048": 10755.436895,
+        "blockm32_q2048_minus_baseline": -741.5914359999988
+      },
+      "wall_ms": {
+        "baseline": 19699.035778,
+        "blockm32_q2048": 18967.933514,
+        "blockm32_q2048_minus_baseline": -731.102264000001
+      },
+      "tpot_ms": {
+        "baseline": 64.582242,
+        "blockm32_q2048": 64.66477343307085,
+        "blockm32_q2048_minus_baseline": 0.08253143307085509
+      },
+      "output_tokens_per_s": {
+        "baseline": 6.497779964588478,
+        "blockm32_q2048": 6.748231161055302,
+        "blockm32_q2048_minus_baseline": 0.2504511964668241
+      }
+    },
+    {
+      "inputs": 32768,
+      "repeat": 0,
+      "phase": "warmup",
+      "prompt_ids_sha256": "aba862a04079817d94a64b4ca84bf0be2ae79358751b1d09bdecf7eb79f100b5",
+      "ids_equal": true,
+      "text_equal": true,
+      "first_different_index": null,
+      "matching_positions": 128,
+      "ttft_ms": {
+        "baseline": 109945.198619,
+        "blockm32_q2048": 97161.571982,
+        "blockm32_q2048_minus_baseline": -12783.626637000008
+      },
+      "wall_ms": {
+        "baseline": 126171.122189,
+        "blockm32_q2048": 113382.089449,
+        "blockm32_q2048_minus_baseline": -12789.032739999995
+      },
+      "tpot_ms": {
+        "baseline": 127.76268637007871,
+        "blockm32_q2048": 127.72011496063001,
+        "blockm32_q2048_minus_baseline": -0.04257140944869775
+      },
+      "output_tokens_per_s": {
+        "baseline": 1.0144952171247268,
+        "blockm32_q2048": 1.1289260995456891,
+        "blockm32_q2048_minus_baseline": 0.11443088242096233
+      }
+    },
+    {
+      "inputs": 32768,
+      "repeat": 1,
+      "phase": "measured",
+      "prompt_ids_sha256": "17a32eea018a1c4cbfb45f74ebcd7a7a51d5c6b9aa90e66e08a85e336319f3d5",
+      "ids_equal": true,
+      "text_equal": true,
+      "first_different_index": null,
+      "matching_positions": 128,
+      "ttft_ms": {
+        "baseline": 109977.888021,
+        "blockm32_q2048": 97146.86285,
+        "blockm32_q2048_minus_baseline": -12831.025171000001
+      },
+      "wall_ms": {
+        "baseline": 126203.511907,
+        "blockm32_q2048": 113396.452263,
+        "blockm32_q2048_minus_baseline": -12807.059643999994
+      },
+      "tpot_ms": {
+        "baseline": 127.76030870866134,
+        "blockm32_q2048": 127.94901629921252,
+        "blockm32_q2048_minus_baseline": 0.18870759055117503
+      },
+      "output_tokens_per_s": {
+        "baseline": 1.0142348502498397,
+        "blockm32_q2048": 1.128783109573217,
+        "blockm32_q2048_minus_baseline": 0.11454825932337731
+      }
+    },
+    {
+      "inputs": 32768,
+      "repeat": 2,
+      "phase": "measured",
+      "prompt_ids_sha256": "6bb9aa1f795fc9fda5335a23f25fd70a30a1aa22e428f15e8b7587dec9acab25",
+      "ids_equal": true,
+      "text_equal": true,
+      "first_different_index": null,
+      "matching_positions": 128,
+      "ttft_ms": {
+        "baseline": 109944.081631,
+        "blockm32_q2048": 97135.542172,
+        "blockm32_q2048_minus_baseline": -12808.539458999992
+      },
+      "wall_ms": {
+        "baseline": 126174.556746,
+        "blockm32_q2048": 113382.133607,
+        "blockm32_q2048_minus_baseline": -12792.423139000006
+      },
+      "tpot_ms": {
+        "baseline": 127.79852492913389,
+        "blockm32_q2048": 127.92566450393697,
+        "blockm32_q2048_minus_baseline": 0.12713957480308125
+      },
+      "output_tokens_per_s": {
+        "baseline": 1.014467601876936,
+        "blockm32_q2048": 1.1289256598721964,
+        "blockm32_q2048_minus_baseline": 0.11445805799526032
+      }
+    },
+    {
+      "inputs": 32768,
+      "repeat": 3,
+      "phase": "measured",
+      "prompt_ids_sha256": "e56b0a7b4f7c7145ea88998a343e4815d42ad0cd0163c2d4cf187a9eb7bf560d",
+      "ids_equal": true,
+      "text_equal": true,
+      "first_different_index": null,
+      "matching_positions": 128,
+      "ttft_ms": {
+        "baseline": 109988.885527,
+        "blockm32_q2048": 97177.795956,
+        "blockm32_q2048_minus_baseline": -12811.089571000004
+      },
+      "wall_ms": {
+        "baseline": 126194.210147,
+        "blockm32_q2048": 113414.724565,
+        "blockm32_q2048_minus_baseline": -12779.485582000008
+      },
+      "tpot_ms": {
+        "baseline": 127.60040386614168,
+        "blockm32_q2048": 127.84934777165357,
+        "blockm32_q2048_minus_baseline": 0.2489439055118936
+      },
+      "output_tokens_per_s": {
+        "baseline": 1.014309609378247,
+        "blockm32_q2048": 1.128601250771816,
+        "blockm32_q2048_minus_baseline": 0.11429164139356884
+      }
+    }
+  ],
+  "measured_medians": {
+    "8192": {
+      "ttft_ms": {
+        "baseline": 11497.028331,
+        "blockm32_q2048": 10755.436895,
+        "blockm32_q2048_minus_baseline": -743.5815669999993
+      },
+      "wall_ms": {
+        "baseline": 19699.035778,
+        "blockm32_q2048": 18967.933514,
+        "blockm32_q2048_minus_baseline": -731.102264000001
+      },
+      "tpot_ms": {
+        "baseline": 64.59082567716537,
+        "blockm32_q2048": 64.66477343307085,
+        "blockm32_q2048_minus_baseline": 0.08253143307085509
+      },
+      "output_tokens_per_s": {
+        "baseline": 6.497779964588478,
+        "blockm32_q2048": 6.748231161055302,
+        "blockm32_q2048_minus_baseline": 0.2504511964668241
+      }
+    },
+    "32768": {
+      "ttft_ms": {
+        "baseline": 109977.888021,
+        "blockm32_q2048": 97146.86285,
+        "blockm32_q2048_minus_baseline": -12811.089571000004
+      },
+      "wall_ms": {
+        "baseline": 126194.210147,
+        "blockm32_q2048": 113396.452263,
+        "blockm32_q2048_minus_baseline": -12792.423139000006
+      },
+      "tpot_ms": {
+        "baseline": 127.76030870866134,
+        "blockm32_q2048": 127.92566450393697,
+        "blockm32_q2048_minus_baseline": 0.18870759055117503
+      },
+      "output_tokens_per_s": {
+        "baseline": 1.014309609378247,
+        "blockm32_q2048": 1.128783109573217,
+        "blockm32_q2048_minus_baseline": 0.11445805799526032
+      }
+    }
+  },
+  "all_outputs_exact": true,
+  "formal_pairs": 6,
+  "warmup_pairs": 2
+}

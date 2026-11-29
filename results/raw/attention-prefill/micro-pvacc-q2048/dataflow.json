@@ -1,0 +1,386 @@
+{
+  "missing_observed_compiled_hash": [],
+  "specializations": {
+    "4ee44c27458e51f70b1c467e86d51d78e42a419f9fee6ba89f072c2c372873e4": {
+      "observed": [
+        {
+          "suite": "smoke",
+          "case": "q2048-kv2048",
+          "variant": "baseline",
+          "arguments": {
+            "TILE_SIZE": 16,
+            "BLOCK_M": 32,
+            "BLOCK_Q": 4,
+            "BLOCK_SIZE": 32,
+            "IS_3D": false,
+            "USE_TD": false,
+            "HEAD_SIZE": 512,
+            "SLIDING_WINDOW": 0,
+            "num_stages": 1
+          },
+          "grid": [
+            513,
+            1
+          ]
+        },
+        {
+          "suite": "smoke",
+          "case": "pv-cancellation-q2048",
+          "variant": "baseline",
+          "arguments": {
+            "TILE_SIZE": 16,
+            "BLOCK_M": 32,
+            "BLOCK_Q": 4,
+            "BLOCK_SIZE": 32,
+            "IS_3D": false,
+            "USE_TD": false,
+            "HEAD_SIZE": 512,
+            "SLIDING_WINDOW": 0,
+            "num_stages": 1
+          },
+          "grid": [
+            513,
+            1
+          ]
+        },
+        {
+          "suite": "long",
+          "case": "q2048-kv2048",
+          "variant": "baseline",
+          "arguments": {
+            "TILE_SIZE": 16,
+            "BLOCK_M": 32,
+            "BLOCK_Q": 4,
+            "BLOCK_SIZE": 32,
+            "IS_3D": false,
+            "USE_TD": false,
+            "HEAD_SIZE": 512,
+            "SLIDING_WINDOW": 0,
+            "num_stages": 1
+          },
+          "grid": [
+            513,
+            1
+          ]
+        },
+        {
+          "suite": "long",
+          "case": "q2048-kv8192",
+          "variant": "baseline",
+          "arguments": {
+            "TILE_SIZE": 16,
+            "BLOCK_M": 32,
+            "BLOCK_Q": 4,
+            "BLOCK_SIZE": 32,
+            "IS_3D": false,
+            "USE_TD": false,
+            "HEAD_SIZE": 512,
+            "SLIDING_WINDOW": 0,
+            "num_stages": 1
+          },
+          "grid": [
+            513,
+            1
+          ]
+        },
+        {
+          "suite": "long",
+          "case": "q2048-kv32768",
+          "variant": "baseline",
+          "arguments": {
+            "TILE_SIZE": 16,
+            "BLOCK_M": 32,
+            "BLOCK_Q": 4,
+            "BLOCK_SIZE": 32,
+            "IS_3D": false,
+            "USE_TD": false,
+            "HEAD_SIZE": 512,
+            "SLIDING_WINDOW": 0,
+            "num_stages": 1
+          },
+          "grid": [
+            513,
+            1
+          ]
+        }
+      ],
+      "meta": {
+        "shared": 65536,
+        "num_warps": 4,
+        "num_stages": 1,
+        "num_ctas": 1,
+        "target": {
+          "backend": "maca",
+          "arch": 80,
+          "warp_size": 64
+        }
+      },
+      "elf": {
+        "target": "maca-mxc-metax-macahca--xcore1000",
+        "note_type": 48,
+        "sha256": "4d30ab4fbc15af7680ffd385aedde2bb85222d30cfcdc683e21b73ad95e67fb6",
+        "metadata": {
+          ".dcompcapab": 8,
+          ".kd_symbol": "kernel_unified_attention.kd",
+          ".kernarg_align_bytes": 8,
+          ".kernarg_size_bytes": 272,
+          ".max_block_size": 512,
+          ".mtreg_count": 256,
+          ".name": "kernel_unified_attention",
+          ".private_memory_size": 1164,
+          ".share_memory_size": 0,
+          ".streg_count": 60
+        }
+      },
+      "ttgir": {
+        "recognized": true,
+        "line_1_based": 323,
+        "pv_dot": "%acc_194 = tt.dot %acc_192, %V_load_193, %cst_1, inputPrecision = tf32 : tensor<32x16xbf16, #ttg.dot_op<{opIdx = 0, parent = #mma}>> * tensor<16x512xbf16, #ttg.dot_op<{opIdx = 1, parent = #mma}>> -> tensor<32x512xf32, #mma> loc(#loc301)",
+        "acc_operand": "%cst_1",
+        "acc_definition": [
+          60,
+          "%cst_1 = arith.constant dense<0.000000e+00> : tensor<32x512xf32, #mma> loc(#loc1)"
+        ],
+        "zero_initial_value": true,
+        "scaled_initial_value": false,
+        "direct_result_users": [
+          [
+            324,
+            "%acc_195 = math.fma %arg29, %acc_189, %acc_194 : tensor<32x512xf32, #mma> loc(#loc302)"
+          ]
+        ]
+      },
+      "llvm_static_mma_calls": 64,
+      "llvm_static_mma_with_zero_initial_value": 33,
+      "llvm_first_and_last": [
+        [
+          1822,
+          "%1782 = call <4 x float> @llvm.mxc.mma.f32.16x16x2bf16(<4 x half> %1780, <4 x half> %1781, <4 x float> zeroinitializer)"
+        ],
+        [
+          1847,
+          "%1807 = call <4 x float> @llvm.mxc.mma.f32.16x16x2bf16(<4 x half> %1801, <4 x half> %1802, <4 x float> %1806)"
+        ],
+        [
+          3942,
+          "%3892 = call <4 x float> @llvm.mxc.mma.f32.16x16x2bf16(<4 x half> %3500, <4 x half> %3891, <4 x float> zeroinitializer)"
+        ],
+        [
+          3955,
+          "%3905 = call <4 x float> @llvm.mxc.mma.f32.16x16x2bf16(<4 x half> %3500, <4 x half> %3904, <4 x float> zeroinitializer)"
+        ]
+      ],
+      "files": {
+        "json": {
+          "sha256": "af3519e6482e6fa292c5d9ac9b2f299305db9fa9c9b00009a9590bd8f4ff4bf3",
+          "bytes": 1216
+        },
+        "ttgir": {
+          "sha256": "1dba4521379e74830412d134cf4996ef5a57d70ecfa57e0b8ec36856712be3c0",
+          "bytes": 60686
+        },
+        "llir": {
+          "sha256": "6279c50649c20ae78def683955e7ae529f7b8a618912f70cbd34041183ca0f9c",
+          "bytes": 657341
+        },
+        "mcfatbin": {
+          "sha256": "d9a8fc8996a6a5bfb6fa0cb7cfffd80b4def90a60f05644a7417c765805eee61",
+          "bytes": 84732
+        }
+      }
+    },
+    "44e305f8aa6bcb2ea2474f3ea85c4aa366667848dc2434e0e383307214914839": {
+      "observed": [
+        {
+          "suite": "smoke",
+          "case": "q2048-kv2048",
+          "variant": "pvacc_q2048",
+          "arguments": {
+            "TILE_SIZE": 16,
+            "BLOCK_M": 32,
+            "BLOCK_Q": 4,
+            "BLOCK_SIZE": 32,
+            "IS_3D": false,
+            "USE_TD": false,
+            "HEAD_SIZE": 512,
+            "SLIDING_WINDOW": 0,
+            "num_stages": 1,
+            "PV_ACCUMULATE": true
+          },
+          "grid": [
+            513,
+            1
+          ]
+        },
+        {
+          "suite": "smoke",
+          "case": "pv-cancellation-q2048",
+          "variant": "pvacc_q2048",
+          "arguments": {
+            "TILE_SIZE": 16,
+            "BLOCK_M": 32,
+            "BLOCK_Q": 4,
+            "BLOCK_SIZE": 32,
+            "IS_3D": false,
+            "USE_TD": false,
+            "HEAD_SIZE": 512,
+            "SLIDING_WINDOW": 0,
+            "num_stages": 1,
+            "PV_ACCUMULATE": true
+          },
+          "grid": [
+            513,
+            1
+          ]
+        },
+        {
+          "suite": "long",
+          "case": "q2048-kv2048",
+          "variant": "pvacc_q2048",
+          "arguments": {
+            "TILE_SIZE": 16,
+            "BLOCK_M": 32,
+            "BLOCK_Q": 4,
+            "BLOCK_SIZE": 32,
+            "IS_3D": false,
+            "USE_TD": false,
+            "HEAD_SIZE": 512,
+            "SLIDING_WINDOW": 0,
+            "num_stages": 1,
+            "PV_ACCUMULATE": true
+          },
+          "grid": [
+            513,
+            1
+          ]
+        },
+        {
+          "suite": "long",
+          "case": "q2048-kv8192",
+          "variant": "pvacc_q2048",
+          "arguments": {
+            "TILE_SIZE": 16,
+            "BLOCK_M": 32,
+            "BLOCK_Q": 4,
+            "BLOCK_SIZE": 32,
+            "IS_3D": false,
+            "USE_TD": false,
+            "HEAD_SIZE": 512,
+            "SLIDING_WINDOW": 0,
+            "num_stages": 1,
+            "PV_ACCUMULATE": true
+          },
+          "grid": [
+            513,
+            1
+          ]
+        },
+        {
+          "suite": "long",
+          "case": "q2048-kv32768",
+          "variant": "pvacc_q2048",
+          "arguments": {
+            "TILE_SIZE": 16,
+            "BLOCK_M": 32,
+            "BLOCK_Q": 4,
+            "BLOCK_SIZE": 32,
+            "IS_3D": false,
+            "USE_TD": false,
+            "HEAD_SIZE": 512,
+            "SLIDING_WINDOW": 0,
+            "num_stages": 1,
+            "PV_ACCUMULATE": true
+          },
+          "grid": [
+            513,
+            1
+          ]
+        }
+      ],
+      "meta": {
+        "shared": 65536,
+        "num_warps": 4,
+        "num_stages": 1,
+        "num_ctas": 1,
+        "target": {
+          "backend": "maca",
+          "arch": 80,
+          "warp_size": 64
+        }
+      },
+      "elf": {
+        "target": "maca-mxc-metax-macahca--xcore1000",
+        "note_type": 48,
+        "sha256": "abf21b5011cb5b2a233cb9614329a37e70335c74358b249d79fb728efc2886e7",
+        "metadata": {
+          ".dcompcapab": 8,
+          ".kd_symbol": "kernel_unified_attention.kd",
+          ".kernarg_align_bytes": 8,
+          ".kernarg_size_bytes": 272,
+          ".max_block_size": 512,
+          ".mtreg_count": 256,
+          ".name": "kernel_unified_attention",
+          ".private_memory_size": 1072,
+          ".share_memory_size": 0,
+          ".streg_count": 60
+        }
+      },
+      "ttgir": {
+        "recognized": true,
+        "line_1_based": 324,
+        "pv_dot": "%acc_195 = tt.dot %acc_193, %V_load_194, %acc_190, inputPrecision = tf32 : tensor<32x16xbf16, #ttg.dot_op<{opIdx = 0, parent = #mma}>> * tensor<16x512xbf16, #ttg.dot_op<{opIdx = 1, parent = #mma}>> -> tensor<32x512xf32, #mma> loc(#loc300)",
+        "acc_operand": "%acc_190",
+        "acc_definition": [
+          319,
+          "%acc_190 = arith.mulf %arg29, %acc_189 : tensor<32x512xf32, #mma> loc(#loc298)"
+        ],
+        "zero_initial_value": false,
+        "scaled_initial_value": true,
+        "direct_result_users": [
+          [
+            325,
+            "scf.yield %m_j_183, %L_new, %acc_195 : tensor<32xf32, #ttg.slice<{dim = 1, parent = #mma}>>, tensor<32xf32, #ttg.slice<{dim = 1, parent = #mma}>>, tensor<32x512xf32, #mma> loc(#loc142)"
+          ]
+        ]
+      },
+      "llvm_static_mma_calls": 64,
+      "llvm_static_mma_with_zero_initial_value": 1,
+      "llvm_first_and_last": [
+        [
+          1822,
+          "%1782 = call <4 x float> @llvm.mxc.mma.f32.16x16x2bf16(<4 x half> %1780, <4 x half> %1781, <4 x float> zeroinitializer)"
+        ],
+        [
+          1847,
+          "%1807 = call <4 x float> @llvm.mxc.mma.f32.16x16x2bf16(<4 x half> %1801, <4 x half> %1802, <4 x float> %1806)"
+        ],
+        [
+          4514,
+          "%4464 = call <4 x float> @llvm.mxc.mma.f32.16x16x2bf16(<4 x half> %3948, <4 x half> %4459, <4 x float> %4463)"
+        ],
+        [
+          4531,
+          "%4481 = call <4 x float> @llvm.mxc.mma.f32.16x16x2bf16(<4 x half> %3948, <4 x half> %4476, <4 x float> %4480)"
+        ]
+      ],
+      "files": {
+        "json": {
+          "sha256": "fba4bd9565ade2c01105b650d6d5c7bb9d9b55b2cdd9a105ce73eee5296f3ade",
+          "bytes": 1216
+        },
+        "ttgir": {
+          "sha256": "bee2c3ea9fb98c717715686b47de065bf52a1aa85795b61d9c33633c8005b316",
+          "bytes": 60731
+        },
+        "llir": {
+          "sha256": "e92ada69ca380c2ecaedeb6efac4bdc89cf836fca11a24be07e4ec5ddbc13373",
+          "bytes": 657661
+        },
+        "mcfatbin": {
+          "sha256": "dc7ff9c3814a9aaa05cc903dace20580089e1f6251c8902f188c858c0f0cb3a7",
+          "bytes": 84492
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "started_utc": "2026-11-29T08:16:10.277550+00:00",
+  "port": 18423,
+  "gpu_ordinals": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "timeout_s": 35,
+  "samples": [
+    {
+      "port_available": true,
+      "mx_smi": {
+        "returncode": 0,
+        "stdout": "mx-smi  version: 2.3.4\n\n=================== MetaX System Management Interface Log ===================\nTimestamp                                         : Sun Nov 29 16:16:23 2026\n\nAttached GPUs                                     : 4\n\n+---------------------------------------------------------------------------------+\n| Process:                                                                        |\n|  GPU                    PID         Process Name                 GPU Memory     |\n|                                                                  Usage(MiB)     |\n|=================================================================================|\n|  no process found                                                               |\n+---------------------------------------------------------------------------------+\n\nEnd of Log\n",
+        "stderr": ""
+      },
+      "no_gpu_processes": true,
+      "elapsed_s": 13.251779740676284
+    }
+  ],
+  "stop": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "released": true,
+  "elapsed_s": 13.251784211955965,
+  "finished_utc": "2026-11-29T08:16:23.529335+00:00",
+  "ok": true
+}

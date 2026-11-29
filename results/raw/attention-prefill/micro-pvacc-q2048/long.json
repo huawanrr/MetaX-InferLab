@@ -1,0 +1,2096 @@
+{
+  "source": {
+    "stock": "992a2bc892e2e2b43fbd3c8163816ccf7e97ced56cb542bd827adb0ddb2df9fa",
+    "candidate": "pvacc_q2048",
+    "baseline_variant": "blockm32_q2048",
+    "modules": {
+      "baseline": "5890064c5a1c425598c9ff813cb18cc5a5d17579bb27e87076cc5c4fcc6070cf",
+      "pvacc_q2048": "591e23ce7516a3f4a64bd1520d41f894256eeed359f418e57008aa0745274189"
+    },
+    "sitecustomize": "199917f7a68ffc56c217de54efda877ef42329951766d64704d4f41eac8546d9"
+  },
+  "torch": "2.10.0+metax3.8.2.2",
+  "device": "MetaX C500",
+  "triton": "3.6.0+metax3.8.2.2",
+  "vllm": "0.28.0",
+  "vllm_metax": "0.28.0+g666b8f.d20260929.maca3.8.2.401.torch2.10.0",
+  "kv_backend_sha256": "5be22fc90e847b81526c0179daca68fe7b06a664b98a7aae57615c417d72817b",
+  "shared_memory_limit": 65536,
+  "backend": "vllm_metax.v1.attention.backends.triton_attn:MacaTritonAttentionBackend",
+  "global_kernel_block": 32,
+  "rounds": 8,
+  "calls": 3,
+  "warmup": 3,
+  "cpu_reference_threads": 8,
+  "softmax_scale": 1.0,
+  "seed": 481,
+  "reference_checks": {
+    "atol": 0.025,
+    "rtol": 0.03,
+    "max_relative_l2": 0.02
+  },
+  "event_scope": "elapsed stream time including launch gaps for repeated calls on the same KV",
+  "status": "passed",
+  "cases": [
+    {
+      "name": "q2048-kv2048",
+      "lengths": [
+        2048
+      ],
+      "queries": [
+        2048
+      ],
+      "head_dim": 512,
+      "query_heads": 8,
+      "kv_heads": 1,
+      "sliding_window": 0,
+      "page": 32,
+      "segmented": false,
+      "kv_view": {
+        "k": {
+          "shape": [
+            129,
+            32,
+            1,
+            512
+          ],
+          "stride": [
+            32768,
+            1024,
+            1024,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "v": {
+          "shape": [
+            129,
+            32,
+            1,
+            512
+          ],
+          "stride": [
+            32768,
+            1024,
+            1024,
+            1
+          ],
+          "storage_offset": 512
+        }
+      },
+      "variants": {
+        "baseline": {
+          "inspection_launches": [
+            {
+              "kernel": "kernel_unified_attention",
+              "grid": [
+                513,
+                1
+              ],
+              "arguments": {
+                "TILE_SIZE": 16,
+                "BLOCK_M": 32,
+                "BLOCK_Q": 4,
+                "BLOCK_SIZE": 32,
+                "IS_3D": false,
+                "USE_TD": false,
+                "HEAD_SIZE": 512,
+                "SLIDING_WINDOW": 0,
+                "num_stages": 1
+              },
+              "full_launch": {
+                "output_ptr": {
+                  "tensor_roles": [
+                    "out"
+                  ],
+                  "shape": [
+                    2048,
+                    8,
+                    512
+                  ],
+                  "stride": [
+                    4096,
+                    512,
+                    1
+                  ],
+                  "offset": 0,
+                  "dtype": "torch.bfloat16"
+                },
+                "segm_output_ptr": null,
+                "segm_max_ptr": null,
+                "segm_expsum_ptr": null,
+                "query_ptr": {
+                  "tensor_roles": [
+                    "q"
+                  ],
+                  "shape": [
+                    2048,
+                    8,
+                    512
+                  ],
+                  "stride": [
+                    4096,
+                    512,
+                    1
+                  ],
+                  "offset": 0,
+                  "dtype": "torch.bfloat16"
+                },
+                "key_cache_ptr": {
+                  "tensor_roles": [
+                    "k"
+                  ],
+                  "shape": [
+                    129,
+                    32,
+                    1,
+                    512
+                  ],
+                  "stride": [
+                    32768,
+                    1024,
+                    1024,
+                    1
+                  ],
+                  "offset": 0,
+                  "dtype": "torch.bfloat16"
+                },
+                "value_cache_ptr": {
+                  "tensor_roles": [
+                    "v"
+                  ],
+                  "shape": [
+                    129,
+                    32,
+                    1,
+                    512
+                  ],
+                  "stride": [
+                    32768,
+                    1024,
+                    1024,
+                    1
+                  ],
+                  "offset": 512,
+                  "dtype": "torch.bfloat16"
+                },
+                "sink_ptr": null,
+                "block_tables_ptr": {
+                  "tensor_roles": [
+                    "block_table"
+                  ],
+                  "shape": [
+                    1,
+                    64
+                  ],
+                  "stride": [
+                    64,
+                    1
+                  ],
+                  "offset": 0,
+                  "dtype": "torch.int32"
+                },
+                "seq_lens_ptr": {
+                  "tensor_roles": [
+                    "seqused_k"
+                  ],
+                  "shape": [
+                    1
+                  ],
+                  "stride": [
+                    1
+                  ],
+                  "offset": 0,
+                  "dtype": "torch.int32"
+                },
+                "alibi_slopes_ptr": null,
+                "qq_bias_ptr": null,
+                "k_scale_cache_ptr": null,
+                "v_scale_cache_ptr": null,
+                "scale": 1.0,
+                "q_scale": null,
+                "k_scale": {
+                  "tensor_roles": [
+                    "k_descale",
+                    "v_descale"
+                  ],
+                  "shape": [
+                    1,
+                    1
+                  ],
+                  "stride": [
+                    1,
+                    1
+                  ],
+                  "offset": 0,
+                  "dtype": "torch.float32"
+                },
+                "v_scale": {
+                  "tensor_roles": [
+                    "k_descale",
+                    "v_descale"
+                  ],
+                  "shape": [
+                    1,
+                    1
+                  ],
+                  "stride": [
+                    1,
+                    1
+                  ],
+                  "offset": 0,
+                  "dtype": "torch.float32"
+                },
+                "out_scale": 1.0,
+                "softcap": 0.0,
+                "num_query_heads": 8,
+                "num_queries_per_kv": 8,
+                "block_table_stride": 64,
+                "query_stride_0": 4096,
+                "query_stride_1": 512,
+                "output_stride_0": 4096,
+                "output_stride_1": 512,
+                "qq_bias_stride_0": 0,
+                "BLOCK_SIZE": 32,
+                "TILE_SIZE": 16,
+                "HEAD_SIZE": 512,
+                "HEAD_SIZE_PADDED": 512,
+                "USE_ALIBI_SLOPES": false,
+                "USE_ALIBI_SQRT": false,
+                "USE_QQ_BIAS": false,
+                "USE_SOFTCAP": false,
+                "USE_SINKS": false,
+                "SLIDING_WINDOW": 0,
+                "USE_CAUSAL": true,
+                "USE_PER_SEQ_CAUSAL": false,
+                "per_seq_causal_ptr": null,
+                "USE_MM_PREFIX": false,
+                "MAX_MM_RANGES": 0,
+                "mm_prefix_range_ptr": null,
+                "rswa_prefix_lens_ptr": {
+                  "tensor_roles": [
+                    "seqused_k"
+                  ],
+                  "shape": [
+                    1
+                  ],
+                  "stride": [
+                    1
+                  ],
+                  "offset": 0,
+                  "dtype": "torch.int32"
+                },
+                "R_SWA_WINDOW": 0,
+                "USE_R_SWA": false,
+                "stride_k_cache_0": 32768,
+                "stride_k_cache_1": 1024,
+                "stride_k_cache_2": 1024,
+                "stride_k_cache_3": 1,
+                "stride_v_cache_0": 32768,
+                "stride_v_cache_1": 1024,
+                "stride_v_cache_2": 1024,
+                "stride_v_cache_3": 1,
+                "stride_ks_blk": null,
+                "stride_ks_slot": null,
+                "stride_ks_head": null,
+                "stride_vs_blk": null,
+                "stride_vs_slot": null,
+                "stride_vs_head": null,
+                "query_start_len_ptr": {
+                  "tensor_roles": [
+                    "cu_seqlens_q"
+                  ],
+                  "shape": [
+                    2
+                  ],
+                  "stride": [
+                    1
+                  ],
+                  "offset": 0,
+                  "dtype": "torch.int32"
+                },
+                "BLOCK_Q": 4,
+                "num_seqs": 1,
+                "BLOCK_M": 32,
+                "NUM_SEGMENTS_PER_SEQ": 1,
+                "USE_FP8": false,
+                "IS_3D": false,
+                "KV_QUANT_MODE": 0,
+                "Q_IS_FP8": false,
+                "CHUNK_LOOKBACK": -1,
+                "CHUNK_SIZE": -1,
+                "USE_TD": false,
+                "USE_TD_QO": false,
+                "MM_PREFIX_CLAMP_SW": false,
+                "num_stages": 1
+              },
+              "compiler": {
+                "shared": 65536,
+                "num_stages": 1,
+                "num_warps": 4,
+                "num_ctas": 1
+              },
+              "compiled_hash": "4ee44c27458e51f70b1c467e86d51d78e42a419f9fee6ba89f072c2c372873e4",
+              "registers": 256,
+              "spills": 291
+            }
+          ],
+          "event_us_per_call": [
+            31478.4418741862,
+            31220.225016276043,
+            31444.137573242188,
+            31524.52341715495,
+            31384.747823079426,
+            31443.115234375,
+            31483.306884765625,
+            31559.33888753255
+          ],
+          "nonfinite_elements": 0,
+          "max_absolute_error_vs_cpu": 0.008342742919921875,
+          "relative_l2_error_vs_cpu": 0.001928093726746738,
+          "absolute_error_quantiles_vs_cpu": {
+            "p50": 0.00010578334331512451,
+            "p95": 0.00046782195568084717,
+            "p99": 0.000905841588973999,
+            "p99.9": 0.0019634366035461426
+          },
+          "event_median_us": 31461.289723714195,
+          "trace": "traces/q2048-kv2048/baseline.json.gz",
+          "kineto_device_events": [
+            {
+              "name": "kernel_unified_attention",
+              "start_us": 5084123061758.464,
+              "duration_us": 31535.104,
+              "stream": 0,
+              "grid": [
+                513,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "registers_per_thread": 256,
+              "shared_memory": 65536
+            }
+          ]
+        },
+        "pvacc_q2048": {
+          "inspection_launches": [
+            {
+              "kernel": "kernel_unified_attention",
+              "grid": [
+                513,
+                1
+              ],
+              "arguments": {
+                "TILE_SIZE": 16,
+                "BLOCK_M": 32,
+                "BLOCK_Q": 4,
+                "BLOCK_SIZE": 32,
+                "IS_3D": false,
+                "USE_TD": false,
+                "HEAD_SIZE": 512,
+                "SLIDING_WINDOW": 0,
+                "num_stages": 1,
+                "PV_ACCUMULATE": true
+              },
+              "full_launch": {
+                "output_ptr": {
+                  "tensor_roles": [
+                    "out"
+                  ],
+                  "shape": [
+                    2048,
+                    8,
+                    512
+                  ],
+                  "stride": [
+                    4096,
+                    512,
+                    1
+                  ],
+                  "offset": 0,
+                  "dtype": "torch.bfloat16"
+                },
+                "segm_output_ptr": null,
+                "segm_max_ptr": null,
+                "segm_expsum_ptr": null,
+                "query_ptr": {
+                  "tensor_roles": [
+                    "q"
+                  ],
+                  "shape": [
+                    2048,
+                    8,
+                    512
+                  ],
+                  "stride": [
+                    4096,
+                    512,
+                    1
+                  ],
+                  "offset": 0,
+                  "dtype": "torch.bfloat16"
+                },
+                "key_cache_ptr": {
+                  "tensor_roles": [
+                    "k"
+                  ],
+                  "shape": [
+                    129,
+                    32,
+                    1,
+                    512
+                  ],
+                  "stride": [
+                    32768,
+                    1024,
+                    1024,
+                    1
+                  ],
+                  "offset": 0,
+                  "dtype": "torch.bfloat16"
+                },
+                "value_cache_ptr": {
+                  "tensor_roles": [
+                    "v"
+                  ],
+                  "shape": [
+                    129,
+                    32,
+                    1,
+                    512
+                  ],
+                  "stride": [
+                    32768,
+                    1024,
+                    1024,
+                    1
+                  ],
+                  "offset": 512,
+                  "dtype": "torch.bfloat16"
+                },
+                "sink_ptr": null,
+                "block_tables_ptr": {
+                  "tensor_roles": [
+                    "block_table"
+                  ],
+                  "shape": [
+                    1,
+                    64
+                  ],
+                  "stride": [
+                    64,
+                    1
+                  ],
+                  "offset": 0,
+                  "dtype": "torch.int32"
+                },
+                "seq_lens_ptr": {
+                  "tensor_roles": [
+                    "seqused_k"
+                  ],
+                  "shape": [
+                    1
+                  ],
+                  "stride": [
+                    1
+                  ],
+                  "offset": 0,
+                  "dtype": "torch.int32"
+                },
+                "alibi_slopes_ptr": null,
+                "qq_bias_ptr": null,
+                "k_scale_cache_ptr": null,
+                "v_scale_cache_ptr": null,
+                "scale": 1.0,
+                "q_scale": null,
+                "k_scale": {
+                  "tensor_roles": [
+                    "k_descale",
+                    "v_descale"
+                  ],
+                  "shape": [
+                    1,
+                    1
+                  ],
+                  "stride": [
+                    1,
+                    1
+                  ],
+                  "offset": 0,
+                  "dtype": "torch.float32"
+                },
+                "v_scale": {
+                  "tensor_roles": [
+                    "k_descale",
+                    "v_descale"
+                  ],
+                  "shape": [
+                    1,
+                    1
+                  ],
+                  "stride": [
+                    1,
+                    1
+                  ],
+                  "offset": 0,
+                  "dtype": "torch.float32"
+                },
+                "out_scale": 1.0,
+                "softcap": 0.0,
+                "num_query_heads": 8,
+                "num_queries_per_kv": 8,
+                "block_table_stride": 64,
+                "query_stride_0": 4096,
+                "query_stride_1": 512,
+                "output_stride_0": 4096,
+                "output_stride_1": 512,
+                "qq_bias_stride_0": 0,
+                "BLOCK_SIZE": 32,
+                "TILE_SIZE": 16,
+                "HEAD_SIZE": 512,
+                "HEAD_SIZE_PADDED": 512,
+                "USE_ALIBI_SLOPES": false,
+                "USE_ALIBI_SQRT": false,
+                "USE_QQ_BIAS": false,
+                "USE_SOFTCAP": false,
+                "USE_SINKS": false,
+                "SLIDING_WINDOW": 0,
+                "USE_CAUSAL": true,
+                "USE_PER_SEQ_CAUSAL": false,
+                "per_seq_causal_ptr": null,
+                "USE_MM_PREFIX": false,
+                "MAX_MM_RANGES": 0,
+                "mm_prefix_range_ptr": null,
+                "rswa_prefix_lens_ptr": {
+                  "tensor_roles": [
+                    "seqused_k"
+                  ],
+                  "shape": [
+                    1
+                  ],
+                  "stride": [
+                    1
+                  ],
+                  "offset": 0,
+                  "dtype": "torch.int32"
+                },
+                "R_SWA_WINDOW": 0,
+                "USE_R_SWA": false,
+                "stride_k_cache_0": 32768,
+                "stride_k_cache_1": 1024,
+                "stride_k_cache_2": 1024,
+                "stride_k_cache_3": 1,
+                "stride_v_cache_0": 32768,
+                "stride_v_cache_1": 1024,
+                "stride_v_cache_2": 1024,
+                "stride_v_cache_3": 1,
+                "stride_ks_blk": null,
+                "stride_ks_slot": null,
+                "stride_ks_head": null,
+                "stride_vs_blk": null,
+                "stride_vs_slot": null,
+                "stride_vs_head": null,
+                "query_start_len_ptr": {
+                  "tensor_roles": [
+                    "cu_seqlens_q"
+                  ],
+                  "shape": [
+                    2
+                  ],
+                  "stride": [
+                    1
+                  ],
+                  "offset": 0,
+                  "dtype": "torch.int32"
+                },
+                "BLOCK_Q": 4,
+                "num_seqs": 1,
+                "BLOCK_M": 32,
+                "NUM_SEGMENTS_PER_SEQ": 1,
+                "USE_FP8": false,
+                "IS_3D": false,
+                "KV_QUANT_MODE": 0,
+                "Q_IS_FP8": false,
+                "CHUNK_LOOKBACK": -1,
+                "CHUNK_SIZE": -1,
+                "USE_TD": false,
+                "USE_TD_QO": false,
+                "PV_ACCUMULATE": true,
+                "MM_PREFIX_CLAMP_SW": false,
+                "num_stages": 1
+              },
+              "compiler": {
+                "shared": 65536,
+                "num_stages": 1,
+                "num_warps": 4,
+                "num_ctas": 1
+              },
+              "compiled_hash": "44e305f8aa6bcb2ea2474f3ea85c4aa366667848dc2434e0e383307214914839",
+              "registers": 256,
+              "spills": 268
+            }
+          ],
+          "event_us_per_call": [
+            19919.701894124348,
+            19874.3896484375,
+            19887.274424235027,
+            19915.008544921875,
+            19830.698649088543,
+            19794.85829671224,
+            19882.325490315754,
+            19809.36559041341
+          ],
+          "nonfinite_elements": 0,
+          "max_absolute_error_vs_cpu": 0.008342742919921875,
+          "relative_l2_error_vs_cpu": 0.0019281012937426567,
+          "absolute_error_quantiles_vs_cpu": {
+            "p50": 0.00010578334331512451,
+            "p95": 0.0004678182303905487,
+            "p99": 0.0009058713912963867,
+            "p99.9": 0.0019634366035461426
+          },
+          "event_median_us": 19878.357569376625,
+          "trace": "traces/q2048-kv2048/pvacc_q2048.json.gz",
+          "kineto_device_events": [
+            {
+              "name": "kernel_unified_attention",
+              "start_us": 5084123099326.72,
+              "duration_us": 19984.128,
+              "stream": 0,
+              "grid": [
+                513,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "registers_per_thread": 256,
+              "shared_memory": 65536
+            }
+          ]
+        }
+      },
+      "max_absolute_difference_between_variants": 0.001953125,
+      "different_output_elements_between_variants": 3470,
+      "pvacc_q2048_active": true,
+      "round_order": [
+        [
+          "baseline",
+          "pvacc_q2048"
+        ],
+        [
+          "baseline",
+          "pvacc_q2048"
+        ],
+        [
+          "baseline",
+          "pvacc_q2048"
+        ],
+        [
+          "baseline",
+          "pvacc_q2048"
+        ],
+        [
+          "pvacc_q2048",
+          "baseline"
+        ],
+        [
+          "pvacc_q2048",
+          "baseline"
+        ],
+        [
+          "pvacc_q2048",
+          "baseline"
+        ],
+        [
+          "pvacc_q2048",
+          "baseline"
+        ]
+      ],
+      "status": "pass"
+    },
+    {
+      "name": "q2048-kv8192",
+      "lengths": [
+        8192
+      ],
+      "queries": [
+        2048
+      ],
+      "head_dim": 512,
+      "query_heads": 8,
+      "kv_heads": 1,
+      "sliding_window": 0,
+      "page": 32,
+      "segmented": false,
+      "kv_view": {
+        "k": {
+          "shape": [
+            513,
+            32,
+            1,
+            512
+          ],
+          "stride": [
+            32768,
+            1024,
+            1024,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "v": {
+          "shape": [
+            513,
+            32,
+            1,
+            512
+          ],
+          "stride": [
+            32768,
+            1024,
+            1024,
+            1
+          ],
+          "storage_offset": 512
+        }
+      },
+      "variants": {
+        "baseline": {
+          "inspection_launches": [
+            {
+              "kernel": "kernel_unified_attention",
+              "grid": [
+                513,
+                1
+              ],
+              "arguments": {
+                "TILE_SIZE": 16,
+                "BLOCK_M": 32,
+                "BLOCK_Q": 4,
+                "BLOCK_SIZE": 32,
+                "IS_3D": false,
+                "USE_TD": false,
+                "HEAD_SIZE": 512,
+                "SLIDING_WINDOW": 0,
+                "num_stages": 1
+              },
+              "full_launch": {
+                "output_ptr": {
+                  "tensor_roles": [
+                    "out"
+                  ],
+                  "shape": [
+                    2048,
+                    8,
+                    512
+                  ],
+                  "stride": [
+                    4096,
+                    512,
+                    1
+                  ],
+                  "offset": 0,
+                  "dtype": "torch.bfloat16"
+                },
+                "segm_output_ptr": null,
+                "segm_max_ptr": null,
+                "segm_expsum_ptr": null,
+                "query_ptr": {
+                  "tensor_roles": [
+                    "q"
+                  ],
+                  "shape": [
+                    2048,
+                    8,
+                    512
+                  ],
+                  "stride": [
+                    4096,
+                    512,
+                    1
+                  ],
+                  "offset": 0,
+                  "dtype": "torch.bfloat16"
+                },
+                "key_cache_ptr": {
+                  "tensor_roles": [
+                    "k"
+                  ],
+                  "shape": [
+                    513,
+                    32,
+                    1,
+                    512
+                  ],
+                  "stride": [
+                    32768,
+                    1024,
+                    1024,
+                    1
+                  ],
+                  "offset": 0,
+                  "dtype": "torch.bfloat16"
+                },
+                "value_cache_ptr": {
+                  "tensor_roles": [
+                    "v"
+                  ],
+                  "shape": [
+                    513,
+                    32,
+                    1,
+                    512
+                  ],
+                  "stride": [
+                    32768,
+                    1024,
+                    1024,
+                    1
+                  ],
+                  "offset": 512,
+                  "dtype": "torch.bfloat16"
+                },
+                "sink_ptr": null,
+                "block_tables_ptr": {
+                  "tensor_roles": [
+                    "block_table"
+                  ],
+                  "shape": [
+                    1,
+                    256
+                  ],
+                  "stride": [
+                    256,
+                    1
+                  ],
+                  "offset": 0,
+                  "dtype": "torch.int32"
+                },
+                "seq_lens_ptr": {
+                  "tensor_roles": [
+                    "seqused_k"
+                  ],
+                  "shape": [
+                    1
+                  ],
+                  "stride": [
+                    1
+                  ],
+                  "offset": 0,
+                  "dtype": "torch.int32"
+                },
+                "alibi_slopes_ptr": null,
+                "qq_bias_ptr": null,
+                "k_scale_cache_ptr": null,
+                "v_scale_cache_ptr": null,
+                "scale": 1.0,
+                "q_scale": null,
+                "k_scale": {
+                  "tensor_roles": [
+                    "k_descale",
+                    "v_descale"
+                  ],
+                  "shape": [
+                    1,
+                    1
+                  ],
+                  "stride": [
+                    1,
+                    1
+                  ],
+                  "offset": 0,
+                  "dtype": "torch.float32"
+                },
+                "v_scale": {
+                  "tensor_roles": [
+                    "k_descale",
+                    "v_descale"
+                  ],
+                  "shape": [
+                    1,
+                    1
+                  ],
+                  "stride": [
+                    1,
+                    1
+                  ],
+                  "offset": 0,
+                  "dtype": "torch.float32"
+                },
+                "out_scale": 1.0,
+                "softcap": 0.0,
+                "num_query_heads": 8,
+                "num_queries_per_kv": 8,
+                "block_table_stride": 256,
+                "query_stride_0": 4096,
+                "query_stride_1": 512,
+                "output_stride_0": 4096,
+                "output_stride_1": 512,
+                "qq_bias_stride_0": 0,
+                "BLOCK_SIZE": 32,
+                "TILE_SIZE": 16,
+                "HEAD_SIZE": 512,
+                "HEAD_SIZE_PADDED": 512,
+                "USE_ALIBI_SLOPES": false,
+                "USE_ALIBI_SQRT": false,
+                "USE_QQ_BIAS": false,
+                "USE_SOFTCAP": false,
+                "USE_SINKS": false,
+                "SLIDING_WINDOW": 0,
+                "USE_CAUSAL": true,
+                "USE_PER_SEQ_CAUSAL": false,
+                "per_seq_causal_ptr": null,
+                "USE_MM_PREFIX": false,
+                "MAX_MM_RANGES": 0,
+                "mm_prefix_range_ptr": null,
+                "rswa_prefix_lens_ptr": {
+                  "tensor_roles": [
+                    "seqused_k"
+                  ],
+                  "shape": [
+                    1
+                  ],
+                  "stride": [
+                    1
+                  ],
+                  "offset": 0,
+                  "dtype": "torch.int32"
+                },
+                "R_SWA_WINDOW": 0,
+                "USE_R_SWA": false,
+                "stride_k_cache_0": 32768,
+                "stride_k_cache_1": 1024,
+                "stride_k_cache_2": 1024,
+                "stride_k_cache_3": 1,
+                "stride_v_cache_0": 32768,
+                "stride_v_cache_1": 1024,
+                "stride_v_cache_2": 1024,
+                "stride_v_cache_3": 1,
+                "stride_ks_blk": null,
+                "stride_ks_slot": null,
+                "stride_ks_head": null,
+                "stride_vs_blk": null,
+                "stride_vs_slot": null,
+                "stride_vs_head": null,
+                "query_start_len_ptr": {
+                  "tensor_roles": [
+                    "cu_seqlens_q"
+                  ],
+                  "shape": [
+                    2
+                  ],
+                  "stride": [
+                    1
+                  ],
+                  "offset": 0,
+                  "dtype": "torch.int32"
+                },
+                "BLOCK_Q": 4,
+                "num_seqs": 1,
+                "BLOCK_M": 32,
+                "NUM_SEGMENTS_PER_SEQ": 1,
+                "USE_FP8": false,
+                "IS_3D": false,
+                "KV_QUANT_MODE": 0,
+                "Q_IS_FP8": false,
+                "CHUNK_LOOKBACK": -1,
+                "CHUNK_SIZE": -1,
+                "USE_TD": false,
+                "USE_TD_QO": false,
+                "MM_PREFIX_CLAMP_SW": false,
+                "num_stages": 1
+              },
+              "compiler": {
+                "shared": 65536,
+                "num_stages": 1,
+                "num_warps": 4,
+                "num_ctas": 1
+              },
+              "compiled_hash": "4ee44c27458e51f70b1c467e86d51d78e42a419f9fee6ba89f072c2c372873e4",
+              "registers": 256,
+              "spills": 291
+            }
+          ],
+          "event_us_per_call": [
+            198677.16471354166,
+            198467.83447265625,
+            198724.609375,
+            198919.9422200521,
+            198240.8447265625,
+            198666.82942708334,
+            198708.2316080729,
+            198971.5576171875
+          ],
+          "nonfinite_elements": 0,
+          "max_absolute_error_vs_cpu": 0.0017650127410888672,
+          "relative_l2_error_vs_cpu": 0.002172797219827771,
+          "absolute_error_quantiles_vs_cpu": {
+            "p50": 4.189833998680115e-05,
+            "p95": 0.00014029443264007568,
+            "p99": 0.00021089613437652588,
+            "p99.9": 0.0002976730465888977
+          },
+          "event_median_us": 198692.69816080728,
+          "trace": "traces/q2048-kv8192/baseline.json.gz",
+          "kineto_device_events": [
+            {
+              "name": "kernel_unified_attention",
+              "start_us": 5084134848639.488,
+              "duration_us": 198798.848,
+              "stream": 0,
+              "grid": [
+                513,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "registers_per_thread": 256,
+              "shared_memory": 65536
+            }
+          ]
+        },
+        "pvacc_q2048": {
+          "inspection_launches": [
+            {
+              "kernel": "kernel_unified_attention",
+              "grid": [
+                513,
+                1
+              ],
+              "arguments": {
+                "TILE_SIZE": 16,
+                "BLOCK_M": 32,
+                "BLOCK_Q": 4,
+                "BLOCK_SIZE": 32,
+                "IS_3D": false,
+                "USE_TD": false,
+                "HEAD_SIZE": 512,
+                "SLIDING_WINDOW": 0,
+                "num_stages": 1,
+                "PV_ACCUMULATE": true
+              },
+              "full_launch": {
+                "output_ptr": {
+                  "tensor_roles": [
+                    "out"
+                  ],
+                  "shape": [
+                    2048,
+                    8,
+                    512
+                  ],
+                  "stride": [
+                    4096,
+                    512,
+                    1
+                  ],
+                  "offset": 0,
+                  "dtype": "torch.bfloat16"
+                },
+                "segm_output_ptr": null,
+                "segm_max_ptr": null,
+                "segm_expsum_ptr": null,
+                "query_ptr": {
+                  "tensor_roles": [
+                    "q"
+                  ],
+                  "shape": [
+                    2048,
+                    8,
+                    512
+                  ],
+                  "stride": [
+                    4096,
+                    512,
+                    1
+                  ],
+                  "offset": 0,
+                  "dtype": "torch.bfloat16"
+                },
+                "key_cache_ptr": {
+                  "tensor_roles": [
+                    "k"
+                  ],
+                  "shape": [
+                    513,
+                    32,
+                    1,
+                    512
+                  ],
+                  "stride": [
+                    32768,
+                    1024,
+                    1024,
+                    1
+                  ],
+                  "offset": 0,
+                  "dtype": "torch.bfloat16"
+                },
+                "value_cache_ptr": {
+                  "tensor_roles": [
+                    "v"
+                  ],
+                  "shape": [
+                    513,
+                    32,
+                    1,
+                    512
+                  ],
+                  "stride": [
+                    32768,
+                    1024,
+                    1024,
+                    1
+                  ],
+                  "offset": 512,
+                  "dtype": "torch.bfloat16"
+                },
+                "sink_ptr": null,
+                "block_tables_ptr": {
+                  "tensor_roles": [
+                    "block_table"
+                  ],
+                  "shape": [
+                    1,
+                    256
+                  ],
+                  "stride": [
+                    256,
+                    1
+                  ],
+                  "offset": 0,
+                  "dtype": "torch.int32"
+                },
+                "seq_lens_ptr": {
+                  "tensor_roles": [
+                    "seqused_k"
+                  ],
+                  "shape": [
+                    1
+                  ],
+                  "stride": [
+                    1
+                  ],
+                  "offset": 0,
+                  "dtype": "torch.int32"
+                },
+                "alibi_slopes_ptr": null,
+                "qq_bias_ptr": null,
+                "k_scale_cache_ptr": null,
+                "v_scale_cache_ptr": null,
+                "scale": 1.0,
+                "q_scale": null,
+                "k_scale": {
+                  "tensor_roles": [
+                    "k_descale",
+                    "v_descale"
+                  ],
+                  "shape": [
+                    1,
+                    1
+                  ],
+                  "stride": [
+                    1,
+                    1
+                  ],
+                  "offset": 0,
+                  "dtype": "torch.float32"
+                },
+                "v_scale": {
+                  "tensor_roles": [
+                    "k_descale",
+                    "v_descale"
+                  ],
+                  "shape": [
+                    1,
+                    1
+                  ],
+                  "stride": [
+                    1,
+                    1
+                  ],
+                  "offset": 0,
+                  "dtype": "torch.float32"
+                },
+                "out_scale": 1.0,
+                "softcap": 0.0,
+                "num_query_heads": 8,
+                "num_queries_per_kv": 8,
+                "block_table_stride": 256,
+                "query_stride_0": 4096,
+                "query_stride_1": 512,
+                "output_stride_0": 4096,
+                "output_stride_1": 512,
+                "qq_bias_stride_0": 0,
+                "BLOCK_SIZE": 32,
+                "TILE_SIZE": 16,
+                "HEAD_SIZE": 512,
+                "HEAD_SIZE_PADDED": 512,
+                "USE_ALIBI_SLOPES": false,
+                "USE_ALIBI_SQRT": false,
+                "USE_QQ_BIAS": false,
+                "USE_SOFTCAP": false,
+                "USE_SINKS": false,
+                "SLIDING_WINDOW": 0,
+                "USE_CAUSAL": true,
+                "USE_PER_SEQ_CAUSAL": false,
+                "per_seq_causal_ptr": null,
+                "USE_MM_PREFIX": false,
+                "MAX_MM_RANGES": 0,
+                "mm_prefix_range_ptr": null,
+                "rswa_prefix_lens_ptr": {
+                  "tensor_roles": [
+                    "seqused_k"
+                  ],
+                  "shape": [
+                    1
+                  ],
+                  "stride": [
+                    1
+                  ],
+                  "offset": 0,
+                  "dtype": "torch.int32"
+                },
+                "R_SWA_WINDOW": 0,
+                "USE_R_SWA": false,
+                "stride_k_cache_0": 32768,
+                "stride_k_cache_1": 1024,
+                "stride_k_cache_2": 1024,
+                "stride_k_cache_3": 1,
+                "stride_v_cache_0": 32768,
+                "stride_v_cache_1": 1024,
+                "stride_v_cache_2": 1024,
+                "stride_v_cache_3": 1,
+                "stride_ks_blk": null,
+                "stride_ks_slot": null,
+                "stride_ks_head": null,
+                "stride_vs_blk": null,
+                "stride_vs_slot": null,
+                "stride_vs_head": null,
+                "query_start_len_ptr": {
+                  "tensor_roles": [
+                    "cu_seqlens_q"
+                  ],
+                  "shape": [
+                    2
+                  ],
+                  "stride": [
+                    1
+                  ],
+                  "offset": 0,
+                  "dtype": "torch.int32"
+                },
+                "BLOCK_Q": 4,
+                "num_seqs": 1,
+                "BLOCK_M": 32,
+                "NUM_SEGMENTS_PER_SEQ": 1,
+                "USE_FP8": false,
+                "IS_3D": false,
+                "KV_QUANT_MODE": 0,
+                "Q_IS_FP8": false,
+                "CHUNK_LOOKBACK": -1,
+                "CHUNK_SIZE": -1,
+                "USE_TD": false,
+                "USE_TD_QO": false,
+                "PV_ACCUMULATE": true,
+                "MM_PREFIX_CLAMP_SW": false,
+                "num_stages": 1
+              },
+              "compiler": {
+                "shared": 65536,
+                "num_stages": 1,
+                "num_warps": 4,
+                "num_ctas": 1
+              },
+              "compiled_hash": "44e305f8aa6bcb2ea2474f3ea85c4aa366667848dc2434e0e383307214914839",
+              "registers": 256,
+              "spills": 268
+            }
+          ],
+          "event_us_per_call": [
+            125071.7061360677,
+            124945.068359375,
+            125041.5751139323,
+            124817.5760904948,
+            124660.73608398438,
+            124820.1395670573,
+            124991.05834960938,
+            125041.83959960938
+          ],
+          "nonfinite_elements": 0,
+          "max_absolute_error_vs_cpu": 0.0017650127410888672,
+          "relative_l2_error_vs_cpu": 0.002172816777601838,
+          "absolute_error_quantiles_vs_cpu": {
+            "p50": 4.189833998680115e-05,
+            "p95": 0.0001402953639626503,
+            "p99": 0.00021089613437652588,
+            "p99.9": 0.0002977028489112854
+          },
+          "event_median_us": 124968.06335449219,
+          "trace": "traces/q2048-kv8192/pvacc_q2048.json.gz",
+          "kineto_device_events": [
+            {
+              "name": "kernel_unified_attention",
+              "start_us": 5084135054301.696,
+              "duration_us": 124615.424,
+              "stream": 0,
+              "grid": [
+                513,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "registers_per_thread": 256,
+              "shared_memory": 65536
+            }
+          ]
+        }
+      },
+      "max_absolute_difference_between_variants": 0.0009765625,
+      "different_output_elements_between_variants": 14642,
+      "pvacc_q2048_active": true,
+      "round_order": [
+        [
+          "baseline",
+          "pvacc_q2048"
+        ],
+        [
+          "baseline",
+          "pvacc_q2048"
+        ],
+        [
+          "baseline",
+          "pvacc_q2048"
+        ],
+        [
+          "baseline",
+          "pvacc_q2048"
+        ],
+        [
+          "pvacc_q2048",
+          "baseline"
+        ],
+        [
+          "pvacc_q2048",
+          "baseline"
+        ],
+        [
+          "pvacc_q2048",
+          "baseline"
+        ],
+        [
+          "pvacc_q2048",
+          "baseline"
+        ]
+      ],
+      "status": "pass"
+    },
+    {
+      "name": "q2048-kv32768",
+      "lengths": [
+        32768
+      ],
+      "queries": [
+        2048
+      ],
+      "head_dim": 512,
+      "query_heads": 8,
+      "kv_heads": 1,
+      "sliding_window": 0,
+      "page": 32,
+      "segmented": false,
+      "kv_view": {
+        "k": {
+          "shape": [
+            2049,
+            32,
+            1,
+            512
+          ],
+          "stride": [
+            32768,
+            1024,
+            1024,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "v": {
+          "shape": [
+            2049,
+            32,
+            1,
+            512
+          ],
+          "stride": [
+            32768,
+            1024,
+            1024,
+            1
+          ],
+          "storage_offset": 512
+        }
+      },
+      "variants": {
+        "baseline": {
+          "inspection_launches": [
+            {
+              "kernel": "kernel_unified_attention",
+              "grid": [
+                513,
+                1
+              ],
+              "arguments": {
+                "TILE_SIZE": 16,
+                "BLOCK_M": 32,
+                "BLOCK_Q": 4,
+                "BLOCK_SIZE": 32,
+                "IS_3D": false,
+                "USE_TD": false,
+                "HEAD_SIZE": 512,
+                "SLIDING_WINDOW": 0,
+                "num_stages": 1
+              },
+              "full_launch": {
+                "output_ptr": {
+                  "tensor_roles": [
+                    "out"
+                  ],
+                  "shape": [
+                    2048,
+                    8,
+                    512
+                  ],
+                  "stride": [
+                    4096,
+                    512,
+                    1
+                  ],
+                  "offset": 0,
+                  "dtype": "torch.bfloat16"
+                },
+                "segm_output_ptr": null,
+                "segm_max_ptr": null,
+                "segm_expsum_ptr": null,
+                "query_ptr": {
+                  "tensor_roles": [
+                    "q"
+                  ],
+                  "shape": [
+                    2048,
+                    8,
+                    512
+                  ],
+                  "stride": [
+                    4096,
+                    512,
+                    1
+                  ],
+                  "offset": 0,
+                  "dtype": "torch.bfloat16"
+                },
+                "key_cache_ptr": {
+                  "tensor_roles": [
+                    "k"
+                  ],
+                  "shape": [
+                    2049,
+                    32,
+                    1,
+                    512
+                  ],
+                  "stride": [
+                    32768,
+                    1024,
+                    1024,
+                    1
+                  ],
+                  "offset": 0,
+                  "dtype": "torch.bfloat16"
+                },
+                "value_cache_ptr": {
+                  "tensor_roles": [
+                    "v"
+                  ],
+                  "shape": [
+                    2049,
+                    32,
+                    1,
+                    512
+                  ],
+                  "stride": [
+                    32768,
+                    1024,
+                    1024,
+                    1
+                  ],
+                  "offset": 512,
+                  "dtype": "torch.bfloat16"
+                },
+                "sink_ptr": null,
+                "block_tables_ptr": {
+                  "tensor_roles": [
+                    "block_table"
+                  ],
+                  "shape": [
+                    1,
+                    1024
+                  ],
+                  "stride": [
+                    1024,
+                    1
+                  ],
+                  "offset": 0,
+                  "dtype": "torch.int32"
+                },
+                "seq_lens_ptr": {
+                  "tensor_roles": [
+                    "seqused_k"
+                  ],
+                  "shape": [
+                    1
+                  ],
+                  "stride": [
+                    1
+                  ],
+                  "offset": 0,
+                  "dtype": "torch.int32"
+                },
+                "alibi_slopes_ptr": null,
+                "qq_bias_ptr": null,
+                "k_scale_cache_ptr": null,
+                "v_scale_cache_ptr": null,
+                "scale": 1.0,
+                "q_scale": null,
+                "k_scale": {
+                  "tensor_roles": [
+                    "k_descale",
+                    "v_descale"
+                  ],
+                  "shape": [
+                    1,
+                    1
+                  ],
+                  "stride": [
+                    1,
+                    1
+                  ],
+                  "offset": 0,
+                  "dtype": "torch.float32"
+                },
+                "v_scale": {
+                  "tensor_roles": [
+                    "k_descale",
+                    "v_descale"
+                  ],
+                  "shape": [
+                    1,
+                    1
+                  ],
+                  "stride": [
+                    1,
+                    1
+                  ],
+                  "offset": 0,
+                  "dtype": "torch.float32"
+                },
+                "out_scale": 1.0,
+                "softcap": 0.0,
+                "num_query_heads": 8,
+                "num_queries_per_kv": 8,
+                "block_table_stride": 1024,
+                "query_stride_0": 4096,
+                "query_stride_1": 512,
+                "output_stride_0": 4096,
+                "output_stride_1": 512,
+                "qq_bias_stride_0": 0,
+                "BLOCK_SIZE": 32,
+                "TILE_SIZE": 16,
+                "HEAD_SIZE": 512,
+                "HEAD_SIZE_PADDED": 512,
+                "USE_ALIBI_SLOPES": false,
+                "USE_ALIBI_SQRT": false,
+                "USE_QQ_BIAS": false,
+                "USE_SOFTCAP": false,
+                "USE_SINKS": false,
+                "SLIDING_WINDOW": 0,
+                "USE_CAUSAL": true,
+                "USE_PER_SEQ_CAUSAL": false,
+                "per_seq_causal_ptr": null,
+                "USE_MM_PREFIX": false,
+                "MAX_MM_RANGES": 0,
+                "mm_prefix_range_ptr": null,
+                "rswa_prefix_lens_ptr": {
+                  "tensor_roles": [
+                    "seqused_k"
+                  ],
+                  "shape": [
+                    1
+                  ],
+                  "stride": [
+                    1
+                  ],
+                  "offset": 0,
+                  "dtype": "torch.int32"
+                },
+                "R_SWA_WINDOW": 0,
+                "USE_R_SWA": false,
+                "stride_k_cache_0": 32768,
+                "stride_k_cache_1": 1024,
+                "stride_k_cache_2": 1024,
+                "stride_k_cache_3": 1,
+                "stride_v_cache_0": 32768,
+                "stride_v_cache_1": 1024,
+                "stride_v_cache_2": 1024,
+                "stride_v_cache_3": 1,
+                "stride_ks_blk": null,
+                "stride_ks_slot": null,
+                "stride_ks_head": null,
+                "stride_vs_blk": null,
+                "stride_vs_slot": null,
+                "stride_vs_head": null,
+                "query_start_len_ptr": {
+                  "tensor_roles": [
+                    "cu_seqlens_q"
+                  ],
+                  "shape": [
+                    2
+                  ],
+                  "stride": [
+                    1
+                  ],
+                  "offset": 0,
+                  "dtype": "torch.int32"
+                },
+                "BLOCK_Q": 4,
+                "num_seqs": 1,
+                "BLOCK_M": 32,
+                "NUM_SEGMENTS_PER_SEQ": 1,
+                "USE_FP8": false,
+                "IS_3D": false,
+                "KV_QUANT_MODE": 0,
+                "Q_IS_FP8": false,
+                "CHUNK_LOOKBACK": -1,
+                "CHUNK_SIZE": -1,
+                "USE_TD": false,
+                "USE_TD_QO": false,
+                "MM_PREFIX_CLAMP_SW": false,
+                "num_stages": 1
+              },
+              "compiler": {
+                "shared": 65536,
+                "num_stages": 1,
+                "num_warps": 4,
+                "num_ctas": 1
+              },
+              "compiled_hash": "4ee44c27458e51f70b1c467e86d51d78e42a419f9fee6ba89f072c2c372873e4",
+              "registers": 256,
+              "spills": 291
+            }
+          ],
+          "event_us_per_call": [
+            870918.3756510416,
+            870675.4557291666,
+            871087.5651041666,
+            870575.7649739584,
+            870434.814453125,
+            870802.490234375,
+            870534.5052083334,
+            871186.6048177084
+          ],
+          "nonfinite_elements": 0,
+          "max_absolute_error_vs_cpu": 0.0005280673503875732,
+          "relative_l2_error_vs_cpu": 0.002238746266812086,
+          "absolute_error_quantiles_vs_cpu": {
+            "p50": 2.099492121487856e-05,
+            "p95": 6.862916052341461e-05,
+            "p99": 0.00010123476386070251,
+            "p99.9": 0.00014282576739788055
+          },
+          "event_median_us": 870738.9729817708,
+          "trace": "traces/q2048-kv32768/baseline.json.gz",
+          "kineto_device_events": [
+            {
+              "name": "kernel_unified_attention",
+              "start_us": 5084179836383.744,
+              "duration_us": 870248.448,
+              "stream": 0,
+              "grid": [
+                513,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "registers_per_thread": 256,
+              "shared_memory": 65536
+            }
+          ]
+        },
+        "pvacc_q2048": {
+          "inspection_launches": [
+            {
+              "kernel": "kernel_unified_attention",
+              "grid": [
+                513,
+                1
+              ],
+              "arguments": {
+                "TILE_SIZE": 16,
+                "BLOCK_M": 32,
+                "BLOCK_Q": 4,
+                "BLOCK_SIZE": 32,
+                "IS_3D": false,
+                "USE_TD": false,
+                "HEAD_SIZE": 512,
+                "SLIDING_WINDOW": 0,
+                "num_stages": 1,
+                "PV_ACCUMULATE": true
+              },
+              "full_launch": {
+                "output_ptr": {
+                  "tensor_roles": [
+                    "out"
+                  ],
+                  "shape": [
+                    2048,
+                    8,
+                    512
+                  ],
+                  "stride": [
+                    4096,
+                    512,
+                    1
+                  ],
+                  "offset": 0,
+                  "dtype": "torch.bfloat16"
+                },
+                "segm_output_ptr": null,
+                "segm_max_ptr": null,
+                "segm_expsum_ptr": null,
+                "query_ptr": {
+                  "tensor_roles": [
+                    "q"
+                  ],
+                  "shape": [
+                    2048,
+                    8,
+                    512
+                  ],
+                  "stride": [
+                    4096,
+                    512,
+                    1
+                  ],
+                  "offset": 0,
+                  "dtype": "torch.bfloat16"
+                },
+                "key_cache_ptr": {
+                  "tensor_roles": [
+                    "k"
+                  ],
+                  "shape": [
+                    2049,
+                    32,
+                    1,
+                    512
+                  ],
+                  "stride": [
+                    32768,
+                    1024,
+                    1024,
+                    1
+                  ],
+                  "offset": 0,
+                  "dtype": "torch.bfloat16"
+                },
+                "value_cache_ptr": {
+                  "tensor_roles": [
+                    "v"
+                  ],
+                  "shape": [
+                    2049,
+                    32,
+                    1,
+                    512
+                  ],
+                  "stride": [
+                    32768,
+                    1024,
+                    1024,
+                    1
+                  ],
+                  "offset": 512,
+                  "dtype": "torch.bfloat16"
+                },
+                "sink_ptr": null,
+                "block_tables_ptr": {
+                  "tensor_roles": [
+                    "block_table"
+                  ],
+                  "shape": [
+                    1,
+                    1024
+                  ],
+                  "stride": [
+                    1024,
+                    1
+                  ],
+                  "offset": 0,
+                  "dtype": "torch.int32"
+                },
+                "seq_lens_ptr": {
+                  "tensor_roles": [
+                    "seqused_k"
+                  ],
+                  "shape": [
+                    1
+                  ],
+                  "stride": [
+                    1
+                  ],
+                  "offset": 0,
+                  "dtype": "torch.int32"
+                },
+                "alibi_slopes_ptr": null,
+                "qq_bias_ptr": null,
+                "k_scale_cache_ptr": null,
+                "v_scale_cache_ptr": null,
+                "scale": 1.0,
+                "q_scale": null,
+                "k_scale": {
+                  "tensor_roles": [
+                    "k_descale",
+                    "v_descale"
+                  ],
+                  "shape": [
+                    1,
+                    1
+                  ],
+                  "stride": [
+                    1,
+                    1
+                  ],
+                  "offset": 0,
+                  "dtype": "torch.float32"
+                },
+                "v_scale": {
+                  "tensor_roles": [
+                    "k_descale",
+                    "v_descale"
+                  ],
+                  "shape": [
+                    1,
+                    1
+                  ],
+                  "stride": [
+                    1,
+                    1
+                  ],
+                  "offset": 0,
+                  "dtype": "torch.float32"
+                },
+                "out_scale": 1.0,
+                "softcap": 0.0,
+                "num_query_heads": 8,
+                "num_queries_per_kv": 8,
+                "block_table_stride": 1024,
+                "query_stride_0": 4096,
+                "query_stride_1": 512,
+                "output_stride_0": 4096,
+                "output_stride_1": 512,
+                "qq_bias_stride_0": 0,
+                "BLOCK_SIZE": 32,
+                "TILE_SIZE": 16,
+                "HEAD_SIZE": 512,
+                "HEAD_SIZE_PADDED": 512,
+                "USE_ALIBI_SLOPES": false,
+                "USE_ALIBI_SQRT": false,
+                "USE_QQ_BIAS": false,
+                "USE_SOFTCAP": false,
+                "USE_SINKS": false,
+                "SLIDING_WINDOW": 0,
+                "USE_CAUSAL": true,
+                "USE_PER_SEQ_CAUSAL": false,
+                "per_seq_causal_ptr": null,
+                "USE_MM_PREFIX": false,
+                "MAX_MM_RANGES": 0,
+                "mm_prefix_range_ptr": null,
+                "rswa_prefix_lens_ptr": {
+                  "tensor_roles": [
+                    "seqused_k"
+                  ],
+                  "shape": [
+                    1
+                  ],
+                  "stride": [
+                    1
+                  ],
+                  "offset": 0,
+                  "dtype": "torch.int32"
+                },
+                "R_SWA_WINDOW": 0,
+                "USE_R_SWA": false,
+                "stride_k_cache_0": 32768,
+                "stride_k_cache_1": 1024,
+                "stride_k_cache_2": 1024,
+                "stride_k_cache_3": 1,
+                "stride_v_cache_0": 32768,
+                "stride_v_cache_1": 1024,
+                "stride_v_cache_2": 1024,
+                "stride_v_cache_3": 1,
+                "stride_ks_blk": null,
+                "stride_ks_slot": null,
+                "stride_ks_head": null,
+                "stride_vs_blk": null,
+                "stride_vs_slot": null,
+                "stride_vs_head": null,
+                "query_start_len_ptr": {
+                  "tensor_roles": [
+                    "cu_seqlens_q"
+                  ],
+                  "shape": [
+                    2
+                  ],
+                  "stride": [
+                    1
+                  ],
+                  "offset": 0,
+                  "dtype": "torch.int32"
+                },
+                "BLOCK_Q": 4,
+                "num_seqs": 1,
+                "BLOCK_M": 32,
+                "NUM_SEGMENTS_PER_SEQ": 1,
+                "USE_FP8": false,
+                "IS_3D": false,
+                "KV_QUANT_MODE": 0,
+                "Q_IS_FP8": false,
+                "CHUNK_LOOKBACK": -1,
+                "CHUNK_SIZE": -1,
+                "USE_TD": false,
+                "USE_TD_QO": false,
+                "PV_ACCUMULATE": true,
+                "MM_PREFIX_CLAMP_SW": false,
+                "num_stages": 1
+              },
+              "compiler": {
+                "shared": 65536,
+                "num_stages": 1,
+                "num_warps": 4,
+                "num_ctas": 1
+              },
+              "compiled_hash": "44e305f8aa6bcb2ea2474f3ea85c4aa366667848dc2434e0e383307214914839",
+              "registers": 256,
+              "spills": 268
+            }
+          ],
+          "event_us_per_call": [
+            549258.056640625,
+            548662.353515625,
+            549323.6897786459,
+            549048.1363932291,
+            549001.1393229166,
+            549190.4703776041,
+            549232.2998046875,
+            548968.0989583334
+          ],
+          "nonfinite_elements": 0,
+          "max_absolute_error_vs_cpu": 0.0005280673503875732,
+          "relative_l2_error_vs_cpu": 0.0022387674544006586,
+          "absolute_error_quantiles_vs_cpu": {
+            "p50": 2.0995736122131348e-05,
+            "p95": 6.862729787826538e-05,
+            "p99": 0.0001012459397315979,
+            "p99.9": 0.00014284253120422363
+          },
+          "event_median_us": 549119.3033854166,
+          "trace": "traces/q2048-kv32768/pvacc_q2048.json.gz",
+          "kineto_device_events": [
+            {
+              "name": "kernel_unified_attention",
+              "start_us": 5084180716621.824,
+              "duration_us": 549075.2,
+              "stream": 0,
+              "grid": [
+                513,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "registers_per_thread": 256,
+              "shared_memory": 65536
+            }
+          ]
+        }
+      },
+      "max_absolute_difference_between_variants": 0.00048828125,
+      "different_output_elements_between_variants": 39894,
+      "pvacc_q2048_active": true,
+      "round_order": [
+        [
+          "baseline",
+          "pvacc_q2048"
+        ],
+        [
+          "baseline",
+          "pvacc_q2048"
+        ],
+        [
+          "baseline",
+          "pvacc_q2048"
+        ],
+        [
+          "baseline",
+          "pvacc_q2048"
+        ],
+        [
+          "pvacc_q2048",
+          "baseline"
+        ],
+        [
+          "pvacc_q2048",
+          "baseline"
+        ],
+        [
+          "pvacc_q2048",
+          "baseline"
+        ],
+        [
+          "pvacc_q2048",
+          "baseline"
+        ]
+      ],
+      "status": "pass"
+    }
+  ],
+  "pvacc_q2048_activated_cases": [
+    "q2048-kv2048",
+    "q2048-kv8192",
+    "q2048-kv32768"
+  ]
+}

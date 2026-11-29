@@ -38,9 +38,9 @@
 | 单卡尝试 | 现场结果 | 后续改动 |
 | --- | --- | --- |
 | 将全局层的 `TILE_SIZE` 从 16 改为 32，保留单流水级 | 第一次独立调用无法从当前 vLLM 配置推导 KV 布局。显式导出 `VLLM_KV_CACHE_LAYOUT=NHD` 后，基线在 Q17 / KV257 正常执行。候选编译要求 81,920 字节共享内存，超过 C500 的 65,536 字节上限，未得到候选耗时 | 保留 `TILE_SIZE=16` 和已验收的页布局，测试改变 query 方向分块。[两次运行命令和错误](../raw/attention-prefill/micro-tile32/attempts.tar.gz) · [原始错误值](../raw/attention-prefill/micro-tile32/tile32.json) |
-| 将 `BLOCK_M` 从 16 提至 32，8:1 的 Q/KV heads 使 `BLOCK_Q` 从 2 变为 4 | 10 个 GPU 用例通过，两臂数值最大绝对差为 0。Q=2048、KV=2048/8192/32768 时，单次调用的 stream event 中位耗时减少 9.92% / 15.00% / 15.52%。同一分支在 Q17 和混合短 Q 上增加 53.03% 和 39.04% | 服务候选 `blockm32_q2048` 将最大 Q 长度守卫从 `>1` 收窄至 `==2048`，让短形状继续使用基线分支。尚需在相同编译模式下比较无 profiler 的服务性能及生成质量。[逐轮数据和数值验收](../raw/attention-prefill/micro-blockm32/verification.json) · [服务参数和运行说明](../../kernels/attention_prefill/README.md) |
+| 将 `BLOCK_M` 从 16 提至 32，8:1 的 Q/KV heads 使 `BLOCK_Q` 从 2 变为 4 | 10 个 GPU 用例通过，两臂数值最大绝对差为 0。Q=2048、KV=2048/8192/32768 时，单次调用的 stream event 中位耗时减少 9.92% / 15.00% / 15.52%。同一分支在 Q17 和混合短 Q 上增加 53.03% 和 39.04% | 服务候选 `blockm32_q2048` 将最大 Q 长度守卫从 `>1` 收窄至 `==2048`，让短形状继续使用基线分支。已在相同编译模式下完成无 profiler 的服务对照，详见下文。[逐轮数据和数值验收](../raw/attention-prefill/micro-blockm32/verification.json) · [服务参数和运行说明](../../kernels/attention_prefill/README.md) |
 
-窄守卫另完成 38 个 CPU 分派用例和 8 个单卡 GPU 用例。七个回退形状的编译哈希与基线一致，两种短形状的计时范围与基线重叠。唯一启用新分块的 Q=KV=2,048 从 34.8877 降至 31.5308 ms，编译哈希与宽守卫相同。八组 BF16 输出均与基线逐元素一致。KV=8K/32K 的窄守卫已核对分派，单卡长形状的实测数字来自前一轮宽守卫，四卡请求仍待同模式验证。[窄守卫 GPU 实测](../raw/attention-prefill/micro-blockm32-q2048/verification.json) · [独立 CPU 检查](../raw/attention-prefill/micro-blockm32-q2048/independent-cpu/README.md)
+窄守卫另完成 38 个 CPU 分派用例和 8 个单卡 GPU 用例。七个回退形状的编译哈希与基线一致，两种短形状的计时范围与基线重叠。唯一启用新分块的 Q=KV=2,048 从 34.8877 降至 31.5308 ms，编译哈希与宽守卫相同。八组 BF16 输出均与基线逐元素一致。KV=8K/32K 的窄守卫已核对分派，单卡长形状的实测数字来自前一轮宽守卫，四卡请求另用同一编译模式完成对照。[窄守卫 GPU 实测](../raw/attention-prefill/micro-blockm32-q2048/verification.json) · [独立 CPU 检查](../raw/attention-prefill/micro-blockm32-q2048/independent-cpu/README.md)
 
 实测的单卡入口均以 `CUDA_VISIBLE_DEVICES=0` 运行，第二个位置参数 32 指全局 KV kernel 页长。每次用新的输出目录。tile32 的旧命令省略候选名（该版默认 tile32），完整命令行和当时的源码分别保存在归档。下面两段复现 tile32 与宽守卫；窄守卫单卡验证使用参数 `32 blockm32_q2048 smoke`。[窄守卫实际命令与源码](../raw/attention-prefill/micro-blockm32-q2048/attempt.tar.gz)
 
@@ -58,7 +58,9 @@ CUDA_VISIBLE_DEVICES=0 bash kernels/attention_prefill/run_benchmark.sh "$block_r
 
 服务对照保持基线与守卫版本双方一致的 compiled 模式，重新测量两边的 8K、32K 负载和八题质量。历史 31B 短请求基线启用了 `VLLM_COMPILE` 和 `FULL_AND_PIECEWISE`，此前长 PD 实验采用 eager。上述单卡时间和四卡 eager 的设备占比都不能直接折算为 compiled 请求的 TTFT 提升。[历史编译配置](../raw/baselines/31b-tp4/stdout.excerpt.txt) · [具体实验余项](remaining-tests.md)
 
-首次 compiled 基线在图捕获完成后、服务健康就绪前出现 rank 0 无栈退出。驱动返回 1，端口与四卡成功释放，没有请求进入性能或质量统计。事后可见 cgroup 的 OOM 计数为 0，退出原因仍未知。用相同服务参数重试，仅开启 Python 原生故障处理器并在启动期间只读观察自有 worker；基线已于 08:05:34 UTC 就绪，A/B 正在运行。这次就绪只说明相同配置能够启动。[40 份失败现场原件](../raw/attention-prefill/serving-compiled-initial-failure/artifact-manifest.json) · [启动、图捕获与停止的证据边界](attention-prefill.md#四卡-compiled-服务的启动记录)
+首次 compiled 基线在图捕获完成后、服务健康就绪前出现 rank 0 无栈退出。驱动返回 1，端口与四卡成功释放，没有请求进入性能或质量统计。事后可见 cgroup 的 OOM 计数为 0，退出原因仍未知。用相同服务参数重试，开启 Python 原生故障处理器并在启动期间只读观察自有 worker；基线于 08:05:34 UTC 就绪，之后两臂均完成全部请求并释放端口和四卡。首次曾编译并写入 AOT 缓存，成功重试的两臂直接复用了同一缓存；该启动状态差异不等于已定位或修复退出原因。[40 份失败现场原件](../raw/attention-prefill/serving-compiled-initial-failure/artifact-manifest.json) · [启动、图捕获与停止的证据边界](attention-prefill.md#四卡-compiled-服务的启动记录)
+
+四卡 compiled TP4 基线与窄守卫各测 8K、32K 输入，固定生成 128 token、并发 1，每种长度各预热一次后正式测三次。以两臂各自中位数计算，8K 的 TTFT 从 11.497 降至 10.755 秒（−6.45%），完整请求时间从 19.699 降至 18.968 秒（−3.71%）；32K 的 TTFT 从 109.978 降至 97.147 秒（−11.67%），完整请求时间从 126.194 降至 113.396 秒（−10.14%）。TPOT 两组均略增。16 次性能请求本地缓存命中与外部 KV 均为零，八对输入和输出 token 均相同。独立八题两臂同错 follow，均为 7/8，全部 220 个参考位置的对数概率一致。运行顺序固定为先基线、后候选，首次未就绪的启动记录排除在性能对照之外。[实际启动和两臂回收](../raw/attention-prefill/serving-compiled/artifact-manifest.json) · [原始 SSE 与逐对独立复算](../raw/attention-prefill/serving-compiled/independent-replay.json) · [专题及口径](attention-prefill.md#四卡-compiled-服务的配对结果)
 
 ### 专家 GEMM 的下一步边界
 
