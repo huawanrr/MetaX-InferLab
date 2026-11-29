@@ -232,9 +232,9 @@ def compare(args):
     dirs = (args.baseline, args.candidate)
     meta = [json.loads((d / "workload.json").read_bytes()) for d in dirs]
     candidate = meta[1]["arm"]
-    if meta[0]["arm"] != "baseline" or candidate not in ("tile32", "blockm32", "blockm32_q2048", "pvacc_q2048"):
+    if meta[0]["arm"] != "baseline" or candidate not in ("tile32", "blockm32", "blockm32_q2048", "pvacc_q2048", "warps8_q2048"):
         raise ValueError("Expected baseline followed by a supported candidate")
-    control = "blockm32_q2048" if candidate == "pvacc_q2048" else "compat_tile16"
+    control = "blockm32_q2048" if candidate in ("pvacc_q2048", "warps8_q2048") else "compat_tile16"
     if any(m.get("baseline_variant", "compat_tile16") != control for m in meta):
         raise ValueError("The selected candidate has the wrong baseline variant")
     delta_key = f"{candidate}_minus_baseline"
@@ -281,7 +281,7 @@ if __name__ == "__main__":
     sub = parser.add_subparsers(dest="mode", required=True)
     execute = sub.add_parser("run")
     execute.add_argument("--base", required=True)
-    execute.add_argument("--arm", choices=("baseline", "tile32", "blockm32", "blockm32_q2048", "pvacc_q2048"), required=True)
+    execute.add_argument("--arm", choices=("baseline", "tile32", "blockm32", "blockm32_q2048", "pvacc_q2048", "warps8_q2048"), required=True)
     execute.add_argument("--baseline-variant", choices=("compat_tile16", "blockm32_q2048"), default="compat_tile16")
     execute.add_argument("--out", type=Path, required=True)
     execute.add_argument("--timeout", type=int, default=600)

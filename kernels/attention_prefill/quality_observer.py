@@ -37,7 +37,7 @@ class _Terminal:
             row["launches"].append(entry)
             compiled = launch(*args, **kwargs)
             entry["compiled_hash"] = compiled.hash
-            meta = compiled.metadata
+            meta = getattr(compiled, "metadata", None)
             entry["compiled"] = {key: getattr(meta, key, None)
                                  for key in ("num_warps", "num_stages", "num_ctas", "shared")}
             return compiled
@@ -153,7 +153,8 @@ class _Observer:
         key = row["max_q"], row["max_k"], row["head_dim"]
         group = self.groups.setdefault(key, {"calls": 0, "launches": 0, "errors": 0,
                                              "pv_true": 0, "pv_false": 0, "pv_absent": 0,
-                                             "layers": set(), "compiled_hashes": set()})
+                                             "layers": set(), "compiled_hashes": set(),
+                                             "compiled_num_warps": {}})
         group["calls"] += 1
         group["errors"] += int("error" in row or not row["launches"]
                                or any(not e.get("compiled_hash") for e in row["launches"]))
@@ -161,6 +162,10 @@ class _Observer:
             group["layers"].add(row["layer"])
         for entry in row["launches"]:
             group["launches"] += 1
+            warps = entry.get("compiled", {}).get("num_warps")
+            warp_key = str(warps) if type(warps) is int and warps > 0 else "unknown"
+            histogram = group["compiled_num_warps"]
+            histogram[warp_key] = histogram.get(warp_key, 0) + 1
             if entry["kwargs"].get("PV_ACCUMULATE", False):
                 group["pv_true"] += 1
             else:

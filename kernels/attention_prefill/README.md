@@ -16,7 +16,7 @@
 
 PV 已完成四卡服务对照：32K TTFT 中位数降低 27.16%，但四篇自然长文的平均 NLL 上升且生成均有分叉。当前继续保留窄 M32 作为服务基线。[服务性能与质量复核](../../results/reports/attention-prefill.md#第二轮四卡服务pv-提速伴随长文质量变化)
 
-第五项 `warps8_q2048` 也从窄 M32 派生，仅在相同目标条件下显式指定 `num_warps=8`。GPU kernel 与辅助函数源码保持相同，累加算式、分块和网格均不变。CPU 检查执行 38 组真实 wrapper 调用，核对七个目标只新增该 launch 参数，31 个回退保留全部参数与张量身份。实际编译布局仍可能改变，因此单卡测量另设严格门槛：完整有限 BF16 输出的 16 位表示须与控制组逐元素相同，包括正负零。未通过则保存错误和差异数量，停止后续长形状。本候选目前仅接入单卡入口。[完整 wrapper 检查](check_warps.py)
+第五项 `warps8_q2048` 也从窄 M32 派生，仅在相同目标条件下显式指定 `num_warps=8`。GPU kernel 与辅助函数源码保持相同，累加算式、分块和网格均不变。CPU 检查执行 38 组真实 wrapper 调用，核对七个目标只新增该 launch 参数，31 个回退保留全部参数与张量身份。实际编译布局仍可能改变，因此单卡测量另设严格门槛：完整有限 BF16 输出的 16 位表示须与控制组逐元素相同，包括正负零。未通过则保存错误和差异数量，停止后续长形状。本候选通过单卡门槛后，使用同一套服务入口复测请求延迟与长文质量。[完整 wrapper 检查](check_warps.py)
 
 31B TP4 的 cache 配置基础块长为 16，混合 KV manager 为全局层分配每块 32 个 token、滑窗层 16。MACA 后端支持 16 的倍数。BF16 缓存形状为 `[blocks, kv_heads, block, 2*dim]`，取实际 backend stride order 后，执行与服务相同的 `transpose(1,2).split(dim, dim=-1)`。全局层的 KV 投影可以共享权重，测量中使用独立的归一化后 K 和 V。真实 worker 的 K/V 视图、每层实际块长、scale、选定分支和 kernel 计时以回调与设备 trace 为准。[缓存页统一](../../docs/03_kv_cache.md) · [TP4 cache 配置](../../results/raw/kv-cache/tp4-31b-cache.prom)
 
@@ -79,7 +79,7 @@ python -P kernels/attention_prefill/profile_report.py \
 
 ## 两次真实服务启动，逐轮比较同一条请求
 
-从仓库根目录运行。四卡均空闲、指定候选已通过单卡正确性和资源检查后，脚本启动 31B BF16 TP4 基线与候选。服务第三个参数选择 `tile32`（默认）、`blockm32`、`blockm32_q2048` 或 `pvacc_q2048`。前三项以兼容 M16 为对照，PV 项以已验证的窄 M32 为对照，实际角色写入模块清单和性能报告。服务参数相同，包括模型长度 33,280、chunked Prefill 每步最多 2,048 token、开启前缀缓存。服务默认监听本机端口 18423，可通过 `C500_ATTN_SERVING_PORT` 指定空闲端口。[启动脚本](run_serving_compare.sh)
+从仓库根目录运行。四卡均空闲、指定候选已通过单卡正确性和资源检查后，脚本启动 31B BF16 TP4 基线与候选。服务第三个参数选择 `tile32`（默认）、`blockm32`、`blockm32_q2048`、`pvacc_q2048` 或 `warps8_q2048`。前三项以兼容 M16 为对照，后两项以已验证的窄 M32 为对照，实际角色写入模块清单和性能报告。服务参数相同，包括模型长度 33,280、chunked Prefill 每步最多 2,048 token、开启前缀缓存。服务默认监听本机端口 18423，可通过 `C500_ATTN_SERVING_PORT` 指定空闲端口。[启动脚本](run_serving_compare.sh)
 
 第二个参数选共同的执行模式。`eager` 是本轮长 PD 对照和设备归因使用的模式；`compiled` 使用原短请求基线的 `VLLM_COMPILE` 与 `FULL_AND_PIECEWISE` 策略，按当前最多四条序列捕获 1、2、4 的形状。选择写入 `execution-mode.txt`，两臂实际参数须完全相同。原短基线的上下文为 4096、捕获上限为 8，不能直接把旧数字当作新长输入的对照。候选收益应在共同启用编译和图的配置下重新验证。[历史 TP4 实际配置](../../results/raw/baselines/31b-tp4/stdout.excerpt.txt)
 
@@ -95,7 +95,7 @@ bash kernels/attention_prefill/run_serving_compare.sh "$AB_PARENT/ab" compiled b
 
 每臂完成性能请求后，另跑相同的八道固定问答，保存生成文本、token ID、按标准答案的判分，以及 teacher forcing 给出的标准答案逐 token 对数概率。`ab/quality-compare.json` 汇总答对题数、生成序列一致题数和可取得的配对 NLL。这八题用于检查已测任务的行为变化。每臂停止后，`release.json` 记录端口与四卡进程表的逐次检查。停止和等待共用 35 秒期限，任一资源仍被占用时结束本次运行并保留现场。[固定问答与评分](../../benchmarks/kv_cache/quality.py) · [回收检查](serving_release.py)
 
-PV 改动会改变部分 BF16 输出，服务对照还要求四篇自然长文。以下数据路径已在当前服务器核验；准备器检查固定 parquet 和 31B tokenizer 的 SHA，再按指定文章生成居中的 4,096-token 窗口。第五个参数是这份输入清单。
+PV 改动会改变部分 BF16 输出，服务对照还要求四篇自然长文；8-warp 候选沿用相同质量检查。以下数据路径已在当前服务器核验；准备器检查固定 parquet 和 31B tokenizer 的 SHA，再按指定文章生成居中的 4,096-token 窗口。第五个参数是这份输入清单。
 
 ```bash
 PV_PARENT=$(mktemp -d /data/MetaX-InferLab/runs/attention-pv-serving-XXXXXX)
@@ -105,6 +105,11 @@ python -P kernels/attention_prefill/long_quality.py prepare \
 PYTHONFAULTHANDLER=1 bash kernels/attention_prefill/run_serving_compare.sh \
     "$PV_PARENT/run" compiled pvacc_q2048 candidate-first "$PV_PARENT/long-samples.json" \
     > "$PV_PARENT/driver.log" 2>&1
+# 8-warp 复测使用新输出目录；同一份经过散列核验的语料清单可以复用。
+WARP_PARENT=$(mktemp -d /data/MetaX-InferLab/runs/attention-warps8-serving-XXXXXX)
+PYTHONFAULTHANDLER=1 bash kernels/attention_prefill/run_serving_compare.sh \
+    "$WARP_PARENT/run" compiled warps8_q2048 candidate-first "$PV_PARENT/long-samples.json" \
+    > "$WARP_PARENT/driver.log" 2>&1
 ```
 
 此模式只在本机监听的服务启用开发 RPC。计时前核对四个 worker 未挂质量观察器；所有性能与固定问答请求完成后，才在每篇长文前后分别挂载、撤下观察器。逐 rank 的层名、实际 Q/K 长度、终端 launch 参数和编译指纹用于核验两块完整 Prefill。每篇直接比较块内两个 128-token 区间的参考概率，共 1,024 个位置，并保留每篇 64-token 贪心续写。完整 HTTP 字节、独立盐、缓存计数和 RPC 记录可复算，`long-quality-compare.json` 报告逐位置和逐篇变化。这四篇的结果不能外推为全面质量保证。[长文输入及评分](long_quality.py) · [只在质量阶段挂载的观察器](quality_observer.py)

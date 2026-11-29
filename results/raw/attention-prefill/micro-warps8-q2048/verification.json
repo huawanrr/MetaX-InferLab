@@ -1,0 +1,399 @@
+{
+  "scope": "One C500. Times are baseline and candidate, in that order. Event medians are recalculated from eight rounds. Device durations are read from separate original Kineto traces. BF16 equality uses the captured runtime integer-view bit mismatch counters; full output tensors were not recorded.",
+  "attempt_sha256": "6054451c8cea5259216775e580c26f82a7171438feba95f227099279dc43e0ef",
+  "run_files": 106,
+  "commit": "228c269a61d5ca79139071e42bf158c6e5d426fd",
+  "frozen_source_files": 12,
+  "compiler_hash_count": 9,
+  "compiler_cache_files": 36,
+  "cpu_cases": 38,
+  "cases": [
+    {
+      "suite": "smoke",
+      "case": "odd-tail",
+      "active": false,
+      "BF16_elements": 69632,
+      "reported_different_bitpatterns": 0,
+      "event_median_ms": [
+        0.4915626645088196,
+        0.48593066136042273
+      ],
+      "median_speed_ratio": 1.0115901374336604,
+      "event_time_reduction_pct": 1.1457345227844917,
+      "paired_event_speed_ratios": [
+        1.0089890948701123,
+        0.986353445841196,
+        0.9970542545836693,
+        1.0127682362675747,
+        1.0138426325929126,
+        1.018127435153674,
+        1.0325872858541687,
+        0.9953737130721069
+      ],
+      "raw_kineto_kernel_sum_ms": [
+        0.417024,
+        0.409088
+      ],
+      "compiled_hashes": [
+        [
+          "a4eac822717db7978a6da27b5781c7b7b841010b163f28a259d2cb9a2ef9a6fd"
+        ],
+        [
+          "a4eac822717db7978a6da27b5781c7b7b841010b163f28a259d2cb9a2ef9a6fd"
+        ]
+      ]
+    },
+    {
+      "suite": "smoke",
+      "case": "ragged-prefill-decode",
+      "active": false,
+      "BF16_elements": 208896,
+      "reported_different_bitpatterns": 0,
+      "event_median_ms": [
+        0.5591040054957073,
+        0.5622613430023193
+      ],
+      "median_speed_ratio": 0.9943845730354629,
+      "event_time_reduction_pct": -0.5647138055848266,
+      "paired_event_speed_ratios": [
+        1.0424306403565813,
+        1.0083599613399916,
+        1.011658247047776,
+        0.9920705910170986,
+        0.9666119681820569,
+        0.9767406938143565,
+        1.0049774839832504,
+        0.9926278759108146
+      ],
+      "raw_kineto_kernel_sum_ms": [
+        0.490752,
+        0.468992
+      ],
+      "compiled_hashes": [
+        [
+          "5788d36522f8f975aa9276e0d7b51f7c60877771acf9cd919f237614f62fcb20"
+        ],
+        [
+          "5788d36522f8f975aa9276e0d7b51f7c60877771acf9cd919f237614f62fcb20"
+        ]
+      ]
+    },
+    {
+      "suite": "smoke",
+      "case": "smaller-kernel-page",
+      "active": false,
+      "BF16_elements": 69632,
+      "reported_different_bitpatterns": 0,
+      "event_median_ms": [
+        0.7098026672999065,
+        0.7086079915364584
+      ],
+      "median_speed_ratio": 1.0016859473470765,
+      "event_time_reduction_pct": 0.16831097127215644,
+      "paired_event_speed_ratios": [
+        1.0030243881512624,
+        0.9885031261694113,
+        1.0084554374842645,
+        0.9876308440133226,
+        1.0147363566515215,
+        1.0211137348519217,
+        1.0262139802779575,
+        0.9860973282972243
+      ],
+      "raw_kineto_kernel_sum_ms": [
+        0.617216,
+        0.605696
+      ],
+      "compiled_hashes": [
+        [
+          "94f04563dc2a898ee5a8ca59f2dd34a4293240133fc63734cbcb9ed09be254d4"
+        ],
+        [
+          "94f04563dc2a898ee5a8ca59f2dd34a4293240133fc63734cbcb9ed09be254d4"
+        ]
+      ]
+    },
+    {
+      "suite": "smoke",
+      "case": "global-decode-2d",
+      "active": false,
+      "BF16_elements": 4096,
+      "reported_different_bitpatterns": 0,
+      "event_median_ms": [
+        0.487338662147522,
+        0.4887040058771769
+      ],
+      "median_speed_ratio": 0.997206194929374,
+      "event_time_reduction_pct": -0.28016322851101005,
+      "paired_event_speed_ratios": [
+        1.0084018729479074,
+        0.997165109594586,
+        1.007475677050622,
+        0.9761616656275292,
+        0.9670995583031319,
+        1.0024385369297535,
+        1.0435726281751432,
+        0.9989423505100481
+      ],
+      "raw_kineto_kernel_sum_ms": [
+        0.434944,
+        0.407296
+      ],
+      "compiled_hashes": [
+        [
+          "a4eac822717db7978a6da27b5781c7b7b841010b163f28a259d2cb9a2ef9a6fd"
+        ],
+        [
+          "a4eac822717db7978a6da27b5781c7b7b841010b163f28a259d2cb9a2ef9a6fd"
+        ]
+      ]
+    },
+    {
+      "suite": "smoke",
+      "case": "global-decode-segmented",
+      "active": false,
+      "BF16_elements": 4096,
+      "reported_different_bitpatterns": 0,
+      "event_median_ms": [
+        0.3869866728782654,
+        0.3864746689796448
+      ],
+      "median_speed_ratio": 1.0013248058403734,
+      "event_time_reduction_pct": 0.1323053051963008,
+      "paired_event_speed_ratios": [
+        1.0719119679576192,
+        0.9993518171758184,
+        1.0073008891039996,
+        0.9927536194835781,
+        1.0124777091125698,
+        0.9860496496404014,
+        0.9973556432082359,
+        1.0007295208977387
+      ],
+      "raw_kineto_kernel_sum_ms": [
+        0.205824,
+        0.20352
+      ],
+      "compiled_hashes": [
+        [
+          "a1ea8f8d11707dafafed3e866d9586970ec26291085fdf1c0590586bd926ab02",
+          "4d5e4d1c9006ded5ce3045225f98f9dffde8d30b7bcf0950166e0d98e494f95d"
+        ],
+        [
+          "a1ea8f8d11707dafafed3e866d9586970ec26291085fdf1c0590586bd926ab02",
+          "4d5e4d1c9006ded5ce3045225f98f9dffde8d30b7bcf0950166e0d98e494f95d"
+        ]
+      ]
+    },
+    {
+      "suite": "smoke",
+      "case": "31b-windowed",
+      "active": false,
+      "BF16_elements": 67584,
+      "reported_different_bitpatterns": 0,
+      "event_median_ms": [
+        1.7239893277486167,
+        1.7197226683298745
+      ],
+      "median_speed_ratio": 1.0024810159785158,
+      "event_time_reduction_pct": 0.24748757721800851,
+      "paired_event_speed_ratios": [
+        1.0130336610918314,
+        1.0117879022785181,
+        1.0144690266140155,
+        1.0044085123658122,
+        1.0001988055562265,
+        1.0018482233134614,
+        0.9986507643760469,
+        0.9931051882230197
+      ],
+      "raw_kineto_kernel_sum_ms": [
+        1.671424,
+        1.651712
+      ],
+      "compiled_hashes": [
+        [
+          "6dc7983b4a8d6b94cf2865033a2ee6e152e454b09f93ca13f2f2374b67612f3a"
+        ],
+        [
+          "6dc7983b4a8d6b94cf2865033a2ee6e152e454b09f93ca13f2f2374b67612f3a"
+        ]
+      ]
+    },
+    {
+      "suite": "smoke",
+      "case": "windowed-512-fallback",
+      "active": false,
+      "BF16_elements": 69632,
+      "reported_different_bitpatterns": 0,
+      "event_median_ms": [
+        0.2843733330567678,
+        0.2842026650905609
+      ],
+      "median_speed_ratio": 1.0006005150097819,
+      "event_time_reduction_pct": 0.060015460793161335,
+      "paired_event_speed_ratios": [
+        1.0839918334156338,
+        1.024713133333251,
+        0.9207415574806447,
+        1.0003028490658077,
+        0.9877282015537002,
+        0.9924698920865,
+        1.0200242833322928,
+        0.9334543123037825
+      ],
+      "raw_kineto_kernel_sum_ms": [
+        0.111872,
+        0.113152
+      ],
+      "compiled_hashes": [
+        [
+          "80f65a7414556ad7ec3832a4231909ee188a4dfa6ba7f6fc84e5a853b954c227"
+        ],
+        [
+          "80f65a7414556ad7ec3832a4231909ee188a4dfa6ba7f6fc84e5a853b954c227"
+        ]
+      ]
+    },
+    {
+      "suite": "smoke",
+      "case": "q2048-kv2048",
+      "active": true,
+      "BF16_elements": 8388608,
+      "reported_different_bitpatterns": 0,
+      "event_median_ms": [
+        31.436117808024086,
+        27.590911865234375
+      ],
+      "median_speed_ratio": 1.1393649460217667,
+      "event_time_reduction_pct": 12.231809176539665,
+      "paired_event_speed_ratios": [
+        1.14348593928509,
+        1.135576124258258,
+        1.134955126311413,
+        1.1339186424937067,
+        1.1445217576306497,
+        1.1389562116398633,
+        1.1288755512372477,
+        1.1443215352277518
+      ],
+      "raw_kineto_kernel_sum_ms": [
+        31.669504,
+        27.586560000000002
+      ],
+      "compiled_hashes": [
+        [
+          "4ee44c27458e51f70b1c467e86d51d78e42a419f9fee6ba89f072c2c372873e4"
+        ],
+        [
+          "78ad1c3798cbfc141e6d87f2c4c5efd53b87bec7143f3144a3cd8b1150ca49d0"
+        ]
+      ]
+    },
+    {
+      "suite": "long",
+      "case": "q2048-kv2048",
+      "active": true,
+      "BF16_elements": 8388608,
+      "reported_different_bitpatterns": 0,
+      "event_median_ms": [
+        31.498026529947914,
+        27.589717864990234
+      ],
+      "median_speed_ratio": 1.1416581599015587,
+      "event_time_reduction_pct": 12.408106461024504,
+      "paired_event_speed_ratios": [
+        1.137813134648736,
+        1.1462261034081833,
+        1.1317293539287667,
+        1.1380478918473986,
+        1.1389537348308498,
+        1.1396028006110759,
+        1.1380420889178569,
+        1.143479080380317
+      ],
+      "raw_kineto_kernel_sum_ms": [
+        31.271168000000003,
+        27.685888
+      ],
+      "compiled_hashes": [
+        [
+          "4ee44c27458e51f70b1c467e86d51d78e42a419f9fee6ba89f072c2c372873e4"
+        ],
+        [
+          "78ad1c3798cbfc141e6d87f2c4c5efd53b87bec7143f3144a3cd8b1150ca49d0"
+        ]
+      ]
+    },
+    {
+      "suite": "long",
+      "case": "q2048-kv8192",
+      "active": true,
+      "BF16_elements": 8388608,
+      "reported_different_bitpatterns": 0,
+      "event_median_ms": [
+        198.7807108561198,
+        172.20313517252606
+      ],
+      "median_speed_ratio": 1.1543385122284,
+      "event_time_reduction_pct": 13.370299144785214,
+      "paired_event_speed_ratios": [
+        1.1557588700376475,
+        1.1537743586342062,
+        1.1539755137942724,
+        1.1561157310604624,
+        1.151302080937482,
+        1.1531585336676915,
+        1.153389934256021,
+        1.1542575859861608
+      ],
+      "raw_kineto_kernel_sum_ms": [
+        198.748416,
+        172.17407999999998
+      ],
+      "compiled_hashes": [
+        [
+          "4ee44c27458e51f70b1c467e86d51d78e42a419f9fee6ba89f072c2c372873e4"
+        ],
+        [
+          "78ad1c3798cbfc141e6d87f2c4c5efd53b87bec7143f3144a3cd8b1150ca49d0"
+        ]
+      ]
+    },
+    {
+      "suite": "long",
+      "case": "q2048-kv32768",
+      "active": true,
+      "BF16_elements": 8388608,
+      "reported_different_bitpatterns": 0,
+      "event_median_ms": [
+        870.7563069661458,
+        753.49658203125
+      ],
+      "median_speed_ratio": 1.1556207788213066,
+      "event_time_reduction_pct": 13.466422694478942,
+      "paired_event_speed_ratios": [
+        1.1568213771242497,
+        1.1548126133429455,
+        1.1537166187496068,
+        1.1550687371056159,
+        1.1558288690461724,
+        1.1553919750136483,
+        1.1574762944310195,
+        1.1551681897420643
+      ],
+      "raw_kineto_kernel_sum_ms": [
+        872.144384,
+        753.179904
+      ],
+      "compiled_hashes": [
+        [
+          "4ee44c27458e51f70b1c467e86d51d78e42a419f9fee6ba89f072c2c372873e4"
+        ],
+        [
+          "78ad1c3798cbfc141e6d87f2c4c5efd53b87bec7143f3144a3cd8b1150ca49d0"
+        ]
+      ]
+    }
+  ]
+}

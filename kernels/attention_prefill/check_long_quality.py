@@ -29,7 +29,7 @@ def group(arm, key, targeted):
     enabled = targeted and arm == q.CANDIDATE
     return {"max_q": 2048 if targeted else 1, "max_k": key, "head_dim": 512, "calls": n, "launches": n,
             "errors": 0, "distinct_layers": n, "layers": layers, "compiled_hashes": ["fixture-compiled-hash"],
-            "pv_true": n if enabled else 0, "pv_false": 0 if enabled else n, "pv_absent": n if arm == q.CONTROL else 0}
+            "pv_true": n if enabled else 0, "pv_false": 0 if enabled else n, "pv_absent": 0 if arm == q.CANDIDATE else n}
 
 
 class Mock(BaseHTTPRequestHandler):
@@ -70,10 +70,22 @@ class Mock(BaseHTTPRequestHandler):
             if action == "end":
                 for row in results:
                     groups = [group(server.arm, 2048, True), group(server.arm, 4096, True), group(server.arm, 4097, False)]
-                    row["summary"] = {"calls": 21, "launches": 21, "errors": 0, "groups": groups}
+                    if server.report_warps:
+                        for key in (2048, 4096):
+                            g = group(server.arm, key, False)
+                            g.update(max_q=2048, head_dim=256, calls=50, launches=50, distinct_layers=50,
+                                     layers=[f"window-{j}" for j in range(50)], pv_false=50, pv_absent=50)
+                            groups.append(g)
+                        for g in groups:
+                            warps = "8" if server.arm == q.WARPS8 and g["max_q"] == 2048 and g["head_dim"] == 512 else "4"
+                            g["compiled_num_warps"] = {warps: g["launches"]}
+                    row["summary"] = {"calls": sum(g["calls"] for g in groups), "launches": sum(g["launches"] for g in groups),
+                                      "errors": 0, "groups": groups}
                 if server.fault == "inactive":
                     g = results[2]["summary"]["groups"][1]
                     g.update(pv_true=0, pv_false=10)
+                if server.fault == "wrong-target-warps":
+                    results[2]["summary"]["groups"][1]["compiled_num_warps"] = {"4": 10}
             self.reply(q.encoded({"results": results}))
             return
         assert self.path == "/v1/completions" and body["request_id"] == server.active
@@ -113,6 +125,7 @@ def mock_server():
         server.events = []
         server.active = None
         server.fault = None
+        server.report_warps = False
         Thread(target=server.serve_forever, daemon=True).start()
         try:
             yield server
@@ -120,10 +133,12 @@ def mock_server():
             server.shutdown()
 
 
-def must_reject(action):
+def must_reject(action, detail=None):
     try:
         action()
-    except (ValueError, KeyError):
+    except (ValueError, KeyError) as error:
+        if detail:
+            assert detail in str(error), error
         return
     raise AssertionError("Invalid evidence was accepted")
 
@@ -178,7 +193,53 @@ def main():
             assert (folder/"error.json").is_file() and (folder/"end/response.http.gz").is_file()
             assert (folder/"response.http.gz").is_file() == (fault != "begin-rank")
             assert server.active is None and server.events[-1][0] == "end"
-        print("8 paired HTTP completions, 16 four-rank RPCs, 1024 gold positions, 3 replay corruptions and 7 failure/cleanup cases passed.")
+        server.report_warps = True
+        server.fault = None
+        for arm in (q.CONTROL, q.WARPS8):
+            server.arm = args.arm = arm
+            args.output_dir = root / ("warps-pair-" + arm)
+            q.run(args)
+        pair = SimpleNamespace(baseline=root/("warps-pair-"+q.CONTROL), candidate=args.output_dir, output=root/"warps.json")
+        q.compare(pair)
+        result = json.loads(pair.output.read_bytes())
+        assert result["candidate"] == q.WARPS8 and result["summary"]["positions"] == 1024
+        assert all(d["first_different_index"] is None and d["greedy_ids"][q.WARPS8] == d["greedy_ids"][q.CONTROL]
+                   for d in result["documents"])
+        pair.output = root/"invalid-warps.json"
+        for directory, before, after in [(pair.baseline, b'"4":10', b'"8":10'), (pair.candidate, b'"4":1}', b'"8":1}')]:
+            source = directory/"doc-0/end/response.http.gz"
+            saved = source.read_bytes()
+            raw = gzip.decompress(saved)
+            assert before in raw
+            source.write_bytes(gzip.compress(raw.replace(before, after, 1)))
+            must_reject(lambda: q.compare(pair))
+            source.write_bytes(saved)
+        # Remove both window groups from the same rank in both arms and keep its aggregate counts internally consistent.
+        saved_ends = {}
+        for directory in (pair.baseline, pair.candidate):
+            obs = directory/"doc-0/end"
+            source = obs/"response.http.gz"
+            saved_ends[source] = source.read_bytes()
+            _, response = q.read_exchange(obs, "/collective_rpc")
+            summary = response["results"][2]["summary"]
+            summary["groups"] = [g for g in summary["groups"] if g["head_dim"] != 256]
+            summary["calls"] = sum(g["calls"] for g in summary["groups"])
+            summary["launches"] = sum(g["launches"] for g in summary["groups"])
+            body = q.encoded(response)
+            source.write_bytes(gzip.compress(f"HTTP/1.1 200 OK\r\nContent-Length: {len(body)}\r\n\r\n".encode() + body))
+        must_reject(lambda: q.compare(pair), "same fifty window layers")
+        for source, saved in saved_ends.items():
+            source.write_bytes(saved)
+        # The historical PV control lacks compiled warp evidence required for a warp comparison.
+        pair.baseline = root/q.CONTROL
+        must_reject(lambda: q.compare(pair))
+        server.fault = "wrong-target-warps"
+        args.output_dir = root/server.fault
+        must_reject(lambda: q.run(args))
+        assert (args.output_dir/"doc-0/error.json").is_file() and server.active is None
+        print("Both four-document comparisons passed (1024 gold positions each). "
+              "PV: 3 replay corruptions and 7 failure/cleanup cases rejected. "
+              "Warps8: incorrect control/target/fallback warps, missing historical metadata and jointly absent window groups rejected.")
 
 
 if __name__ == "__main__":

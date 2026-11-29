@@ -1,0 +1,17 @@
+{
+  "revision": "228c269a61d5ca79139071e42bf158c6e5d426fd",
+  "frozen_files_at_commit": {
+    "kernels/attention_prefill/benchmark.py": "0b73d6c7406fb09f616033477840f5ffca2bb5d3548e4522b3647f64a8124866",
+    "kernels/attention_prefill/check_cpu.py": "89c5e7cf452ff7dea8c5851511faa497d0162bb339871b7e1bd334c6c807616b",
+    "kernels/attention_prefill/check_warps.py": "5d5ab34e75ee3c09de347db0c377ee5d7b96575190304ced345a3743d2dadb18",
+    "kernels/attention_prefill/fixtures.py": "abac6633582ef2b6eb7d9ff52779d331ca6b6fa4aaa88eebc395f3e5f2629aeb",
+    "kernels/attention_prefill/prepare.py": "2cf2891bebf02f63f5c6a5f4f491bbc8511723d5d296b75d845e341352fcb882",
+    "kernels/attention_prefill/profile_report.py": "5a3528bcc750664e01bbb77d0ff09abab3e397c545795f32130990ff6803de19",
+    "kernels/attention_prefill/run_benchmark.sh": "d8b1e99805f2e7d477e27f25d0a6b5c21c24289bbd6f2e58c4936b09a773dd1e",
+    "results/raw/attention-prefill/micro-blockm32-q2048/independent-cpu/compare_wrappers.py": "04f00b7e1881907b68da6c6a78b4d56d48c2b736ca7a3269fbe6bb526f72691f",
+    "results/raw/attention-prefill/micro-blockm32-q2048/independent-cpu/kv-blockm-independent.py": "916ac5c741ce93733d878696b2e1fd4ef28221bb07696b25bcee96de62cb08a4",
+    "scripts/c500_triton_attention/sitecustomize.py": "199917f7a68ffc56c217de54efda877ef42329951766d64704d4f41eac8546d9",
+    "tests/kernels/paged_kv.py": "5319d7042cf57b8840ba1eb83abc43670b3a4b69cabda4a92dec09df9d917ca3",
+    "tools/trace_analyzer/moe.py": "3f6fd8f7ba9b825bb26ca7742151d71c6f0ed0bcbf1d9c777587c737414f10c7"
+  }
+}

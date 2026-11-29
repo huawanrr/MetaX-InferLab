@@ -1,0 +1,275 @@
+{
+  "4d5e4d1c9006ded5ce3045225f98f9dffde8d30b7bcf0950166e0d98e494f95d": {
+    "kernel": "reduce_segments",
+    "observations": [
+      [
+        "smoke",
+        "global-decode-segmented",
+        "baseline"
+      ],
+      [
+        "smoke",
+        "global-decode-segmented",
+        "warps8_q2048"
+      ]
+    ],
+    "files": {
+      "reduce_segments.json": "59ab01aeb37abd97ca52add07fae0c7e1bc3d8b62685edc8f060585e77297345",
+      "reduce_segments.ttgir": "de0e58f8a878b23adda9210129842ff04807d40a8d92a774ed7f1279d7aa07a8",
+      "reduce_segments.llir": "efec816bf590748e5a812b1b24fca63b0d5c3f3f515b6a113d76cb90e5e59d0c",
+      "reduce_segments.mcfatbin": "85c3406b0c5e265138609f43ea68c73995115c3e7f5a59b567840c4bef20de5e"
+    },
+    "metadata": {
+      "num_warps": 4,
+      "num_stages": 3,
+      "num_ctas": 1,
+      "shared": 4096
+    }
+  },
+  "4ee44c27458e51f70b1c467e86d51d78e42a419f9fee6ba89f072c2c372873e4": {
+    "kernel": "kernel_unified_attention",
+    "observations": [
+      [
+        "smoke",
+        "q2048-kv2048",
+        "baseline"
+      ],
+      [
+        "long",
+        "q2048-kv2048",
+        "baseline"
+      ],
+      [
+        "long",
+        "q2048-kv8192",
+        "baseline"
+      ],
+      [
+        "long",
+        "q2048-kv32768",
+        "baseline"
+      ]
+    ],
+    "files": {
+      "kernel_unified_attention.json": "af3519e6482e6fa292c5d9ac9b2f299305db9fa9c9b00009a9590bd8f4ff4bf3",
+      "kernel_unified_attention.ttgir": "1dba4521379e74830412d134cf4996ef5a57d70ecfa57e0b8ec36856712be3c0",
+      "kernel_unified_attention.llir": "6279c50649c20ae78def683955e7ae529f7b8a618912f70cbd34041183ca0f9c",
+      "kernel_unified_attention.mcfatbin": "d9a8fc8996a6a5bfb6fa0cb7cfffd80b4def90a60f05644a7417c765805eee61"
+    },
+    "metadata": {
+      "num_warps": 4,
+      "num_stages": 1,
+      "num_ctas": 1,
+      "shared": 65536
+    }
+  },
+  "5788d36522f8f975aa9276e0d7b51f7c60877771acf9cd919f237614f62fcb20": {
+    "kernel": "kernel_unified_attention",
+    "observations": [
+      [
+        "smoke",
+        "ragged-prefill-decode",
+        "baseline"
+      ],
+      [
+        "smoke",
+        "ragged-prefill-decode",
+        "warps8_q2048"
+      ]
+    ],
+    "files": {
+      "kernel_unified_attention.json": "922d194564cfcb7e887aca7ce6c5f041c13755a91ed7307a07884ef00c99d041",
+      "kernel_unified_attention.ttgir": "8031ba87d6dd7dec269a20a675a1decc931e14f330461506552aef4b536fc8a1",
+      "kernel_unified_attention.llir": "a5663844daef54f630bbb80ad481c52f17495c566aefb365051021604f2e1e1f",
+      "kernel_unified_attention.mcfatbin": "4dc479d8f7c5ae4aff3858e48eae22d061e44a71649aaa73675d8f433f0a81bf"
+    },
+    "metadata": {
+      "num_warps": 4,
+      "num_stages": 1,
+      "num_ctas": 1,
+      "shared": 49152
+    }
+  },
+  "6dc7983b4a8d6b94cf2865033a2ee6e152e454b09f93ca13f2f2374b67612f3a": {
+    "kernel": "kernel_unified_attention",
+    "observations": [
+      [
+        "smoke",
+        "31b-windowed",
+        "baseline"
+      ],
+      [
+        "smoke",
+        "31b-windowed",
+        "warps8_q2048"
+      ]
+    ],
+    "files": {
+      "kernel_unified_attention.json": "b23c3f15dc45d64047203b600348b9dcca9042ee9fb8928c2966cdc5b78c4bce",
+      "kernel_unified_attention.ttgir": "a7fcdba4d46828bf53e80c926070bcfa81fb83e1943f16f81571d52bc3b2424d",
+      "kernel_unified_attention.llir": "f1a5425026e79bd8b440f76737789d71bd660a5d7d654650f5ad1bcbc55c1626",
+      "kernel_unified_attention.mcfatbin": "d37a704db347c32ce9091436ee7c9cc1cb41a3f21ee64ca284627bc602a0fd6f"
+    },
+    "metadata": {
+      "num_warps": 4,
+      "num_stages": 3,
+      "num_ctas": 1,
+      "shared": 58368
+    }
+  },
+  "78ad1c3798cbfc141e6d87f2c4c5efd53b87bec7143f3144a3cd8b1150ca49d0": {
+    "kernel": "kernel_unified_attention",
+    "observations": [
+      [
+        "smoke",
+        "q2048-kv2048",
+        "warps8_q2048"
+      ],
+      [
+        "long",
+        "q2048-kv2048",
+        "warps8_q2048"
+      ],
+      [
+        "long",
+        "q2048-kv8192",
+        "warps8_q2048"
+      ],
+      [
+        "long",
+        "q2048-kv32768",
+        "warps8_q2048"
+      ]
+    ],
+    "files": {
+      "kernel_unified_attention.json": "f3d31d167cc8c11bf33cba5810d3243cdd3952742ab8d4deafa01dd37452e98e",
+      "kernel_unified_attention.ttgir": "7d1aaeedd80b1d3caa2693d2258e9c2fe94454373b63668ee7d792bf420749a5",
+      "kernel_unified_attention.llir": "08c0ff0ad68231c80152a0eb7ca27185d95b3bc42bfafe1755875a2b9a7004b1",
+      "kernel_unified_attention.mcfatbin": "8070e4ca11c82220bfa895c4a17f6b6210d72329b427f3e92a01914bd3a6f8ca"
+    },
+    "metadata": {
+      "num_warps": 8,
+      "num_stages": 1,
+      "num_ctas": 1,
+      "shared": 65536
+    }
+  },
+  "80f65a7414556ad7ec3832a4231909ee188a4dfa6ba7f6fc84e5a853b954c227": {
+    "kernel": "kernel_unified_attention",
+    "observations": [
+      [
+        "smoke",
+        "windowed-512-fallback",
+        "baseline"
+      ],
+      [
+        "smoke",
+        "windowed-512-fallback",
+        "warps8_q2048"
+      ]
+    ],
+    "files": {
+      "kernel_unified_attention.json": "5bf30444b9c38fd24a6717a7ba9be7222d179b4a615940afec30308865d13cec",
+      "kernel_unified_attention.ttgir": "fb820ce8eab7142205ad18a476039c9895781f154a153256817d265af3ca8064",
+      "kernel_unified_attention.llir": "885bf9963ca3537ec5d2c493ca3b4221c039c963691858300aab39743edede48",
+      "kernel_unified_attention.mcfatbin": "4e3dde81dfa71c71c027d8d5834ee71ae87549b8b95ef438fe806449d7c7802a"
+    },
+    "metadata": {
+      "num_warps": 4,
+      "num_stages": 1,
+      "num_ctas": 1,
+      "shared": 33280
+    }
+  },
+  "94f04563dc2a898ee5a8ca59f2dd34a4293240133fc63734cbcb9ed09be254d4": {
+    "kernel": "kernel_unified_attention",
+    "observations": [
+      [
+        "smoke",
+        "smaller-kernel-page",
+        "baseline"
+      ],
+      [
+        "smoke",
+        "smaller-kernel-page",
+        "warps8_q2048"
+      ]
+    ],
+    "files": {
+      "kernel_unified_attention.json": "5cc9a85f66dd84fa0e29df896e481adfd90cc2af97e1154c66069264a62a64d8",
+      "kernel_unified_attention.ttgir": "635e05268a9c511358e925a17a31f463ed2fc42157719db926fd42d912ef8566",
+      "kernel_unified_attention.llir": "2f1dd3db6ef6b4230153ef5f4a33d35c055836fe8528c925bc2bad2af37789ea",
+      "kernel_unified_attention.mcfatbin": "815623492178e908a8b48966a4a1edf4a81e404f30486cd97affd42a8d548bb1"
+    },
+    "metadata": {
+      "num_warps": 4,
+      "num_stages": 1,
+      "num_ctas": 1,
+      "shared": 49152
+    }
+  },
+  "a1ea8f8d11707dafafed3e866d9586970ec26291085fdf1c0590586bd926ab02": {
+    "kernel": "kernel_unified_attention",
+    "observations": [
+      [
+        "smoke",
+        "global-decode-segmented",
+        "baseline"
+      ],
+      [
+        "smoke",
+        "global-decode-segmented",
+        "warps8_q2048"
+      ]
+    ],
+    "files": {
+      "kernel_unified_attention.json": "958d6426fac30d3c6faa3be45ec8122641ad46c108b4bb5d40a4a8e6521d49ae",
+      "kernel_unified_attention.ttgir": "e7e027604ae59458e107e4b15cb1c11a843d1b67223d98db78ba7c1489266466",
+      "kernel_unified_attention.llir": "7f864e70d1989714835bc561a2b1b9eeb14710bcd50e716a199f6bca51eeeb5a",
+      "kernel_unified_attention.mcfatbin": "983fb484721b4f38a35361f9f8dda351eb4efad582e8bd658168ddb0b996f5bf"
+    },
+    "metadata": {
+      "num_warps": 4,
+      "num_stages": 1,
+      "num_ctas": 1,
+      "shared": 49152
+    }
+  },
+  "a4eac822717db7978a6da27b5781c7b7b841010b163f28a259d2cb9a2ef9a6fd": {
+    "kernel": "kernel_unified_attention",
+    "observations": [
+      [
+        "smoke",
+        "odd-tail",
+        "baseline"
+      ],
+      [
+        "smoke",
+        "odd-tail",
+        "warps8_q2048"
+      ],
+      [
+        "smoke",
+        "global-decode-2d",
+        "baseline"
+      ],
+      [
+        "smoke",
+        "global-decode-2d",
+        "warps8_q2048"
+      ]
+    ],
+    "files": {
+      "kernel_unified_attention.json": "bd9735238c032c312f2fc02cdac5180bde619ad77cedcd90b63ccec59d16897a",
+      "kernel_unified_attention.ttgir": "6ace20b30dad8779a9f041c508f1d21e8dbef52cf4b7d21419d5c6139080ebf9",
+      "kernel_unified_attention.llir": "23a8edf62ead16865670e0526ae96b24bc142d1605ca6ff3952bac7cb26a9535",
+      "kernel_unified_attention.mcfatbin": "4dc479d8f7c5ae4aff3858e48eae22d061e44a71649aaa73675d8f433f0a81bf"
+    },
+    "metadata": {
+      "num_warps": 4,
+      "num_stages": 1,
+      "num_ctas": 1,
+      "shared": 49152
+    }
+  }
+}

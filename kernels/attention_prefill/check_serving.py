@@ -116,14 +116,15 @@ def main():
                 ("blockm32_q2048", "blockm32_q2048", "divergent", "compat_tile16"),
                 ("pv-control", "baseline", "normal", "blockm32_q2048"),
                 ("pvacc_q2048", "pvacc_q2048", "divergent", "blockm32_q2048"),
+                ("warps8_q2048", "warps8_q2048", "divergent", "blockm32_q2048"),
             ):
                 server.counters = dict.fromkeys(SOURCES, 0)
                 server.mode = mode
                 args.arm, args.out, args.baseline_variant = arm, out / folder, reference
                 run(args)
-            for candidate in ("tile32", "blockm32", "blockm32_q2048", "pvacc_q2048"):
-                control_folder = "pv-control" if candidate == "pvacc_q2048" else "baseline"
-                reference = "blockm32_q2048" if candidate == "pvacc_q2048" else "compat_tile16"
+            for candidate in ("tile32", "blockm32", "blockm32_q2048", "pvacc_q2048", "warps8_q2048"):
+                control_folder = "pv-control" if candidate in ("pvacc_q2048", "warps8_q2048") else "baseline"
+                reference = "blockm32_q2048" if candidate in ("pvacc_q2048", "warps8_q2048") else "compat_tile16"
                 paired = SimpleNamespace(baseline=out/control_folder, candidate=out/candidate,
                                          output=out/f"compare-{candidate}.json")
                 assert compare(paired) == 0
@@ -138,13 +139,14 @@ def main():
                     assert pair["first_different_index"] == (17 if n == INPUTS[0] else None)
                     assert (pair["tpot_ms"]["baseline"] is not None) == (n == 8192)
                     assert candidate in pair["wall_ms"] and f"{candidate}_minus_baseline" in pair["wall_ms"]
-            try:
-                compare(SimpleNamespace(baseline=out/"baseline", candidate=out/"pvacc_q2048",
-                                        output=out/"wrong-pv-control.json"))
-            except ValueError as error:
-                assert "baseline variant" in str(error)
-            else:
-                raise AssertionError("PV was incorrectly compared against the M16 control")
+            for candidate in ("pvacc_q2048", "warps8_q2048"):
+                try:
+                    compare(SimpleNamespace(baseline=out/"baseline", candidate=out/candidate,
+                                            output=out/f"wrong-{candidate}-control.json"))
+                except ValueError as error:
+                    assert "baseline variant" in str(error)
+                else:
+                    raise AssertionError(f"{candidate} was incorrectly compared against the M16 control")
             for mode in ("truncated", "hit", "http"):
                 args.out = out/mode
                 args.out.mkdir()
@@ -163,7 +165,7 @@ def main():
         finally:
             server.shutdown()
             thread.join()
-    print("PASS: 48 complete streams, 32 raw-SSE pair replays, wrong PV control rejected, 3 retained failure cases, 2 release scenarios")
+    print("PASS: 56 complete streams, 40 raw-SSE pair replays, two wrong M16 controls rejected, 3 retained failure cases, 2 release scenarios")
 
 
 if __name__ == "__main__":

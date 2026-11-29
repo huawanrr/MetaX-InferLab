@@ -8,19 +8,19 @@ execution=${2:-eager}
 candidate=${3:-tile32}
 order=${4:-baseline-first}
 samples=${5:-}
-[[ $# -le 5 && ( $candidate == tile32 || $candidate == blockm32 || $candidate == blockm32_q2048 || $candidate == pvacc_q2048 ) ]] || { echo 'Expected candidate: tile32, blockm32, blockm32_q2048 or pvacc_q2048' >&2; exit 2; }
+[[ $# -le 5 && ( $candidate == tile32 || $candidate == blockm32 || $candidate == blockm32_q2048 || $candidate == pvacc_q2048 || $candidate == warps8_q2048 ) ]] || { echo 'Expected candidate: tile32, blockm32, blockm32_q2048, pvacc_q2048 or warps8_q2048' >&2; exit 2; }
 case "$order" in
     baseline-first) arms=(baseline "$candidate") ;;
     candidate-first) arms=("$candidate" baseline) ;;
     *) echo 'Expected order: baseline-first or candidate-first' >&2; exit 2 ;;
 esac
-if [[ $candidate == pvacc_q2048 ]]; then
-    [[ -n $samples && -f $samples ]] || { echo 'PV requires a prepared long-quality samples JSON as argument 5' >&2; exit 2; }
+if [[ $candidate == pvacc_q2048 || $candidate == warps8_q2048 ]]; then
+    [[ -n $samples && -f $samples ]] || { echo 'M32-derived candidates require a prepared long-quality samples JSON as argument 5' >&2; exit 2; }
     # This benchmark binds only 127.0.0.1. RPC attaches the quality observer
     # after performance and fixed-answer requests have all finished.
     export VLLM_SERVER_DEV_MODE=1
 else
-    [[ -z $samples ]] || { echo 'Long-quality samples are supported only for the PV comparison' >&2; exit 2; }
+    [[ -z $samples ]] || { echo 'Long-quality samples are supported only for M32-derived comparisons' >&2; exit 2; }
 fi
 case "$execution" in
     eager) execution_flags=(--enforce-eager) ;;
@@ -42,14 +42,14 @@ run=$(cd "$run" && pwd)
 printf '%s\n' "$execution" > "$run/execution-mode.txt"
 printf '%s\n' "$candidate" > "$run/candidate.txt"
 printf '%s\n' "${arms[@]}" > "$run/arm-order.txt"
-if [[ $candidate == pvacc_q2048 ]]; then
+if [[ $candidate == pvacc_q2048 || $candidate == warps8_q2048 ]]; then
     cp "$samples" "$run/long-quality-samples.json"
 fi
 mkdir "$run/source"
 cp "$here"/{serving_compare.py,serving_worker.py,serving_release.py,run_serving_compare.sh,prepare.py} "$run/source/"
 cp "$repo"/scripts/{start_vllm.sh,stop_vllm.sh,vllm_process.py,c500_triton_attention/sitecustomize.py} "$run/source/"
 cp "$repo/benchmarks/serving/scheduler_probe.py" "$repo"/benchmarks/kv_cache/{quality.py,quality-cases.json} "$run/source/"
-if [[ $candidate == pvacc_q2048 ]]; then
+if [[ $candidate == pvacc_q2048 || $candidate == warps8_q2048 ]]; then
     cp "$here"/{long_quality.py,quality_observer.py} "$run/source/"
     cp "$repo/benchmarks/kv_cache/corpus/prepare.py" "$run/source/corpus_prepare.py"
 fi
@@ -109,7 +109,7 @@ for row in rows:
 os.kill(int((arm / "server/server.pid").read_text()), 0)
 PY
     date -u +%FT%TZ > "$arm_dir/ready.utc"
-    if [[ $candidate == pvacc_q2048 ]]; then
+    if [[ $candidate == pvacc_q2048 || $candidate == warps8_q2048 ]]; then
         python3 - "$base" "$arm_dir" <<'PY'
 import json, os, sys
 from pathlib import Path
@@ -135,7 +135,7 @@ PY
     date -u +%FT%TZ > "$arm_dir/performance-finished.utc"
     python3 -P "$repo/benchmarks/kv_cache/quality.py" run --endpoint "$base" --model gemma-4-31B-it \
         --output-dir "$arm_dir/quality" > "$arm_dir/quality.log" 2>&1
-    if [[ $candidate == pvacc_q2048 ]]; then
+    if [[ $candidate == pvacc_q2048 || $candidate == warps8_q2048 ]]; then
         quality_arm=$arm
         [[ $arm != baseline ]] || quality_arm=$reference
         python3 -P "$here/long_quality.py" run --base-url "$base" --samples "$run/long-quality-samples.json" \
@@ -170,7 +170,7 @@ python3 -P "$here/serving_compare.py" compare --baseline "$run/baseline/perf" \
     --candidate "$run/$candidate/perf" --output "$run/performance-compare.json"
 python3 -P "$repo/benchmarks/kv_cache/quality.py" compare --baseline "$run/baseline/quality" \
     --candidate "$run/$candidate/quality" --output "$run/quality-compare.json"
-if [[ $candidate == pvacc_q2048 ]]; then
+if [[ $candidate == pvacc_q2048 || $candidate == warps8_q2048 ]]; then
     python3 -P "$here/long_quality.py" compare --baseline "$run/baseline/long-quality" \
         --candidate "$run/$candidate/long-quality" --output "$run/long-quality-compare.json"
 fi

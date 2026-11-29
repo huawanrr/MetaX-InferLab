@@ -27,9 +27,10 @@ CORPUS_FILE = HERE.parents[2] / "benchmarks/kv_cache/corpus/prepare.py"
 CORPUS = runpy.run_path(str(CORPUS_FILE if CORPUS_FILE.is_file() else HERE.with_name("corpus_prepare.py")))
 MODEL = "gemma-4-31B-it"
 TOKENIZER_SHA = "cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f"
-CONTROL, CANDIDATE = "blockm32_q2048", "pvacc_q2048"
+CONTROL, CANDIDATE, WARPS8 = "blockm32_q2048", "pvacc_q2048", "warps8_q2048"
 ARM_SHA = {CONTROL: "5890064c5a1c425598c9ff813cb18cc5a5d17579bb27e87076cc5c4fcc6070cf",
-           CANDIDATE: "591e23ce7516a3f4a64bd1520d41f894256eeed359f418e57008aa0745274189"}
+           CANDIDATE: "591e23ce7516a3f4a64bd1520d41f894256eeed359f418e57008aa0745274189",
+           WARPS8: "d3e60b5b8fdf9002e5ed6f9cdf08950b5253c5a0ae5083f7174af5a8a2e2063b"}
 LENGTH, OUTPUT = 4096, 64
 BLOCKS = ((1920, 2048), (3968, 4096))  # zero-based gold positions, predicted by the preceding position
 ARTICLES = {
@@ -40,6 +41,10 @@ ARTICLES = {
 }
 EXPECTED_METRICS = {"local_compute": LENGTH, "local_cache_hit": 0, "external_kv_transfer": 0}
 COVERAGE = "Each request is bracketed by independent four-rank observer RPCs. The two full Prefill chunks each require ten distinct global layers per rank with the expected terminal launch flag."
+WARP_COVERAGE = ("Each request requires two 2048-query chunks on ten global layers per rank. "
+                 "Compiled metadata must report four warps on the control and eight on the candidate. "
+                 "Each chunk must also show fifty distinct window layers at four compiled warps. "
+                 "The comparison pairs all other observed launch groups by rank, shape, layers and compiled warp counts.")
 
 
 def encoded(obj):
@@ -191,6 +196,43 @@ def rpc_body(action, tag):
     return {"method": "inferlab_quality_trace", "kwargs": {"action": action, "tag": tag}, "timeout": 30}
 
 
+def warp_layout(groups, arm):
+    """Validate the measured specialization and retain comparable per-group metadata."""
+    layout = {}
+    window_layers = {}
+    global_layers = {}
+    for g in groups:
+        shape = (g["max_q"], g["max_k"], g["head_dim"])
+        histogram = g.get("compiled_num_warps")
+        if (not isinstance(histogram, dict) or not histogram
+                or any(not re.fullmatch(r"[1-9][0-9]*", k) or type(n) is not int or n <= 0
+                       for k, n in histogram.items()) or sum(histogram.values()) != g["launches"]):
+            raise ValueError("Each launch needs a known compiled warp count")
+        if g["pv_absent"] != g["launches"]:
+            raise ValueError("The narrow-M32 and warps8 sources omit the PV_ACCUMULATE argument")
+        target = shape[0] == 2048 and shape[2] == 512
+        if target and histogram != {("8" if arm == WARPS8 else "4"): g["launches"]}:
+            raise ValueError(f"Wrong compiled warp count for {arm} global Prefill")
+        if target:
+            global_layers[shape[1]] = set(g["layers"])
+        if shape[0] == 2048 and shape[2] == 256:
+            layers = set(g["layers"])
+            if (g["calls"] != 50 or g["launches"] != 50 or g["distinct_layers"] != 50 or
+                    len(layers) != 50 or histogram != {"4": 50}):
+                raise ValueError("Each window Prefill chunk needs fifty distinct layers at four compiled warps")
+            window_layers[shape[1]] = layers
+        if shape in layout:
+            raise ValueError("Duplicate observer shape")
+        # Only the warp count of the two target groups may differ between the arms.
+        layout[shape] = (sorted(g["layers"]), g["calls"], g["launches"], None if target else histogram)
+    chunks = {2048, 4096}
+    if (set(window_layers) != chunks or set(global_layers) != chunks or
+            window_layers[2048] != window_layers[4096] or
+            any(window_layers[k] & global_layers[k] for k in chunks)):
+        raise ValueError("Both full chunks must cover the same fifty window layers, disjoint from the ten global layers")
+    return layout
+
+
 def rpc_receipt(folder, action, tag, arm):
     req, res = read_exchange(folder / action, "/collective_rpc")
     if req != rpc_body(action, tag):
@@ -222,11 +264,13 @@ def rpc_receipt(folder, action, tag, arm):
                     if (group["max_k"] in targets or group["calls"] != 10 or group["launches"] != 10
                             or group["distinct_layers"] != 10 or len(set(group["layers"])) != 10
                             or not group["compiled_hashes"] or not all(isinstance(h, str) and h for h in group["compiled_hashes"])
-                            or group["pv_absent"] != (10 if arm == CONTROL else 0)):
+                            or group["pv_absent"] != (0 if arm == CANDIDATE else 10)):
                         raise ValueError("Missing ten observed global-layer launches in a full chunk")
                     targets[group["max_k"]] = set(group["layers"])
             if set(targets) != {2048, 4096} or targets[2048] != targets[4096]:
                 raise ValueError("Both full Prefill chunks must cover the same ten global layers")
+            if arm == WARPS8:
+                warp_layout(summary["groups"], arm)
             layer_sets.add(frozenset(targets[2048]))
         ranks[rank] = row
     if len({row["pid"] for row in results}) != 4:
@@ -299,7 +343,7 @@ def run(args):
     (root / "samples.json.gz").write_bytes(gzip.compress(encoded(samples), mtime=0))
     entries = [{"sample": d["sample"], "request_id": f"longq-{uuid4().hex}"} for d in samples["documents"]]
     save(root / "manifest.json", {"model": MODEL, "arm": args.arm, "requests": entries,
-                                  "target_positions": BLOCKS, "coverage": COVERAGE})
+                                  "target_positions": BLOCKS, "coverage": WARP_COVERAGE if args.arm == WARPS8 else COVERAGE})
     for doc, entry in zip(samples["documents"], entries, strict=True):
         folder = root / f"doc-{doc['sample']}"
         folder.mkdir()
@@ -370,8 +414,11 @@ def read_arm(root, arm):
 
 
 def compare(args):
+    candidate = json.loads((args.candidate / "manifest.json").read_bytes())["arm"]
+    if candidate not in (CANDIDATE, WARPS8):
+        raise ValueError("Expected a PV or warps8 candidate paired with narrow M32")
     samples, left = read_arm(args.baseline, CONTROL)
-    other, right = read_arm(args.candidate, CANDIDATE)
+    other, right = read_arm(args.candidate, candidate)
     if samples != other:
         raise ValueError("Different document/tokenizer manifests or input IDs between arms")
     for field in ("salt", "request_id", "response_id"):
@@ -380,6 +427,12 @@ def compare(args):
             raise ValueError(f"Reused {field}")
     docs, all_rows = [], []
     for doc, a, b in zip(samples["documents"], left, right, strict=True):
+        if candidate == WARPS8:
+            for control, trial in zip(a["worker_receipts"], b["worker_receipts"], strict=True):
+                original = warp_layout(control["summary"]["groups"], CONTROL)
+                observed = warp_layout(trial["summary"]["groups"], WARPS8)
+                if control["rank"] != trial["rank"] or original != observed:
+                    raise ValueError("Mismatch in paired layers, launch counts or fallback compiled warp counts")
         rows = []
         for block, (lo, hi) in enumerate(BLOCKS):
             for pos, la, lb in zip(range(lo, hi), a["nll"][block], b["nll"][block], strict=True):
@@ -387,17 +440,18 @@ def compare(args):
                              "baseline_nll": la, "candidate_nll": lb, "candidate_minus_baseline_nll": lb - la})
         first = next((i for i,(x,y) in enumerate(zip(a["generated_ids"], b["generated_ids"], strict=True)) if x != y), None)
         docs.append({**{k:v for k,v in doc.items() if k != "input_ids"},
-                     "request_ids": {CONTROL: a["request_id"], CANDIDATE: b["request_id"]},
-                     "response_ids": {CONTROL: a["response_id"], CANDIDATE: b["response_id"]},
-                     "observer_ranks": {CONTROL: a["worker_receipts"], CANDIDATE: b["worker_receipts"]},
-                     "greedy_ids": {CONTROL: a["generated_ids"], CANDIDATE: b["generated_ids"]},
+                     "request_ids": {CONTROL: a["request_id"], candidate: b["request_id"]},
+                     "response_ids": {CONTROL: a["response_id"], candidate: b["response_id"]},
+                     "observer_ranks": {CONTROL: a["worker_receipts"], candidate: b["worker_receipts"]},
+                     "greedy_ids": {CONTROL: a["generated_ids"], candidate: b["generated_ids"]},
                      "first_different_index": first, "matching_prefix_length": OUTPUT if first is None else first,
                      "summary": nll_summary(rows), "block_summaries": [nll_summary(rows[:128]), nll_summary(rows[128:])],
                      "per_token": rows})
         all_rows.extend(rows)
-    save(args.output, {"model": MODEL, "baseline": CONTROL, "candidate": CANDIDATE, "source": samples["source"],
+    save(args.output, {"model": MODEL, "baseline": CONTROL, "candidate": candidate, "source": samples["source"],
                        "parquet_sha256": samples["parquet_sha256"], "tokenizer_sha256": TOKENIZER_SHA,
-                       "coverage": COVERAGE, "scope": "Four fixed WikiText documents; natural-log units per gold token.",
+                       "coverage": WARP_COVERAGE if candidate == WARPS8 else COVERAGE,
+                       "scope": "Four fixed WikiText documents; natural-log units per gold token.",
                        "target_positions": BLOCKS, "summary": nll_summary(all_rows),
                        "block_summaries": [nll_summary([r for r in all_rows if r["block"] == b]) for b in (1,2)],
                        "documents": docs})
@@ -412,7 +466,7 @@ if __name__ == "__main__":
     prep.add_argument("--output", type=Path, required=True)
     take = modes.add_parser("run", help="One HTTP request per document; new output directory required")
     take.add_argument("--samples", type=Path, required=True)
-    take.add_argument("--arm", choices=(CONTROL, CANDIDATE), required=True)
+    take.add_argument("--arm", choices=tuple(ARM_SHA), required=True)
     take.add_argument("--base-url", required=True)
     take.add_argument("--output-dir", type=Path, required=True)
     take.add_argument("--timeout", type=float, default=600)

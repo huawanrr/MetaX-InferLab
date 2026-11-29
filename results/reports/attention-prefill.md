@@ -100,6 +100,22 @@ SSE 中每个生成 token 单独到达，16 条请求的墙钟终点与实际 `[
 
 固定八题均答对 7/8，两臂同错 `follow`，八个自由生成答案的 token ID 均一致。220 个参考答案位置中有 187 个对数概率完全一致，平均 NLL 从 0.065164 升至 0.069820 nats/token。[八题答案与参考概率](../raw/attention-prefill/serving-pvacc-q2048/quality-compare.json)
 
+另将本轮窄 M32 与上一轮独立启动的同源码服务交叉核对：八次性能请求的输入和全部 1,024 个生成 token 相同，八题自由答案和 220 个参考概率也逐项相同。这支持这些已复跑任务的可重复性；四篇自然长文尚未做同实现重复测量，不能据此估计其运行间波动。[从历史 SSE 与私有 HTTP 独立复核的摘要](../raw/attention-prefill/serving-pvacc-q2048/independent-quality/summary.json)
+
 长文实验固定四篇 WikiText-2 文章，各取 4,096 个输入 token。每个 2,048-token 分块的最后 128 个位置用相同正确续文打分，每篇合计 256 个位置。两块的平均 NLL 增量分别为 +0.082605 与 +0.099846 nats/token；四篇分别计算的平均增量也均为正。1,024 个位置的平均绝对差为 **0.351502**，P99 为 3.187620，最大为 **9.643860**。四段 64-token 贪心续写分别在从零计数的第 46、9、1、47 个位置首次分叉。这些数据覆盖指定四篇及相应窗口；固定问答得分相同不足以据此将候选提升为默认配置。[固定语料、窗口与重建命令](../raw/attention-prefill/serving-pvacc-q2048/README.md) · [逐篇与逐块统计](../raw/attention-prefill/serving-pvacc-q2048/long-quality-scalar-comparison.json)
 
 观察器只在每条长文质量请求前后启停。四篇合计，PV 的四个 rank 在 320 次全局注意力目标 launch 上均记录 PV 开关启用，1,600 次窗口注意力 launch 均关闭；控制组的 320 次目标 launch 中没有该参数。每篇、每卡、每块均覆盖十个不同的全局层。此处的 CPU 侧 launch 记录验证了测分位置所在分块走到目标分支。性能请求的 TTFT、TPOT 和墙钟来自客户端，未采集同步设备 trace。重放全部私有历史 HTTP 和计数器后得到与现场逐字节相同的原始长文比较，公开文件可重算逐位置 NLL 的统计量。[逐请求观察回执及原件 SHA](../raw/attention-prefill/serving-pvacc-q2048/artifact-manifest.json) · [公开标量复算](../raw/attention-prefill/serving-pvacc-q2048/check_wikitext_scalars.py)
+
+依据真实服务的 compiled hash 回查 AOT 缓存，H512 的 PV 累加初值与机器码确实不同；H256 窗口分支的 73,656 字节机器码则在两臂完全一致。固定八题中的两道短题所有参考概率相同，33 处差异全部来自输入超过 2,048 token 的题目。相同窗口机器码仍可接收不同的上游隐藏状态，这份证据不等于所有层输出相同。[实际服务 IR、可执行段与逐题复核](../raw/attention-prefill/runtime-analysis/README.md)
+
+## 第三轮单卡实验，保持算式并增加 warp 数
+
+`warps8_q2048` 从窄 M32 派生，只在原目标条件下指定 8 warps，保留原有 PV 乘加表达式、M32/Q4/KV tile16 和 stage1。38 个 CPU 分派用例确认只有七个目标调用新增这一参数，其他参数、网格和张量身份不变。实机的八个冒烟、三个长形状全部通过完整 FP32 参考检查，且两臂所有 BF16 的 16 位表示相同，包括正负零。每个长形状均检查 8,388,608 个输出元素。
+
+| KV token | 窄 M32 事件 ms | 8 warps 事件 ms | 降幅 | 窄 M32 / 8 warps 设备核 ms |
+|---:|---:|---:|---:|---:|
+| 2,048 | 31.498 | 27.590 | 12.41% | 31.271 / 27.686 |
+| 8,192 | 198.781 | 172.203 | 13.37% | 198.748 / 172.174 |
+| 32,768 | 870.756 | 753.497 | 13.47% | 872.144 / 753.180 |
+
+事件列仍采用八轮均衡 AB/BA、每轮三次调用的中位数；设备核列来自另一次 Kineto 采样。上述为单卡算子收益，四卡整条请求的收益与自然文本质量另行验证。[命令、完整输出检查及逐轮测量](../raw/attention-prefill/micro-warps8-q2048/README.md)

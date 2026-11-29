@@ -26,6 +26,14 @@ python3 "$p/source/long_quality.py" compare \
 
 这里 `private` 指向已经核对 SHA-256 的私有包解压目录，本轮完整重放生成的比较 JSON 与现场原件 SHA-256 相同。私有原件持有人也可以用 [公开投影程序](project_public_evidence.py) 把私有包另行投影到新目录。重建的完整比较含参考和输出 token ID，沿用私有保存范围。
 
+另一个纯标准库检查器直接解析八份原始 HTTP、四卡逐调用记录与历史 SSE，并将本轮窄 M32 的固定任务与前轮同源码服务比较。其 [公开摘要](independent-quality/summary.json) 只含散列、标量与计数，复算仍需要私有包。
+
+```bash
+python3 "$p/independent-quality/audit.py" "$private" \
+  results/raw/attention-prefill/serving-compiled/blockm32_q2048 \
+  --output "$tmp/independent-quality.json"
+```
+
 ## 重新运行相同输入
 
 在具备同版 MACA、Triton、vLLM、31B 模型权重和四张空闲 C500 的机器上使用下列命令。构造输入需要 pyarrow 和 tokenizers；准备程序校验原始 parquet、31B tokenizer、文章正文与长度，并依据固定行范围和偏移截取四个 4,096-token 窗口。公共语料为 Salesforce WikiText-2 raw test，数据卡列出 CC BY-SA 3.0 与 GFDL。[数据卡和许可](https://huggingface.co/datasets/Salesforce/wikitext/blob/b08601e04326c79dfdd32d625aee71d232d685c3/README.md)

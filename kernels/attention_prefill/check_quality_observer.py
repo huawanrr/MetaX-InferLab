@@ -44,12 +44,19 @@ class Terminal:
             seen.append((grid, kw))
             if kw["output_ptr"] == "fail":
                 raise ArithmeticError("original failure")
-            return SimpleNamespace(hash="hash-real-launch", metadata=SimpleNamespace(num_stages=1, num_warps=4))
+            compiled = SimpleNamespace(hash="hash-real-launch")
+            if kw["output_ptr"] != "no-metadata":
+                meta = SimpleNamespace(num_stages=1)
+                if kw["output_ptr"] != "missing-warps":
+                    meta.num_warps = {"eight": 8, "invalid": True}.get(kw["output_ptr"], 4)
+                compiled.metadata = meta
+            return compiled
         return launch
 kernel_unified_attention = Terminal()
 def unified_attention(q, k, max_seqlen_q, max_seqlen_k, seqused_k, out, pv):
     opts = {"PV_ACCUMULATE": True} if pv else {}
-    result = kernel_unified_attention[(513,1)](query_ptr=q, output_ptr=out, BLOCK_M=32, BLOCK_Q=4, TILE_SIZE=16, **opts)
+    result = kernel_unified_attention[(513,1)](query_ptr=q, output_ptr=out, BLOCK_M=32, BLOCK_Q=4, TILE_SIZE=16,
+                                                num_warps=4, **opts)
     assert result.hash == "hash-real-launch"
     return out
 """)
@@ -88,6 +95,7 @@ class TritonAttentionImpl:
             assert backend.unified_attention is origin and source.kernel_unified_attention is terminal
             assert result["summary"]["calls"] == result["summary"]["launches"] == 20
             assert all(g["distinct_layers"] == g["pv_true"] == 10 for g in result["summary"]["groups"])
+            assert all(g["compiled_num_warps"] == {"4": 10} for g in result["summary"]["groups"])
             assert all(kw["query_ptr"] is q and kw["output_ptr"] is output for _,kw in source.seen)
             assert Path(start["path"]) == base/"quality-trace"/"doc-a"/"rank-0.jsonl"
             rejects(lambda: control(worker,"begin","doc-a"), FileExistsError)
@@ -96,14 +104,28 @@ class TritonAttentionImpl:
             rejects(lambda: layer.impl.forward(layer,**dict(call,pv=False,out="fail")), ArithmeticError)
             end = control(worker,"end","doc-b")
             assert end["summary"]["errors"] == 1 and end["summary"]["calls"] == 2
-            assert end["summary"]["groups"][0]["pv_absent"] == end["summary"]["groups"][0]["pv_false"] == 2
+            group = end["summary"]["groups"][0]
+            assert group["pv_absent"] == group["pv_false"] == 2
+            assert group["compiled_num_warps"] == {"4": 1, "unknown": 1}
             rows = [json.loads(s) for s in Path(end["path"]).read_text().splitlines()]
             assert [r["kind"] for r in rows] == ["begin","call","call","end"]
             assert rows[2]["error"]["message"] == "original failure" and all(r["tag"]=="doc-b" for r in rows)
             assert backend.unified_attention is origin and source.kernel_unified_attention is terminal
+            control(worker,"begin","doc-warps")
+            for label in ("eight", "missing-warps", "no-metadata", "invalid"):
+                assert layer.impl.forward(layer,**dict(call,pv=False,out=label)) == label
+            warp_end = control(worker,"end","doc-warps")
+            warp_group = warp_end["summary"]["groups"][0]
+            assert warp_group["compiled_num_warps"] == {"8": 1, "unknown": 3}
+            assert sum(warp_group["compiled_num_warps"].values()) == warp_group["launches"] == 4
+            assert warp_group["errors"] == 0
+            warp_rows = [json.loads(s) for s in Path(warp_end["path"]).read_text().splitlines()]
+            assert warp_rows[1]["launches"][0]["kwargs"]["num_warps"] == 4
+            assert warp_rows[1]["launches"][0]["compiled"]["num_warps"] == 8
+            assert warp_rows[-1]["summary"] == warp_end["summary"]
             (startup/"rank-0.json").write_text((startup/"rank-0.json").read_text().replace(sha,"wrong"))
             rejects(lambda: control(worker,"begin","wrong-sha"), RuntimeError)
-        print("Late attach, 20 tagged layer launches, forwarding, provenance, restore, rejection and exception archive passed")
+        print("Late attach, tagged launches, forwarding, provenance, restore, exception archive and compiled warp histograms passed")
 
 
 if __name__ == "__main__":

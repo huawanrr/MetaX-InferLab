@@ -72,6 +72,12 @@ CUDA_VISIBLE_DEVICES=0 bash kernels/attention_prefill/run_benchmark.sh "$block_r
 
 固定八题均为 7/8，220 个参考位置的平均 NLL 从 0.065164 升至 0.069820。另用四篇各 4,096 token 的同一自然文本逐位置打分，1,024 个位置的平均 NLL 从 7.191674 升至 7.282900 nats/token，平均绝对变化 0.351502，最大 9.643860。四段贪心输出均分叉。每条自然文本的两个完整分块均有四卡实际目标 launch 回执。保留窄 M32 作为服务基线；PV 的速度收益和长文质量代价共同记入候选记录。两臂均已正常回收。[长文标量与分叉](../raw/attention-prefill/serving-pvacc-q2048/long-quality-scalar-comparison.json) · [专题与测量范围](attention-prefill.md#第二轮四卡服务pv-提速伴随长文质量变化)
 
+### 第三轮单卡优化，M32 保留算式并使用八个 warp
+
+执行 `CUDA_VISIBLE_DEVICES=0 bash kernels/attention_prefill/run_benchmark.sh "$scratch/run" 32 warps8_q2048 smoke-long`。候选只改变原 Q2048 全局分支的 warp 数，11 个 GPU 用例的全部 BF16 位模式与窄 M32 一致。2K、8K、32K 的单层事件中位耗时分别减少 12.41%、13.37%、13.47%；下一步使用同 compiled 配置、三轮真实请求及同四篇长文验证服务收益。单卡脚本正常退出，四卡均确认无残留进程。[完整单卡记录](../raw/attention-prefill/micro-warps8-q2048/README.md)
+
+扩展服务客户端时，本机首次使用 `python -P .../check_serving.py`，因该检查脚本依赖同目录导入而报 `ModuleNotFoundError: serving_compare`。改用 `python kernels/attention_prefill/check_serving.py` 后通过 56 个完整 SSE 流、40 个配对重放、两种错误基线拒绝及故障/回收检查。这是本机检查入口的调用错误，未发生在 GPU 服务。长文客户端另外验证实际编译 warp 数，目标之外的调用须在两臂配对一致。
+
 ### 专家 GEMM 的下一步边界
 
 只读复核了实际镜像的九个源码文件，并从已有的六份 EP2/EP4 trace 重算设备区间。EP4 的真实专家分支包含 `2816→1408` 的 gate/up 投影、门控激活、`704→2816` 的 down 投影和路由加权求和。此前等长微基准的单次 `2816→704` 投影没有涵盖这些步骤，也没有包含动态重排成本。

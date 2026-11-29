@@ -1,0 +1,633 @@
+{
+  "artifacts": {
+    "serving_m32_h256": {
+      "compiled_hash": "0f5c289a5bbc89c17231815cc51846f191d2c6201349da6536b189bd4629bca0",
+      "number_of_cache_copies": 16,
+      "one_binary_hash_across_all_matching_cache_copies": true,
+      "selected_files": {
+        "json": {
+          "bytes": 1216,
+          "sha256": "2c3c1571e630ccd8fd1be443f46fbbd5a2fdadf3093b04bccd81801a23b7bcc6"
+        },
+        "ttgir": {
+          "bytes": 75712,
+          "sha256": "55396c78d4f881b541d40924f06e4d5a3f2a09d5d13117cd25c21bd037c04f9f"
+        },
+        "llir": {
+          "bytes": 357587,
+          "sha256": "845ae95a53343d6368f8b3fd9503e8168df3262e0b66126ccd2e97abc084e7c4"
+        },
+        "mcfatbin": {
+          "bytes": 133420,
+          "sha256": "2e53714b57689455d111ae3a71bf4539e860bca958e08bca813b110fa96c185f"
+        }
+      },
+      "normalized_ttgir_sha256": "6e1184c4a1e92a490ef0d80fee4efc2417b54c99210a4ffbb05bc33262bb3497",
+      "normalized_llvm_sha256": "c8181a047314483cc7fded048f0873059eeee086b4a27c0d7f01f3609ac875ff",
+      "num_warps": 4,
+      "num_stages": 3,
+      "dynamic_shared_bytes": 58368,
+      "elf": {
+        "target": "maca-mxc-metax-macahca--xcore1000",
+        "note_type": 48,
+        "sha256": "7ba0dac0c0406de594f4ee7e8020e1bc349c8fff6bc85170518936543d318103",
+        "metadata": {
+          ".dcompcapab": 8,
+          ".kd_symbol": "kernel_unified_attention.kd",
+          ".kernarg_align_bytes": 8,
+          ".kernarg_size_bytes": 272,
+          ".max_block_size": 512,
+          ".mtreg_count": 256,
+          ".name": "kernel_unified_attention",
+          ".private_memory_size": 2244,
+          ".share_memory_size": 0,
+          ".streg_count": 82
+        }
+      },
+      "elf_sections": {
+        ".text": {
+          "bytes": 73656,
+          "sha256": "0eff176e3c3a78cc954a2d58ce04eda9ce7dffc52b596826649ae5e5ee283f62"
+        },
+        ".rodata": {
+          "bytes": 64,
+          "sha256": "e61a8b0aa3aa8e362477b017fb7bac65002d6c6c680b7c8088b3396027503970"
+        },
+        ".note": {
+          "bytes": 3076,
+          "sha256": "d2eaee2b254874d601b27b7f91c825e6c9d96377c9fd395b58a63cc586f0d4e8"
+        },
+        ".dynstr": {
+          "bytes": 73,
+          "sha256": "68764988b06e931d2311060606180e3d813537812a81451831e1bce99d9ff9b8"
+        },
+        ".dynsym": {
+          "bytes": 96,
+          "sha256": "b15534413bb5736a75d00f870d1a5e4ab19f1dbfd7b40c85a9048bd82b83a306"
+        },
+        ".dynamic": {
+          "bytes": 112,
+          "sha256": "c0222b82f9157fcd95e151f1100d85b6bdf82af2668dfb919bdad46950e44a93"
+        }
+      },
+      "pv_ttgir": {
+        "dot": [
+          414,
+          "%acc_275 = tt.dot %acc_273, %V_274, %cst_1, inputPrecision = tf32 : tensor<16x32xbf16, #ttg.dot_op<{opIdx = 0, parent = #mma}>> * tensor<32x256xbf16, #ttg.dot_op<{opIdx = 1, parent = #mma}>> -> tensor<16x256xf32, #mma> loc(#loc335)"
+        ],
+        "third_operand": "%cst_1",
+        "definition": [
+          60,
+          "%cst_1 = arith.constant dense<0.000000e+00> : tensor<16x256xf32, #mma> loc(#loc1)"
+        ],
+        "users": [
+          [
+            415,
+            "%acc_276 = math.fma %arg29, %acc_266, %acc_275 : tensor<16x256xf32, #mma> loc(#loc336)"
+          ]
+        ]
+      },
+      "static_llvm_mma_sites": 64,
+      "static_mma_sites_with_zero_initial_value": 18
+    },
+    "serving_m32_h512": {
+      "compiled_hash": "263062ff78b6fe88601188b9c58d7c32dd6d7f5f688d4c81ba5d6c630a68af2c",
+      "number_of_cache_copies": 4,
+      "one_binary_hash_across_all_matching_cache_copies": true,
+      "selected_files": {
+        "json": {
+          "bytes": 1216,
+          "sha256": "09f838cad07e025a8a1cad117071f3bc688708e280aab6418aeb2365ad9c5f87"
+        },
+        "ttgir": {
+          "bytes": 61951,
+          "sha256": "ac9964f9854d861572ce0f6ec69ce24ec585518185b6a93252b48aa431e7d20c"
+        },
+        "llir": {
+          "bytes": 657339,
+          "sha256": "9c1c73e6b104598de298abba8b9bd457e958d192ebeed96a21f955a14dc0f3d7"
+        },
+        "mcfatbin": {
+          "bytes": 84732,
+          "sha256": "d217ffed94f6ea5cf99fde3fab57385b405abe51c351c0ba0fc5a078cf466986"
+        }
+      },
+      "normalized_ttgir_sha256": "c563e59287b02f15a01aa2779790ae76079a66c455a7265d1ba03c593163dfa7",
+      "normalized_llvm_sha256": "5259868b6016263020113f9dd2703589fd0d6b9392ed43a68554bf17dfef4216",
+      "num_warps": 4,
+      "num_stages": 1,
+      "dynamic_shared_bytes": 65536,
+      "elf": {
+        "target": "maca-mxc-metax-macahca--xcore1000",
+        "note_type": 48,
+        "sha256": "4d30ab4fbc15af7680ffd385aedde2bb85222d30cfcdc683e21b73ad95e67fb6",
+        "metadata": {
+          ".dcompcapab": 8,
+          ".kd_symbol": "kernel_unified_attention.kd",
+          ".kernarg_align_bytes": 8,
+          ".kernarg_size_bytes": 272,
+          ".max_block_size": 512,
+          ".mtreg_count": 256,
+          ".name": "kernel_unified_attention",
+          ".private_memory_size": 1164,
+          ".share_memory_size": 0,
+          ".streg_count": 60
+        }
+      },
+      "elf_sections": {
+        ".text": {
+          "bytes": 44768,
+          "sha256": "5cfacf3bb9acc9c9d30fe7bf48e6b9ef351f6d375a8aa920c6e33cf448bb1654"
+        },
+        ".rodata": {
+          "bytes": 64,
+          "sha256": "6f64204caa5614587cb75743d512265e9e46746c6528fd17afa26ca6bc51d679"
+        },
+        ".note": {
+          "bytes": 3076,
+          "sha256": "1a4e6847a029ee5fd431b50296254ec06f93cccaa1d92e9ff2d515d833e42584"
+        },
+        ".dynstr": {
+          "bytes": 73,
+          "sha256": "68764988b06e931d2311060606180e3d813537812a81451831e1bce99d9ff9b8"
+        },
+        ".dynsym": {
+          "bytes": 96,
+          "sha256": "8d3c0a0335449a53481bb9f01f8c1d57698571503f55e8e935b2eaa16a56e379"
+        },
+        ".dynamic": {
+          "bytes": 112,
+          "sha256": "c0222b82f9157fcd95e151f1100d85b6bdf82af2668dfb919bdad46950e44a93"
+        }
+      },
+      "pv_ttgir": {
+        "dot": [
+          323,
+          "%acc_194 = tt.dot %acc_192, %V_load_193, %cst_1, inputPrecision = tf32 : tensor<32x16xbf16, #ttg.dot_op<{opIdx = 0, parent = #mma}>> * tensor<16x512xbf16, #ttg.dot_op<{opIdx = 1, parent = #mma}>> -> tensor<32x512xf32, #mma> loc(#loc301)"
+        ],
+        "third_operand": "%cst_1",
+        "definition": [
+          60,
+          "%cst_1 = arith.constant dense<0.000000e+00> : tensor<32x512xf32, #mma> loc(#loc1)"
+        ],
+        "users": [
+          [
+            324,
+            "%acc_195 = math.fma %arg29, %acc_189, %acc_194 : tensor<32x512xf32, #mma> loc(#loc302)"
+          ]
+        ]
+      },
+      "static_llvm_mma_sites": 64,
+      "static_mma_sites_with_zero_initial_value": 33
+    },
+    "serving_pv_h256_false": {
+      "compiled_hash": "5442c145106c1e3c359a95e657395dac1d3d087f5a8d6a28afc71eb98921b0ff",
+      "number_of_cache_copies": 4,
+      "one_binary_hash_across_all_matching_cache_copies": true,
+      "selected_files": {
+        "json": {
+          "bytes": 1216,
+          "sha256": "f43a70d16e7a273914123c0949ed5bfc129483f959400220f946b5e1a7e848f5"
+        },
+        "ttgir": {
+          "bytes": 75819,
+          "sha256": "1d51e25e7a59c7765f1df375dc190050ac5f5aa125d6823e2487a87b239b06f3"
+        },
+        "llir": {
+          "bytes": 357587,
+          "sha256": "c0bf21a86cef01ff5670c3ef1e0943aa5212f8ca1a3afea39e533f629a45fe94"
+        },
+        "mcfatbin": {
+          "bytes": 133420,
+          "sha256": "2e53714b57689455d111ae3a71bf4539e860bca958e08bca813b110fa96c185f"
+        }
+      },
+      "normalized_ttgir_sha256": "6e1184c4a1e92a490ef0d80fee4efc2417b54c99210a4ffbb05bc33262bb3497",
+      "normalized_llvm_sha256": "c8181a047314483cc7fded048f0873059eeee086b4a27c0d7f01f3609ac875ff",
+      "num_warps": 4,
+      "num_stages": 3,
+      "dynamic_shared_bytes": 58368,
+      "elf": {
+        "target": "maca-mxc-metax-macahca--xcore1000",
+        "note_type": 48,
+        "sha256": "7ba0dac0c0406de594f4ee7e8020e1bc349c8fff6bc85170518936543d318103",
+        "metadata": {
+          ".dcompcapab": 8,
+          ".kd_symbol": "kernel_unified_attention.kd",
+          ".kernarg_align_bytes": 8,
+          ".kernarg_size_bytes": 272,
+          ".max_block_size": 512,
+          ".mtreg_count": 256,
+          ".name": "kernel_unified_attention",
+          ".private_memory_size": 2244,
+          ".share_memory_size": 0,
+          ".streg_count": 82
+        }
+      },
+      "elf_sections": {
+        ".text": {
+          "bytes": 73656,
+          "sha256": "0eff176e3c3a78cc954a2d58ce04eda9ce7dffc52b596826649ae5e5ee283f62"
+        },
+        ".rodata": {
+          "bytes": 64,
+          "sha256": "e61a8b0aa3aa8e362477b017fb7bac65002d6c6c680b7c8088b3396027503970"
+        },
+        ".note": {
+          "bytes": 3076,
+          "sha256": "d2eaee2b254874d601b27b7f91c825e6c9d96377c9fd395b58a63cc586f0d4e8"
+        },
+        ".dynstr": {
+          "bytes": 73,
+          "sha256": "68764988b06e931d2311060606180e3d813537812a81451831e1bce99d9ff9b8"
+        },
+        ".dynsym": {
+          "bytes": 96,
+          "sha256": "b15534413bb5736a75d00f870d1a5e4ab19f1dbfd7b40c85a9048bd82b83a306"
+        },
+        ".dynamic": {
+          "bytes": 112,
+          "sha256": "c0222b82f9157fcd95e151f1100d85b6bdf82af2668dfb919bdad46950e44a93"
+        }
+      },
+      "pv_ttgir": {
+        "dot": [
+          414,
+          "%acc_275 = tt.dot %acc_273, %V_274, %cst_1, inputPrecision = tf32 : tensor<16x32xbf16, #ttg.dot_op<{opIdx = 0, parent = #mma}>> * tensor<32x256xbf16, #ttg.dot_op<{opIdx = 1, parent = #mma}>> -> tensor<16x256xf32, #mma> loc(#loc335)"
+        ],
+        "third_operand": "%cst_1",
+        "definition": [
+          60,
+          "%cst_1 = arith.constant dense<0.000000e+00> : tensor<16x256xf32, #mma> loc(#loc1)"
+        ],
+        "users": [
+          [
+            415,
+            "%acc_276 = math.fma %arg29, %acc_266, %acc_275 : tensor<16x256xf32, #mma> loc(#loc336)"
+          ]
+        ]
+      },
+      "static_llvm_mma_sites": 64,
+      "static_mma_sites_with_zero_initial_value": 18
+    },
+    "serving_pv_h512_true": {
+      "compiled_hash": "3c0602e0aeee0769266bd88072e1d194fdafa3d7eb3985943ba455b1c0ff4908",
+      "number_of_cache_copies": 4,
+      "one_binary_hash_across_all_matching_cache_copies": true,
+      "selected_files": {
+        "json": {
+          "bytes": 1216,
+          "sha256": "6d51704812789c7ca22b7ce91bc189756d8ae594601c0f305b5abeefb34850e1"
+        },
+        "ttgir": {
+          "bytes": 61270,
+          "sha256": "f4de9350d593b12f19a5eb08c5602118a14c2390adb764612077072248d48c67"
+        },
+        "llir": {
+          "bytes": 657659,
+          "sha256": "b159557cfb75b5dcf4747041537b28a94095ddbd7052a773d4c468d75936b311"
+        },
+        "mcfatbin": {
+          "bytes": 84492,
+          "sha256": "51328cc22dd62e83a131d3d99b704d9d08f3d9ed6dc21f57fff7ba39d9fbc5dc"
+        }
+      },
+      "normalized_ttgir_sha256": "587f28caabb7712667c3bfd7613606d699283f9609bdb05039f71acc3d9a788d",
+      "normalized_llvm_sha256": "5900e03bef57823d87a0bd06149d66859374f6a4ffcfd7789ecd6b3d33b28c58",
+      "num_warps": 4,
+      "num_stages": 1,
+      "dynamic_shared_bytes": 65536,
+      "elf": {
+        "target": "maca-mxc-metax-macahca--xcore1000",
+        "note_type": 48,
+        "sha256": "abf21b5011cb5b2a233cb9614329a37e70335c74358b249d79fb728efc2886e7",
+        "metadata": {
+          ".dcompcapab": 8,
+          ".kd_symbol": "kernel_unified_attention.kd",
+          ".kernarg_align_bytes": 8,
+          ".kernarg_size_bytes": 272,
+          ".max_block_size": 512,
+          ".mtreg_count": 256,
+          ".name": "kernel_unified_attention",
+          ".private_memory_size": 1072,
+          ".share_memory_size": 0,
+          ".streg_count": 60
+        }
+      },
+      "elf_sections": {
+        ".text": {
+          "bytes": 44888,
+          "sha256": "5672d2d4f0f3a53b12277790c8a17c260d3ed0eadda5bdfb04956653391523c7"
+        },
+        ".rodata": {
+          "bytes": 64,
+          "sha256": "6f64204caa5614587cb75743d512265e9e46746c6528fd17afa26ca6bc51d679"
+        },
+        ".note": {
+          "bytes": 3076,
+          "sha256": "6f2bd2906d948b180af050c9a82ac8d81429b6d94c993112bd11346c799337a3"
+        },
+        ".dynstr": {
+          "bytes": 73,
+          "sha256": "68764988b06e931d2311060606180e3d813537812a81451831e1bce99d9ff9b8"
+        },
+        ".dynsym": {
+          "bytes": 96,
+          "sha256": "c57606f86fe5aa6dd7e9be52561fa425ea64c9b1874f23d73402ba4cb0cfc951"
+        },
+        ".dynamic": {
+          "bytes": 112,
+          "sha256": "c0222b82f9157fcd95e151f1100d85b6bdf82af2668dfb919bdad46950e44a93"
+        }
+      },
+      "pv_ttgir": {
+        "dot": [
+          324,
+          "%acc_195 = tt.dot %acc_193, %V_load_194, %acc_190, inputPrecision = tf32 : tensor<32x16xbf16, #ttg.dot_op<{opIdx = 0, parent = #mma}>> * tensor<16x512xbf16, #ttg.dot_op<{opIdx = 1, parent = #mma}>> -> tensor<32x512xf32, #mma> loc(#loc300)"
+        ],
+        "third_operand": "%acc_190",
+        "definition": [
+          319,
+          "%acc_190 = arith.mulf %arg29, %acc_189 : tensor<32x512xf32, #mma> loc(#loc298)"
+        ],
+        "users": [
+          [
+            325,
+            "scf.yield %m_j_183, %L_new, %acc_195 : tensor<32xf32, #ttg.slice<{dim = 1, parent = #mma}>>, tensor<32xf32, #ttg.slice<{dim = 1, parent = #mma}>>, tensor<32x512xf32, #mma> loc(#loc142)"
+          ]
+        ]
+      },
+      "static_llvm_mma_sites": 64,
+      "static_mma_sites_with_zero_initial_value": 1
+    },
+    "micro_m32_h256": {
+      "compiled_hash": "6dc7983b4a8d6b94cf2865033a2ee6e152e454b09f93ca13f2f2374b67612f3a",
+      "number_of_cache_copies": 1,
+      "one_binary_hash_across_all_matching_cache_copies": true,
+      "selected_files": {
+        "json": {
+          "bytes": 1216,
+          "sha256": "b23c3f15dc45d64047203b600348b9dcca9042ee9fb8928c2966cdc5b78c4bce"
+        },
+        "ttgir": {
+          "bytes": 75012,
+          "sha256": "a7fcdba4d46828bf53e80c926070bcfa81fb83e1943f16f81571d52bc3b2424d"
+        },
+        "llir": {
+          "bytes": 357589,
+          "sha256": "f1a5425026e79bd8b440f76737789d71bd660a5d7d654650f5ad1bcbc55c1626"
+        },
+        "mcfatbin": {
+          "bytes": 133420,
+          "sha256": "d37a704db347c32ce9091436ee7c9cc1cb41a3f21ee64ca284627bc602a0fd6f"
+        }
+      },
+      "normalized_ttgir_sha256": "664790cd46259448f9a77fee113cb5396700cac8ab3944bcf921765a6c147591",
+      "normalized_llvm_sha256": "1b21ceefed5adfd38bcaf072b567fb8301780524e488327996485f4eaeacc802",
+      "num_warps": 4,
+      "num_stages": 3,
+      "dynamic_shared_bytes": 58368,
+      "elf": {
+        "target": "maca-mxc-metax-macahca--xcore1000",
+        "note_type": 48,
+        "sha256": "7ba0dac0c0406de594f4ee7e8020e1bc349c8fff6bc85170518936543d318103",
+        "metadata": {
+          ".dcompcapab": 8,
+          ".kd_symbol": "kernel_unified_attention.kd",
+          ".kernarg_align_bytes": 8,
+          ".kernarg_size_bytes": 272,
+          ".max_block_size": 512,
+          ".mtreg_count": 256,
+          ".name": "kernel_unified_attention",
+          ".private_memory_size": 2244,
+          ".share_memory_size": 0,
+          ".streg_count": 82
+        }
+      },
+      "elf_sections": {
+        ".text": {
+          "bytes": 73656,
+          "sha256": "0eff176e3c3a78cc954a2d58ce04eda9ce7dffc52b596826649ae5e5ee283f62"
+        },
+        ".rodata": {
+          "bytes": 64,
+          "sha256": "e61a8b0aa3aa8e362477b017fb7bac65002d6c6c680b7c8088b3396027503970"
+        },
+        ".note": {
+          "bytes": 3076,
+          "sha256": "d2eaee2b254874d601b27b7f91c825e6c9d96377c9fd395b58a63cc586f0d4e8"
+        },
+        ".dynstr": {
+          "bytes": 73,
+          "sha256": "68764988b06e931d2311060606180e3d813537812a81451831e1bce99d9ff9b8"
+        },
+        ".dynsym": {
+          "bytes": 96,
+          "sha256": "b15534413bb5736a75d00f870d1a5e4ab19f1dbfd7b40c85a9048bd82b83a306"
+        },
+        ".dynamic": {
+          "bytes": 112,
+          "sha256": "c0222b82f9157fcd95e151f1100d85b6bdf82af2668dfb919bdad46950e44a93"
+        }
+      },
+      "pv_ttgir": {
+        "dot": [
+          414,
+          "%acc_275 = tt.dot %acc_273, %V_274, %cst_1, inputPrecision = tf32 : tensor<16x32xbf16, #ttg.dot_op<{opIdx = 0, parent = #mma}>> * tensor<32x256xbf16, #ttg.dot_op<{opIdx = 1, parent = #mma}>> -> tensor<16x256xf32, #mma> loc(#loc335)"
+        ],
+        "third_operand": "%cst_1",
+        "definition": [
+          60,
+          "%cst_1 = arith.constant dense<0.000000e+00> : tensor<16x256xf32, #mma> loc(#loc1)"
+        ],
+        "users": [
+          [
+            415,
+            "%acc_276 = math.fma %arg29, %acc_266, %acc_275 : tensor<16x256xf32, #mma> loc(#loc336)"
+          ]
+        ]
+      },
+      "static_llvm_mma_sites": 64,
+      "static_mma_sites_with_zero_initial_value": 18
+    },
+    "micro_pv_h256_false": {
+      "compiled_hash": "b88e81beb9c525e32768cabcdf1734feccc644151a6cd4d41ae8e257613f159d",
+      "number_of_cache_copies": 1,
+      "one_binary_hash_across_all_matching_cache_copies": true,
+      "selected_files": {
+        "json": {
+          "bytes": 1216,
+          "sha256": "0c80072f2c7c9f993f64f71367572d70fe77408724c92c71c09587adecf50275"
+        },
+        "ttgir": {
+          "bytes": 75226,
+          "sha256": "52ce43384173d40428f89bf1d3d237198e51f151d04de1b19d26650e1e600996"
+        },
+        "llir": {
+          "bytes": 357589,
+          "sha256": "6f4bf8e0358404d0cec6bd5ae7be6b189df9997c5cc278f57ca48ee81b31e5ef"
+        },
+        "mcfatbin": {
+          "bytes": 133420,
+          "sha256": "d37a704db347c32ce9091436ee7c9cc1cb41a3f21ee64ca284627bc602a0fd6f"
+        }
+      },
+      "normalized_ttgir_sha256": "664790cd46259448f9a77fee113cb5396700cac8ab3944bcf921765a6c147591",
+      "normalized_llvm_sha256": "1b21ceefed5adfd38bcaf072b567fb8301780524e488327996485f4eaeacc802",
+      "num_warps": 4,
+      "num_stages": 3,
+      "dynamic_shared_bytes": 58368,
+      "elf": {
+        "target": "maca-mxc-metax-macahca--xcore1000",
+        "note_type": 48,
+        "sha256": "7ba0dac0c0406de594f4ee7e8020e1bc349c8fff6bc85170518936543d318103",
+        "metadata": {
+          ".dcompcapab": 8,
+          ".kd_symbol": "kernel_unified_attention.kd",
+          ".kernarg_align_bytes": 8,
+          ".kernarg_size_bytes": 272,
+          ".max_block_size": 512,
+          ".mtreg_count": 256,
+          ".name": "kernel_unified_attention",
+          ".private_memory_size": 2244,
+          ".share_memory_size": 0,
+          ".streg_count": 82
+        }
+      },
+      "elf_sections": {
+        ".text": {
+          "bytes": 73656,
+          "sha256": "0eff176e3c3a78cc954a2d58ce04eda9ce7dffc52b596826649ae5e5ee283f62"
+        },
+        ".rodata": {
+          "bytes": 64,
+          "sha256": "e61a8b0aa3aa8e362477b017fb7bac65002d6c6c680b7c8088b3396027503970"
+        },
+        ".note": {
+          "bytes": 3076,
+          "sha256": "d2eaee2b254874d601b27b7f91c825e6c9d96377c9fd395b58a63cc586f0d4e8"
+        },
+        ".dynstr": {
+          "bytes": 73,
+          "sha256": "68764988b06e931d2311060606180e3d813537812a81451831e1bce99d9ff9b8"
+        },
+        ".dynsym": {
+          "bytes": 96,
+          "sha256": "b15534413bb5736a75d00f870d1a5e4ab19f1dbfd7b40c85a9048bd82b83a306"
+        },
+        ".dynamic": {
+          "bytes": 112,
+          "sha256": "c0222b82f9157fcd95e151f1100d85b6bdf82af2668dfb919bdad46950e44a93"
+        }
+      },
+      "pv_ttgir": {
+        "dot": [
+          414,
+          "%acc_275 = tt.dot %acc_273, %V_274, %cst_1, inputPrecision = tf32 : tensor<16x32xbf16, #ttg.dot_op<{opIdx = 0, parent = #mma}>> * tensor<32x256xbf16, #ttg.dot_op<{opIdx = 1, parent = #mma}>> -> tensor<16x256xf32, #mma> loc(#loc335)"
+        ],
+        "third_operand": "%cst_1",
+        "definition": [
+          60,
+          "%cst_1 = arith.constant dense<0.000000e+00> : tensor<16x256xf32, #mma> loc(#loc1)"
+        ],
+        "users": [
+          [
+            415,
+            "%acc_276 = math.fma %arg29, %acc_266, %acc_275 : tensor<16x256xf32, #mma> loc(#loc336)"
+          ]
+        ]
+      },
+      "static_llvm_mma_sites": 64,
+      "static_mma_sites_with_zero_initial_value": 18
+    }
+  },
+  "comparisons": {
+    "serving_m32_h256__serving_pv_h256_false": {
+      "normalized_ttgir_identical": true,
+      "normalized_LLVM_identical": true,
+      "sections_identical": {
+        ".text": true,
+        ".rodata": true,
+        ".note": true,
+        ".dynstr": true,
+        ".dynsym": true,
+        ".dynamic": true
+      }
+    },
+    "serving_m32_h512__serving_pv_h512_true": {
+      "normalized_ttgir_identical": false,
+      "normalized_LLVM_identical": false,
+      "sections_identical": {
+        ".text": false,
+        ".rodata": true,
+        ".note": false,
+        ".dynstr": true,
+        ".dynsym": false,
+        ".dynamic": true
+      }
+    },
+    "serving_m32_h256__micro_m32_h256": {
+      "normalized_ttgir_identical": false,
+      "normalized_LLVM_identical": false,
+      "sections_identical": {
+        ".text": true,
+        ".rodata": true,
+        ".note": true,
+        ".dynstr": true,
+        ".dynsym": true,
+        ".dynamic": true
+      }
+    },
+    "serving_pv_h256_false__micro_pv_h256_false": {
+      "normalized_ttgir_identical": false,
+      "normalized_LLVM_identical": false,
+      "sections_identical": {
+        ".text": true,
+        ".rodata": true,
+        ".note": true,
+        ".dynstr": true,
+        ".dynsym": true,
+        ".dynamic": true
+      }
+    }
+  },
+  "normalization": "TTGIR: remove #loc declarations and loc(#locN) references only; LLVM: remove the temporary ModuleID comment only.",
+  "unobserved_h512_m16_cache_entries": [
+    {
+      "hash": "2a4e2d2d82317e9f0094a28c8dd0406b8178582c664a41794fd957a77230591f",
+      "elf_text_sha256": "768aa96dc55b99510d87da9d7b6d727e03658609c07196732397a9e85e7e3a4b",
+      "text_bytes": 24360,
+      "source_location": "#loc = loc(\"/data/MetaX-InferLab/runs/attention-serving-he308Q/run/modules/baseline/triton_unified_attention.py\":179:0)"
+    },
+    {
+      "hash": "ebc789c6c7ea783faf9d4aed0350e1e150c7e9b36de4fc4817711bbc9587cf92",
+      "elf_text_sha256": "768aa96dc55b99510d87da9d7b6d727e03658609c07196732397a9e85e7e3a4b",
+      "text_bytes": 24360,
+      "source_location": "#loc = loc(\"/data/MetaX-InferLab/runs/attention-serving-he308Q/run/modules/baseline/triton_unified_attention.py\":179:0)"
+    },
+    {
+      "hash": "d453b3fd5cacb5aa6eb47eee8b754b99d900089b78fd7258f7036959b8cc1b4e",
+      "elf_text_sha256": "8b3389ef9c10fb0cf58f8b7ec9e1ad43620d81d67ff0fb165e056e508a1f9766",
+      "text_bytes": 41840,
+      "source_location": "#loc = loc(\"/data/MetaX-InferLab/runs/attention-serving-diag-K1VuGT/run/modules/baseline/triton_unified_attention.py\":179:0)"
+    },
+    {
+      "hash": "33be51a6dbd3c6b13298103e45132685e7986aeed696f7142c82085c6b53a460",
+      "elf_text_sha256": "768aa96dc55b99510d87da9d7b6d727e03658609c07196732397a9e85e7e3a4b",
+      "text_bytes": 24360,
+      "source_location": "#loc = loc(\"/data/MetaX-InferLab/runs/attention-pv-serving-igyoY8/run/modules/pvacc_q2048/triton_unified_attention.py\":179:0)"
+    },
+    {
+      "hash": "dd2bb3860022fbec4e2c8facef6df0a20dd169acffe7b9e2ac5caec593024dea",
+      "elf_text_sha256": "768aa96dc55b99510d87da9d7b6d727e03658609c07196732397a9e85e7e3a4b",
+      "text_bytes": 24360,
+      "source_location": "#loc = loc(\"/data/MetaX-InferLab/runs/attention-pv-serving-igyoY8/run/modules/pvacc_q2048/triton_unified_attention.py\":179:0)"
+    },
+    {
+      "hash": "40f91e5f3844382f9d552b854872c7f3f104f382aeaab45671cc240d56efb002",
+      "elf_text_sha256": "8b3389ef9c10fb0cf58f8b7ec9e1ad43620d81d67ff0fb165e056e508a1f9766",
+      "text_bytes": 41840,
+      "source_location": "#loc = loc(\"/data/MetaX-InferLab/runs/attention-pv-serving-igyoY8/run/modules/pvacc_q2048/triton_unified_attention.py\":179:0)"
+    }
+  ]
+}
