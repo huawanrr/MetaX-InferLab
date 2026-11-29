@@ -1,0 +1,20 @@
+{
+  "kind": "xcore1000 device ELF .text slice from a Clang offload bundle",
+  "variants": {
+    "baseline": {
+      "compiled_hash": "0f5c289a5bbc89c17231815cc51846f191d2c6201349da6536b189bd4629bca0",
+      "mcfatbin_sha256": "2e53714b57689455d111ae3a71bf4539e860bca958e08bca813b110fa96c185f",
+      "xcore1000_elf_sha256": "7ba0dac0c0406de594f4ee7e8020e1bc349c8fff6bc85170518936543d318103",
+      "elf_text_bytes": 73656,
+      "elf_text_sha256": "0eff176e3c3a78cc954a2d58ce04eda9ce7dffc52b596826649ae5e5ee283f62"
+    },
+    "window_stage1_q2048": {
+      "compiled_hash": "6ba20d8bcde4af144b2b0174f3f333817407154d409280c1e3eaae222e5bae68",
+      "mcfatbin_sha256": "355ef2c3264fbc4bea74a1bc0d65d437d1d4ef4ebcb327529ef326093d797426",
+      "xcore1000_elf_sha256": "e4a6a78f8bfebea7e4729c4a38148a7ff99d35890bfd2dc40009f544be239a72",
+      "elf_text_bytes": 31104,
+      "elf_text_sha256": "3157e02a2d2ca9d734c484d14dbec34eea7050fa4ac23250d87ff8f01daad828"
+    }
+  },
+  "text_identical": false
+}

@@ -1,0 +1,1 @@
+python -B -P /data/MetaX-InferLab/runs/window-warps2-Y7LTDK/run/source/kernels/attention_prefill/check_window.py --modules /data/MetaX-InferLab/runs/window-warps2-Y7LTDK/run/modules --output /data/MetaX-InferLab/runs/window-warps2-Y7LTDK/run/cpu-launches.json --candidate window_warps2_q2048 

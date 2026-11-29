@@ -1,0 +1,20 @@
+{
+  "kind": "xcore1000 device ELF .text slice from a Clang offload bundle",
+  "variants": {
+    "baseline": {
+      "compiled_hash": "0f5c289a5bbc89c17231815cc51846f191d2c6201349da6536b189bd4629bca0",
+      "mcfatbin_sha256": "2e53714b57689455d111ae3a71bf4539e860bca958e08bca813b110fa96c185f",
+      "xcore1000_elf_sha256": "7ba0dac0c0406de594f4ee7e8020e1bc349c8fff6bc85170518936543d318103",
+      "elf_text_bytes": 73656,
+      "elf_text_sha256": "0eff176e3c3a78cc954a2d58ce04eda9ce7dffc52b596826649ae5e5ee283f62"
+    },
+    "window_warps8_q2048": {
+      "compiled_hash": "21722dd421bcb1c2e2a229f176e9ef7df4008541d4d6915b631b88c3a4d44a50",
+      "mcfatbin_sha256": "6fb0cf6e43d0a2fb3cb087fab25ed24256562235873df4fdeaf123dafc534c6e",
+      "xcore1000_elf_sha256": "6ba284ec01d1e405a6f59683f42b8477aef80d18e3e44c22c557884e10d3fcd9",
+      "elf_text_bytes": 67576,
+      "elf_text_sha256": "cba6d38d6fecf1e704e0f15a6265a1570f11697d35b1f4900a60610d2eca1411"
+    }
+  },
+  "text_identical": false
+}

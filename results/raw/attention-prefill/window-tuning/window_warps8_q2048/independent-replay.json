@@ -1,0 +1,661 @@
+{
+  "candidate": "window_warps8_q2048",
+  "archive_sha256": "efdc591056f0e19ad402d5a70d129c48877dff7e2d3fd81cf1f1f5985b7dd9c7",
+  "source_sha256": {
+    "baseline": "d3e60b5b8fdf9002e5ed6f9cdf08950b5253c5a0ae5083f7174af5a8a2e2063b",
+    "window_warps8_q2048": "d99f54c4773531779752309e2b25f1b62e89916f1864ccd4a0e40297654d4260"
+  },
+  "variable": "num_warps",
+  "value": 8,
+  "checkout_head": "4faf2b03e349e1cce1c52af6c7a89859c36dbd3a",
+  "exit_status": 0,
+  "release_status": 0,
+  "source_files": 12,
+  "cpu_cases": 77,
+  "cpu_targets": 7,
+  "cpu_fallbacks": 70,
+  "independent_cpu_replay": true,
+  "unchanged_ast_function_hashes": {
+    "_cast_kv_tile": "6bb1c1337db0a059e302318cd56ad62933694d92552bef477f01dd4617126368",
+    "_load_q_td": "95029880e8a8e5de89d622c2553b9d6c4fe9c6cf9c398e46cdbb599e31230d0d",
+    "_load_kv_tile_td": "333b1e6c3d3510ad3903e057bd082dbed3f29a2bde7ecdacae7ad72edd277d92",
+    "_store_output_td": "f7dc980816821a328bb7d1a47bf269ff8c4070ac8ab8e2f1ade07db5693671ff",
+    "kernel_unified_attention": "bc0d78bff33472b6bc867b09df65952c7cc75b99b26a1c923dfa04940a01cf4d",
+    "reduce_segments": "5d3a273b6a68297dee0a7eb930f27b582b97a1109e0c110125d05a5236dd2416",
+    "_is_gemma3_attention": "322996ac6351361f03125c464eeb90f578b191d6d3414449d557fe75eda942c3",
+    "_get_tile_size": "39db2fdefbd5a2752f7c68ab234246a0cdc4263648c8ac544a34c3742ddb8a81"
+  },
+  "device": "MetaX C500",
+  "physical_gpu": 0,
+  "rounds": 3,
+  "calls_per_leg": 3,
+  "warmup_per_arm": 3,
+  "seed": 481,
+  "started_utc": "2026-11-29T12:02:28Z",
+  "stopped_utc": "2026-11-29T12:03:25Z",
+  "status": "passed",
+  "cases": [
+    {
+      "name": "window-q2048-k2048",
+      "target": true,
+      "bf16_elements": 4194304,
+      "bf16_different_words": 0,
+      "baseline": {
+        "source_specialization_sha256": "0f5c289a5bbc89c17231815cc51846f191d2c6201349da6536b189bd4629bca0",
+        "compiler": {
+          "shared": 58368,
+          "num_stages": 3,
+          "num_warps": 4,
+          "num_ctas": 1
+        },
+        "registers": 256,
+        "spills": 561,
+        "device_trace_us": 19348.992,
+        "cpu_fp32": {
+          "nonfinite": 0,
+          "max_absolute": 0.011599302291870117,
+          "relative_l2": 0.0020216936245560646
+        },
+        "trace_sha256": "5031d17449f0ef2d758bcaee3836a137bdd2bd5791fa1fba9d5650943baa3499",
+        "event_us": 19167.53069559733,
+        "round_event_us": [
+          19218.388875325523,
+          19167.53069559733,
+          19122.68829345703
+        ],
+        "host_us": 19195.2215,
+        "round_host_us": [
+          19267.04466666667,
+          19195.2215,
+          19142.550000000003
+        ]
+      },
+      "window_warps8_q2048": {
+        "source_specialization_sha256": "21722dd421bcb1c2e2a229f176e9ef7df4008541d4d6915b631b88c3a4d44a50",
+        "compiler": {
+          "shared": 58368,
+          "num_stages": 3,
+          "num_warps": 8,
+          "num_ctas": 1
+        },
+        "registers": 256,
+        "spills": 501,
+        "device_trace_us": 22683.904,
+        "cpu_fp32": {
+          "nonfinite": 0,
+          "max_absolute": 0.011599302291870117,
+          "relative_l2": 0.0020216936245560646
+        },
+        "trace_sha256": "580bdcd92d8c507c4f3bb3999d4deab0019031ad4ef3fc374e01b559c6a7ca0d",
+        "event_us": 22665.51462809245,
+        "round_event_us": [
+          22699.476877848305,
+          22636.714935302734,
+          22665.51462809245
+        ],
+        "host_us": 22693.683666666668,
+        "round_host_us": [
+          22724.701833333333,
+          22665.698333333334,
+          22693.683666666668
+        ]
+      },
+      "event_time_change_percent": 18.249528267606152,
+      "host_time_change_percent": 18.225693132359353,
+      "event_duration_ratio_control_over_candidate": 0.8456693355570407
+    },
+    {
+      "name": "window-q2048-k4096",
+      "target": true,
+      "bf16_elements": 4194304,
+      "bf16_different_words": 0,
+      "baseline": {
+        "source_specialization_sha256": "0f5c289a5bbc89c17231815cc51846f191d2c6201349da6536b189bd4629bca0",
+        "compiler": {
+          "shared": 58368,
+          "num_stages": 3,
+          "num_warps": 4,
+          "num_ctas": 1
+        },
+        "registers": 256,
+        "spills": 561,
+        "device_trace_us": 24949.248,
+        "cpu_fp32": {
+          "nonfinite": 0,
+          "max_absolute": 0.000962376594543457,
+          "relative_l2": 0.0022204795386642218
+        },
+        "trace_sha256": "898eeec0c0c90acb238ded7cdf950fc199f4e7f0f1155b045692aacac5b02004",
+        "event_us": 24745.301564534508,
+        "round_event_us": [
+          24875.136057535805,
+          24717.909495035805,
+          24745.301564534508
+        ],
+        "host_us": 24764.435833333337,
+        "round_host_us": [
+          24900.444833333335,
+          24736.964,
+          24764.435833333337
+        ]
+      },
+      "window_warps8_q2048": {
+        "source_specialization_sha256": "21722dd421bcb1c2e2a229f176e9ef7df4008541d4d6915b631b88c3a4d44a50",
+        "compiler": {
+          "shared": 58368,
+          "num_stages": 3,
+          "num_warps": 8,
+          "num_ctas": 1
+        },
+        "registers": 256,
+        "spills": 501,
+        "device_trace_us": 29329.92,
+        "cpu_fp32": {
+          "nonfinite": 0,
+          "max_absolute": 0.000962376594543457,
+          "relative_l2": 0.0022204795386642218
+        },
+        "trace_sha256": "77ced22b5a6144b3021985260719cc8b5ec23e359d15eb3def560ec0e0651a27",
+        "event_us": 29253.5031636556,
+        "round_event_us": [
+          29312.554677327476,
+          29253.5031636556,
+          29253.03522745768
+        ],
+        "host_us": 29279.401,
+        "round_host_us": [
+          29341.977166666667,
+          29278.816333333336,
+          29279.401
+        ]
+      },
+      "event_time_change_percent": 18.21841446289887,
+      "host_time_change_percent": 18.23164960047039,
+      "event_duration_ratio_control_over_candidate": 0.8458919065555861
+    },
+    {
+      "name": "window-q2048-k6144",
+      "target": true,
+      "bf16_elements": 4194304,
+      "bf16_different_words": 0,
+      "baseline": {
+        "source_specialization_sha256": "0f5c289a5bbc89c17231815cc51846f191d2c6201349da6536b189bd4629bca0",
+        "compiler": {
+          "shared": 58368,
+          "num_stages": 3,
+          "num_warps": 4,
+          "num_ctas": 1
+        },
+        "registers": 256,
+        "spills": 561,
+        "device_trace_us": 24679.168,
+        "cpu_fp32": {
+          "nonfinite": 0,
+          "max_absolute": 0.0010520517826080322,
+          "relative_l2": 0.0022159412037581205
+        },
+        "trace_sha256": "5bfd5546a4e0cece1719da139728c2a95fe09eb5b822447cc7f26b4229201ba5",
+        "event_us": 24689.620971679688,
+        "round_event_us": [
+          24751.956939697266,
+          24689.620971679688,
+          24688.769022623695
+        ],
+        "host_us": 24713.978333333333,
+        "round_host_us": [
+          24794.76583333333,
+          24713.978333333333,
+          24712.272666666664
+        ]
+      },
+      "window_warps8_q2048": {
+        "source_specialization_sha256": "21722dd421bcb1c2e2a229f176e9ef7df4008541d4d6915b631b88c3a4d44a50",
+        "compiler": {
+          "shared": 58368,
+          "num_stages": 3,
+          "num_warps": 8,
+          "num_ctas": 1
+        },
+        "registers": 256,
+        "spills": 501,
+        "device_trace_us": 29299.968,
+        "cpu_fp32": {
+          "nonfinite": 0,
+          "max_absolute": 0.0010520517826080322,
+          "relative_l2": 0.0022159412037581205
+        },
+        "trace_sha256": "87b782311bfcbc980a75aec6d623baf4227e21e5d4f332f82c6703b9c9de245d",
+        "event_us": 29261.44027709961,
+        "round_event_us": [
+          29290.239969889324,
+          29260.074615478516,
+          29261.44027709961
+        ],
+        "host_us": 29284.813833333334,
+        "round_host_us": [
+          29322.524333333335,
+          29283.506500000003,
+          29284.813833333334
+        ]
+      },
+      "event_time_change_percent": 18.517170881902324,
+      "host_time_change_percent": 18.49494014419775,
+      "event_duration_ratio_control_over_candidate": 0.8437595941236739
+    },
+    {
+      "name": "window-q2048-k8192",
+      "target": true,
+      "bf16_elements": 4194304,
+      "bf16_different_words": 0,
+      "baseline": {
+        "source_specialization_sha256": "0f5c289a5bbc89c17231815cc51846f191d2c6201349da6536b189bd4629bca0",
+        "compiler": {
+          "shared": 58368,
+          "num_stages": 3,
+          "num_warps": 4,
+          "num_ctas": 1
+        },
+        "registers": 256,
+        "spills": 561,
+        "device_trace_us": 24692.224,
+        "cpu_fp32": {
+          "nonfinite": 0,
+          "max_absolute": 0.0010633468627929688,
+          "relative_l2": 0.0022187454160302877
+        },
+        "trace_sha256": "459bb4da18fd44198c3bb8483ab4bbe2c77a3a03a658128dab091f05e2d645c4",
+        "event_us": 24715.862274169922,
+        "round_event_us": [
+          24868.693033854164,
+          24715.862274169922,
+          24707.497914632164
+        ],
+        "host_us": 24734.405333333332,
+        "round_host_us": [
+          24891.82,
+          24734.405333333332,
+          24727.627833333332
+        ]
+      },
+      "window_warps8_q2048": {
+        "source_specialization_sha256": "21722dd421bcb1c2e2a229f176e9ef7df4008541d4d6915b631b88c3a4d44a50",
+        "compiler": {
+          "shared": 58368,
+          "num_stages": 3,
+          "num_warps": 8,
+          "num_ctas": 1
+        },
+        "registers": 256,
+        "spills": 501,
+        "device_trace_us": 29294.592,
+        "cpu_fp32": {
+          "nonfinite": 0,
+          "max_absolute": 0.0010633468627929688,
+          "relative_l2": 0.0022187454160302877
+        },
+        "trace_sha256": "2967698304fe243e4f479a557ea49fb8bb770faf6f84fc3b414c4c756951787b",
+        "event_us": 29272.661844889324,
+        "round_event_us": [
+          29329.87848917643,
+          29272.661844889324,
+          29256.448109944664
+        ],
+        "host_us": 29301.992166666667,
+        "round_host_us": [
+          29364.305166666665,
+          29301.992166666667,
+          29273.5015
+        ]
+      },
+      "event_time_change_percent": 18.436741231891496,
+      "host_time_change_percent": 18.466531827946664,
+      "event_duration_ratio_control_over_candidate": 0.8443325859853443
+    },
+    {
+      "name": "window-q2048-k32768",
+      "target": true,
+      "bf16_elements": 4194304,
+      "bf16_different_words": 0,
+      "baseline": {
+        "source_specialization_sha256": "0f5c289a5bbc89c17231815cc51846f191d2c6201349da6536b189bd4629bca0",
+        "compiler": {
+          "shared": 58368,
+          "num_stages": 3,
+          "num_warps": 4,
+          "num_ctas": 1
+        },
+        "registers": 256,
+        "spills": 561,
+        "device_trace_us": 24677.632,
+        "cpu_fp32": {
+          "nonfinite": 0,
+          "max_absolute": 0.001020193099975586,
+          "relative_l2": 0.002212332095950842
+        },
+        "trace_sha256": "4ed2798cea79400e273e36a1297b888371f7d3fefd8ac8f129d647db8a5a5dc7",
+        "event_us": 24747.008005777996,
+        "round_event_us": [
+          24747.008005777996,
+          24852.778116861977,
+          24669.14240519206
+        ],
+        "host_us": 24776.314,
+        "round_host_us": [
+          24776.314,
+          24879.256666666668,
+          24698.763166666664
+        ]
+      },
+      "window_warps8_q2048": {
+        "source_specialization_sha256": "21722dd421bcb1c2e2a229f176e9ef7df4008541d4d6915b631b88c3a4d44a50",
+        "compiler": {
+          "shared": 58368,
+          "num_stages": 3,
+          "num_warps": 8,
+          "num_ctas": 1
+        },
+        "registers": 256,
+        "spills": 501,
+        "device_trace_us": 29276.416,
+        "cpu_fp32": {
+          "nonfinite": 0,
+          "max_absolute": 0.001020193099975586,
+          "relative_l2": 0.002212332095950842
+        },
+        "trace_sha256": "bfd5424a815d307d7eb3a61540e05b898b3afb760425c49afa556af0ecc26588",
+        "event_us": 29256.746927897137,
+        "round_event_us": [
+          29269.718170166016,
+          29239.723205566406,
+          29256.746927897137
+        ],
+        "host_us": 29279.101166666667,
+        "round_host_us": [
+          29292.500500000002,
+          29258.7325,
+          29279.101166666667
+        ]
+      },
+      "event_time_change_percent": 18.223370360837944,
+      "host_time_change_percent": 18.173757269409286,
+      "event_duration_ratio_control_over_candidate": 0.84585644695108
+    },
+    {
+      "name": "short-window-edge",
+      "target": false,
+      "bf16_elements": 67584,
+      "bf16_different_words": 0,
+      "baseline": {
+        "source_specialization_sha256": "0f5c289a5bbc89c17231815cc51846f191d2c6201349da6536b189bd4629bca0",
+        "compiler": {
+          "shared": 58368,
+          "num_stages": 3,
+          "num_warps": 4,
+          "num_ctas": 1
+        },
+        "registers": 256,
+        "spills": 561,
+        "device_trace_us": 1660.928,
+        "cpu_fp32": {
+          "nonfinite": 0,
+          "max_absolute": 0.0010393261909484863,
+          "relative_l2": 0.002226746641099453
+        },
+        "trace_sha256": "e179c2f0650b2bf4992d5178bd52549c7ffc3192244a14721f63f63d5838a1a9",
+        "event_us": 1736.0212802886963,
+        "round_event_us": [
+          1747.0293045043945,
+          1733.8026364644368,
+          1736.0212802886963
+        ],
+        "host_us": 1768.7785,
+        "round_host_us": [
+          1780.9265,
+          1768.7785,
+          1757.3738333333333
+        ]
+      },
+      "window_warps8_q2048": {
+        "source_specialization_sha256": "0f5c289a5bbc89c17231815cc51846f191d2c6201349da6536b189bd4629bca0",
+        "compiler": {
+          "shared": 58368,
+          "num_stages": 3,
+          "num_warps": 4,
+          "num_ctas": 1
+        },
+        "registers": 256,
+        "spills": 561,
+        "device_trace_us": 1647.36,
+        "cpu_fp32": {
+          "nonfinite": 0,
+          "max_absolute": 0.0010393261909484863,
+          "relative_l2": 0.002226746641099453
+        },
+        "trace_sha256": "986d93b0f4dc8d90999c079f2d6ed6e82fd80ed1070cc0a289225f01cf83f313",
+        "event_us": 1736.4906469980874,
+        "round_event_us": [
+          1759.4026724497478,
+          1736.4906469980874,
+          1731.5839926401775
+        ],
+        "host_us": 1761.0278333333333,
+        "round_host_us": [
+          1791.7475,
+          1761.0278333333333,
+          1755.6693333333333
+        ]
+      },
+      "event_time_change_percent": 0.02703692142029812,
+      "host_time_change_percent": -0.4381931749321111,
+      "event_duration_ratio_control_over_candidate": 0.9997297038655506
+    },
+    {
+      "name": "q2047-fallback",
+      "target": false,
+      "bf16_elements": 4192256,
+      "bf16_different_words": 0,
+      "baseline": {
+        "source_specialization_sha256": "0f5c289a5bbc89c17231815cc51846f191d2c6201349da6536b189bd4629bca0",
+        "compiler": {
+          "shared": 58368,
+          "num_stages": 3,
+          "num_warps": 4,
+          "num_ctas": 1
+        },
+        "registers": 256,
+        "spills": 561,
+        "device_trace_us": 25503.232,
+        "cpu_fp32": {
+          "nonfinite": 0,
+          "max_absolute": 0.0010670721530914307,
+          "relative_l2": 0.002219247166067362
+        },
+        "trace_sha256": "400b74c1e4e23b4e58e8c64f61e624c89599270144fd86b72b8588e2c7180918",
+        "event_us": 25531.13555908203,
+        "round_event_us": [
+          25585.365295410156,
+          25531.13555908203,
+          25525.802612304688
+        ],
+        "host_us": 25549.523500000003,
+        "round_host_us": [
+          25622.873,
+          25549.523500000003,
+          25546.157333333333
+        ]
+      },
+      "window_warps8_q2048": {
+        "source_specialization_sha256": "0f5c289a5bbc89c17231815cc51846f191d2c6201349da6536b189bd4629bca0",
+        "compiler": {
+          "shared": 58368,
+          "num_stages": 3,
+          "num_warps": 4,
+          "num_ctas": 1
+        },
+        "registers": 256,
+        "spills": 561,
+        "device_trace_us": 25545.216,
+        "cpu_fp32": {
+          "nonfinite": 0,
+          "max_absolute": 0.0010670721530914307,
+          "relative_l2": 0.002219247166067362
+        },
+        "trace_sha256": "39563bdabe8c8079c3e782e9d3721de6b409c75258e971d4bdc26555c4bac02b",
+        "event_us": 25548.927307128906,
+        "round_event_us": [
+          25580.970764160156,
+          25548.927307128906,
+          25509.93092854818
+        ],
+        "host_us": 25569.126666666663,
+        "round_host_us": [
+          25617.883833333333,
+          25569.126666666663,
+          25528.5905
+        ]
+      },
+      "event_time_change_percent": 0.06968647362237679,
+      "host_time_change_percent": 0.0767261536860353,
+      "event_duration_ratio_control_over_candidate": 0.9993036205460606
+    },
+    {
+      "name": "ragged-fallback",
+      "target": false,
+      "bf16_elements": 4196352,
+      "bf16_different_words": 0,
+      "baseline": {
+        "source_specialization_sha256": "4b50cb704850aa8ceac69d16cdfdf5ad222187bca32d73250436da781141c52b",
+        "compiler": {
+          "shared": 58368,
+          "num_stages": 3,
+          "num_warps": 4,
+          "num_ctas": 1
+        },
+        "registers": 256,
+        "spills": 561,
+        "device_trace_us": 25092.352,
+        "cpu_fp32": {
+          "nonfinite": 0,
+          "max_absolute": 0.000962376594543457,
+          "relative_l2": 0.002220457186922431
+        },
+        "trace_sha256": "80f1d7a20e51ea3bf303d4962db711ea592699f154b778798ea8985b235a15b7",
+        "event_us": 25143.63733927409,
+        "round_event_us": [
+          25143.63733927409,
+          25127.68046061198,
+          25149.653116861977
+        ],
+        "host_us": 25167.192499999997,
+        "round_host_us": [
+          25167.192499999997,
+          25156.246,
+          25172.967833333332
+        ]
+      },
+      "window_warps8_q2048": {
+        "source_specialization_sha256": "4b50cb704850aa8ceac69d16cdfdf5ad222187bca32d73250436da781141c52b",
+        "compiler": {
+          "shared": 58368,
+          "num_stages": 3,
+          "num_warps": 4,
+          "num_ctas": 1
+        },
+        "registers": 256,
+        "spills": 561,
+        "device_trace_us": 25116.416,
+        "cpu_fp32": {
+          "nonfinite": 0,
+          "max_absolute": 0.000962376594543457,
+          "relative_l2": 0.002220457186922431
+        },
+        "trace_sha256": "a585844511411e0b25c68579791ad3a19ec34ff5cf75a0a76323058d8f363729",
+        "event_us": 25164.714813232422,
+        "round_event_us": [
+          25169.066111246742,
+          25141.460418701172,
+          25164.714813232422
+        ],
+        "host_us": 25196.877833333332,
+        "round_host_us": [
+          25205.921333333332,
+          25166.6405,
+          25196.877833333332
+        ]
+      },
+      "event_time_change_percent": 0.0838282610981178,
+      "host_time_change_percent": 0.11795250238315624,
+      "event_duration_ratio_control_over_candidate": 0.999162419518172
+    },
+    {
+      "name": "global-h512-w8-fallback",
+      "target": false,
+      "bf16_elements": 8388608,
+      "bf16_different_words": 0,
+      "baseline": {
+        "source_specialization_sha256": "6f5adfdc2d50452cc400a37e6dd1144f4c04b458ca5394ae61f8a995306a6063",
+        "compiler": {
+          "shared": 65536,
+          "num_stages": 1,
+          "num_warps": 8,
+          "num_ctas": 1
+        },
+        "registers": 256,
+        "spills": 277,
+        "device_trace_us": 27671.04,
+        "cpu_fp32": {
+          "nonfinite": 0,
+          "max_absolute": 0.008342742919921875,
+          "relative_l2": 0.001928093726746738
+        },
+        "trace_sha256": "8601ee3c9ad64e4773b34fb0f68b49ea4423f3b7a357baeee2060e6b3f6cc946",
+        "event_us": 27638.100941975914,
+        "round_event_us": [
+          27656.533559163414,
+          27638.100941975914,
+          27631.061553955078
+        ],
+        "host_us": 27652.817000000003,
+        "round_host_us": [
+          27687.506666666668,
+          27652.817000000003,
+          27652.187333333335
+        ]
+      },
+      "window_warps8_q2048": {
+        "source_specialization_sha256": "6f5adfdc2d50452cc400a37e6dd1144f4c04b458ca5394ae61f8a995306a6063",
+        "compiler": {
+          "shared": 65536,
+          "num_stages": 1,
+          "num_warps": 8,
+          "num_ctas": 1
+        },
+        "registers": 256,
+        "spills": 277,
+        "device_trace_us": 27646.72,
+        "cpu_fp32": {
+          "nonfinite": 0,
+          "max_absolute": 0.008342742919921875,
+          "relative_l2": 0.001928093726746738
+        },
+        "trace_sha256": "8b1aa88af732a6d580312c8689d13aa978b239b9a668dbbbe7864cc975577479",
+        "event_us": 27627.562204996742,
+        "round_event_us": [
+          27646.848042805992,
+          27627.562204996742,
+          27562.240600585938
+        ],
+        "host_us": 27650.7015,
+        "round_host_us": [
+          27675.675666666666,
+          27650.7015,
+          27590.533499999998
+        ]
+      },
+      "event_time_change_percent": -0.03813119071132132,
+      "host_time_change_percent": -0.00765021516615505,
+      "event_duration_ratio_control_over_candidate": 1.0003814573613472
+    }
+  ],
+  "failed_cases": []
+}

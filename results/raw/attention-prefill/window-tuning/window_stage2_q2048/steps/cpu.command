@@ -1,0 +1,1 @@
+python -B -P /data/MetaX-InferLab/runs/window-stage2-94fl7r/run/source/kernels/attention_prefill/check_window.py --modules /data/MetaX-InferLab/runs/window-stage2-94fl7r/run/modules --output /data/MetaX-InferLab/runs/window-stage2-94fl7r/run/cpu-launches.json --candidate window_stage2_q2048 

@@ -1,0 +1,1023 @@
+{
+  "source_sha256": {
+    "baseline": "d3e60b5b8fdf9002e5ed6f9cdf08950b5253c5a0ae5083f7174af5a8a2e2063b",
+    "window_warps2_q2048": "dd6f6a9fe3316ab5c6f9be0223a4da375043346b1753ca395921f13fa6dac5da"
+  },
+  "unchanged_function_ast_sha256": {
+    "_cast_kv_tile": "6bb1c1337db0a059e302318cd56ad62933694d92552bef477f01dd4617126368",
+    "_load_q_td": "95029880e8a8e5de89d622c2553b9d6c4fe9c6cf9c398e46cdbb599e31230d0d",
+    "_load_kv_tile_td": "333b1e6c3d3510ad3903e057bd082dbed3f29a2bde7ecdacae7ad72edd277d92",
+    "_store_output_td": "f7dc980816821a328bb7d1a47bf269ff8c4070ac8ab8e2f1ade07db5693671ff",
+    "kernel_unified_attention": "bc0d78bff33472b6bc867b09df65952c7cc75b99b26a1c923dfa04940a01cf4d",
+    "reduce_segments": "5d3a273b6a68297dee0a7eb930f27b582b97a1109e0c110125d05a5236dd2416",
+    "_is_gemma3_attention": "322996ac6351361f03125c464eeb90f578b191d6d3414449d557fe75eda942c3",
+    "_get_tile_size": "39db2fdefbd5a2752f7c68ab234246a0cdc4263648c8ac544a34c3742ddb8a81"
+  },
+  "cases": 77,
+  "target_cases": 7,
+  "rows": [
+    {
+      "case": "historical/q[1]",
+      "window_target": false,
+      "launches": 1,
+      "grid": [
+        1,
+        1
+      ],
+      "control_warps_kwarg": null,
+      "candidate_warps_kwarg": null,
+      "control_stages_kwarg": 1,
+      "candidate_stages_kwarg": 1
+    },
+    {
+      "case": "historical/q[2]",
+      "window_target": false,
+      "launches": 1,
+      "grid": [
+        2,
+        1
+      ],
+      "control_warps_kwarg": null,
+      "candidate_warps_kwarg": null,
+      "control_stages_kwarg": 1,
+      "candidate_stages_kwarg": 1
+    },
+    {
+      "case": "historical/q[17]",
+      "window_target": false,
+      "launches": 1,
+      "grid": [
+        9,
+        1
+      ],
+      "control_warps_kwarg": null,
+      "candidate_warps_kwarg": null,
+      "control_stages_kwarg": 1,
+      "candidate_stages_kwarg": 1
+    },
+    {
+      "case": "historical/q[2047]",
+      "window_target": false,
+      "launches": 1,
+      "grid": [
+        1024,
+        1
+      ],
+      "control_warps_kwarg": null,
+      "candidate_warps_kwarg": null,
+      "control_stages_kwarg": 1,
+      "candidate_stages_kwarg": 1
+    },
+    {
+      "case": "historical/q[2048] kv[2048]",
+      "window_target": false,
+      "launches": 1,
+      "grid": [
+        513,
+        1
+      ],
+      "control_warps_kwarg": 8,
+      "candidate_warps_kwarg": 8,
+      "control_stages_kwarg": 1,
+      "candidate_stages_kwarg": 1
+    },
+    {
+      "case": "historical/q[2048] kv[8192]",
+      "window_target": false,
+      "launches": 1,
+      "grid": [
+        513,
+        1
+      ],
+      "control_warps_kwarg": 8,
+      "candidate_warps_kwarg": 8,
+      "control_stages_kwarg": 1,
+      "candidate_stages_kwarg": 1
+    },
+    {
+      "case": "historical/q[2048] kv[32768]",
+      "window_target": false,
+      "launches": 1,
+      "grid": [
+        513,
+        1
+      ],
+      "control_warps_kwarg": 8,
+      "candidate_warps_kwarg": 8,
+      "control_stages_kwarg": 1,
+      "candidate_stages_kwarg": 1
+    },
+    {
+      "case": "historical/q[2049]",
+      "window_target": false,
+      "launches": 1,
+      "grid": [
+        1025,
+        1
+      ],
+      "control_warps_kwarg": null,
+      "candidate_warps_kwarg": null,
+      "control_stages_kwarg": 1,
+      "candidate_stages_kwarg": 1
+    },
+    {
+      "case": "historical/q[1, 7, 17]",
+      "window_target": false,
+      "launches": 1,
+      "grid": [
+        15,
+        1
+      ],
+      "control_warps_kwarg": null,
+      "candidate_warps_kwarg": null,
+      "control_stages_kwarg": 1,
+      "candidate_stages_kwarg": 1
+    },
+    {
+      "case": "historical/q[1024, 1024]",
+      "window_target": false,
+      "launches": 1,
+      "grid": [
+        1026,
+        1
+      ],
+      "control_warps_kwarg": null,
+      "candidate_warps_kwarg": null,
+      "control_stages_kwarg": 1,
+      "candidate_stages_kwarg": 1
+    },
+    {
+      "case": "historical/q[1, 2047]",
+      "window_target": false,
+      "launches": 1,
+      "grid": [
+        1026,
+        1
+      ],
+      "control_warps_kwarg": null,
+      "candidate_warps_kwarg": null,
+      "control_stages_kwarg": 1,
+      "candidate_stages_kwarg": 1
+    },
+    {
+      "case": "historical/q[1, 2048]",
+      "window_target": false,
+      "launches": 1,
+      "grid": [
+        514,
+        1
+      ],
+      "control_warps_kwarg": 8,
+      "candidate_warps_kwarg": 8,
+      "control_stages_kwarg": 1,
+      "candidate_stages_kwarg": 1
+    },
+    {
+      "case": "historical/q[2048, 1]",
+      "window_target": false,
+      "launches": 1,
+      "grid": [
+        514,
+        1
+      ],
+      "control_warps_kwarg": 8,
+      "candidate_warps_kwarg": 8,
+      "control_stages_kwarg": 1,
+      "candidate_stages_kwarg": 1
+    },
+    {
+      "case": "historical/q[2048, 2048]",
+      "window_target": false,
+      "launches": 1,
+      "grid": [
+        1026,
+        1
+      ],
+      "control_warps_kwarg": 8,
+      "candidate_warps_kwarg": 8,
+      "control_stages_kwarg": 1,
+      "candidate_stages_kwarg": 1
+    },
+    {
+      "case": "historical/q[2047, 2049]",
+      "window_target": false,
+      "launches": 1,
+      "grid": [
+        2050,
+        1
+      ],
+      "control_warps_kwarg": null,
+      "candidate_warps_kwarg": null,
+      "control_stages_kwarg": 1,
+      "candidate_stages_kwarg": 1
+    },
+    {
+      "case": "historical/q[1, 3, 33, 2048]",
+      "window_target": false,
+      "launches": 1,
+      "grid": [
+        525,
+        1
+      ],
+      "control_warps_kwarg": 8,
+      "candidate_warps_kwarg": 8,
+      "control_stages_kwarg": 1,
+      "candidate_stages_kwarg": 1
+    },
+    {
+      "case": "historical/q[2049, 1]",
+      "window_target": false,
+      "launches": 1,
+      "grid": [
+        1027,
+        1
+      ],
+      "control_warps_kwarg": null,
+      "candidate_warps_kwarg": null,
+      "control_stages_kwarg": 1,
+      "candidate_stages_kwarg": 1
+    },
+    {
+      "case": "historical/page16",
+      "window_target": false,
+      "launches": 1,
+      "grid": [
+        1025,
+        1
+      ],
+      "control_warps_kwarg": null,
+      "candidate_warps_kwarg": null,
+      "control_stages_kwarg": 1,
+      "candidate_stages_kwarg": 1
+    },
+    {
+      "case": "historical/3d",
+      "window_target": false,
+      "launches": 2,
+      "grid": [
+        4,
+        1,
+        16
+      ],
+      "control_warps_kwarg": null,
+      "candidate_warps_kwarg": null,
+      "control_stages_kwarg": 1,
+      "candidate_stages_kwarg": 1
+    },
+    {
+      "case": "historical/SW256",
+      "window_target": true,
+      "launches": 1,
+      "grid": [
+        257,
+        4
+      ],
+      "control_warps_kwarg": null,
+      "candidate_warps_kwarg": 2,
+      "control_stages_kwarg": null,
+      "candidate_stages_kwarg": null
+    },
+    {
+      "case": "historical/window512",
+      "window_target": false,
+      "launches": 1,
+      "grid": [
+        1025,
+        1
+      ],
+      "control_warps_kwarg": null,
+      "candidate_warps_kwarg": null,
+      "control_stages_kwarg": 1,
+      "candidate_stages_kwarg": 1
+    },
+    {
+      "case": "historical/k4",
+      "window_target": false,
+      "launches": 1,
+      "grid": [
+        257,
+        4
+      ],
+      "control_warps_kwarg": null,
+      "candidate_warps_kwarg": null,
+      "control_stages_kwarg": 1,
+      "candidate_stages_kwarg": 1
+    },
+    {
+      "case": "historical/q4",
+      "window_target": false,
+      "launches": 1,
+      "grid": [
+        513,
+        1
+      ],
+      "control_warps_kwarg": null,
+      "candidate_warps_kwarg": null,
+      "control_stages_kwarg": 1,
+      "candidate_stages_kwarg": 1
+    },
+    {
+      "case": "historical/td",
+      "window_target": false,
+      "launches": 1,
+      "grid": [
+        1025,
+        1
+      ],
+      "control_warps_kwarg": null,
+      "candidate_warps_kwarg": null,
+      "control_stages_kwarg": 1,
+      "candidate_stages_kwarg": 1
+    },
+    {
+      "case": "historical/fp8",
+      "window_target": false,
+      "launches": 1,
+      "grid": [
+        1025,
+        1
+      ],
+      "control_warps_kwarg": null,
+      "candidate_warps_kwarg": null,
+      "control_stages_kwarg": 1,
+      "candidate_stages_kwarg": 1
+    },
+    {
+      "case": "historical/fp8_pt",
+      "window_target": false,
+      "launches": 1,
+      "grid": [
+        1025,
+        1
+      ],
+      "control_warps_kwarg": null,
+      "candidate_warps_kwarg": null,
+      "control_stages_kwarg": 1,
+      "candidate_stages_kwarg": 1
+    },
+    {
+      "case": "historical/nocausal",
+      "window_target": false,
+      "launches": 1,
+      "grid": [
+        1025,
+        1
+      ],
+      "control_warps_kwarg": null,
+      "candidate_warps_kwarg": null,
+      "control_stages_kwarg": 1,
+      "candidate_stages_kwarg": 1
+    },
+    {
+      "case": "historical/vector_causal",
+      "window_target": false,
+      "launches": 1,
+      "grid": [
+        1025,
+        1
+      ],
+      "control_warps_kwarg": null,
+      "candidate_warps_kwarg": null,
+      "control_stages_kwarg": 1,
+      "candidate_stages_kwarg": 1
+    },
+    {
+      "case": "historical/mm",
+      "window_target": false,
+      "launches": 1,
+      "grid": [
+        1025,
+        1
+      ],
+      "control_warps_kwarg": null,
+      "candidate_warps_kwarg": null,
+      "control_stages_kwarg": 1,
+      "candidate_stages_kwarg": 1
+    },
+    {
+      "case": "historical/softcap",
+      "window_target": false,
+      "launches": 1,
+      "grid": [
+        1025,
+        1
+      ],
+      "control_warps_kwarg": null,
+      "candidate_warps_kwarg": null,
+      "control_stages_kwarg": 1,
+      "candidate_stages_kwarg": 1
+    },
+    {
+      "case": "historical/qq",
+      "window_target": false,
+      "launches": 1,
+      "grid": [
+        1025,
+        1
+      ],
+      "control_warps_kwarg": null,
+      "candidate_warps_kwarg": null,
+      "control_stages_kwarg": 1,
+      "candidate_stages_kwarg": 1
+    },
+    {
+      "case": "historical/sinks",
+      "window_target": false,
+      "launches": 1,
+      "grid": [
+        1025,
+        1
+      ],
+      "control_warps_kwarg": null,
+      "candidate_warps_kwarg": null,
+      "control_stages_kwarg": 1,
+      "candidate_stages_kwarg": 1
+    },
+    {
+      "case": "historical/outscale",
+      "window_target": false,
+      "launches": 1,
+      "grid": [
+        1025,
+        1
+      ],
+      "control_warps_kwarg": null,
+      "candidate_warps_kwarg": null,
+      "control_stages_kwarg": 1,
+      "candidate_stages_kwarg": 1
+    },
+    {
+      "case": "historical/scale",
+      "window_target": false,
+      "launches": 1,
+      "grid": [
+        1025,
+        1
+      ],
+      "control_warps_kwarg": null,
+      "candidate_warps_kwarg": null,
+      "control_stages_kwarg": 1,
+      "candidate_stages_kwarg": 1
+    },
+    {
+      "case": "historical/alibi",
+      "window_target": false,
+      "launches": 1,
+      "grid": [
+        1025,
+        1
+      ],
+      "control_warps_kwarg": null,
+      "candidate_warps_kwarg": null,
+      "control_stages_kwarg": 1,
+      "candidate_stages_kwarg": 1
+    },
+    {
+      "case": "historical/rswa",
+      "window_target": false,
+      "launches": 1,
+      "grid": [
+        1025,
+        1
+      ],
+      "control_warps_kwarg": null,
+      "candidate_warps_kwarg": null,
+      "control_stages_kwarg": 1,
+      "candidate_stages_kwarg": 1
+    },
+    {
+      "case": "historical/fp16_q",
+      "window_target": false,
+      "launches": 1,
+      "grid": [
+        1025,
+        1
+      ],
+      "control_warps_kwarg": null,
+      "candidate_warps_kwarg": null,
+      "control_stages_kwarg": 1,
+      "candidate_stages_kwarg": 1
+    },
+    {
+      "case": "historical/fp32_out",
+      "window_target": false,
+      "launches": 1,
+      "grid": [
+        1025,
+        1
+      ],
+      "control_warps_kwarg": null,
+      "candidate_warps_kwarg": null,
+      "control_stages_kwarg": 1,
+      "candidate_stages_kwarg": 1
+    },
+    {
+      "case": "window/k2048",
+      "window_target": true,
+      "launches": 1,
+      "grid": [
+        257,
+        4
+      ],
+      "control_warps_kwarg": null,
+      "candidate_warps_kwarg": 2,
+      "control_stages_kwarg": null,
+      "candidate_stages_kwarg": null
+    },
+    {
+      "case": "window/k4096",
+      "window_target": true,
+      "launches": 1,
+      "grid": [
+        257,
+        4
+      ],
+      "control_warps_kwarg": null,
+      "candidate_warps_kwarg": 2,
+      "control_stages_kwarg": null,
+      "candidate_stages_kwarg": null
+    },
+    {
+      "case": "window/k6144",
+      "window_target": true,
+      "launches": 1,
+      "grid": [
+        257,
+        4
+      ],
+      "control_warps_kwarg": null,
+      "candidate_warps_kwarg": 2,
+      "control_stages_kwarg": null,
+      "candidate_stages_kwarg": null
+    },
+    {
+      "case": "window/k8192",
+      "window_target": true,
+      "launches": 1,
+      "grid": [
+        257,
+        4
+      ],
+      "control_warps_kwarg": null,
+      "candidate_warps_kwarg": 2,
+      "control_stages_kwarg": null,
+      "candidate_stages_kwarg": null
+    },
+    {
+      "case": "window/k32768",
+      "window_target": true,
+      "launches": 1,
+      "grid": [
+        257,
+        4
+      ],
+      "control_warps_kwarg": null,
+      "candidate_warps_kwarg": 2,
+      "control_stages_kwarg": null,
+      "candidate_stages_kwarg": null
+    },
+    {
+      "case": "window/q1",
+      "window_target": false,
+      "launches": 1,
+      "grid": [
+        1,
+        4
+      ],
+      "control_warps_kwarg": null,
+      "candidate_warps_kwarg": null,
+      "control_stages_kwarg": null,
+      "candidate_stages_kwarg": null
+    },
+    {
+      "case": "window/q7",
+      "window_target": false,
+      "launches": 1,
+      "grid": [
+        1,
+        4
+      ],
+      "control_warps_kwarg": null,
+      "candidate_warps_kwarg": null,
+      "control_stages_kwarg": null,
+      "candidate_stages_kwarg": null
+    },
+    {
+      "case": "window/q8",
+      "window_target": false,
+      "launches": 1,
+      "grid": [
+        2,
+        4
+      ],
+      "control_warps_kwarg": null,
+      "candidate_warps_kwarg": null,
+      "control_stages_kwarg": null,
+      "candidate_stages_kwarg": null
+    },
+    {
+      "case": "window/q9",
+      "window_target": false,
+      "launches": 1,
+      "grid": [
+        2,
+        4
+      ],
+      "control_warps_kwarg": null,
+      "candidate_warps_kwarg": null,
+      "control_stages_kwarg": null,
+      "candidate_stages_kwarg": null
+    },
+    {
+      "case": "window/q31",
+      "window_target": false,
+      "launches": 1,
+      "grid": [
+        4,
+        4
+      ],
+      "control_warps_kwarg": null,
+      "candidate_warps_kwarg": null,
+      "control_stages_kwarg": null,
+      "candidate_stages_kwarg": null
+    },
+    {
+      "case": "window/q32",
+      "window_target": false,
+      "launches": 1,
+      "grid": [
+        5,
+        4
+      ],
+      "control_warps_kwarg": null,
+      "candidate_warps_kwarg": null,
+      "control_stages_kwarg": null,
+      "candidate_stages_kwarg": null
+    },
+    {
+      "case": "window/q33",
+      "window_target": false,
+      "launches": 1,
+      "grid": [
+        5,
+        4
+      ],
+      "control_warps_kwarg": null,
+      "candidate_warps_kwarg": null,
+      "control_stages_kwarg": null,
+      "candidate_stages_kwarg": null
+    },
+    {
+      "case": "window/q1023",
+      "window_target": false,
+      "launches": 1,
+      "grid": [
+        128,
+        4
+      ],
+      "control_warps_kwarg": null,
+      "candidate_warps_kwarg": null,
+      "control_stages_kwarg": null,
+      "candidate_stages_kwarg": null
+    },
+    {
+      "case": "window/q1024",
+      "window_target": false,
+      "launches": 1,
+      "grid": [
+        129,
+        4
+      ],
+      "control_warps_kwarg": null,
+      "candidate_warps_kwarg": null,
+      "control_stages_kwarg": null,
+      "candidate_stages_kwarg": null
+    },
+    {
+      "case": "window/q1025",
+      "window_target": false,
+      "launches": 1,
+      "grid": [
+        129,
+        4
+      ],
+      "control_warps_kwarg": null,
+      "candidate_warps_kwarg": null,
+      "control_stages_kwarg": null,
+      "candidate_stages_kwarg": null
+    },
+    {
+      "case": "window/q2047",
+      "window_target": false,
+      "launches": 1,
+      "grid": [
+        256,
+        4
+      ],
+      "control_warps_kwarg": null,
+      "candidate_warps_kwarg": null,
+      "control_stages_kwarg": null,
+      "candidate_stages_kwarg": null
+    },
+    {
+      "case": "window/q2049",
+      "window_target": false,
+      "launches": 1,
+      "grid": [
+        257,
+        4
+      ],
+      "control_warps_kwarg": null,
+      "candidate_warps_kwarg": null,
+      "control_stages_kwarg": null,
+      "candidate_stages_kwarg": null
+    },
+    {
+      "case": "window/w1023",
+      "window_target": false,
+      "launches": 1,
+      "grid": [
+        257,
+        4
+      ],
+      "control_warps_kwarg": null,
+      "candidate_warps_kwarg": null,
+      "control_stages_kwarg": null,
+      "candidate_stages_kwarg": null
+    },
+    {
+      "case": "window/w1025",
+      "window_target": false,
+      "launches": 1,
+      "grid": [
+        257,
+        4
+      ],
+      "control_warps_kwarg": null,
+      "candidate_warps_kwarg": null,
+      "control_stages_kwarg": null,
+      "candidate_stages_kwarg": null
+    },
+    {
+      "case": "window/list",
+      "window_target": true,
+      "launches": 1,
+      "grid": [
+        257,
+        4
+      ],
+      "control_warps_kwarg": null,
+      "candidate_warps_kwarg": 2,
+      "control_stages_kwarg": null,
+      "candidate_stages_kwarg": null
+    },
+    {
+      "case": "window/ragged",
+      "window_target": false,
+      "launches": 1,
+      "grid": [
+        258,
+        4
+      ],
+      "control_warps_kwarg": null,
+      "candidate_warps_kwarg": null,
+      "control_stages_kwarg": null,
+      "candidate_stages_kwarg": null
+    },
+    {
+      "case": "window/RSWA",
+      "window_target": false,
+      "launches": 1,
+      "grid": [
+        257,
+        4
+      ],
+      "control_warps_kwarg": null,
+      "candidate_warps_kwarg": null,
+      "control_stages_kwarg": null,
+      "candidate_stages_kwarg": null
+    },
+    {
+      "case": "window/padded-Q",
+      "window_target": false,
+      "launches": 1,
+      "grid": [
+        258,
+        4
+      ],
+      "control_warps_kwarg": null,
+      "candidate_warps_kwarg": null,
+      "control_stages_kwarg": null,
+      "candidate_stages_kwarg": null
+    },
+    {
+      "case": "window/fallback-k",
+      "window_target": false,
+      "launches": 1,
+      "grid": [
+        257,
+        4
+      ],
+      "control_warps_kwarg": null,
+      "candidate_warps_kwarg": null,
+      "control_stages_kwarg": null,
+      "candidate_stages_kwarg": null
+    },
+    {
+      "case": "window/fallback-v",
+      "window_target": false,
+      "launches": 1,
+      "grid": [
+        257,
+        4
+      ],
+      "control_warps_kwarg": null,
+      "candidate_warps_kwarg": null,
+      "control_stages_kwarg": null,
+      "candidate_stages_kwarg": null
+    },
+    {
+      "case": "window/fallback-q",
+      "window_target": false,
+      "launches": 1,
+      "grid": [
+        257,
+        4
+      ],
+      "control_warps_kwarg": null,
+      "candidate_warps_kwarg": null,
+      "control_stages_kwarg": null,
+      "candidate_stages_kwarg": null
+    },
+    {
+      "case": "window/fallback-out",
+      "window_target": false,
+      "launches": 1,
+      "grid": [
+        257,
+        4
+      ],
+      "control_warps_kwarg": null,
+      "candidate_warps_kwarg": null,
+      "control_stages_kwarg": null,
+      "candidate_stages_kwarg": null
+    },
+    {
+      "case": "window/fallback-kv_quant_mode",
+      "window_target": false,
+      "launches": 1,
+      "grid": [
+        257,
+        4
+      ],
+      "control_warps_kwarg": null,
+      "candidate_warps_kwarg": null,
+      "control_stages_kwarg": null,
+      "candidate_stages_kwarg": null
+    },
+    {
+      "case": "window/fallback-use_td",
+      "window_target": false,
+      "launches": 1,
+      "grid": [
+        257,
+        4
+      ],
+      "control_warps_kwarg": null,
+      "candidate_warps_kwarg": null,
+      "control_stages_kwarg": null,
+      "candidate_stages_kwarg": null
+    },
+    {
+      "case": "window/fallback-softcap",
+      "window_target": false,
+      "launches": 1,
+      "grid": [
+        257,
+        4
+      ],
+      "control_warps_kwarg": null,
+      "candidate_warps_kwarg": null,
+      "control_stages_kwarg": null,
+      "candidate_stages_kwarg": null
+    },
+    {
+      "case": "window/fallback-softmax_scale",
+      "window_target": false,
+      "launches": 1,
+      "grid": [
+        257,
+        4
+      ],
+      "control_warps_kwarg": null,
+      "candidate_warps_kwarg": null,
+      "control_stages_kwarg": null,
+      "candidate_stages_kwarg": null
+    },
+    {
+      "case": "window/fallback-causal",
+      "window_target": false,
+      "launches": 1,
+      "grid": [
+        257,
+        4
+      ],
+      "control_warps_kwarg": null,
+      "candidate_warps_kwarg": null,
+      "control_stages_kwarg": null,
+      "candidate_stages_kwarg": null
+    },
+    {
+      "case": "window/fallback-mm_prefix_range",
+      "window_target": false,
+      "launches": 1,
+      "grid": [
+        257,
+        4
+      ],
+      "control_warps_kwarg": null,
+      "candidate_warps_kwarg": null,
+      "control_stages_kwarg": null,
+      "candidate_stages_kwarg": null
+    },
+    {
+      "case": "window/fallback-qq_bias",
+      "window_target": false,
+      "launches": 1,
+      "grid": [
+        257,
+        4
+      ],
+      "control_warps_kwarg": null,
+      "candidate_warps_kwarg": null,
+      "control_stages_kwarg": null,
+      "candidate_stages_kwarg": null
+    },
+    {
+      "case": "window/fallback-sinks",
+      "window_target": false,
+      "launches": 1,
+      "grid": [
+        257,
+        4
+      ],
+      "control_warps_kwarg": null,
+      "candidate_warps_kwarg": null,
+      "control_stages_kwarg": null,
+      "candidate_stages_kwarg": null
+    },
+    {
+      "case": "window/fallback-alibi_slopes",
+      "window_target": false,
+      "launches": 1,
+      "grid": [
+        257,
+        4
+      ],
+      "control_warps_kwarg": null,
+      "candidate_warps_kwarg": null,
+      "control_stages_kwarg": null,
+      "candidate_stages_kwarg": null
+    },
+    {
+      "case": "window/fallback-chunk_lookback",
+      "window_target": false,
+      "launches": 1,
+      "grid": [
+        257,
+        4
+      ],
+      "control_warps_kwarg": null,
+      "candidate_warps_kwarg": null,
+      "control_stages_kwarg": null,
+      "candidate_stages_kwarg": null
+    },
+    {
+      "case": "window/fallback-output_scale",
+      "window_target": false,
+      "launches": 1,
+      "grid": [
+        257,
+        4
+      ],
+      "control_warps_kwarg": null,
+      "candidate_warps_kwarg": null,
+      "control_stages_kwarg": null,
+      "candidate_stages_kwarg": null
+    },
+    {
+      "case": "window/per-seq-causal",
+      "window_target": false,
+      "launches": 1,
+      "grid": [
+        257,
+        4
+      ],
+      "control_warps_kwarg": null,
+      "candidate_warps_kwarg": null,
+      "control_stages_kwarg": null,
+      "candidate_stages_kwarg": null
+    }
+  ],
+  "scope": "CPU replay of real wrappers using tensor metadata. Actual compilation, numerical checks and device timings are separate."
+}

@@ -1,0 +1,1 @@
+python -B -P /data/MetaX-InferLab/runs/window-stage2-94fl7r/run/source/kernels/attention_prefill/window_benchmark.py --modules /data/MetaX-InferLab/runs/window-stage2-94fl7r/run/modules --output /data/MetaX-InferLab/runs/window-stage2-94fl7r/run/measurements --warmup 3 --calls 3 --cpu-threads 8 --candidate window_stage2_q2048 

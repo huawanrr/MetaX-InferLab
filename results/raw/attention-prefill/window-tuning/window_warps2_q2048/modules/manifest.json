@@ -1,0 +1,10 @@
+{
+  "baseline_variant": "warps8_q2048",
+  "candidate": "window_warps2_q2048",
+  "modules": {
+    "baseline": "d3e60b5b8fdf9002e5ed6f9cdf08950b5253c5a0ae5083f7174af5a8a2e2063b",
+    "window_warps2_q2048": "dd6f6a9fe3316ab5c6f9be0223a4da375043346b1753ca395921f13fa6dac5da"
+  },
+  "sitecustomize": "199917f7a68ffc56c217de54efda877ef42329951766d64704d4f41eac8546d9",
+  "variable": "H256 SW1024 exact-Q2048 num_warps; all arithmetic unchanged"
+}

@@ -1,0 +1,1 @@
+python -B -P /data/MetaX-InferLab/runs/window-stage1-gVPvDJ/run/source/kernels/attention_prefill/window_prepare.py --output /data/MetaX-InferLab/runs/window-stage1-gVPvDJ/run/modules --candidate window_stage1_q2048 

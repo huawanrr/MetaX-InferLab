@@ -1,0 +1,20 @@
+INFO 11-29 20:02:30 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 11-29 20:02:30 [__init__.py:54] - metax -> vllm_metax:register
+INFO 11-29 20:02:30 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 11-29 20:02:30 [__init__.py:254] Platform plugin metax is activated
+INFO 11-29 20:02:30 [envs.py:136] vllm-metax would try to sets VLLM_USE_FLASHINFER_SAMPLER default to False. Reason: controlled by VLLM_METAX_USE_FLASHINFER_SAMPLER; disabled by default
+INFO 11-29 20:02:30 [envs.py:136] vllm-metax would try to sets VLLM_ENGINE_READY_TIMEOUT_S default to 7200. Reason: set timeout to 7200s for model loading
+INFO 11-29 20:02:30 [envs.py:136] vllm-metax would try to sets VLLM_FLOAT32_MATMUL_PRECISION default to high. Reason: set float32 matmul precision to high for better performance on Maca platform
+INFO 11-29 20:02:30 [envs.py:136] vllm-metax would try to sets VLLM_USE_V2_MODEL_RUNNER default to False. Reason: v2 model runner is still under development and not fully tested on Maca platform, disable it by default
+INFO 11-29 20:02:30 [envs.py:136] vllm-metax would try to sets VLLM_USE_DEEP_GEMM_E8M0 default to False. Reason: USE_DEEP_GEMM_E8M0 default to false on Maca platform
+INFO 11-29 20:02:30 [envs.py:136] vllm-metax would try to sets VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS default to False. Reason: disable CUDA graph memory estimate in the KV cache budget on Maca platform
+INFO 11-29 20:02:48 [utils.py:175] `VLLM_KV_CACHE_LAYOUT` environment variable detected. Setting KV cache layout to NHD.
+window-q2048-k2048 passed {'event_us': 0.8456693355570407, 'host_us': 0.8458398284715081}
+window-q2048-k4096 passed {'event_us': 0.8458919065555861, 'host_us': 0.8457972153642533}
+window-q2048-k6144 passed {'event_us': 0.8437595941236739, 'host_us': 0.8439178911631917}
+window-q2048-k8192 passed {'event_us': 0.8443325859853443, 'host_us': 0.8441202629721086}
+window-q2048-k32768 passed {'event_us': 0.84585644695108, 'host_us': 0.8462115643156098}
+short-window-edge passed {'event_us': 0.9997297038655506, 'host_us': 1.0044012175843897}
+q2047-fallback passed {'event_us': 0.9993036205460606, 'host_us': 0.9992333267020724}
+ragged-fallback passed {'event_us': 0.999162419518172, 'host_us': 0.9988218646163349}
+global-h512-w8-fallback passed {'event_us': 1.0003814573613472, 'host_us': 1.0000765080046885}
