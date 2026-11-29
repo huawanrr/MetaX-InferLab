@@ -1,0 +1,16 @@
+{
+  "started_utc": "2026-11-29T12:31:59.716583+00:00",
+  "checked_utc": "2026-11-29T12:31:59.757214+00:00",
+  "observation": {
+    "model": "gemma-4-31B-it",
+    "engine": 0,
+    "kv_cache_memory_bytes": 38654705664,
+    "num_gpu_blocks": 58982,
+    "num_preemptions_total": 0,
+    "cache_dtype": "auto",
+    "block_size": "16",
+    "gpu_memory_utilization": "0.85",
+    "metrics_sha256": "73e317b45edc7106a65d55eb883d6034472fcbc165a2310c7a9ae37e78c2c029",
+    "models_sha256": "46ffee9301856300c42b7d9e96e4d2d1f9196db1d1a7da4ad5f02809829aa4ff"
+  }
+}

@@ -1,0 +1,1 @@
+window_stage1_q2048

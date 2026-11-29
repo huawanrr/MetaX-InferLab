@@ -1,0 +1,79 @@
+{
+  "identical_pool": true,
+  "kv_cache_memory_bytes": 38654705664,
+  "num_gpu_blocks": 58982,
+  "snapshots": [
+    {
+      "arm": "baseline",
+      "snapshot": "kv-before",
+      "started_utc": "2026-11-29T12:34:23.121637+00:00",
+      "checked_utc": "2026-11-29T12:34:23.210620+00:00",
+      "observation": {
+        "model": "gemma-4-31B-it",
+        "engine": 0,
+        "kv_cache_memory_bytes": 38654705664,
+        "num_gpu_blocks": 58982,
+        "num_preemptions_total": 0,
+        "cache_dtype": "auto",
+        "block_size": "16",
+        "gpu_memory_utilization": "0.85",
+        "metrics_sha256": "79e1332a98dc5a4323d03b5ce1f4f37d640cd64d7ca7de5d78f4c682740e5045",
+        "models_sha256": "8f4a91e835d797d971e3fb83aab10ad90f3740e608fa89805ed4bd5ec02351a0"
+      }
+    },
+    {
+      "arm": "baseline",
+      "snapshot": "kv-after",
+      "started_utc": "2026-11-29T12:44:08.476753+00:00",
+      "checked_utc": "2026-11-29T12:44:08.517743+00:00",
+      "observation": {
+        "model": "gemma-4-31B-it",
+        "engine": 0,
+        "kv_cache_memory_bytes": 38654705664,
+        "num_gpu_blocks": 58982,
+        "num_preemptions_total": 0,
+        "cache_dtype": "auto",
+        "block_size": "16",
+        "gpu_memory_utilization": "0.85",
+        "metrics_sha256": "d542b7f1c06d7274f31285ef96cd98ce2a6fcc234de6b6216698ce0f6626bc54",
+        "models_sha256": "8331864da8061ce4715b916a2411265cbb7c98f8dffa232af3343bee534b8cc5"
+      }
+    },
+    {
+      "arm": "window_stage1_q2048",
+      "snapshot": "kv-before",
+      "started_utc": "2026-11-29T12:23:03.917426+00:00",
+      "checked_utc": "2026-11-29T12:23:03.994507+00:00",
+      "observation": {
+        "model": "gemma-4-31B-it",
+        "engine": 0,
+        "kv_cache_memory_bytes": 38654705664,
+        "num_gpu_blocks": 58982,
+        "num_preemptions_total": 0,
+        "cache_dtype": "auto",
+        "block_size": "16",
+        "gpu_memory_utilization": "0.85",
+        "metrics_sha256": "ede56a2663cb68b5e6c922c021f3fedb5206fab869c835382cb13817ea400549",
+        "models_sha256": "8c8231c81e41718b5a3a76e97846542dd7183a5662f118c771c5237c22432e35"
+      }
+    },
+    {
+      "arm": "window_stage1_q2048",
+      "snapshot": "kv-after",
+      "started_utc": "2026-11-29T12:31:59.716583+00:00",
+      "checked_utc": "2026-11-29T12:31:59.757214+00:00",
+      "observation": {
+        "model": "gemma-4-31B-it",
+        "engine": 0,
+        "kv_cache_memory_bytes": 38654705664,
+        "num_gpu_blocks": 58982,
+        "num_preemptions_total": 0,
+        "cache_dtype": "auto",
+        "block_size": "16",
+        "gpu_memory_utilization": "0.85",
+        "metrics_sha256": "73e317b45edc7106a65d55eb883d6034472fcbc165a2310c7a9ae37e78c2c029",
+        "models_sha256": "46ffee9301856300c42b7d9e96e4d2d1f9196db1d1a7da4ad5f02809829aa4ff"
+      }
+    }
+  ]
+}

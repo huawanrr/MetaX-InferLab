@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "ledger_rows": 160,
+  "seed": 20261128,
+  "cases": [
+    {
+      "id": "arithmetic",
+      "prompt": "Calculate 37 times 14. Reply with just the integer.",
+      "answer": "518"
+    },
+    {
+      "id": "short_order",
+      "prompt": "Box K contains green. Box M contains ivory. Box J contains red. In order J, K, M, what are the contents? Reply only with three comma-separated words.",
+      "answer": "red, green, ivory"
+    },
+    {
+      "id": "early",
+      "ledger": true,
+      "lookup": [
+        2
+      ]
+    },
+    {
+      "id": "middle",
+      "ledger": true,
+      "lookup": [
+        79
+      ]
+    },
+    {
+      "id": "late",
+      "ledger": true,
+      "lookup": [
+        155
+      ]
+    },
+    {
+      "id": "follow",
+      "ledger": true,
+      "follow": 31
+    },
+    {
+      "id": "ordered_8",
+      "ledger": true,
+      "lookup": [
+        3,
+        147,
+        24,
+        118,
+        59,
+        7,
+        98,
+        66
+      ]
+    },
+    {
+      "id": "ordered_16",
+      "ledger": true,
+      "lookup": [
+        144,
+        4,
+        66,
+        102,
+        11,
+        76,
+        127,
+        35,
+        150,
+        82,
+        16,
+        97,
+        47,
+        131,
+        5,
+        113
+      ]
+    }
+  ]
+}

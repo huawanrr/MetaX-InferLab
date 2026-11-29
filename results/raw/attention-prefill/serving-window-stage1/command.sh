@@ -1,0 +1,1 @@
+C500_WINDOW_SERVING_PORT=18429 bash /data/MetaX-InferLab/repo/kernels/attention_prefill/run_window_serving.sh /data/MetaX-InferLab/runs/window-stage1-serving-bFkpLH/run window_stage1_q2048 /data/MetaX-InferLab/runs/attention-warps8-serving-etbqae/run/long-quality-samples.json candidate-first

@@ -1,0 +1,2 @@
+# Preserve the original recorded bytes when core.autocrlf is enabled.
+* -text

@@ -1,0 +1,135 @@
+{
+  "id": "short_order",
+  "prompt": "Box K contains green. Box M contains ivory. Box J contains red. In order J, K, M, what are the contents? Reply only with three comma-separated words.",
+  "answer": "red, green, ivory",
+  "prompt_ids": [
+    2,
+    105,
+    2364,
+    107,
+    3406,
+    751,
+    6097,
+    3826,
+    236761,
+    9622,
+    587,
+    6097,
+    64834,
+    236761,
+    9622,
+    730,
+    6097,
+    2604,
+    236761,
+    799,
+    1900,
+    730,
+    236764,
+    751,
+    236764,
+    587,
+    236764,
+    1144,
+    659,
+    506,
+    13269,
+    236881,
+    24181,
+    1186,
+    607,
+    1806,
+    55348,
+    236772,
+    74010,
+    4171,
+    236761,
+    106,
+    107,
+    105,
+    4368,
+    107,
+    100,
+    45518,
+    107,
+    101
+  ],
+  "target_ids": [
+    1192,
+    236764,
+    3826,
+    236764,
+    64834
+  ],
+  "max_tokens": 64,
+  "generated_ids": [
+    1192,
+    236764,
+    3826,
+    236764,
+    64834,
+    106
+  ],
+  "usage": {
+    "prompt_tokens": 50,
+    "total_tokens": 56,
+    "completion_tokens": 6,
+    "prompt_tokens_details": null,
+    "completion_tokens_details": null
+  },
+  "text": "red, green, ivory",
+  "finish_reason": "stop",
+  "stop_reason": 106,
+  "generation_logprobs": [
+    -3.1470757676288486e-05,
+    0.0,
+    -5.960462772236497e-07,
+    0.0,
+    0.0,
+    -7.152555099310121e-07
+  ],
+  "top_logprobs": [
+    {
+      "token_id:1192": -3.1470757676288486e-05,
+      "token_id:9264": -10.375031471252441
+    },
+    {
+      "token_id:236764": 0.0,
+      "token_id:963": -21.90625
+    },
+    {
+      "token_id:3826": -5.960462772236497e-07,
+      "token_id:10671": -14.500000953674316
+    },
+    {
+      "token_id:236764": 0.0,
+      "token_id:64834": -21.625
+    },
+    {
+      "token_id:64834": 0.0,
+      "token_id:112289": -21.41015625
+    },
+    {
+      "token_id:106": -7.152555099310121e-07,
+      "token_id:1340": -14.937500953674316
+    }
+  ],
+  "grade": {
+    "strict_text_match": true,
+    "normalized_match": true,
+    "correct_slots": 3,
+    "gold_slots": 3,
+    "output_slots": 3
+  },
+  "teacher": {
+    "available": true,
+    "answer_start_index": 50,
+    "target_logprobs": [
+      -3.1470757676288486e-05,
+      0.0,
+      -5.960462772236497e-07,
+      0.0,
+      0.0
+    ]
+  }
+}

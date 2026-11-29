@@ -1,0 +1,11 @@
+{
+  "model": "gemma-4-31B-it",
+  "arm": "window_stage1_q2048",
+  "source_sha256": "26efa2bd6370bf968b51d69b90a5353b4fedd4df426a2b1bcb75308a5221275d",
+  "tags": [
+    "windowq-9fc8c63523ca4e71a5dc515a707b65ea",
+    "windowq-c5a3c4630e7c40da9b7b2384898a17c2",
+    "windowq-a72b5fa3ffbe4cc3b7839b842e286bc5",
+    "windowq-a874b6058a5d43738dff1dde775e3bac"
+  ]
+}
