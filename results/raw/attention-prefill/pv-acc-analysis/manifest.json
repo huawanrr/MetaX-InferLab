@@ -1,0 +1,50 @@
+{
+  "cache-index.json": {
+    "bytes": 1867,
+    "sha256": "c79c4e91c771a797d2e918aba6917fdb8788a54d96d313c70f0cfe87973826cf"
+  },
+  "check_proposal.py": {
+    "bytes": 3505,
+    "sha256": "ba67119eb478f7635ff9a750f79c4c8e7528fad8b52b22967a8b17195d87819d"
+  },
+  "compiled-cache.tar.gz": {
+    "bytes": 168185,
+    "sha256": "d4d69c6c3846e472b51cd3b62868edd53c53f2af08d21ed0f665c7d453fd779a"
+  },
+  "independent-cpu.json": {
+    "bytes": 3762,
+    "sha256": "1b4bbf1a4cc61ef83a847d754bd6cfa0ede703bc15c9d6a27fdd147f3968c1cc"
+  },
+  "installed-metadata.json": {
+    "bytes": 6975,
+    "sha256": "0b43773583a0dd4e7de683b17e050221180f6cb9777eac478491d88deb71783f"
+  },
+  "m16.llir.excerpt.txt": {
+    "bytes": 625,
+    "sha256": "9896bdbc8cabe26c7b254d0f1bb704aca0707ad8e57f8a2ed362e887ebc5b056"
+  },
+  "m16.ttgir.excerpt.txt": {
+    "bytes": 1340,
+    "sha256": "4d4cca3742cbc5548f7afb6a080e049ac3eb8f57f559d5c2ebb44223676b4a76"
+  },
+  "m32.llir.excerpt.txt": {
+    "bytes": 625,
+    "sha256": "7cc16fc1a1574eebffd278eacc35f384a64737325efad5e782b71fc44c2cf8bc"
+  },
+  "m32.ttgir.excerpt.txt": {
+    "bytes": 1339,
+    "sha256": "4e2f4a15da1b69f1c80f2731aa02c4182782d3b59f16faf13de7ff5134da42d3"
+  },
+  "proposal-cpu.json": {
+    "bytes": 4751,
+    "sha256": "3962d9aa5323d318104d7be02a9481a2ac6cbcc9c7e71c96b08506e3e9cf41d6"
+  },
+  "proposal.patch": {
+    "bytes": 1405,
+    "sha256": "fc4c516405cab4e39236fde6d1919d93871c6ea036c00f48055a92a1e649a92d"
+  },
+  "README.md": {
+    "bytes": 6322,
+    "sha256": "7d307ecbdefd9cc512aa8e7292fb978ba7e272d4bfe6c8c31163091faf260baa"
+  }
+}

@@ -1,0 +1,5 @@
+1618:   %1586 = call <4 x float> @llvm.mxc.mma.f32.16x16x2bf16(<4 x half> %1584, <4 x half> %1585, <4 x float> zeroinitializer)
+1643:   %1611 = call <4 x float> @llvm.mxc.mma.f32.16x16x2bf16(<4 x half> %1605, <4 x half> %1606, <4 x float> %1610)
+2393:   %2361 = call <4 x float> @llvm.mxc.mma.f32.16x16x2bf16(<4 x half> %2355, <4 x half> %2356, <4 x float> %2360)
+3346:   %3304 = call <4 x float> @llvm.mxc.mma.f32.16x16x2bf16(<4 x half> %3302, <4 x half> %3303, <4 x float> zeroinitializer)
+3749:   %3707 = call <4 x float> @llvm.mxc.mma.f32.16x16x2bf16(<4 x half> %3302, <4 x half> %3706, <4 x float> zeroinitializer)

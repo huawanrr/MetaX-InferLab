@@ -1,0 +1,88 @@
+{
+  "status": 1,
+  "scope": "Startup failure before baseline ready. All four workers recorded the baseline source and 60 attention layers. No timed HTTP performance or quality requests and no candidate service.",
+  "registered_ranks": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "worker_modules": [
+    "940912ee3e65cdd6efd72b327e8be7ffc397eb6bf0db3e8bb78d82d8703d0fb6"
+  ],
+  "startup_evidence": {
+    "graph_config": [
+      {
+        "file": "stdout.log",
+        "line": 82,
+        "excerpt": "VLLM_COMPILE; FULL_AND_PIECEWISE present in effective engine configuration"
+      }
+    ],
+    "graph_pool_actual": [
+      {
+        "file": "stdout.log",
+        "line": 311,
+        "excerpt": "(Worker_TP3 pid=82044) INFO 11-29 15:59:26 [gpu_worker.py:741] CUDA graph pool memory: 0.07 GiB (actual), 0.08 GiB (estimated), difference: 0.01 GiB (15.8%)."
+      },
+      {
+        "file": "stdout.log",
+        "line": 313,
+        "excerpt": "(Worker_TP2 pid=82043) INFO 11-29 15:59:26 [gpu_worker.py:741] CUDA graph pool memory: 0.07 GiB (actual), 0.08 GiB (estimated), difference: 0.01 GiB (16.0%)."
+      },
+      {
+        "file": "stdout.log",
+        "line": 315,
+        "excerpt": "(Worker_TP1 pid=82042) INFO 11-29 15:59:26 [gpu_worker.py:741] CUDA graph pool memory: 0.07 GiB (actual), 0.08 GiB (estimated), difference: 0.01 GiB (15.5%)."
+      },
+      {
+        "file": "stdout.log",
+        "line": 318,
+        "excerpt": "(Worker_TP0 pid=82041) INFO 11-29 15:59:26 [gpu_worker.py:741] CUDA graph pool memory: 0.07 GiB (actual), 0.08 GiB (estimated), difference: 0.01 GiB (16.4%)."
+      }
+    ],
+    "first_worker_death": [
+      {
+        "file": "stdout.log",
+        "line": 323,
+        "excerpt": "(EngineCore pid=81621) ERROR 11-29 15:59:27 [multiproc_executor.py:311] Worker proc VllmWorker-0 died unexpectedly (exit code: None), shutting down executor."
+      }
+    ],
+    "later_cancellation": [
+      {
+        "file": "stdout.log",
+        "line": 409,
+        "excerpt": "(EngineCore pid=81621) ERROR 11-29 15:59:36 [core.py:1346] RuntimeError: cancelled"
+      },
+      {
+        "file": "stderr.log",
+        "line": 91,
+        "excerpt": "(EngineCore pid=81621) RuntimeError: cancelled"
+      }
+    ],
+    "graph_capture_completed_log": [
+      {
+        "file": "stdout.log",
+        "line": 317,
+        "excerpt": "(Worker_TP0 pid=82041) INFO 11-29 15:59:26 [gpu_model_runner.py:7048] Graph capturing finished in 10 secs, took 0.07 GiB"
+      }
+    ]
+  },
+  "root_cause_boundary": "All four ranks logged actual graph-pool usage and rank 0 explicitly logged capture completion before its startup death. There is no captured native backtrace or exit code. The intervening startup steps and later cancellation and transport errors do not isolate the triggering operation.",
+  "release": true,
+  "full_logs": [
+    "baseline/server/stdout.log",
+    "baseline/server/stderr.log"
+  ],
+  "post_failure_cgroup_read": {
+    "observed_utc_minute": "2026-11-29T08:00Z",
+    "path": "/sys/fs/cgroup/memory.events",
+    "values": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0
+    },
+    "scope": "Read-only post-incident observation of the cgroup visible to this SSH session; the original driver did not capture synchronized before/after cgroup counters. This is not proof of a system-wide absence of OOM or the worker exit cause."
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "baseline_m16": {
+    "files": {
+      "ttgir": {
+        "path": "m16/kernel_unified_attention.ttgir",
+        "sha256": "2a9bcc3ac5ea80f59d8fb3c481a6dcce5bc9399303ae872651b2b760eb08706e",
+        "bytes": 60019
+      },
+      "llir": {
+        "path": "m16/kernel_unified_attention.llir",
+        "sha256": "00ed8b2d9351bbab12f77c0ad36da6f6c150133e03e363f7d1ee7f6a6123fbf1",
+        "bytes": 636406
+      },
+      "mcfatbin": {
+        "path": "m16/kernel_unified_attention.mcfatbin",
+        "sha256": "4dc479d8f7c5ae4aff3858e48eae22d061e44a71649aaa73675d8f433f0a81bf",
+        "bytes": 83404
+      },
+      "json": {
+        "path": "m16/kernel_unified_attention.json",
+        "sha256": "68f0a77aaffe23a36a21d8174a5c426aee286a2cfbc48fc1db8c853c5afbb2ea",
+        "bytes": 1216
+      }
+    },
+    "static_llvm_mma_calls": 64,
+    "PV_mma_sites": 32,
+    "PV_mma_sites_with_zero_accumulator": 32
+  },
+  "blockm32": {
+    "files": {
+      "ttgir": {
+        "path": "m32/kernel_unified_attention.ttgir",
+        "sha256": "1dba4521379e74830412d134cf4996ef5a57d70ecfa57e0b8ec36856712be3c0",
+        "bytes": 60686
+      },
+      "llir": {
+        "path": "m32/kernel_unified_attention.llir",
+        "sha256": "6279c50649c20ae78def683955e7ae529f7b8a618912f70cbd34041183ca0f9c",
+        "bytes": 657341
+      },
+      "mcfatbin": {
+        "path": "m32/kernel_unified_attention.mcfatbin",
+        "sha256": "d9a8fc8996a6a5bfb6fa0cb7cfffd80b4def90a60f05644a7417c765805eee61",
+        "bytes": 84732
+      },
+      "json": {
+        "path": "m32/kernel_unified_attention.json",
+        "sha256": "af3519e6482e6fa292c5d9ac9b2f299305db9fa9c9b00009a9590bd8f4ff4bf3",
+        "bytes": 1216
+      }
+    },
+    "static_llvm_mma_calls": 64,
+    "PV_mma_sites": 32,
+    "PV_mma_sites_with_zero_accumulator": 32
+  }
+}

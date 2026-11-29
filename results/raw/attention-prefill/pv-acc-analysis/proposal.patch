@@ -1,0 +1,35 @@
+--- blockm32_q2048/triton_unified_attention.py
++++ pv_acc_q2048/triton_unified_attention.py
+@@ -289,6 +289,7 @@
+     # instead of letting them override it. Default False preserves the
+     # original (causal AND SW) OR mm_prefix behavior for all other models.
+     MM_PREFIX_CLAMP_SW: tl.constexpr = False,
++    PV_ACCUMULATE: tl.constexpr = False,
+ ):
+     # Per-(token, head) scale caches: used iff KV_QUANT_MODE in {2, 3}.
+     USE_PER_TOKEN_HEAD_SCALES: tl.constexpr = (KV_QUANT_MODE >= 2) and (
+@@ -580,6 +581,8 @@
+             # Per-token-head quant: apply v_scale to P instead of V.
+             P_v = (P * v_token_head_scales[None, :]).to(V.dtype)
+             acc += tl.dot(P_v, V)
++        elif PV_ACCUMULATE:
++            acc = tl.dot(P.to(V.dtype), V, acc=acc)
+         else:
+             acc += tl.dot(P.to(V.dtype), V)
+ 
+@@ -932,6 +935,7 @@
+     BLOCK_M = (
+         16 if num_queries_per_kv <= 16 else triton.next_power_of_2(num_queries_per_kv)
+     )
++    long_global = False
+     if head_size == 512 and q.element_size() == 2:
+         long_global = (
+             q.dtype == torch.bfloat16 and k.dtype == torch.bfloat16 and v.dtype == torch.bfloat16
+@@ -1178,6 +1182,7 @@
+         CHUNK_SIZE=chunk_size,
+         USE_TD=use_td,
+         USE_TD_QO=use_td_qo,
++        PV_ACCUMULATE=long_global,
+         MM_PREFIX_CLAMP_SW=mm_prefix_clamp_sliding_window,
+         **launch_kwargs,
+     )

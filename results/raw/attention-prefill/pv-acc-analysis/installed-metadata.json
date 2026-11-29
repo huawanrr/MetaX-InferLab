@@ -1,0 +1,155 @@
+{
+  "sources": {
+    "/opt/conda/lib/python3.12/site-packages/triton/backends/metax/driver.c": {
+      "sha256": "a99f905354c051545b1abb2b85b1326505976766479d594a3cc97e82d1b04980",
+      "lines": {
+        "113": "  }",
+        "114": "  MACA_CHECK_AND_RETURN_NULL_ALLOW_THREADS(mcModuleLoadData(&mod, data));",
+        "115": "  MACA_CHECK_AND_RETURN_NULL_ALLOW_THREADS(",
+        "116": "      mcModuleGetFunction(&fun, mod, name));",
+        "117": "  // get allocated registers and spilled registers from the function",
+        "118": "  MACA_CHECK_AND_RETURN_NULL_ALLOW_THREADS(",
+        "119": "      mcFuncGetAttribute(&n_regs, MC_FUNC_ATTRIBUTE_NUM_REGS, fun));",
+        "120": "  MACA_CHECK_AND_RETURN_NULL_ALLOW_THREADS(",
+        "121": "      mcFuncGetAttribute(&n_spills, MC_FUNC_ATTRIBUTE_LOCAL_SIZE_BYTES, fun));",
+        "122": "  n_spills /= 4;",
+        "123": "  // MC_FUNC_ATTRIBUTE_MAX_THREADS_PER_BLOCK",
+        "124": "  // returns 512 by default to optimize the performance of the current device",
+        "125": "  MACA_CHECK_AND_RETURN_NULL_ALLOW_THREADS(mcFuncGetAttribute("
+      }
+    },
+    "/opt/maca/include/mcr/mc_runtime_api.h": {
+      "sha256": "213abef635f8d6faae8f27fab402cb4f1196b3fcf4e48c7b95051c9ef3ce0512",
+      "lines": {
+        "4612": " * requested by the user at runtime.",
+        "4613": " *",
+        "4614": " * MC_FUNC_ATTRIBUTE_CONST_SIZE_BYTES: The size in bytes of user-allocated constant memory required",
+        "4615": " * by this function.",
+        "4616": " *",
+        "4617": " * MC_FUNC_ATTRIBUTE_LOCAL_SIZE_BYTES: The size in bytes of local memory used by each thread of this",
+        "4618": " * function.",
+        "4619": " *",
+        "4620": " * MC_FUNC_ATTRIBUTE_NUM_REGS: The number of registers used by each thread of this function.",
+        "4621": " *",
+        "4622": " * MC_FUNC_ATTRIBUTE_PTX_VERSION: The PTX virtual architecture version for which the function was",
+        "4623": " * compiled. This value is the major PTX version * 10 + the minor PTX version, so a PTX version 1.3",
+        "4624": " * function would return the value 13."
+      }
+    },
+    "/opt/conda/lib/python3.12/site-packages/triton/language/core.py": {
+      "sha256": "eb89b9c4bbdc50857b05ee3d791384509459f1bf178f6ce7dd0b5a72932d4868",
+      "lines": {
+        "2357": "def dot(input, other, acc=None, input_precision=None, allow_tf32=None, max_num_imprecise_acc=None, out_dtype=float32,",
+        "2358": "        _semantic=None):",
+        "2359": "    \"\"\"",
+        "2371": "    :type acc: 2D or 3D tensor of scalar-type in {:code:`float16`, :code:`float32`, :code:`int32`}",
+        "2372": "    :param input_precision: How to exercise the Tensor Cores for f32 x f32. If",
+        "2373": "      the device does not have Tensor Cores or the inputs are not of dtype f32,",
+        "2374": "      this option is ignored. For devices that do have tensor cores, the",
+        "2375": "      default precision is tf32.",
+        "2376": "    :type input_precision: string. Available options for nvidia: :code:`\"tf32\"`, :code:`\"tf32x3\"`, :code:`\"ieee\"`. Default: :code:`\"tf32\"`. Available options for amd: :code:`\"ieee\"`, (CDNA3 only) :code:`\"tf32\"`."
+      }
+    },
+    "/opt/conda/lib/python3.12/site-packages/vllm/v1/attention/ops/triton_unified_attention.py": {
+      "sha256": "992a2bc892e2e2b43fbd3c8163816ccf7e97ced56cb542bd827adb0ddb2df9fa",
+      "lines": {
+        "558": "                qq_bias_row_ptrs, seq_offset, context_len, qq_bias_stride_0",
+        "559": "            )",
+        "560": "",
+        "561": "        M, L, P, alpha = softmax_step(S, M, L)",
+        "562": "        acc = acc * alpha[:, None]",
+        "563": "",
+        "564": "        if SLIDING_WINDOW:",
+        "579": "        if USE_PER_TOKEN_HEAD_SCALES:",
+        "580": "            # Per-token-head quant: apply v_scale to P instead of V.",
+        "581": "            P_v = (P * v_token_head_scales[None, :]).to(V.dtype)",
+        "582": "            acc += tl.dot(P_v, V)",
+        "583": "        else:",
+        "584": "            acc += tl.dot(P.to(V.dtype), V)",
+        "585": ""
+      }
+    }
+  },
+  "cached_specializations": {
+    "baseline_m16": {
+      "hash": "b7eaf867189c6354a4b2c2f2d8d37bacc4bea6d998fabda262158b7335a99d32",
+      "target": {
+        "backend": "maca",
+        "arch": 80,
+        "warp_size": 64
+      },
+      "meta": {
+        "num_warps": 4,
+        "num_stages": 1,
+        "shared": 49152,
+        "global_scratch_size": 0
+      },
+      "file_hashes": {
+        "ttgir": "2a9bcc3ac5ea80f59d8fb3c481a6dcce5bc9399303ae872651b2b760eb08706e",
+        "llir": "00ed8b2d9351bbab12f77c0ad36da6f6c150133e03e363f7d1ee7f6a6123fbf1",
+        "mcfatbin": "4dc479d8f7c5ae4aff3858e48eae22d061e44a71649aaa73675d8f433f0a81bf",
+        "json": "68f0a77aaffe23a36a21d8174a5c426aee286a2cfbc48fc1db8c853c5afbb2ea"
+      },
+      "elf": {
+        "target": "maca-mxc-metax-macahca--xcore1000",
+        "sha256": "7a14b73e17e30c149481d39e481d36d87db05c876cd83c9773b29f4e43b8a35d",
+        "note_metadata": {
+          ".dcompcapab": 8,
+          ".kd_symbol": "kernel_unified_attention.kd",
+          ".kernarg_align_bytes": 8,
+          ".kernarg_size_bytes": 272,
+          ".max_block_size": 512,
+          ".mtreg_count": 256,
+          ".name": "kernel_unified_attention",
+          ".private_memory_size": 1024,
+          ".share_memory_size": 0,
+          ".streg_count": 60
+        },
+        "text_size": 41840
+      }
+    },
+    "blockm32": {
+      "hash": "4ee44c27458e51f70b1c467e86d51d78e42a419f9fee6ba89f072c2c372873e4",
+      "target": {
+        "backend": "maca",
+        "arch": 80,
+        "warp_size": 64
+      },
+      "meta": {
+        "num_warps": 4,
+        "num_stages": 1,
+        "shared": 65536,
+        "global_scratch_size": 0
+      },
+      "file_hashes": {
+        "ttgir": "1dba4521379e74830412d134cf4996ef5a57d70ecfa57e0b8ec36856712be3c0",
+        "llir": "6279c50649c20ae78def683955e7ae529f7b8a618912f70cbd34041183ca0f9c",
+        "mcfatbin": "d9a8fc8996a6a5bfb6fa0cb7cfffd80b4def90a60f05644a7417c765805eee61",
+        "json": "af3519e6482e6fa292c5d9ac9b2f299305db9fa9c9b00009a9590bd8f4ff4bf3"
+      },
+      "elf": {
+        "target": "maca-mxc-metax-macahca--xcore1000",
+        "sha256": "4d30ab4fbc15af7680ffd385aedde2bb85222d30cfcdc683e21b73ad95e67fb6",
+        "note_metadata": {
+          ".dcompcapab": 8,
+          ".kd_symbol": "kernel_unified_attention.kd",
+          ".kernarg_align_bytes": 8,
+          ".kernarg_size_bytes": 272,
+          ".max_block_size": 512,
+          ".mtreg_count": 256,
+          ".name": "kernel_unified_attention",
+          ".private_memory_size": 1164,
+          ".share_memory_size": 0,
+          ".streg_count": 60
+        },
+        "text_size": 44768
+      }
+    }
+  },
+  "tool_lookup": {
+    "objdump": "/usr/bin/objdump",
+    "llvm-objdump": null,
+    "mcobjdump": null,
+    "mxobjdump": null
+  }
+}

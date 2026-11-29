@@ -58,6 +58,8 @@ CUDA_VISIBLE_DEVICES=0 bash kernels/attention_prefill/run_benchmark.sh "$block_r
 
 服务对照保持基线与守卫版本双方一致的 compiled 模式，重新测量两边的 8K、32K 负载和八题质量。历史 31B 短请求基线启用了 `VLLM_COMPILE` 和 `FULL_AND_PIECEWISE`，此前长 PD 实验采用 eager。上述单卡时间和四卡 eager 的设备占比都不能直接折算为 compiled 请求的 TTFT 提升。[历史编译配置](../raw/baselines/31b-tp4/stdout.excerpt.txt) · [具体实验余项](remaining-tests.md)
 
+首次 compiled 基线在图捕获完成后、服务健康就绪前出现 rank 0 无栈退出。驱动返回 1，端口与四卡成功释放，没有请求进入性能或质量统计。事后可见 cgroup 的 OOM 计数为 0，退出原因仍未知。用相同服务参数重试，仅开启 Python 原生故障处理器并在启动期间只读观察自有 worker；基线已于 08:05:34 UTC 就绪，A/B 正在运行。这次就绪只说明相同配置能够启动。[40 份失败现场原件](../raw/attention-prefill/serving-compiled-initial-failure/artifact-manifest.json) · [启动、图捕获与停止的证据边界](attention-prefill.md#四卡-compiled-服务的启动记录)
+
 ### 专家 GEMM 的下一步边界
 
 只读复核了实际镜像的九个源码文件，并从已有的六份 EP2/EP4 trace 重算设备区间。EP4 的真实专家分支包含 `2816→1408` 的 gate/up 投影、门控激活、`704→2816` 的 down 投影和路由加权求和。此前等长微基准的单次 `2816→704` 投影没有涵盖这些步骤，也没有包含动态重排成本。

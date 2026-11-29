@@ -1,0 +1,321 @@
+{
+  "baseline_sha256": "5890064c5a1c425598c9ff813cb18cc5a5d17579bb27e87076cc5c4fcc6070cf",
+  "proposal_sha256": "591e23ce7516a3f4a64bd1520d41f894256eeed359f418e57008aa0745274189",
+  "zero_flag_kernel_ast_sha256": "759cc41a06c8a231bc6436567f1c0c6bfb95b49957cc5bd262d5537207ea0325",
+  "captured_cases": [
+    {
+      "case": "q[1]",
+      "flag": false,
+      "grid": [
+        1,
+        1
+      ]
+    },
+    {
+      "case": "q[2]",
+      "flag": false,
+      "grid": [
+        2,
+        1
+      ]
+    },
+    {
+      "case": "q[17]",
+      "flag": false,
+      "grid": [
+        9,
+        1
+      ]
+    },
+    {
+      "case": "q[2047]",
+      "flag": false,
+      "grid": [
+        1024,
+        1
+      ]
+    },
+    {
+      "case": "q[2048] kv[2048]",
+      "flag": true,
+      "grid": [
+        513,
+        1
+      ]
+    },
+    {
+      "case": "q[2048] kv[8192]",
+      "flag": true,
+      "grid": [
+        513,
+        1
+      ]
+    },
+    {
+      "case": "q[2048] kv[32768]",
+      "flag": true,
+      "grid": [
+        513,
+        1
+      ]
+    },
+    {
+      "case": "q[2049]",
+      "flag": false,
+      "grid": [
+        1025,
+        1
+      ]
+    },
+    {
+      "case": "q[1, 7, 17]",
+      "flag": false,
+      "grid": [
+        15,
+        1
+      ]
+    },
+    {
+      "case": "q[1024, 1024]",
+      "flag": false,
+      "grid": [
+        1026,
+        1
+      ]
+    },
+    {
+      "case": "q[1, 2047]",
+      "flag": false,
+      "grid": [
+        1026,
+        1
+      ]
+    },
+    {
+      "case": "q[1, 2048]",
+      "flag": true,
+      "grid": [
+        514,
+        1
+      ]
+    },
+    {
+      "case": "q[2048, 1]",
+      "flag": true,
+      "grid": [
+        514,
+        1
+      ]
+    },
+    {
+      "case": "q[2048, 2048]",
+      "flag": true,
+      "grid": [
+        1026,
+        1
+      ]
+    },
+    {
+      "case": "q[2047, 2049]",
+      "flag": false,
+      "grid": [
+        2050,
+        1
+      ]
+    },
+    {
+      "case": "q[1, 3, 33, 2048]",
+      "flag": true,
+      "grid": [
+        525,
+        1
+      ]
+    },
+    {
+      "case": "q[2049, 1]",
+      "flag": false,
+      "grid": [
+        1027,
+        1
+      ]
+    },
+    {
+      "case": "page16",
+      "flag": false,
+      "grid": [
+        1025,
+        1
+      ]
+    },
+    {
+      "case": "3d",
+      "flag": false,
+      "grid": [
+        4,
+        1,
+        16
+      ]
+    },
+    {
+      "case": "SW256",
+      "flag": false,
+      "grid": [
+        257,
+        4
+      ]
+    },
+    {
+      "case": "window512",
+      "flag": false,
+      "grid": [
+        1025,
+        1
+      ]
+    },
+    {
+      "case": "k4",
+      "flag": false,
+      "grid": [
+        257,
+        4
+      ]
+    },
+    {
+      "case": "q4",
+      "flag": false,
+      "grid": [
+        513,
+        1
+      ]
+    },
+    {
+      "case": "td",
+      "flag": false,
+      "grid": [
+        1025,
+        1
+      ]
+    },
+    {
+      "case": "fp8",
+      "flag": false,
+      "grid": [
+        1025,
+        1
+      ]
+    },
+    {
+      "case": "fp8_pt",
+      "flag": false,
+      "grid": [
+        1025,
+        1
+      ]
+    },
+    {
+      "case": "nocausal",
+      "flag": false,
+      "grid": [
+        1025,
+        1
+      ]
+    },
+    {
+      "case": "vector_causal",
+      "flag": false,
+      "grid": [
+        1025,
+        1
+      ]
+    },
+    {
+      "case": "mm",
+      "flag": false,
+      "grid": [
+        1025,
+        1
+      ]
+    },
+    {
+      "case": "softcap",
+      "flag": false,
+      "grid": [
+        1025,
+        1
+      ]
+    },
+    {
+      "case": "qq",
+      "flag": false,
+      "grid": [
+        1025,
+        1
+      ]
+    },
+    {
+      "case": "sinks",
+      "flag": false,
+      "grid": [
+        1025,
+        1
+      ]
+    },
+    {
+      "case": "outscale",
+      "flag": false,
+      "grid": [
+        1025,
+        1
+      ]
+    },
+    {
+      "case": "scale",
+      "flag": false,
+      "grid": [
+        1025,
+        1
+      ]
+    },
+    {
+      "case": "alibi",
+      "flag": false,
+      "grid": [
+        1025,
+        1
+      ]
+    },
+    {
+      "case": "rswa",
+      "flag": false,
+      "grid": [
+        1025,
+        1
+      ]
+    },
+    {
+      "case": "fp16_q",
+      "flag": false,
+      "grid": [
+        1025,
+        1
+      ]
+    },
+    {
+      "case": "fp32_out",
+      "flag": false,
+      "grid": [
+        1025,
+        1
+      ]
+    }
+  ],
+  "scope": "Real Python wrappers, captured Triton launch on CPU. False constexpr folded in the Python AST. Proposal has no GPU measurement.",
+  "fp32_rounding_counterexample": {
+    "old_acc": "1+2^-23",
+    "alpha": "1-2^-24",
+    "P_bf16": 1,
+    "V_bf16": -1,
+    "old_fused_multiply_add": 5.960463766996327e-08,
+    "rounded_old_acc_times_alpha_then_PV": 0.0
+  }
+}

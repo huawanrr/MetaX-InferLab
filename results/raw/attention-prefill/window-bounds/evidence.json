@@ -1,0 +1,315 @@
+{
+  "scope": "Static CPU evaluation of installed triton helper with scalar/NumPy TL stand-ins for plain causal text; no GPU execution in this audit. Profiles and short compiled metadata refer to prior real runs. 32768 is a projected Q2048 position beyond the 8192-token captured request. Counts are per logical tile and are not measured memory traffic.",
+  "sources_sha256": {
+    "installed_vllm/v1/attention/ops/triton_attention_helpers.py": "8c730611e7b3c5fb7579ec7846d56a2ab7e348ce06b39136da22072ecc363c95",
+    "frozen_wrapper_lf": "940912ee3e65cdd6efd72b327e8be7ffc397eb6bf0db3e8bb78d82d8703d0fb6",
+    "profile/attached-kernels.json": "497c371fe646cea08278399fa0fb0f2449c265021b234e97a6b5e04c0a075ac2",
+    "micro-blockm32/smoke.json": "6d012f4293ea8ec0ed0882be8950bf069e6cb49f52dc94e42679b3d2d94e66e6"
+  },
+  "installed_helper_lines": {
+    "cdiv_fn": [
+      22,
+      24
+    ],
+    "compute_tile_loop_bounds": [
+      142,
+      238
+    ],
+    "compute_kv_seq_mask": [
+      272,
+      375
+    ]
+  },
+  "attention_launch_inputs_sample": {
+    "args": {
+      "max_seqlen_q": 2048,
+      "max_seqlen_k": 2048,
+      "softmax_scale": 1.0,
+      "window_size": [
+        1023,
+        0
+      ],
+      "causal": true,
+      "softcap": 0,
+      "use_td": false,
+      "seq_threshold_3D": 32,
+      "num_par_softmax_segments": 16,
+      "chunk_lookback": -1,
+      "mm_prefix_clamp_sliding_window": true,
+      "rswa_window": null
+    },
+    "q": {
+      "shape": [
+        2048,
+        8,
+        256
+      ],
+      "dtype": "torch.bfloat16",
+      "stride": [
+        2048,
+        256,
+        1
+      ],
+      "storage_offset": 0
+    },
+    "k": {
+      "shape": [
+        61019,
+        16,
+        4,
+        256
+      ],
+      "dtype": "torch.bfloat16",
+      "stride": [
+        32768,
+        2048,
+        512,
+        1
+      ],
+      "storage_offset": 0
+    },
+    "v": {
+      "shape": [
+        61019,
+        16,
+        4,
+        256
+      ],
+      "dtype": "torch.bfloat16",
+      "stride": [
+        32768,
+        2048,
+        512,
+        1
+      ],
+      "storage_offset": 256
+    }
+  },
+  "short_smoke_compiler_metadata": {
+    "kernel": "kernel_unified_attention",
+    "grid": [
+      5,
+      4
+    ],
+    "arguments": {
+      "TILE_SIZE": 32,
+      "BLOCK_M": 16,
+      "BLOCK_Q": 8,
+      "BLOCK_SIZE": 16,
+      "IS_3D": false,
+      "USE_TD": false,
+      "HEAD_SIZE": 256,
+      "SLIDING_WINDOW": 1024
+    },
+    "compiler": {
+      "shared": 58368,
+      "num_stages": 3,
+      "num_warps": 4,
+      "num_ctas": 1
+    },
+    "compiled_hash": "6dc7983b4a8d6b94cf2865033a2ee6e152e454b09f93ca13f2f2374b67612f3a",
+    "registers": 256,
+    "spills": 561
+  },
+  "q2048_tile_bounds": [
+    {
+      "q": 2048,
+      "kv": 2048,
+      "effective_q_programs_per_kv_head": 256,
+      "tile_iterations_per_kv_head": 6336,
+      "per_program_tile_count_range": [
+        1,
+        33
+      ],
+      "full_valid_interior_tiles_all_programs": 5952,
+      "counterfactual_same_causal_prefix_no_window_pruning_tiles": 8320,
+      "first_program_lo_hi": [
+        0,
+        1
+      ],
+      "last_program_lo_hi": [
+        31,
+        64
+      ]
+    },
+    {
+      "q": 2048,
+      "kv": 4096,
+      "effective_q_programs_per_kv_head": 256,
+      "tile_iterations_per_kv_head": 8448,
+      "per_program_tile_count_range": [
+        33,
+        33
+      ],
+      "full_valid_interior_tiles_all_programs": 7936,
+      "counterfactual_same_causal_prefix_no_window_pruning_tiles": 24704,
+      "first_program_lo_hi": [
+        32,
+        65
+      ],
+      "last_program_lo_hi": [
+        95,
+        128
+      ]
+    },
+    {
+      "q": 2048,
+      "kv": 6144,
+      "effective_q_programs_per_kv_head": 256,
+      "tile_iterations_per_kv_head": 8448,
+      "per_program_tile_count_range": [
+        33,
+        33
+      ],
+      "full_valid_interior_tiles_all_programs": 7936,
+      "counterfactual_same_causal_prefix_no_window_pruning_tiles": 41088,
+      "first_program_lo_hi": [
+        96,
+        129
+      ],
+      "last_program_lo_hi": [
+        159,
+        192
+      ]
+    },
+    {
+      "q": 2048,
+      "kv": 8192,
+      "effective_q_programs_per_kv_head": 256,
+      "tile_iterations_per_kv_head": 8448,
+      "per_program_tile_count_range": [
+        33,
+        33
+      ],
+      "full_valid_interior_tiles_all_programs": 7936,
+      "counterfactual_same_causal_prefix_no_window_pruning_tiles": 57472,
+      "first_program_lo_hi": [
+        160,
+        193
+      ],
+      "last_program_lo_hi": [
+        223,
+        256
+      ]
+    },
+    {
+      "q": 2048,
+      "kv": 32768,
+      "effective_q_programs_per_kv_head": 256,
+      "tile_iterations_per_kv_head": 8448,
+      "per_program_tile_count_range": [
+        33,
+        33
+      ],
+      "full_valid_interior_tiles_all_programs": 7936,
+      "counterfactual_same_causal_prefix_no_window_pruning_tiles": 254080,
+      "first_program_lo_hi": [
+        928,
+        961
+      ],
+      "last_program_lo_hi": [
+        991,
+        1024
+      ]
+    }
+  ],
+  "extra_cpu_mask_boundaries": {
+    "sequence_shapes": 480,
+    "q_blocks": 1128,
+    "tiles_whose_mask_checked": 23457
+  },
+  "per_rank_existing_profile": [
+    {
+      "rank": 0,
+      "window_prefill_union_us_by_k": {
+        "h256_q2048_k2048": 954350.8466796875,
+        "h256_q2048_k4096": 1232688.3857421875,
+        "h256_q2048_k6144": 1232716.796875,
+        "h256_q2048_k8192": 1232602.11328125
+      },
+      "window_calls_per_chunk": {
+        "h256_q2048_k2048": 50,
+        "h256_q2048_k4096": 50,
+        "h256_q2048_k6144": 50,
+        "h256_q2048_k8192": 50
+      },
+      "global_calls_per_chunk": {
+        "h512_q2048_k2048": 10,
+        "h512_q2048_k4096": 10,
+        "h512_q2048_k6144": 10,
+        "h512_q2048_k8192": 10
+      },
+      "fraction_of_all_kernel_active_union": 0.40291145627366914,
+      "fraction_of_window_plus_global_prefill": 0.4672244532571441
+    },
+    {
+      "rank": 1,
+      "window_prefill_union_us_by_k": {
+        "h256_q2048_k2048": 978836.48046875,
+        "h256_q2048_k4096": 1278733.5712890625,
+        "h256_q2048_k6144": 1278956.5419921875,
+        "h256_q2048_k8192": 1279004.1611328125
+      },
+      "window_calls_per_chunk": {
+        "h256_q2048_k2048": 50,
+        "h256_q2048_k4096": 50,
+        "h256_q2048_k6144": 50,
+        "h256_q2048_k8192": 50
+      },
+      "global_calls_per_chunk": {
+        "h512_q2048_k2048": 10,
+        "h512_q2048_k4096": 10,
+        "h512_q2048_k6144": 10,
+        "h512_q2048_k8192": 10
+      },
+      "fraction_of_all_kernel_active_union": 0.4172741534924814,
+      "fraction_of_window_plus_global_prefill": 0.4760667510058965
+    },
+    {
+      "rank": 2,
+      "window_prefill_union_us_by_k": {
+        "h256_q2048_k2048": 949360.1279296875,
+        "h256_q2048_k4096": 1224702.9716796875,
+        "h256_q2048_k6144": 1224826.6220703125,
+        "h256_q2048_k8192": 1225024.767578125
+      },
+      "window_calls_per_chunk": {
+        "h256_q2048_k2048": 50,
+        "h256_q2048_k4096": 50,
+        "h256_q2048_k6144": 50,
+        "h256_q2048_k8192": 50
+      },
+      "global_calls_per_chunk": {
+        "h512_q2048_k2048": 10,
+        "h512_q2048_k4096": 10,
+        "h512_q2048_k6144": 10,
+        "h512_q2048_k8192": 10
+      },
+      "fraction_of_all_kernel_active_union": 0.40272163798837946,
+      "fraction_of_window_plus_global_prefill": 0.46706278259120115
+    },
+    {
+      "rank": 3,
+      "window_prefill_union_us_by_k": {
+        "h256_q2048_k2048": 947808.7666015625,
+        "h256_q2048_k4096": 1222436.3515625,
+        "h256_q2048_k6144": 1221967.873046875,
+        "h256_q2048_k8192": 1222248.193359375
+      },
+      "window_calls_per_chunk": {
+        "h256_q2048_k2048": 50,
+        "h256_q2048_k4096": 50,
+        "h256_q2048_k6144": 50,
+        "h256_q2048_k8192": 50
+      },
+      "global_calls_per_chunk": {
+        "h512_q2048_k2048": 10,
+        "h512_q2048_k4096": 10,
+        "h512_q2048_k6144": 10,
+        "h512_q2048_k8192": 10
+      },
+      "fraction_of_all_kernel_active_union": 0.4004429071326583,
+      "fraction_of_window_plus_global_prefill": 0.46711318049507117
+    }
+  ]
+}

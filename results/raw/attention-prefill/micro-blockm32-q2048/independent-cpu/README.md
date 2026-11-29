@@ -14,7 +14,7 @@ audit=results/raw/attention-prefill/micro-blockm32-q2048/independent-cpu
 python3 kernels/attention_prefill/prepare.py --candidate blockm32 --output "$out/broad"
 python3 kernels/attention_prefill/prepare.py --candidate blockm32_q2048 --output "$out/narrow"
 python3 "$audit/compare_wrappers.py" "$out/narrow" "$out/broad" "$out/dispatch.json"
-cmp "$audit/cpu-wrapper-dispatch.json" "$out/dispatch.json"
+python3 -c 'import json,sys; assert json.load(open(sys.argv[1])) == json.load(open(sys.argv[2]))' "$audit/cpu-wrapper-dispatch.json" "$out/dispatch.json"
 ```
 
 生成器也接受 `--stock` 指向相同 SHA256 的离线源码。[生成器](../../../../../kernels/attention_prefill/prepare.py) · [独立比较器](compare_wrappers.py) · [CPU 张量和回退样例](kv-blockm-independent.py)

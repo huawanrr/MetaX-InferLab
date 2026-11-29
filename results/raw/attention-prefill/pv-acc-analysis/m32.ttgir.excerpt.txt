@@ -1,0 +1,8 @@
+12: #mma = #ttg.maca_mma<{versionMajor = 2, versionMinor = 0, warpsPerCTA = [4, 1], elementsMNK = [1, 1, 4], colMajor = 0, isATrans = false, isBTrans = false, elementsStride = [1, 1]}>
+197:     %Q_86 = ttg.local_alloc %Q_85 : (tensor<32x512xbf16, #blocked>) -> !ttg.memdesc<32x512xbf16, #shared, #smem> loc(#loc233)
+281:       %K_load_165 = ttg.local_alloc %K_load_164 : (tensor<512x16xbf16, #blocked1>) -> !ttg.memdesc<512x16xbf16, #shared1, #smem> loc(#loc280)
+287:       %V_load_171 = ttg.local_alloc %V_load_170 : (tensor<16x512xbf16, #blocked>) -> !ttg.memdesc<16x512xbf16, #shared2, #smem> loc(#loc282)
+293:       %S_177 = tt.dot %Q_175, %K_load_176, %cst, inputPrecision = tf32 : tensor<32x512xbf16, #ttg.dot_op<{opIdx = 0, parent = #mma}>> * tensor<512x16xbf16, #ttg.dot_op<{opIdx = 1, parent = #mma}>> -> tensor<32x16xf32, #mma> loc(#loc284)
+320:       %acc_191 = ttg.local_alloc %acc_190 : (tensor<32x16xbf16, #mma>) -> !ttg.memdesc<32x16xbf16, #shared3, #smem> loc(#loc300)
+323:       %acc_194 = tt.dot %acc_192, %V_load_193, %cst_1, inputPrecision = tf32 : tensor<32x16xbf16, #ttg.dot_op<{opIdx = 0, parent = #mma}>> * tensor<16x512xbf16, #ttg.dot_op<{opIdx = 1, parent = #mma}>> -> tensor<32x512xf32, #mma> loc(#loc301)
+324:       %acc_195 = math.fma %arg29, %acc_189, %acc_194 : tensor<32x512xf32, #mma> loc(#loc302)
