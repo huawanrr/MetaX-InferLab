@@ -1,0 +1,194 @@
+{
+  "scope": "Single C500 microbenchmark, 2048 query tokens, H512, 8Q/1KV, paged BF16.",
+  "input_sha256": {
+    "compiled-cache.tar.gz": "0d01d5babf9ce451adf53e9861520af293f41f0095c0ad77efbd042857ae7740",
+    "cache-index.json": "aa0e29667e7d82bb18e8e2559c5f208ed8060d0026ddbd0b5fed1e0a8a8f88bc",
+    "long.json": "faeda5f7749482d63afdb9b147a77cbd07ee5e4c5a7bc43e9edefd3c361f3f02"
+  },
+  "variants": {
+    "baseline": {
+      "compiled_hash": "4ee44c27458e51f70b1c467e86d51d78e42a419f9fee6ba89f072c2c372873e4",
+      "cache_file_sha256": {
+        "kernel_unified_attention.json": "af3519e6482e6fa292c5d9ac9b2f299305db9fa9c9b00009a9590bd8f4ff4bf3",
+        "kernel_unified_attention.ttgir": "1dba4521379e74830412d134cf4996ef5a57d70ecfa57e0b8ec36856712be3c0",
+        "kernel_unified_attention.llir": "6279c50649c20ae78def683955e7ae529f7b8a618912f70cbd34041183ca0f9c",
+        "kernel_unified_attention.mcfatbin": "d9a8fc8996a6a5bfb6fa0cb7cfffd80b4def90a60f05644a7417c765805eee61"
+      },
+      "metadata": {
+        "num_warps": 4,
+        "num_stages": 1,
+        "num_ctas": 1,
+        "shared": 65536
+      },
+      "elf_note": {
+        ".max_block_size": 512,
+        ".mtreg_count": 256,
+        ".streg_count": 60,
+        ".private_memory_size": 1164
+      },
+      "elf_text": {
+        "bytes": 44768,
+        "sha256": "5cfacf3bb9acc9c9d30fe7bf48e6b9ef351f6d375a8aa920c6e33cf448bb1654"
+      },
+      "pv_recurrence_ttgir": [
+        "%cst_1 = arith.constant dense<0.000000e+00> : tensor<32x512xf32, #mma>",
+        "%acc_194 = tt.dot %acc_192, %V_load_193, %cst_1, inputPrecision = tf32 : tensor<32x16xbf16, #ttg.dot_op<{opIdx = 0, parent = #mma}>> * tensor<16x512xbf16, #ttg.dot_op<{opIdx = 1, parent = #mma}>> -> tensor<32x512xf32, #mma>",
+        "%acc_195 = math.fma %arg29, %acc_189, %acc_194 : tensor<32x512xf32, #mma>"
+      ],
+      "llvm": {
+        "static_intrinsic_call_sites": {
+          "barrier": 6,
+          "block.id.x": 1,
+          "block.id.y": 1,
+          "bsm.bpermute": 32,
+          "cvt.f32tobf16": 132,
+          "icmp.i64.i32": 30,
+          "ldg.predicator.i32": 6,
+          "ldg.predicator.v8i16": 16,
+          "mma.f32.16x16x2bf16": 64,
+          "pk.fma.f32": 68,
+          "stg.predicator.v8i16": 8,
+          "thread.id.x": 1
+        },
+        "input_vector_load_sites": {
+          "label": "69",
+          "count": 8
+        },
+        "mma_loop_vector_load_sites": {
+          "label": "454",
+          "count": 8
+        },
+        "output_vector_store_sites": {
+          "label": "4615",
+          "count": 8
+        }
+      },
+      "source_sha256": "5890064c5a1c425598c9ff813cb18cc5a5d17579bb27e87076cc5c4fcc6070cf",
+      "grid": [
+        513,
+        1,
+        1
+      ],
+      "block": [
+        256,
+        1,
+        1
+      ],
+      "driver_spills": 291
+    },
+    "warps8_q2048": {
+      "compiled_hash": "78ad1c3798cbfc141e6d87f2c4c5efd53b87bec7143f3144a3cd8b1150ca49d0",
+      "cache_file_sha256": {
+        "kernel_unified_attention.json": "f3d31d167cc8c11bf33cba5810d3243cdd3952742ab8d4deafa01dd37452e98e",
+        "kernel_unified_attention.ttgir": "7d1aaeedd80b1d3caa2693d2258e9c2fe94454373b63668ee7d792bf420749a5",
+        "kernel_unified_attention.llir": "08c0ff0ad68231c80152a0eb7ca27185d95b3bc42bfafe1755875a2b9a7004b1",
+        "kernel_unified_attention.mcfatbin": "8070e4ca11c82220bfa895c4a17f6b6210d72329b427f3e92a01914bd3a6f8ca"
+      },
+      "metadata": {
+        "num_warps": 8,
+        "num_stages": 1,
+        "num_ctas": 1,
+        "shared": 65536
+      },
+      "elf_note": {
+        ".max_block_size": 512,
+        ".mtreg_count": 256,
+        ".streg_count": 60,
+        ".private_memory_size": 1108
+      },
+      "elf_text": {
+        "bytes": 42456,
+        "sha256": "f8406472a95e7a8e610ae411783a21e099f220d8267493ee50c699f2028a581e"
+      },
+      "pv_recurrence_ttgir": [
+        "%cst_1 = arith.constant dense<0.000000e+00> : tensor<32x512xf32, #mma>",
+        "%acc_194 = tt.dot %acc_192, %V_load_193, %cst_1, inputPrecision = tf32 : tensor<32x16xbf16, #ttg.dot_op<{opIdx = 0, parent = #mma}>> * tensor<16x512xbf16, #ttg.dot_op<{opIdx = 1, parent = #mma}>> -> tensor<32x512xf32, #mma>",
+        "%acc_195 = math.fma %arg29, %acc_189, %acc_194 : tensor<32x512xf32, #mma>"
+      ],
+      "llvm": {
+        "static_intrinsic_call_sites": {
+          "barrier": 6,
+          "block.id.x": 1,
+          "block.id.y": 1,
+          "bsm.bpermute": 32,
+          "cvt.f32tobf16": 132,
+          "icmp.i64.i32": 18,
+          "ldg.predicator.i32": 6,
+          "ldg.predicator.v8i16": 8,
+          "mma.f32.16x16x2bf16": 64,
+          "pk.fma.f32": 68,
+          "stg.predicator.v8i16": 4,
+          "thread.id.x": 1
+        },
+        "input_vector_load_sites": {
+          "label": "69",
+          "count": 4
+        },
+        "mma_loop_vector_load_sites": {
+          "label": "326",
+          "count": 4
+        },
+        "output_vector_store_sites": {
+          "label": "4339",
+          "count": 4
+        }
+      },
+      "source_sha256": "d3e60b5b8fdf9002e5ed6f9cdf08950b5253c5a0ae5083f7174af5a8a2e2063b",
+      "grid": [
+        513,
+        1,
+        1
+      ],
+      "block": [
+        512,
+        1,
+        1
+      ],
+      "driver_spills": 277
+    }
+  },
+  "normalized_ttgir_differences": [
+    [
+      "#blocked = #ttg.blocked<{sizePerThread = [1, 8], threadsPerWarp = [1, 64], warpsPerCTA = [4, 1], order = [1, 0]}>",
+      "#blocked = #ttg.blocked<{sizePerThread = [1, 8], threadsPerWarp = [1, 64], warpsPerCTA = [8, 1], order = [1, 0]}>"
+    ],
+    [
+      "#blocked1 = #ttg.blocked<{sizePerThread = [8, 1], threadsPerWarp = [64, 1], warpsPerCTA = [1, 4], order = [0, 1]}>",
+      "#blocked1 = #ttg.blocked<{sizePerThread = [8, 1], threadsPerWarp = [64, 1], warpsPerCTA = [1, 8], order = [0, 1]}>"
+    ],
+    [
+      "#mma = #ttg.maca_mma<{versionMajor = 2, versionMinor = 0, warpsPerCTA = [4, 1], elementsMNK = [1, 1, 4], colMajor = 0, isATrans = false, isBTrans = false, elementsStride = [1, 1]}>",
+      "#mma = #ttg.maca_mma<{versionMajor = 2, versionMinor = 0, warpsPerCTA = [8, 1], elementsMNK = [1, 1, 4], colMajor = 0, isATrans = false, isBTrans = false, elementsStride = [1, 1]}>"
+    ],
+    [
+      "module attributes {\"ttg.num-ctas\" = 1 : i32, \"ttg.num-warps\" = 4 : i32, ttg.target = \"cuda:80\", \"ttg.threads-per-warp\" = 64 : i32, use.opt.maca.mma = 0 : i32} {",
+      "module attributes {\"ttg.num-ctas\" = 1 : i32, \"ttg.num-warps\" = 8 : i32, ttg.target = \"cuda:80\", \"ttg.threads-per-warp\" = 64 : i32, use.opt.maca.mma = 0 : i32} {"
+    ]
+  ],
+  "measurements": [
+    {
+      "case": "q2048-kv2048",
+      "event_median_ms": {
+        "baseline": 31.498026529947914,
+        "warps8_q2048": 27.589717864990234
+      },
+      "bitpattern_differences": 0
+    },
+    {
+      "case": "q2048-kv8192",
+      "event_median_ms": {
+        "baseline": 198.7807108561198,
+        "warps8_q2048": 172.20313517252606
+      },
+      "bitpattern_differences": 0
+    },
+    {
+      "case": "q2048-kv32768",
+      "event_median_ms": {
+        "baseline": 870.7563069661458,
+        "warps8_q2048": 753.49658203125
+      },
+      "bitpattern_differences": 0
+    }
+  ]
+}

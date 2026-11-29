@@ -1,0 +1,33 @@
+{
+  "model": "gemma-4-31B-it",
+  "arm": "warps8_q2048",
+  "requests": [
+    {
+      "sample": 0,
+      "request_id": "longq-5a74c860bd02407fa4d3d2a4f7468ec5"
+    },
+    {
+      "sample": 5,
+      "request_id": "longq-03a7a68843a44e1aac4ed98bcf829327"
+    },
+    {
+      "sample": 9,
+      "request_id": "longq-89b4df5c774c4107b5b8469c8e57d44f"
+    },
+    {
+      "sample": 14,
+      "request_id": "longq-2e6fd8122786459f9bc57b898b947d4e"
+    }
+  ],
+  "target_positions": [
+    [
+      1920,
+      2048
+    ],
+    [
+      3968,
+      4096
+    ]
+  ],
+  "coverage": "Each request requires two 2048-query chunks on ten global layers per rank. Compiled metadata must report four warps on the control and eight on the candidate. Each chunk must also show fifty distinct window layers at four compiled warps. The comparison pairs all other observed launch groups by rank, shape, layers and compiled warp counts."
+}

@@ -2,6 +2,8 @@
 
 本项目从两个不同的起点比较。服务侧先保留未经修改的镜像在同一套 Gemma 4 权重上的结果，再固定 Attention 兼容调整，比较 TP、PP、DP、EP 和 PD 配置。算子侧直接调用镜像的 mcoplib 入口，比较同形状、同精度的候选实现。
 
+后续 31B TP4 compiled、单并发、8K/32K 长提示实验，已依次验收窄 M32 和 `warps8_q2048`。当前该范围的优化起点为后者，模块 SHA-256 为 `d3e60b5b8fdf9002e5ed6f9cdf08950b5253c5a0ae5083f7174af5a8a2e2063b`。历史对照继续使用各自冻结模块，PV 累加分支仍为实验候选。[来源清单](../raw/attention-prefill/serving-warps8-q2048/modules/manifest.json) · [配对结果与未测范围](attention-prefill.md#第三轮四卡验证8-warps-作为下一轮对照)
+
 | 对象 | 实机入口与冻结版本 | 可复核结果 |
 | --- | --- | --- |
 | 31B Dense | Google IT revision `842da379`，vLLM 0.28.0，MetaX 插件构建 `666b8f`。原版未能取得可用的 TP4 服务吞吐。在相同 tile 调整下比较 TP2/TP4 | [原版 Triton 资源失败](../raw/baselines/31b-stock-triton/) · [原版 Flash 生成验收失败](../raw/baselines/31b-stock-flash/check_math.json) · [TP2](../raw/baselines/31b-tp2/) · [TP4](../raw/baselines/31b-tp4/) · [原生四副本、串行加载权重](../raw/parallel/31b-dp4/) |

@@ -4,6 +4,8 @@
 
 四张 C500 上的服务测试使用固定 revision 的 Gemma 4 31B-it、26B-A4B-it。下表按原计划顺序列出 12 项成果及其证据。比较吞吐时应沿链接核对输入长度、并发与缓存命中率。[原验收标准](../../docs/project-plan.md#18-最终验收标准)
 
+第 11 项另有后续长 Prefill 优化：31B compiled TP4 的窄 M32 分块之后，再单独改为 8 warps，32K 整条请求中位耗时降低 4.08%。本轮完整三次正式配对，生成结果与全部已测参考概率一致；多并发和更广语料尚未验证。新增实验独立存档，不并入下表原有 612 条主服务记录。[最新性能与质量验收](attention-prefill.md#第三轮四卡验证8-warps-作为下一轮对照)
+
 | 验收项 | 已经取得的证据 | 适用范围与待验证项 |
 | --- | --- | --- |
 | 1 · 硬件基线 | 枚举 4 张 C500，保存 PCI 拓扑、NUMA、驱动 3.9.35、MACA 3.8.2.6、Python 包版本及关键源码指纹。[机器清单](../../configs/hardware/c500-4x.json) · [模型文件校验](../../configs/models/verified-files.json) | 容器未暴露镜像 registry digest，部分厂商库只提供短构建号。逐卡记录可用 KV 预算、激活和 Graph。通信 buffer、workspace 尚无独立实测分项。[版本与显存](../../docs/01_hardware.md) |

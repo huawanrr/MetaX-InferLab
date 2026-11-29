@@ -14,9 +14,11 @@
 
 第四项 `pvacc_q2048` 以已验证的 `blockm32_q2048` 为对照。两臂的目标形状都使用 M32、Q4、KV tile16；候选将已乘过 alpha 的 FP32 累加器作为 `tl.dot(P.to(V.dtype), V, acc=acc)` 的初值。与窄版的差别仅在已命中的 Q2048 运算顺序。生成清单里的 `baseline_variant` 标出本轮对照；启动前从固定 SHA 的官方源码重建两臂，并复核与已审草案的指纹。[真实编译数据与舍入反例](../../results/raw/attention-prefill/pv-acc-analysis/README.md)
 
-PV 已完成四卡服务对照：32K TTFT 中位数降低 27.16%，但四篇自然长文的平均 NLL 上升且生成均有分叉。当前继续保留窄 M32 作为服务基线。[服务性能与质量复核](../../results/reports/attention-prefill.md#第二轮四卡服务pv-提速伴随长文质量变化)
+PV 已完成四卡服务对照：32K TTFT 中位数降低 27.16%，但四篇自然长文的平均 NLL 上升且生成均有分叉。PV 保留为实验候选，随后继续从窄 M32 优化。[服务性能与质量复核](../../results/reports/attention-prefill.md#第二轮四卡服务pv-提速伴随长文质量变化)
 
 第五项 `warps8_q2048` 也从窄 M32 派生，仅在相同目标条件下显式指定 `num_warps=8`。GPU kernel 与辅助函数源码保持相同，累加算式、分块和网格均不变。CPU 检查执行 38 组真实 wrapper 调用，核对七个目标只新增该 launch 参数，31 个回退保留全部参数与张量身份。实际编译布局仍可能改变，因此单卡测量另设严格门槛：完整有限 BF16 输出的 16 位表示须与控制组逐元素相同，包括正负零。未通过则保存错误和差异数量，停止后续长形状。本候选通过单卡门槛后，使用同一套服务入口复测请求延迟与长文质量。[完整 wrapper 检查](check_warps.py)
+
+8-warps 已通过 11 个单卡用例及四卡 compiled 服务验证。相对新启动的窄 M32，32K 首 token 和整条请求耗时分别降低 4.77%、4.08%，8K 分别降低 2.85%、1.84%；所有配对生成结果和本轮参考概率相同。后续同范围优化以该版本为起点，旧比较的对照来源仍由冻结清单保留。[正式配对结果与未测范围](../../results/reports/attention-prefill.md#第三轮四卡验证8-warps-作为下一轮对照)
 
 31B TP4 的 cache 配置基础块长为 16，混合 KV manager 为全局层分配每块 32 个 token、滑窗层 16。MACA 后端支持 16 的倍数。BF16 缓存形状为 `[blocks, kv_heads, block, 2*dim]`，取实际 backend stride order 后，执行与服务相同的 `transpose(1,2).split(dim, dim=-1)`。全局层的 KV 投影可以共享权重，测量中使用独立的归一化后 K 和 V。真实 worker 的 K/V 视图、每层实际块长、scale、选定分支和 kernel 计时以回调与设备 trace 为准。[缓存页统一](../../docs/03_kv_cache.md) · [TP4 cache 配置](../../results/raw/kv-cache/tp4-31b-cache.prom)
 

@@ -74,9 +74,15 @@ CUDA_VISIBLE_DEVICES=0 bash kernels/attention_prefill/run_benchmark.sh "$block_r
 
 ### 第三轮单卡优化，M32 保留算式并使用八个 warp
 
-执行 `CUDA_VISIBLE_DEVICES=0 bash kernels/attention_prefill/run_benchmark.sh "$scratch/run" 32 warps8_q2048 smoke-long`。候选只改变原 Q2048 全局分支的 warp 数，11 个 GPU 用例的全部 BF16 位模式与窄 M32 一致。2K、8K、32K 的单层事件中位耗时分别减少 12.41%、13.37%、13.47%；下一步使用同 compiled 配置、三轮真实请求及同四篇长文验证服务收益。单卡脚本正常退出，四卡均确认无残留进程。[完整单卡记录](../raw/attention-prefill/micro-warps8-q2048/README.md)
+执行 `CUDA_VISIBLE_DEVICES=0 bash kernels/attention_prefill/run_benchmark.sh "$scratch/run" 32 warps8_q2048 smoke-long`。候选只改变原 Q2048 全局分支的 warp 数，11 个 GPU 用例的全部 BF16 位模式与窄 M32 一致。2K、8K、32K 的单层事件中位耗时分别减少 12.41%、13.37%、13.47%。随后使用同 compiled 配置、三轮真实请求及同四篇长文验证服务收益。单卡脚本正常退出，四卡均确认无残留进程。[完整单卡记录](../raw/attention-prefill/micro-warps8-q2048/README.md)
 
 扩展服务客户端时，本机首次使用 `python -P .../check_serving.py`，因该检查脚本依赖同目录导入而报 `ModuleNotFoundError: serving_compare`。改用 `python kernels/attention_prefill/check_serving.py` 后通过 56 个完整 SSE 流、40 个配对重放、两种错误基线拒绝及故障/回收检查。这是本机检查入口的调用错误，未发生在 GPU 服务。长文客户端另外验证实际编译 warp 数，目标之外的调用须在两臂配对一致。
+
+### 第三轮四卡验证，收益与数值一致性同时通过
+
+执行 `run_serving_compare.sh "$scratch/run" compiled warps8_q2048 candidate-first "$samples"`。32K 首 token 中位耗时 97.147 → 92.516 秒，整条请求 113.363 → 108.739 秒，分别降低 4.77%、4.08%；8K 降幅为 2.85%、1.84%。八对性能输出全部相同，固定八题同为 7/8、220 个参考概率完全相同；四篇长文的 1,024 个 NLL 和四段续写也完全相同。两臂目标全局层实际编译参数 4 → 8 warps，窗口层保持 4。服务正常退出并释放四卡。[命令与原件](../raw/attention-prefill/serving-warps8-q2048/README.md) · [完整结果及范围](attention-prefill.md#第三轮四卡验证8-warps-作为下一轮对照)
+
+本范围下一轮优化以 `warps8_q2048` 为起点；PV 累加候选继续单独保留。新候选尚未验证并发 4 和更广泛语料，下一步优先对当前 compiled 配置重新做设备时间归因，再决定窗口层等后续改动。静态编译资料显示算式保留、每线程私有存储和读写调用点有所下降，尚无动态流量或占用率证据。[微核编译解释](../raw/attention-prefill/warps8-codegen/README.md) · [真实服务编译核对](../raw/attention-prefill/warps8-serving-codegen/README.md)
 
 ### 专家 GEMM 的下一步边界
 

@@ -1,0 +1,2 @@
+/data/MetaX-InferLab/runs/attention-warps8-serving-etbqae/run/warps8_q2048/server server=147878 port=18423
+/data/MetaX-InferLab/runs/attention-warps8-serving-etbqae/run/baseline/server server=157232 port=18423

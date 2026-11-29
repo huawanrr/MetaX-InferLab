@@ -1,0 +1,272 @@
+{
+  "scope": "Host-side launch observation during the four dedicated natural-text requests. Warp values come from the actual returned Triton compiled metadata per launch. Timed performance requests carry no such trace.",
+  "per_arm": {
+    "blockm32_q2048": {
+      "head_dim_256_compiled_warps_4": 1600,
+      "head_dim_512_compiled_warps_4": 320
+    },
+    "warps8_q2048": {
+      "head_dim_256_compiled_warps_4": 1600,
+      "head_dim_512_compiled_warps_8": 320
+    }
+  },
+  "observed_rank_files": 32,
+  "rows": [
+    {
+      "arm": "blockm32_q2048",
+      "sample": 0,
+      "rank": 0,
+      "pid": 158174,
+      "target_launches": 20,
+      "window_launches": 100
+    },
+    {
+      "arm": "blockm32_q2048",
+      "sample": 0,
+      "rank": 1,
+      "pid": 158175,
+      "target_launches": 20,
+      "window_launches": 100
+    },
+    {
+      "arm": "blockm32_q2048",
+      "sample": 0,
+      "rank": 2,
+      "pid": 158176,
+      "target_launches": 20,
+      "window_launches": 100
+    },
+    {
+      "arm": "blockm32_q2048",
+      "sample": 0,
+      "rank": 3,
+      "pid": 158177,
+      "target_launches": 20,
+      "window_launches": 100
+    },
+    {
+      "arm": "blockm32_q2048",
+      "sample": 5,
+      "rank": 0,
+      "pid": 158174,
+      "target_launches": 20,
+      "window_launches": 100
+    },
+    {
+      "arm": "blockm32_q2048",
+      "sample": 5,
+      "rank": 1,
+      "pid": 158175,
+      "target_launches": 20,
+      "window_launches": 100
+    },
+    {
+      "arm": "blockm32_q2048",
+      "sample": 5,
+      "rank": 2,
+      "pid": 158176,
+      "target_launches": 20,
+      "window_launches": 100
+    },
+    {
+      "arm": "blockm32_q2048",
+      "sample": 5,
+      "rank": 3,
+      "pid": 158177,
+      "target_launches": 20,
+      "window_launches": 100
+    },
+    {
+      "arm": "blockm32_q2048",
+      "sample": 9,
+      "rank": 0,
+      "pid": 158174,
+      "target_launches": 20,
+      "window_launches": 100
+    },
+    {
+      "arm": "blockm32_q2048",
+      "sample": 9,
+      "rank": 1,
+      "pid": 158175,
+      "target_launches": 20,
+      "window_launches": 100
+    },
+    {
+      "arm": "blockm32_q2048",
+      "sample": 9,
+      "rank": 2,
+      "pid": 158176,
+      "target_launches": 20,
+      "window_launches": 100
+    },
+    {
+      "arm": "blockm32_q2048",
+      "sample": 9,
+      "rank": 3,
+      "pid": 158177,
+      "target_launches": 20,
+      "window_launches": 100
+    },
+    {
+      "arm": "blockm32_q2048",
+      "sample": 14,
+      "rank": 0,
+      "pid": 158174,
+      "target_launches": 20,
+      "window_launches": 100
+    },
+    {
+      "arm": "blockm32_q2048",
+      "sample": 14,
+      "rank": 1,
+      "pid": 158175,
+      "target_launches": 20,
+      "window_launches": 100
+    },
+    {
+      "arm": "blockm32_q2048",
+      "sample": 14,
+      "rank": 2,
+      "pid": 158176,
+      "target_launches": 20,
+      "window_launches": 100
+    },
+    {
+      "arm": "blockm32_q2048",
+      "sample": 14,
+      "rank": 3,
+      "pid": 158177,
+      "target_launches": 20,
+      "window_launches": 100
+    },
+    {
+      "arm": "warps8_q2048",
+      "sample": 0,
+      "rank": 0,
+      "pid": 148805,
+      "target_launches": 20,
+      "window_launches": 100
+    },
+    {
+      "arm": "warps8_q2048",
+      "sample": 0,
+      "rank": 1,
+      "pid": 148806,
+      "target_launches": 20,
+      "window_launches": 100
+    },
+    {
+      "arm": "warps8_q2048",
+      "sample": 0,
+      "rank": 2,
+      "pid": 148807,
+      "target_launches": 20,
+      "window_launches": 100
+    },
+    {
+      "arm": "warps8_q2048",
+      "sample": 0,
+      "rank": 3,
+      "pid": 148808,
+      "target_launches": 20,
+      "window_launches": 100
+    },
+    {
+      "arm": "warps8_q2048",
+      "sample": 5,
+      "rank": 0,
+      "pid": 148805,
+      "target_launches": 20,
+      "window_launches": 100
+    },
+    {
+      "arm": "warps8_q2048",
+      "sample": 5,
+      "rank": 1,
+      "pid": 148806,
+      "target_launches": 20,
+      "window_launches": 100
+    },
+    {
+      "arm": "warps8_q2048",
+      "sample": 5,
+      "rank": 2,
+      "pid": 148807,
+      "target_launches": 20,
+      "window_launches": 100
+    },
+    {
+      "arm": "warps8_q2048",
+      "sample": 5,
+      "rank": 3,
+      "pid": 148808,
+      "target_launches": 20,
+      "window_launches": 100
+    },
+    {
+      "arm": "warps8_q2048",
+      "sample": 9,
+      "rank": 0,
+      "pid": 148805,
+      "target_launches": 20,
+      "window_launches": 100
+    },
+    {
+      "arm": "warps8_q2048",
+      "sample": 9,
+      "rank": 1,
+      "pid": 148806,
+      "target_launches": 20,
+      "window_launches": 100
+    },
+    {
+      "arm": "warps8_q2048",
+      "sample": 9,
+      "rank": 2,
+      "pid": 148807,
+      "target_launches": 20,
+      "window_launches": 100
+    },
+    {
+      "arm": "warps8_q2048",
+      "sample": 9,
+      "rank": 3,
+      "pid": 148808,
+      "target_launches": 20,
+      "window_launches": 100
+    },
+    {
+      "arm": "warps8_q2048",
+      "sample": 14,
+      "rank": 0,
+      "pid": 148805,
+      "target_launches": 20,
+      "window_launches": 100
+    },
+    {
+      "arm": "warps8_q2048",
+      "sample": 14,
+      "rank": 1,
+      "pid": 148806,
+      "target_launches": 20,
+      "window_launches": 100
+    },
+    {
+      "arm": "warps8_q2048",
+      "sample": 14,
+      "rank": 2,
+      "pid": 148807,
+      "target_launches": 20,
+      "window_launches": 100
+    },
+    {
+      "arm": "warps8_q2048",
+      "sample": 14,
+      "rank": 3,
+      "pid": 148808,
+      "target_launches": 20,
+      "window_launches": 100
+    }
+  ]
+}
