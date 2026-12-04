@@ -1,0 +1,99 @@
+{
+  "file": "attempt-records.tar.gz",
+  "bytes": 1366190,
+  "sha256": "249d60b97d0a1a941d2aaaa58de9488373363f508c3f0f23eb93ff633b7cb4c4",
+  "members": 395,
+  "private_archive": "c4-mixed-stage1-serving-LbiZpN.tar.gz",
+  "private_bytes": 2661800,
+  "private_sha256": "b85da83320e6fd5ee2ffa07c8b26b19dd1cd578581a181665f03e653e98e04b6",
+  "omitted_natural_content": {
+    "run/baseline/concurrent-natural/doc-0/request.http.gz": {
+      "sha256": "90b72041c5f6501867d4a43c967020c8c2bc7ecfff6359275edf77ab0c02526d",
+      "bytes": 7756
+    },
+    "run/baseline/concurrent-natural/doc-0/response.http.gz": {
+      "sha256": "0c4ae390963ca7d7d015c9773979c5b098633ff8c7657e035826f3ed61894067",
+      "bytes": 132209
+    },
+    "run/baseline/concurrent-natural/doc-14/request.http.gz": {
+      "sha256": "c59d454477ae428fc3dfdb3780640bc06f2cbd8816d9e2515387f4ce0f4ef013",
+      "bytes": 7478
+    },
+    "run/baseline/concurrent-natural/doc-14/response.http.gz": {
+      "sha256": "47c6b4538b06c5af0adb09413aa6f7d052ca4bbb6e78570494c729cb7acc7507",
+      "bytes": 127722
+    },
+    "run/baseline/concurrent-natural/doc-5/request.http.gz": {
+      "sha256": "5a1c7be692c3a663aec20c0a867bdce354bf0db33e48f2e3db68001479db787b",
+      "bytes": 7331
+    },
+    "run/baseline/concurrent-natural/doc-5/response.http.gz": {
+      "sha256": "0475d69598b396ea6270c050ee5697e392e4dca3f8155982b4213abbada2f2b1",
+      "bytes": 134055
+    },
+    "run/baseline/concurrent-natural/doc-9/request.http.gz": {
+      "sha256": "55e4dd5b7ba074b8bbf69d0943292b57f8ef5aca5e6e2f75022414f47f2cdf83",
+      "bytes": 7624
+    },
+    "run/baseline/concurrent-natural/doc-9/response.http.gz": {
+      "sha256": "7ecda32aeabba9d0eeb8b89cd86d20ea91ad7ef8b72203440fedf41e2dd350ff",
+      "bytes": 131449
+    },
+    "run/baseline/concurrent-natural/quality-wave.json": {
+      "sha256": "be1e5c4039f3592ff37a4083289a9bc347c5d1f7c52f63b4664ce1491ef4e56e",
+      "bytes": 122762
+    },
+    "run/baseline/concurrent-natural/samples.json.gz": {
+      "sha256": "0aeef0b61e8f99c29a84cd60179fd9fa4394f0a43bc56597fc7932c91270c6a2",
+      "bytes": 28354
+    },
+    "run/concurrent-natural-comparison.json": {
+      "sha256": "f8fa471e3d267273ece2596a63a268c25b4de27922dd0e934d3b3528e5ab040a",
+      "bytes": 439779
+    },
+    "run/long-quality-samples.json": {
+      "sha256": "8ad6db032c283af7a341cfbe6edfa7907c0c1d379a1d9ef8e1a8b3f1440a11a7",
+      "bytes": 232680
+    },
+    "run/mixed_window_stage1_q2048/concurrent-natural/doc-0/request.http.gz": {
+      "sha256": "f7c0ac26647c54fde87672e7b606329e22c4ed15780a6042a21340f82c582662",
+      "bytes": 7753
+    },
+    "run/mixed_window_stage1_q2048/concurrent-natural/doc-0/response.http.gz": {
+      "sha256": "22824e028adf3d37e93302b3ae84e36081c84780b3ce8674722cf1019a376c5e",
+      "bytes": 132208
+    },
+    "run/mixed_window_stage1_q2048/concurrent-natural/doc-14/request.http.gz": {
+      "sha256": "9d2dab3f3c05f2848e3c992a5400f86f1ca8c8ba1d9c7914ea918b762c3f9900",
+      "bytes": 7475
+    },
+    "run/mixed_window_stage1_q2048/concurrent-natural/doc-14/response.http.gz": {
+      "sha256": "3fc60c5249822168721e44d96d33ffa95ba37d63647933ed746765b5e2f4844f",
+      "bytes": 127723
+    },
+    "run/mixed_window_stage1_q2048/concurrent-natural/doc-5/request.http.gz": {
+      "sha256": "4b5e243427d547b9ac56350be466df07e5d70bf15ad2c601fc5556c0bd376db6",
+      "bytes": 7333
+    },
+    "run/mixed_window_stage1_q2048/concurrent-natural/doc-5/response.http.gz": {
+      "sha256": "a329f7d2624a3d1a2ac28ce16c68a6dda8c78fc6ad36e3d2487c9ef5db2b4d7e",
+      "bytes": 134055
+    },
+    "run/mixed_window_stage1_q2048/concurrent-natural/doc-9/request.http.gz": {
+      "sha256": "3f4e906028e4dd82074d7f216b5933deb8990f07a712a20de53a65b930dd44eb",
+      "bytes": 7625
+    },
+    "run/mixed_window_stage1_q2048/concurrent-natural/doc-9/response.http.gz": {
+      "sha256": "cfb7d3db26e635f1918ef74ed65965a33cd28054b7c0c4682ee96f569c3b0251",
+      "bytes": 131447
+    },
+    "run/mixed_window_stage1_q2048/concurrent-natural/quality-wave.json": {
+      "sha256": "f9ae50ba86ba807a874c1acb7bce68d32894460f5609fe61f0a89715d440ee35",
+      "bytes": 122762
+    },
+    "run/mixed_window_stage1_q2048/concurrent-natural/samples.json.gz": {
+      "sha256": "0aeef0b61e8f99c29a84cd60179fd9fa4394f0a43bc56597fc7932c91270c6a2",
+      "bytes": 28354
+    }
+  }
+}

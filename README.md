@@ -12,6 +12,8 @@ TP2 卡对补测已完成：0+1、2+3 对照 0+3、2+1，512/8K 输入各保留�
 
 在已采用全局 8-warps 的 31B TP4 服务上，完整 H256 滑窗块保持 4 warps、从 3 个流水级改为 1 个，8K、32K 输入的首 token 延迟分别降低 **19.58%、9.34%**，整条请求耗时降低 **10.97%、7.94%**。两臂在每卡 36 GiB 的固定 KV 预算下，每种长度各做三轮正式请求，八道问答和四篇长文的输出与参考分数均一致。此配置作为已测单并发、BF16 编译态 8K/32K 负载的新基线。[从设备采样到服务验证](results/reports/window-attention.md) · [独立复算](results/processed/window-serving-stage1.json)
 
+四并发时，长 Prefill 会与正在 Decode 的请求同批运行。将 H256 滑窗的 1-stage 优化扩到三种实测混合批次后，31B BF16 TP4 在 8K 输入、128 输出的三轮四并发对照中，整波耗时 **55.031 → 49.672 秒（−9.74%）**，输出吞吐 **9.304 → 10.308 token/s（+10.79%）**。性能输出、固定问答和四篇并发长文的参考分数及续写均一致。[四并发实测](results/reports/mixed-window-attention.md)
+
 复连后，给 26B-A4B 的每张卡同样的 **64 MiB KV 预算**，同时提交四条真实请求。三轮下来，BF16 共抢占 6 次，重新调度了 1,002 个已算过的位置；将缓存改为 FP8 E4M3 后，抢占和重算都降为零。两种配置都答对 12 个整数问题，完整 96-token 续写有 8 对一致。[逐请求时间线与三组对照](docs/03_scheduler_preemption.md) · [固定权重下的缓存容量与质量](results/reports/kv-dtype-serving.md)
 
 质量的变化也取决于怎样测。另测 8 道固定问答，BF16 和 FP8 的生成 token ID 全部一致。对 WikiText-2 的 2,048 个参考续文 token 逐位打分，BF16 的平均负对数似然为 5.5004，FP8 单位缩放为 5.6894，独立提示校准的逐层固定缩放为 5.6152，原生逐 token/head 缩放为 5.6626。[自然文本取样](results/reports/wikitext-kv.md) · [四组缩放实测](results/reports/kv-scales.md)

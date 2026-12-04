@@ -95,6 +95,12 @@ CUDA_VISIBLE_DEVICES=0 bash kernels/attention_prefill/run_benchmark.sh "$block_r
 
 服务结束后的首次编译文件导出错误地寻找 `doc-1`，报 `FileNotFoundError`。根据四个实际文章编号 0、5、9、14 重新定位观察文件。服务性能测量和长文质量校验已在导出前通过。[报错与编译产物核验](../raw/attention-prefill/window-stage1-serving-codegen/README.md)
 
+### 四请求混合批次的滑窗流水级
+
+在 `window_stage1_q2048` 上执行 `run_concurrency_probe.sh`，一波热身后对 8K 输入、128 输出的四并发请求做一次独立分派诊断。每 rank 的 850 次 H256 Prefill 调用中，旧守卫命中 200 次。另有 500 次属于三种总 Q 为 2,048 的混合批次，包含一个近满 Prefill 块和一到三个单 token 查询。首次诊断在启动期因观察器的 `layer` 透传问题主动中止，常规退出超时后回收了已核验的自有进程。修复后重跑成功。[诊断原件与恢复记录](../raw/attention-prefill/c4-stage1-probe/README.md)
+
+用 `run_mixed_benchmark.sh` 比较严格冻结的两份模块。首测的 `softcap=0.0` 导致控制编译键与实机不符，按实际服务整数 `0` 修正后，20 组用例零 BF16 位差，9 组目标耗时降低 40.61%–42.29%。在 `run_mixed_serving.sh` 的三轮正式四并发对照下，整波耗时 55.031 → 49.672 秒，输出吞吐 9.304 → 10.308 token/s，质量配对全同。后置观测在每个 rank 找到 200 个实际目标调用，其编译键与微测一致。两臂均释放四卡。[微测原件](../raw/attention-prefill/c4-mixed-micro/README.md) · [四卡服务结果和复现](mixed-window-attention.md)
+
 ### 专家 GEMM 的下一步边界
 
 只读复核了实际镜像的九个源码文件，并从已有的六份 EP2/EP4 trace 重算设备区间。EP4 的真实专家分支包含 `2816→1408` 的 gate/up 投影、门控激活、`704→2816` 的 down 投影和路由加权求和。此前等长微基准的单次 `2816→704` 投影没有涵盖这些步骤，也没有包含动态重排成本。
