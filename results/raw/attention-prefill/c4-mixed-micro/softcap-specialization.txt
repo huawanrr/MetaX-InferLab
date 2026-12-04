@@ -1,0 +1,9 @@
+AOT service control 4b50cb704850aa8ceac69d16cdfdf5ad222187bca32d73250436da781141c52b
+%softcap: i32 {tt.divisibility = 16 : i32} loc("softcap"(#loc))
+
+Initial micro control 9af0ff994798d9956a84c2fb04d05827d724cc803078664c46b601ea600b7757
+%softcap: f32 loc("softcap"(#loc))
+
+Initial micro candidate 50a19bcf99e8485cd03559a6bcec71a44887efe3310c3d953fe082181437932c
+%softcap: f32 loc("softcap"(#loc))
+

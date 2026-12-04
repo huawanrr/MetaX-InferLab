@@ -1,0 +1,579 @@
+{
+  "c4-mixed-micro-7muOA5": {
+    "archive": "c4-mixed-micro-7muOA5.tar.gz",
+    "sha256": "562b39b2349c8a8f25d95d8463d00210ee995ebc9cc8969c9a451e215355dbde",
+    "bytes": 395844,
+    "status": 1,
+    "source_commit": "0681bcbb3a00281b196266b36c12d08263c2ca64",
+    "modules": {
+      "baseline": "26efa2bd6370bf968b51d69b90a5353b4fedd4df426a2b1bcb75308a5221275d",
+      "mixed_window_stage1_q2048": "809573cd4e2ecc059505f892609ea8fd886029513bc5f140705ba3426b4927af"
+    },
+    "cpu_cases": 121,
+    "cpu_targets": 10,
+    "release_status": 0,
+    "failure": "ValueError: Target control differs from the real observed mixed launch",
+    "softcap_type": "float",
+    "control_hash": "9af0ff994798d9956a84c2fb04d05827d724cc803078664c46b601ea600b7757"
+  },
+  "c4-mixed-micro-fixed-DYwexY": {
+    "archive": "c4-mixed-micro-fixed-DYwexY.tar.gz",
+    "sha256": "f393da932954bfb59b82c33abade6f4fdb7e548593f9ad4e22676d8752ea6444",
+    "bytes": 1356924,
+    "status": 0,
+    "source_commit": "13febfcc1b3263df49e844cde3239620d2447e3d",
+    "modules": {
+      "baseline": "26efa2bd6370bf968b51d69b90a5353b4fedd4df426a2b1bcb75308a5221275d",
+      "mixed_window_stage1_q2048": "809573cd4e2ecc059505f892609ea8fd886029513bc5f140705ba3426b4927af"
+    },
+    "cpu_cases": 121,
+    "cpu_targets": 10,
+    "release_status": 0,
+    "gpu_cases": 20,
+    "target_cases": 9,
+    "bf16_words": 83945472,
+    "device_kernels": 42,
+    "target_compiled_hashes": {
+      "baseline": "4b50cb704850aa8ceac69d16cdfdf5ad222187bca32d73250436da781141c52b",
+      "mixed_window_stage1_q2048": "4df4c60ed7e486e9af9259e367094ce03e470c9f5dab243c4c80e9cf091f0e96"
+    },
+    "cases": [
+      {
+        "case": "mixed-n2-prefill0",
+        "queries": [
+          2047,
+          1
+        ],
+        "lengths": [
+          2047,
+          1023
+        ],
+        "target": true,
+        "bf16_elements": 4194304,
+        "bf16_mismatches": 0,
+        "median_us": {
+          "baseline": {
+            "event_us": 19421.44012451172,
+            "host_us": 19437.882833333337
+          },
+          "mixed_window_stage1_q2048": {
+            "event_us": 11534.037272135418,
+            "host_us": 11551.403666666665
+          }
+        },
+        "event_reduction": 0.4061183311747125
+      },
+      {
+        "case": "mixed-n2-prefill1",
+        "queries": [
+          1,
+          2047
+        ],
+        "lengths": [
+          8193,
+          2047
+        ],
+        "target": true,
+        "bf16_elements": 4194304,
+        "bf16_mismatches": 0,
+        "median_us": {
+          "baseline": {
+            "event_us": 19451.562881469727,
+            "host_us": 19467.381333333335
+          },
+          "mixed_window_stage1_q2048": {
+            "event_us": 11533.26924641927,
+            "host_us": 11549.576166666666
+          }
+        },
+        "event_reduction": 0.4070775023735349
+      },
+      {
+        "case": "mixed-n3-prefill0",
+        "queries": [
+          2046,
+          1,
+          1
+        ],
+        "lengths": [
+          6142,
+          1024,
+          1025
+        ],
+        "target": true,
+        "bf16_elements": 4194304,
+        "bf16_mismatches": 0,
+        "median_us": {
+          "baseline": {
+            "event_us": 25147.220611572266,
+            "host_us": 25167.05416666667
+          },
+          "mixed_window_stage1_q2048": {
+            "event_us": 14572.202682495117,
+            "host_us": 14590.428
+          }
+        },
+        "event_reduction": 0.42052432324114297
+      },
+      {
+        "case": "mixed-n3-prefill1",
+        "queries": [
+          1,
+          2046,
+          1
+        ],
+        "lengths": [
+          8193,
+          4094,
+          8195
+        ],
+        "target": true,
+        "bf16_elements": 4194304,
+        "bf16_mismatches": 0,
+        "median_us": {
+          "baseline": {
+            "event_us": 25146.452585856117,
+            "host_us": 25171.839666666667
+          },
+          "mixed_window_stage1_q2048": {
+            "event_us": 14574.719746907553,
+            "host_us": 14595.214
+          }
+        },
+        "event_reduction": 0.42040652862880334
+      },
+      {
+        "case": "mixed-n3-prefill2",
+        "queries": [
+          1,
+          1,
+          2046
+        ],
+        "lengths": [
+          8193,
+          8194,
+          2046
+        ],
+        "target": true,
+        "bf16_elements": 4194304,
+        "bf16_mismatches": 0,
+        "median_us": {
+          "baseline": {
+            "event_us": 19584.46947733561,
+            "host_us": 19600.316333333336
+          },
+          "mixed_window_stage1_q2048": {
+            "event_us": 11569.27998860677,
+            "host_us": 11591.066666666666
+          }
+        },
+        "event_reduction": 0.4092625280457316
+      },
+      {
+        "case": "mixed-n4-prefill0",
+        "queries": [
+          2045,
+          1,
+          1,
+          1
+        ],
+        "lengths": [
+          2045,
+          1023,
+          1024,
+          1025
+        ],
+        "target": true,
+        "bf16_elements": 4194304,
+        "bf16_mismatches": 0,
+        "median_us": {
+          "baseline": {
+            "event_us": 19618.73118082682,
+            "host_us": 19636.393333333333
+          },
+          "mixed_window_stage1_q2048": {
+            "event_us": 11604.352315266926,
+            "host_us": 11624.109166666665
+          }
+        },
+        "event_reduction": 0.4085064824881368
+      },
+      {
+        "case": "mixed-n4-prefill1",
+        "queries": [
+          1,
+          2045,
+          1,
+          1
+        ],
+        "lengths": [
+          8193,
+          4093,
+          8195,
+          8196
+        ],
+        "target": true,
+        "bf16_elements": 4194304,
+        "bf16_mismatches": 0,
+        "median_us": {
+          "baseline": {
+            "event_us": 25267.7968343099,
+            "host_us": 25283.325333333334
+          },
+          "mixed_window_stage1_q2048": {
+            "event_us": 14593.15236409505,
+            "host_us": 14607.812
+          }
+        },
+        "event_reduction": 0.4224604361121138
+      },
+      {
+        "case": "mixed-n4-prefill2",
+        "queries": [
+          1,
+          1,
+          2045,
+          1
+        ],
+        "lengths": [
+          8193,
+          8194,
+          8189,
+          8196
+        ],
+        "target": true,
+        "bf16_elements": 4194304,
+        "bf16_mismatches": 0,
+        "median_us": {
+          "baseline": {
+            "event_us": 25267.7968343099,
+            "host_us": 25276.9225
+          },
+          "mixed_window_stage1_q2048": {
+            "event_us": 14581.80300394694,
+            "host_us": 14598.530166666667
+          }
+        },
+        "event_reduction": 0.42290959914055404
+      },
+      {
+        "case": "mixed-n4-prefill3",
+        "queries": [
+          1,
+          1,
+          1,
+          2045
+        ],
+        "lengths": [
+          32769,
+          32770,
+          32771,
+          32765
+        ],
+        "target": true,
+        "bf16_elements": 4194304,
+        "bf16_mismatches": 0,
+        "median_us": {
+          "baseline": {
+            "event_us": 25230.42170206706,
+            "host_us": 25240.027166666667
+          },
+          "mixed_window_stage1_q2048": {
+            "event_us": 14581.88756306966,
+            "host_us": 14598.8315
+          }
+        },
+        "event_reduction": 0.42205137372416546
+      },
+      {
+        "case": "accepted-c1-stage1",
+        "queries": [
+          2048
+        ],
+        "lengths": [
+          8192
+        ],
+        "target": false,
+        "bf16_elements": 4194304,
+        "bf16_mismatches": 0,
+        "median_us": {
+          "baseline": {
+            "event_us": 14535.722732543945,
+            "host_us": 14554.461833333333
+          },
+          "mixed_window_stage1_q2048": {
+            "event_us": 14531.58442179362,
+            "host_us": 14554.975833333334
+          }
+        },
+        "event_reduction": 0.0002846993456376845
+      },
+      {
+        "case": "c1-q2047-fallback",
+        "queries": [
+          2047
+        ],
+        "lengths": [
+          4095
+        ],
+        "target": false,
+        "bf16_elements": 4192256,
+        "bf16_mismatches": 0,
+        "median_us": {
+          "baseline": {
+            "event_us": 24987.946828206383,
+            "host_us": 25001.391166666668
+          },
+          "mixed_window_stage1_q2048": {
+            "event_us": 24950.143178304035,
+            "host_us": 24966.286500000002
+          }
+        },
+        "event_reduction": 0.0015128753939749329
+      },
+      {
+        "case": "q2049-fallback",
+        "queries": [
+          2048,
+          1
+        ],
+        "lengths": [
+          4096,
+          1025
+        ],
+        "target": false,
+        "bf16_elements": 4196352,
+        "bf16_mismatches": 0,
+        "median_us": {
+          "baseline": {
+            "event_us": 25102.933247884113,
+            "host_us": 25117.165166666666
+          },
+          "mixed_window_stage1_q2048": {
+            "event_us": 25083.775838216145,
+            "host_us": 25105.42916666667
+          }
+        },
+        "event_reduction": 0.0007631542289817661
+      },
+      {
+        "case": "two-prefill-fallback",
+        "queries": [
+          1024,
+          1024
+        ],
+        "lengths": [
+          4096,
+          8192
+        ],
+        "target": false,
+        "bf16_elements": 4194304,
+        "bf16_mismatches": 0,
+        "median_us": {
+          "baseline": {
+            "event_us": 24989.994049072266,
+            "host_us": 25005.806333333334
+          },
+          "mixed_window_stage1_q2048": {
+            "event_us": 24987.606048583984,
+            "host_us": 25001.84416666667
+          }
+        },
+        "event_reduction": 9.555826558393932e-05
+      },
+      {
+        "case": "c5-fallback",
+        "queries": [
+          2044,
+          1,
+          1,
+          1,
+          1
+        ],
+        "lengths": [
+          4092,
+          1023,
+          1024,
+          1025,
+          8193
+        ],
+        "target": false,
+        "bf16_elements": 4194304,
+        "bf16_mismatches": 0,
+        "median_us": {
+          "baseline": {
+            "event_us": 25717.3334757487,
+            "host_us": 25733.675166666668
+          },
+          "mixed_window_stage1_q2048": {
+            "event_us": 25711.402893066406,
+            "host_us": 25732.307833333332
+          }
+        },
+        "event_reduction": 0.00023060643856742669
+      },
+      {
+        "case": "decode-c4-3d-fallback",
+        "queries": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "lengths": [
+          1023,
+          1024,
+          1025,
+          8193
+        ],
+        "target": false,
+        "bf16_elements": 8192,
+        "bf16_mismatches": 0,
+        "median_us": {
+          "baseline": {
+            "event_us": 1466.1973317464194,
+            "host_us": 1481.8481666666667
+          },
+          "mixed_window_stage1_q2048": {
+            "event_us": 1465.301275253296,
+            "host_us": 1482.6280000000002
+          }
+        },
+        "event_reduction": 0.0006111431754252106
+      },
+      {
+        "case": "global-h512-mixed-fallback",
+        "queries": [
+          1,
+          2047
+        ],
+        "lengths": [
+          8193,
+          2047
+        ],
+        "target": false,
+        "bf16_elements": 8388608,
+        "bf16_mismatches": 0,
+        "median_us": {
+          "baseline": {
+            "event_us": 35706.068674723305,
+            "host_us": 35724.52366666667
+          },
+          "mixed_window_stage1_q2048": {
+            "event_us": 35680.68313598633,
+            "host_us": 35693.93616666667
+          }
+        },
+        "event_reduction": 0.0007109586599475248
+      },
+      {
+        "case": "accepted-global-h512-w8",
+        "queries": [
+          2048
+        ],
+        "lengths": [
+          4096
+        ],
+        "target": false,
+        "bf16_elements": 8388608,
+        "bf16_mismatches": 0,
+        "median_us": {
+          "baseline": {
+            "event_us": 75708.28755696616,
+            "host_us": 75731.57233333334
+          },
+          "mixed_window_stage1_q2048": {
+            "event_us": 75576.02183024088,
+            "host_us": 75593.205
+          }
+        },
+        "event_reduction": 0.0017470442271694253
+      },
+      {
+        "case": "observed-tail-q2043",
+        "queries": [
+          1,
+          4,
+          2043
+        ],
+        "lengths": [
+          8193,
+          8194,
+          8192
+        ],
+        "target": false,
+        "bf16_elements": 4194304,
+        "bf16_mismatches": 0,
+        "median_us": {
+          "baseline": {
+            "event_us": 25394.816080729164,
+            "host_us": 25413.645666666667
+          },
+          "mixed_window_stage1_q2048": {
+            "event_us": 25389.0126546224,
+            "host_us": 25407.072
+          }
+        },
+        "event_reduction": 0.00022852798336148172
+      },
+      {
+        "case": "observed-tail-q2035",
+        "queries": [
+          1,
+          1,
+          11,
+          2035
+        ],
+        "lengths": [
+          8193,
+          8194,
+          8195,
+          8192
+        ],
+        "target": false,
+        "bf16_elements": 4194304,
+        "bf16_mismatches": 0,
+        "median_us": {
+          "baseline": {
+            "event_us": 25722.793579101562,
+            "host_us": 25733.261333333332
+          },
+          "mixed_window_stage1_q2048": {
+            "event_us": 25721.001942952476,
+            "host_us": 25737.932833333332
+          }
+        },
+        "event_reduction": 6.965169407346927e-05
+      },
+      {
+        "case": "observed-tail-total25",
+        "queries": [
+          1,
+          1,
+          1,
+          22
+        ],
+        "lengths": [
+          8193,
+          8194,
+          8195,
+          8192
+        ],
+        "target": false,
+        "bf16_elements": 51200,
+        "bf16_mismatches": 0,
+        "median_us": {
+          "baseline": {
+            "event_us": 1858.6026032765708,
+            "host_us": 1872.304666666667
+          },
+          "mixed_window_stage1_q2048": {
+            "event_us": 1860.0960572560627,
+            "host_us": 1873.9215
+          }
+        },
+        "event_reduction": -0.0008035359343945281
+      }
+    ]
+  }
+}

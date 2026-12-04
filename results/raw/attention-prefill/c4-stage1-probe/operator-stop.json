@@ -1,0 +1,5 @@
+{
+  "reason": "Diagnostic wrapper caller-layer forwarding issue found in independent CPU review; stop before observation and rerun corrected harness",
+  "driver_pid": 2083,
+  "utc": "2026-12-04T14:09:15Z"
+}

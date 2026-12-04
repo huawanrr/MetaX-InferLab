@@ -1,0 +1,72 @@
+{
+  "started_utc": "2026-12-04T14:09:17.732303+00:00",
+  "port": 18431,
+  "gpu_ordinals": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "timeout_s": 35,
+  "samples": [
+    {
+      "port_available": true,
+      "mx_smi": {
+        "returncode": 0,
+        "stdout": "mx-smi  version: 2.3.4\n\n=================== MetaX System Management Interface Log ===================\nTimestamp                                         : Fri Dec  4 22:09:47 2026\n\nAttached GPUs                                     : 4\n\n+---------------------------------------------------------------------------------+\n| Process:                                                                        |\n|  GPU                    PID         Process Name                 GPU Memory     |\n|                                                                  Usage(MiB)     |\n|=================================================================================|\n|  0                     2913         VLLM::Worker_TP              16810          |\n|  1                     2914         VLLM::Worker_TP              17450          |\n|  2                     2915         VLLM::Worker_TP              17450          |\n|  3                     2916         VLLM::Worker_TP              16810          |\n+---------------------------------------------------------------------------------+\n\nEnd of Log\n",
+        "stderr": ""
+      },
+      "no_gpu_processes": false,
+      "elapsed_s": 30.129447625018656
+    },
+    {
+      "port_available": true,
+      "mx_smi": {
+        "returncode": 0,
+        "stdout": "mx-smi  version: 2.3.4\n\n=================== MetaX System Management Interface Log ===================\nTimestamp                                         : Fri Dec  4 22:09:48 2026\n\nAttached GPUs                                     : 4\n\n+---------------------------------------------------------------------------------+\n| Process:                                                                        |\n|  GPU                    PID         Process Name                 GPU Memory     |\n|                                                                  Usage(MiB)     |\n|=================================================================================|\n|  0                     2913         VLLM::Worker_TP              16810          |\n|  1                     2914         VLLM::Worker_TP              17450          |\n|  2                     2915         VLLM::Worker_TP              17450          |\n|  3                     2916         VLLM::Worker_TP              16810          |\n+---------------------------------------------------------------------------------+\n\nEnd of Log\n",
+        "stderr": ""
+      },
+      "no_gpu_processes": false,
+      "elapsed_s": 31.150953022763133
+    },
+    {
+      "port_available": true,
+      "mx_smi": {
+        "returncode": 0,
+        "stdout": "mx-smi  version: 2.3.4\n\n=================== MetaX System Management Interface Log ===================\nTimestamp                                         : Fri Dec  4 22:09:49 2026\n\nAttached GPUs                                     : 4\n\n+---------------------------------------------------------------------------------+\n| Process:                                                                        |\n|  GPU                    PID         Process Name                 GPU Memory     |\n|                                                                  Usage(MiB)     |\n|=================================================================================|\n|  0                     2913         VLLM::Worker_TP              16810          |\n|  1                     2914         VLLM::Worker_TP              17450          |\n|  2                     2915         VLLM::Worker_TP              17450          |\n|  3                     2916         VLLM::Worker_TP              16810          |\n+---------------------------------------------------------------------------------+\n\nEnd of Log\n",
+        "stderr": ""
+      },
+      "no_gpu_processes": false,
+      "elapsed_s": 32.17158632911742
+    },
+    {
+      "port_available": true,
+      "mx_smi": {
+        "returncode": 0,
+        "stdout": "mx-smi  version: 2.3.4\n\n=================== MetaX System Management Interface Log ===================\nTimestamp                                         : Fri Dec  4 22:09:50 2026\n\nAttached GPUs                                     : 4\n\n+---------------------------------------------------------------------------------+\n| Process:                                                                        |\n|  GPU                    PID         Process Name                 GPU Memory     |\n|                                                                  Usage(MiB)     |\n|=================================================================================|\n|  0                     2913         VLLM::Worker_TP              16810          |\n|  1                     2914         VLLM::Worker_TP              17450          |\n|  2                     2915         VLLM::Worker_TP              17450          |\n|  3                     2916         VLLM::Worker_TP              16138          |\n+---------------------------------------------------------------------------------+\n\nEnd of Log\n",
+        "stderr": ""
+      },
+      "no_gpu_processes": false,
+      "elapsed_s": 33.192106280475855
+    },
+    {
+      "port_available": true,
+      "mx_smi": {
+        "returncode": 0,
+        "stdout": "mx-smi  version: 2.3.4\n\n=================== MetaX System Management Interface Log ===================\nTimestamp                                         : Fri Dec  4 22:09:51 2026\n\nAttached GPUs                                     : 4\n\n+---------------------------------------------------------------------------------+\n| Process:                                                                        |\n|  GPU                    PID         Process Name                 GPU Memory     |\n|                                                                  Usage(MiB)     |\n|=================================================================================|\n|  0                     2913         VLLM::Worker_TP              16138          |\n|  1                     2914         VLLM::Worker_TP              16778          |\n|  2                     2915         VLLM::Worker_TP              16778          |\n|  3                     2916         VLLM::Worker_TP              16138          |\n+---------------------------------------------------------------------------------+\n\nEnd of Log\n",
+        "stderr": ""
+      },
+      "no_gpu_processes": false,
+      "elapsed_s": 34.21035435702652
+    }
+  ],
+  "stop": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"/data/MetaX-InferLab/runs/c4-window-probe-xkXVjE/run/source/scripts/vllm_process.py\", line 100, in <module>\n    (launch if args.action == \"launch\" else stop)(args.run.resolve())\n  File \"/data/MetaX-InferLab/runs/c4-window-probe-xkXVjE/run/source/scripts/vllm_process.py\", line 90, in stop\n    raise RuntimeError(f\"vLLM did not exit after TERM: PID {pid}\")\nRuntimeError: vLLM did not exit after TERM: PID 2122\n"
+  },
+  "released": false,
+  "elapsed_s": 35.00006848666817,
+  "finished_utc": "2026-12-04T14:09:52.732373+00:00",
+  "ok": false
+}

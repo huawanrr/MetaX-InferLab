@@ -1,0 +1,130 @@
+{
+  "reason": "Owned probe startup did not stop within graceful release deadline; recover only verified session members via pidfds",
+  "processes": [
+    {
+      "identity": {
+        "pid": 2122,
+        "boot_id": "0f4f0f8f-8166-4eaf-b26b-ecda31459d5e",
+        "start_ticks": 460715208
+      },
+      "pgid": 2122,
+      "sid": 2122,
+      "argv": "/opt/conda/bin/python3.12 /opt/conda/bin/vllm serve /data/models/gemma-4-31B-it --served-model-name gemma-4-31B-it --tensor-parallel-size 4 --dtype bfloat16 --max-model-len 33280 --max-num-seqs 4 --gpu-memory-utilization 0.85 --host 127.0.0.1 --port 18431 --compilation-config {\"mode\":3,\"cudagraph_mode\":\"FULL_AND_PIECEWISE\",\"cudagraph_capture_sizes\":[1,2,4],\"max_cudagraph_capture_size\":4} --attention-backend TRITON_ATTN --max-num-batched-tokens 2048 --kv-cache-memory-bytes 38654705664 --enable-chunked-prefill --enable-prefix-caching --worker-cls concurrency_worker.ConcurrencyWorker --language-model-only "
+    },
+    {
+      "identity": {
+        "pid": 2537,
+        "boot_id": "0f4f0f8f-8166-4eaf-b26b-ecda31459d5e",
+        "start_ticks": 460718758
+      },
+      "pgid": 2122,
+      "sid": 2122,
+      "argv": "/opt/conda/bin/python3.12 -B -c from multiprocessing.resource_tracker import main;main(40) "
+    },
+    {
+      "identity": {
+        "pid": 2538,
+        "boot_id": "0f4f0f8f-8166-4eaf-b26b-ecda31459d5e",
+        "start_ticks": 460718758
+      },
+      "pgid": 2122,
+      "sid": 2122,
+      "argv": "VLLM::EngineCore                                                                                                                               "
+    },
+    {
+      "identity": {
+        "pid": 2913,
+        "boot_id": "0f4f0f8f-8166-4eaf-b26b-ecda31459d5e",
+        "start_ticks": 460721210
+      },
+      "pgid": 2122,
+      "sid": 2122,
+      "argv": "VLLM::Worker_TP0                                                                                                                               "
+    },
+    {
+      "identity": {
+        "pid": 2914,
+        "boot_id": "0f4f0f8f-8166-4eaf-b26b-ecda31459d5e",
+        "start_ticks": 460721210
+      },
+      "pgid": 2122,
+      "sid": 2122,
+      "argv": "VLLM::Worker_TP1                                                                                                                               "
+    },
+    {
+      "identity": {
+        "pid": 2915,
+        "boot_id": "0f4f0f8f-8166-4eaf-b26b-ecda31459d5e",
+        "start_ticks": 460721210
+      },
+      "pgid": 2122,
+      "sid": 2122,
+      "argv": "VLLM::Worker_TP2                                                                                                                               "
+    },
+    {
+      "identity": {
+        "pid": 2916,
+        "boot_id": "0f4f0f8f-8166-4eaf-b26b-ecda31459d5e",
+        "start_ticks": 460721210
+      },
+      "pgid": 2122,
+      "sid": 2122,
+      "argv": "VLLM::Worker_TP3                                                                                                                               "
+    }
+  ],
+  "signals": [
+    [
+      2122,
+      "TERM"
+    ],
+    [
+      2537,
+      "TERM"
+    ],
+    [
+      2538,
+      "TERM"
+    ],
+    [
+      2913,
+      "TERM"
+    ],
+    [
+      2914,
+      "TERM"
+    ],
+    [
+      2915,
+      "TERM"
+    ],
+    [
+      2916,
+      "TERM"
+    ],
+    [
+      2122,
+      "KILL"
+    ],
+    [
+      2537,
+      "KILL"
+    ],
+    [
+      2913,
+      "KILL"
+    ],
+    [
+      2914,
+      "KILL"
+    ],
+    [
+      2915,
+      "KILL"
+    ],
+    [
+      2916,
+      "KILL"
+    ]
+  ],
+  "utc": "2026-12-04T14:15:04Z"
+}

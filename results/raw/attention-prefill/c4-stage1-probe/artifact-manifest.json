@@ -1,0 +1,53 @@
+{
+  "archives": [
+    {
+      "file": "c4-window-probe-fixed-3wXqia.tar.gz",
+      "bytes": 423405,
+      "sha256": "2dcdd1a8f317d4d16f65c7ab062c9ba7953164ae8b9fe4b5ac5d8ef5b1efeb43",
+      "status": "completed"
+    },
+    {
+      "file": "c4-window-probe-xkXVjE.tar.gz",
+      "bytes": 72580,
+      "sha256": "9a9539001cbc5f827f97bfbcf8718d8e321d144623f40f8f344e131f626cf70f",
+      "status": "operator_stopped"
+    }
+  ],
+  "exposed_originals": [
+    {
+      "file": "successful-release.json",
+      "archive": "c4-window-probe-fixed-3wXqia.tar.gz",
+      "member": "c4-window-probe-fixed-3wXqia/run/window_stage1_q2048/release.json",
+      "bytes": 1417,
+      "sha256": "fbffdc1f755df96b3e8f2f61658c637f768ad8e7dd6fcbcb28c5cfa96f5af5a4"
+    },
+    {
+      "file": "operator-stop.json",
+      "archive": "c4-window-probe-xkXVjE.tar.gz",
+      "member": "c4-window-probe-xkXVjE/operator-stop.json",
+      "bytes": 207,
+      "sha256": "16777130f14fc34bc3af35ebf65d7509b10f1bca6800cb3de52bb77097da7255"
+    },
+    {
+      "file": "operator-recovery.json",
+      "archive": "c4-window-probe-xkXVjE.tar.gz",
+      "member": "c4-window-probe-xkXVjE/operator-recovery.json",
+      "bytes": 3604,
+      "sha256": "b18eafa2a2fc80570b8a94e3c576e42d077c5c93443a468706db27d911a918dd"
+    },
+    {
+      "file": "operator-after-process.txt",
+      "archive": "c4-window-probe-xkXVjE.tar.gz",
+      "member": "c4-window-probe-xkXVjE/operator-after-process.txt",
+      "bytes": 835,
+      "sha256": "1729709b98f0ee27b8cd3310cda63a71a020c25b74aee10b3e8f1ba03692f25c"
+    },
+    {
+      "file": "initial-release.json",
+      "archive": "c4-window-probe-xkXVjE.tar.gz",
+      "member": "c4-window-probe-xkXVjE/run/window_stage1_q2048/release.json",
+      "bytes": 7398,
+      "sha256": "868445e2cbffda7dfce69f8796a3cf771fac02e94ab22c29a4b975aa07aea6f5"
+    }
+  ]
+}
