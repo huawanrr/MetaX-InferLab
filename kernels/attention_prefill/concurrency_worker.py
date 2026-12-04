@@ -2,6 +2,7 @@
 from contextvars import ContextVar
 import functools
 import re
+import sys
 
 from serving_worker import ServingWorker
 from quality_observer import _Observer, _view
@@ -24,6 +25,11 @@ class ConcurrencyObserver(_Observer):
 
         @functools.wraps(self.original)
         def observed(*args, **kwargs):
+            # The inherited wrapper identifies the vendor attention layer through
+            # its caller's local variable. Preserve that variable across this frame.
+            layer = sys._getframe(1).f_locals.get("layer")
+            if layer is None:
+                raise RuntimeError("Concurrency observation did not originate from an attention layer")
             bound = self.signature.bind(*args, **kwargs)
             bound.apply_defaults()
             values = bound.arguments
