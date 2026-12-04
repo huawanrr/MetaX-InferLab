@@ -74,7 +74,8 @@ def load_modules(directory):
 def make_case(case, backend):
     _, lengths, queries, dim, heads, window, page, segmented, _ = case
     common, expected = make_inputs(lengths, queries, dim, heads, window, page, backend, segmented)
-    common["mm_prefix_clamp_sliding_window"] = True
+    # The service passes integer zero. Triton specializes 0 and 0.0 differently.
+    common.update(softcap=0, mm_prefix_clamp_sliding_window=True)
     if not segmented:
         common.update(seq_threshold_3D=32, num_par_softmax_segments=16)
     if dim == 256:
