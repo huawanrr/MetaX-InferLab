@@ -7,6 +7,12 @@ compatible="$scripts/c500_triton_attention"
 run=${1:?provide a new run directory}
 arm=${2:?expected diagnostic, baseline, or stage1}
 [[ $arm == diagnostic || $arm == baseline || $arm == stage1 ]]
+client=window_stage1_service.py
+case ${5:-1} in
+  1) ;;
+  4) [[ $arm != diagnostic ]]; client=window_stage1_c4.py ;;
+  *) echo 'Expected client concurrency 1 or 4' >&2; exit 2 ;;
+esac
 mkdir "$run"
 run=$(cd "$run" && pwd)
 export MACA_PATH=${MACA_PATH:-/opt/maca}
@@ -69,4 +75,4 @@ bash "$scripts/start_pd.sh" "$run" "$model" "${model##*/}" --enforce-eager \
   --enable-prefix-caching --worker-cls window_stage1_worker.WindowStage1Worker "${memory[@]}"
 date -u +%FT%TZ > "$run/ready.utc"
 mx-smi --show-memory --show-process > "$run/ready-gpu.txt"
-python3 "$here/window_stage1_service.py" "$run" "$arm" --model "${model##*/}" "${quality[@]}"
+python3 "$here/$client" "$run" "$arm" --model "${model##*/}" "${quality[@]}"

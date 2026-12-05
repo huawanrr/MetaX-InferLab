@@ -41,6 +41,8 @@
 
 在同一套 Mooncake 2P2D 部署中，又对比了 Prefill 的 H256 滑窗内核。沿单条 8K 请求核对 TP2 的实际分块、两 rank 交接、首 token 等待和逐 token 输出。[滑窗 Prefill 实测与复现](../results/reports/pd-window-stage1.md)
 
+沿用这份候选再同步提交四条 8K 请求，三波的最慢首 token 中位延迟从 87.973 降至 71.293 秒。后置观测显示 Prefill 仍为单序列分块，报告按四次生产端交接和四条响应结束逐项列出时刻。[四并发复测](../results/reports/pd-window-stage1-c4.md)
+
 ## NIXL 2P2D 的两次部署
 
 同一份 31B IT BF16 权重，Prefill 用 GPU 0、1，Decode 用 GPU 2、3，均为 TP2 + eager。验证程序先让 Decode 独立回答算术题，得到 42，再将同一提示交给 Prefill 生成 KV。每次握手使用新的 cache salt。客户端把生产者返回的远端块号、引擎和请求标识交给 Decode。随后核对回答、外部 token、本地计算量、连接器成功字节和失败事件。[验证程序](../distributed/pd/verify_nixl.py)

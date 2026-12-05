@@ -51,6 +51,9 @@ class KernelLaunch:
 class PrefillObserver(_Observer):
     def __init__(self, worker, tag):
         self.samples = set()
+        self.capture_steps = tag.startswith("pdc4-")
+        self.first_layer = None
+        self.step = 0
         self.call_metadata = ContextVar("pd_attention_call", default=None)
         super().__init__(worker, tag)
         self.terminal = KernelLaunch(self, "kernel_unified_attention", self.original_terminal)
@@ -63,8 +66,10 @@ class PrefillObserver(_Observer):
 
     def write(self, value):
         if value.get("kind") == "begin":
+            scope = "q offsets and KV lengths once per recorded geometry"
+            scope += " per observed forward step" if self.capture_steps else " per diagnostic request"
             value = dict(value, tensor_contents_read=True,
-                         tensor_read_scope="q offsets and KV lengths once per recorded geometry per diagnostic request")
+                         tensor_read_scope=scope)
         super().write(value)
 
     def _wrapper(self):
@@ -80,6 +85,14 @@ class PrefillObserver(_Observer):
             extra = {key: describe(value) for key, value in values.items() if key not in ignored}
             signature = (values["q"].shape, values["k"].shape[-1], values["seqused_k"].shape,
                          values["max_seqlen_q"], values["max_seqlen_k"])
+            if self.capture_steps:
+                layer_name = self.layers[id(layer)]
+                if self.first_layer is None:
+                    self.first_layer = layer_name
+                if layer_name == self.first_layer:
+                    self.step += 1
+                signature = self.step, *signature
+                extra["step"] = self.step
             if signature not in self.samples:
                 self.samples.add(signature)
                 extra["q_offsets"] = values["cu_seqlens_q"].cpu().tolist()
