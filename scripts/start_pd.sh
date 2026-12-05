@@ -6,7 +6,7 @@ model=$2
 served_name=$3
 shift 3
 scripts=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
-proxy="$scripts/mooncake_connector_proxy.py"
+proxy=${C500_PD_PROXY_PATH:-"$scripts/mooncake_connector_proxy.py"}
 prefill_port=8010
 decode_port=8020
 proxy_port=8030
@@ -53,7 +53,8 @@ export VLLM_HOST_IP=127.0.0.1
 export VLLM_MOONCAKE_BOOTSTRAP_PORT=$bootstrap_port
 prefill='{"kv_connector":"MooncakeConnector","kv_role":"kv_producer","kv_connector_extra_config":{"mooncake_protocol":"tcp"}}'
 decode='{"kv_connector":"MooncakeConnector","kv_role":"kv_consumer","kv_connector_extra_config":{"mooncake_protocol":"tcp"}}'
-bash "$scripts/start_vllm.sh" "$run/prefill" 0,1 "$prefill_port" "$model" "$served_name" 2 \
+C500_ATTENTION_OVERRIDE_DIR=${C500_PD_PREFILL_ATTENTION_OVERRIDE_DIR:-${C500_ATTENTION_OVERRIDE_DIR:-}} \
+  bash "$scripts/start_vllm.sh" "$run/prefill" 0,1 "$prefill_port" "$model" "$served_name" 2 \
   --kv-transfer-config "$prefill" "$@"
 bash "$scripts/start_vllm.sh" "$run/decode" 2,3 "$decode_port" "$model" "$served_name" 2 \
   --kv-transfer-config "$decode" "$@"
@@ -68,6 +69,17 @@ proxy_args=(python3 -u "$proxy" --prefill "http://127.0.0.1:$prefill_port" "$boo
 } >"$run/proxy_command.sh"
 setsid bash "$run/proxy_command.sh" >"$run/proxy.log" 2>&1 </dev/null &
 proxy_pid=$!
+python3 - "$scripts" "$run" "$proxy_pid" <<'PY'
+import json
+from pathlib import Path
+import sys
+
+sys.path.insert(0, sys.argv[1])
+from vllm_process import proc_identity
+
+identity = proc_identity(int(sys.argv[3]))
+Path(sys.argv[2], "proxy-identity.json").write_text(json.dumps(identity) + "\n")
+PY
 printf '%s\n' "$proxy_pid" >"$run/proxy.pid"
 
 deadline=$((SECONDS + 900))

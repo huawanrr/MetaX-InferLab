@@ -39,6 +39,8 @@
 
 另对代理执行生成中途主动断流。客户端收到 16 个生成 token 即关闭，随后采集 60 秒两端指标和独立恢复请求的回包。[取消、队列与请求日志](../results/reports/pd-active-cancel.md)
 
+在同一套 Mooncake 2P2D 部署中，又对比了 Prefill 的 H256 滑窗内核。沿单条 8K 请求核对 TP2 的实际分块、两 rank 交接、首 token 等待和逐 token 输出。[滑窗 Prefill 实测与复现](../results/reports/pd-window-stage1.md)
+
 ## NIXL 2P2D 的两次部署
 
 同一份 31B IT BF16 权重，Prefill 用 GPU 0、1，Decode 用 GPU 2、3，均为 TP2 + eager。验证程序先让 Decode 独立回答算术题，得到 42，再将同一提示交给 Prefill 生成 KV。每次握手使用新的 cache salt。客户端把生产者返回的远端块号、引擎和请求标识交给 Decode。随后核对回答、外部 token、本地计算量、连接器成功字节和失败事件。[验证程序](../distributed/pd/verify_nixl.py)

@@ -42,7 +42,7 @@ def cache_views(backend, blocks, block, heads, dim):
     return kv.transpose(1, 2).split(dim, dim=-1)
 
 
-def make_inputs(lengths, queries, dim, heads, window, block, backend, segmented=False):
+def make_inputs(lengths, queries, dim, heads, window, block, backend, segmented=False, *, query_heads=8):
     support = str(Path(__file__).resolve().parents[2] / "tests/kernels")
     if support not in sys.path:
         sys.path.insert(0, support)
@@ -64,7 +64,7 @@ def make_inputs(lengths, queries, dim, heads, window, block, backend, segmented=
         tables.append(table + [0] * (max(pages) - npages))
         # Synthetic post-projection activations. Moderate Q/K magnitudes exercise
         # softmax across many tokens even with the actual service's scale of 1.
-        q = (torch.randn((nq, 8, dim), generator=seed) * 0.25).bfloat16()
+        q = (torch.randn((nq, query_heads, dim), generator=seed) * 0.25).bfloat16()
         k = (torch.randn((n, heads, dim), generator=seed) * 0.25).bfloat16()
         v = torch.randn((n, heads, dim), generator=seed).bfloat16()
         for page_no, phys in enumerate(table):
@@ -94,7 +94,7 @@ def make_inputs(lengths, queries, dim, heads, window, block, backend, segmented=
                   softcap=0.0, q_descale=None, k_descale=scale, v_descale=scale, kv_quant_mode=KVQuantMode.NONE)
     if segmented:
         segments = 4
-        dims = (sum(queries), 8, segments)
+        dims = (sum(queries), query_heads, segments)
         kwargs.update(seq_threshold_3D=16, num_par_softmax_segments=segments,
                       softmax_segm_output=torch.empty((*dims, dim), device="cuda", dtype=torch.float32),
                       softmax_segm_max=torch.empty(dims, device="cuda", dtype=torch.float32),
