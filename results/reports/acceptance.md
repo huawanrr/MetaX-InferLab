@@ -1,5 +1,7 @@
 # 计划第 18 节验收对照
 
+第 9、11 项已补充 Mooncake 2P2D 的生产端滑窗优化。31B BF16、8K 输入和 128 输出下，单请求耗时降低 12.87%，四并发整波耗时降低 16.72%。两组各保留三波正式对照、双 rank 交接、逐 token 回归和离线复算。技术报告汇总了第 12 项所需的架构、性能、精度与适用范围。[技术报告](technical-report.md) · [PDF](MetaX-InferLab-technical-report.pdf) · [单请求](pd-window-stage1.md) · [四并发](pd-window-stage1-c4.md)
+
 本轮最终一批通信测试包含 75 组集合通信、36 组定向设备拷贝、24 组 DeepEP 负载。可先看四卡实机结论，再沿下表查独立原始样本。[阶段小结](stage-summary.md) · [通信矩阵](communication.md)
 
 四张 C500 上的服务测试使用固定 revision 的 Gemma 4 31B-it、26B-A4B-it。下表按原计划顺序列出 12 项成果及其证据。比较吞吐时应沿链接核对输入长度、并发与缓存命中率。[原验收标准](../../docs/project-plan.md#18-最终验收标准)

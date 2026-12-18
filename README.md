@@ -2,7 +2,25 @@
 
 在 4 张 64 GiB 沐曦 C500 上，用同一组固定版本的 Gemma 4 IT 权重追踪推理请求。31B Dense 用来比较单卡、张量并行和流水线并行，26B-A4B 用来观察专家路由与跨卡通信。服务成功的判断同时检查生成内容、token 数和引擎日志。
 
-[本轮阶段小结](results/reports/stage-summary.md) · [按计划核对 12 项验收结果](results/reports/acceptance.md) · [从拓扑、KV 到跨卡传输的十幅图](results/reports/figures.md) · [按工作负载查看性能对照](docs/10_performance_analysis.md)
+[技术报告](results/reports/technical-report.md) · [下载 PDF](results/reports/MetaX-InferLab-technical-report.pdf) · [12 项验收结果](results/reports/acceptance.md) · [系统图解](results/reports/figures.md) · [初始基线小结](results/reports/stage-summary.md)
+
+## 四条 8K 请求一起到达，最后一条要等多久
+
+Gemma 4 31B 的 Mooncake 2P2D 服务将两张卡用于预填充（Prefill），另两张用于解码（Decode）。四条请求同时发出，每条输入 8,192 个 token、生成 128 个。只把预填充端匹配的滑窗 Attention 从 3 个流水级调到 1 个，最慢请求的首 token 等待从 **87.973 秒降至 71.293 秒**。按实际完成顺序，四份 KV 分别提前了 4.21、8.39、12.53 和 16.68 秒交给解码端。
+
+![三波正式实验中四次 KV 交接时刻的中位数](results/figures/mooncake-handoffs.png)
+
+| 31B BF16，8K 输入 / 128 输出 | 同期基线 | 优化后 | 变化 |
+| --- | ---: | ---: | ---: |
+| [Mooncake 单请求，整条响应](results/reports/pd-window-stage1.md) | 34.026 秒 | 29.647 秒 | −12.87% |
+| [Mooncake 四并发，全部响应](results/reports/pd-window-stage1-c4.md) | 99.732 秒 | 83.061 秒 | −16.72% |
+| [Mooncake 四并发，输出吞吐](results/processed/pd-window-stage1-c4.json) | 5.134 token/s | 6.164 token/s | +20.07% |
+
+两组都由 Mooncake 通过 TCP 传输 KV，每个负载各预热一波、正式测三波。四并发的 12 对正式请求共 1,536 个输出 token ID 完全一致，四篇自然文本的 256 个续写位置也一致。每波 Decode 从外部取得全部 32,768 个提示 token，本地重算为零。可以直接从公开归档复算。[单并发原件](results/raw/pd/window-stage1/) · [四并发原件](results/raw/pd/window-stage1-c4/)
+
+## 其他实测与优化记录
+
+主服务表覆盖 17 个配置与负载组合、612 条正式请求。另有长上下文、调度、算子和分离部署的独立对照。下列各轮使用自己的同期基线，横向比较前可先核对执行模式、并发和缓存设置。[性能口径](docs/10_performance_analysis.md) · [全部主服务数据](results/processed/serving.csv)
 
 TP2 卡对补测已完成：0+1、2+3 对照 0+3、2+1，512/8K 输入各保留三轮正式请求。跨 NUMA 相对同 NUMA 的整请求耗时分别变化 −0.07%、+0.14%，本次单并发负载未显示值得据此换卡的收益。全部配对输出一致；首臂编译缓存及实际 KV 预算与后三臂的差异一并保留。[四组结果、实际线程亲和与复核](results/reports/tp2-topology.md)
 
